@@ -312,7 +312,7 @@ Consulta los siguientes documentos antes de crear componentes:
 
 - **Issues**: [GitHub Issues](https://github.com/JordiNodeJS/webcode/issues)
 - **Discussions**: [GitHub Discussions](https://github.com/JordiNodeJS/webcode/discussions)
-- **Email**: info@webcode.es
+- **Contacto**: [formulario de contacto](https://webcode.es/contacto)
 
 ---
 

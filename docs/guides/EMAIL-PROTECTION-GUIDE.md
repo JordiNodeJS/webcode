@@ -31,7 +31,7 @@ Este documento describe el sistema completo de protección de emails implementad
 import { EmailProtection } from "@/components/ui/EmailProtection";
 
 <EmailProtection
-  email="info@webcode.es"
+  email="contacto@webcode.es"
   className="text-primary"
   showAsLink={true}
 />;
@@ -69,40 +69,40 @@ const botProtection = useBotProtection({
 
 ```typescript
 // Codificar
-const encoded = EmailObfuscation.encodeRot13Base64("info@webcode.es");
-// Resultado: "YXZ2YkBqcm5wYnFyci5yZg==
+const encoded = EmailObfuscation.encodeRot13Base64("contacto@webcode.es");
+// Resultado: "cGJhZ25wZ2JAanJvcGJxci5yZg==
 
 // Decodificar
 const decoded = EmailObfuscation.decodeRot13Base64(encoded);
-// Resultado: "info@webcode.es"
+// Resultado: "contacto@webcode.es"
 ```
 
 #### Entidades HTML
 
 ```typescript
-const encoded = EmailObfuscation.encodeHtmlEntities("info@webcode.es");
-// Resultado: "info&#64;webcode&#46;es"
+const encoded = EmailObfuscation.encodeHtmlEntities("contacto@webcode.es");
+// Resultado: "contacto&#64;webcode&#46;es"
 ```
 
 #### Caracteres Unicode
 
 ```typescript
-const encoded = EmailObfuscation.encodeUnicode("info@webcode.es");
-// Resultado: "info&#x40;webcode&#x2E;es"
+const encoded = EmailObfuscation.encodeUnicode("contacto@webcode.es");
+// Resultado: "contacto&#x40;webcode&#x2E;es"
 ```
 
 #### CSS RTL (Right-to-Left)
 
 ```typescript
-const encoded = EmailObfuscation.encodeCssRtl("info@webcode.es");
-// Resultado: "se.edocbew@ofni"
+const encoded = EmailObfuscation.encodeCssRtl("contacto@webcode.es");
+// Resultado: "se.edocbew@otcatnoc"
 ```
 
 #### Caracteres Invisibles
 
 ```typescript
-const encoded = EmailObfuscation.encodeInvisibleChars("info@webcode.es");
-// Resultado: "i​n​f​o​@​w​e​b​c​o​d​e​.​e​s"
+const encoded = EmailObfuscation.encodeInvisibleChars("contacto@webcode.es");
+// Resultado: "contacto@webcode.es" (con caracteres invisibles entre las letras)
 ```
 
 ### 4. Detección de Bots
@@ -185,10 +185,10 @@ import { useBotProtection, useRateLimit } from "@/hooks/useBotProtection";
 
 ```tsx
 // Reemplazar enlaces directos
-<a href="mailto:info@webcode.es">info@webcode.es</a>
+<a href="mailto:contacto@webcode.es">contacto@webcode.es</a>
 
 // Con componente protegido
-<EmailProtection email="info@webcode.es" />
+<EmailProtection email="contacto@webcode.es" />
 ```
 
 ### Paso 3: Proteger Formularios
@@ -240,8 +240,8 @@ console.warn("Bot detected:", {
 ```typescript
 import { protectEmail } from "@/lib/email-obfuscation";
 
-const result = protectEmail("info@webcode.es", "html-entities");
-console.log(result.protected); // "info&#64;webcode&#46;es"
+const result = protectEmail("contacto@webcode.es", "html-entities");
+console.log(result.protected); // "contacto&#64;webcode&#46;es"
 ```
 
 ### Ajustar Parámetros de Detección

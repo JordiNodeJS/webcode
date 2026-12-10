@@ -1,7 +1,6 @@
 "use client";
 
 import { Link } from "next-view-transitions";
-import { EmailProtection } from "@/components/ui/EmailProtection";
 import { AnimatedLogo } from "./Footer.AnimatedLogo";
 import { cn } from "@/lib/utils";
 import { linkVariants, iconButtonVariants } from "@/lib/variants";
@@ -94,10 +93,6 @@ export function FooterSection() {
           <div className="text-center lg:text-right space-y-6">
             <h3 className="text-xl font-bold text-foreground mb-4">Contacto</h3>
             <div className="space-y-3">
-              <EmailProtection
-                email="info@webcode.es"
-                className={cn(linkVariants({ variant: "secondary" }), "block")}
-              />
               <Link
                 href="/contacto"
                 className={cn(linkVariants({ variant: "secondary" }), "block")}

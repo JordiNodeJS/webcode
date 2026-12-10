@@ -1,4 +1,4 @@
-import { EmailProtection } from "@/components/ui/EmailProtection";
+import Link from "next/link";
 
 export default function CookiesPage() {
   return (
@@ -107,11 +107,13 @@ export default function CookiesPage() {
             </h2>
             <p className="text-muted-foreground leading-relaxed">
               Si tienes alguna duda sobre esta política de cookies, puedes
-              contactarnos a través de{" "}
-              <EmailProtection
-                email="info@webcode.es"
+              contactarnos a través del{" "}
+              <Link
+                href="/contacto"
                 className="text-primary hover:text-primary/80 underline"
-              />
+              >
+                formulario de contacto
+              </Link>
               .
             </p>
             <p className="text-muted-foreground leading-relaxed mt-4">

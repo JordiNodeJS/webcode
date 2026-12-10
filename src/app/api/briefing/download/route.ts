@@ -248,7 +248,7 @@ async function generateBriefingPDF(
     doc.setTextColor(107, 114, 128); // #6b7280
     doc.text("WEBCODE - Desarrollo Web Profesional", margin, 290);
     doc.text(`Página ${i} de ${pageCount}`, pageWidth - margin - 20, 290);
-    doc.text("webcode.es | info@webcode.es", margin + 60, 290);
+    doc.text("webcode.es | webcode.es/contacto", margin + 60, 290);
   }
 
   // Convertir a Uint8Array

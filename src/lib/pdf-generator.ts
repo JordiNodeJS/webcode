@@ -372,7 +372,7 @@ export function generateBriefingPDF(
     doc.setFontSize(8);
     doc.setTextColor(...textColor);
     doc.text(
-      `WEBCODE Barcelona | info@webcode.es | Página ${i} de ${totalPages}`,
+      `WEBCODE Barcelona | webcode.es/contacto | Página ${i} de ${totalPages}`,
       pageWidth / 2,
       doc.internal.pageSize.height - 10,
       { align: "center" }

@@ -25,7 +25,7 @@ Añadir al archivo `.env.local`:
 # Resend Configuration
 RESEND_API_KEY=re_xxxxxxxxxx
 RESEND_FROM_EMAIL=contacto@webcode.es
-RESEND_TO_EMAIL=info@webcode.es
+RESEND_TO_EMAIL=tu-email@example.com
 ```
 
 ## Activación del Envío de Emails
@@ -42,7 +42,7 @@ async function sendEmailWithResend(contactData: any) {
 
   const emailContent = {
     from: process.env.RESEND_FROM_EMAIL || "contacto@webcode.es",
-    to: process.env.RESEND_TO_EMAIL || "info@webcode.es",
+    to: process.env.RESEND_TO_EMAIL,
     subject: `Nueva consulta: ${contactData.subject}`,
     html: generateEmailTemplate(contactData),
     replyTo: contactData.email

@@ -1,4 +1,4 @@
-import { EmailProtection } from "@/components/ui/EmailProtection";
+import Link from "next/link";
 
 export default function PoliticaPrivacidadPage() {
   return (
@@ -14,13 +14,16 @@ export default function PoliticaPrivacidadPage() {
               1. Responsable del Tratamiento de Datos
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              WEBCODE, con correo electrónico de contacto{" "}
-              <EmailProtection
-                email="info@webcode.es"
+              WEBCODE es el responsable del tratamiento de los datos
+              personales recopilados a través de este sitio web. Puedes
+              contactarnos a través del{" "}
+              <Link
+                href="/contacto"
                 className="text-primary hover:text-primary/80 underline"
-              />
-              , es el responsable del tratamiento de los datos personales
-              recopilados a través de este sitio web.
+              >
+                formulario de contacto
+              </Link>
+              .
             </p>
           </section>
 

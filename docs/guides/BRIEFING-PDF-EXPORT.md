@@ -274,7 +274,7 @@ Todos los endpoints manejan errores gracefully:
 Para dudas sobre esta funcionalidad:
 
 - **Responsable**: Equipo WEBCODE
-- **Email**: info@webcode.es
+- **Contacto**: [formulario de contacto](https://webcode.es/contacto)
 - **Documentación**: `/docs/BRIEFING-PDF-EXPORT.md`
 
 ---

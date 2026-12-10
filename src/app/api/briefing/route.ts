@@ -100,9 +100,15 @@ async function sendBriefingEmailWithResend(
   }
 ): Promise<EmailResponse> {
   try {
+    const toEmail = process.env.RESEND_TO_EMAIL;
+    if (!toEmail) {
+      console.error("RESEND_TO_EMAIL no está configurado");
+      return { success: false, error: "Configuración de envío incompleta" };
+    }
+
     const emailContent = {
       from: process.env.RESEND_FROM_EMAIL || "contacto@webcode.es",
-      to: process.env.RESEND_TO_EMAIL || "info@webcode.es",
+      to: toEmail,
       subject: `Nuevo Briefing de Proyecto: ${briefingData.empresa || briefingData.nombre}`,
       html: generateBriefingEmailTemplate(briefingData),
       text: generateBriefingPlainTextEmail(briefingData),
