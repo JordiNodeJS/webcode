@@ -18,34 +18,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9
     },
     {
-      url: `${baseUrl}/servicios/desarrollo-web`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8
-    },
-    {
-      url: `${baseUrl}/servicios/e-commerce`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8
-    },
-    {
-      url: `${baseUrl}/servicios/aplicaciones-web`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8
-    },
-    {
       url: `${baseUrl}/soluciones/mantenimiento`,
       lastModified: currentDate,
       changeFrequency: "monthly",
       priority: 0.8
-    },
-    {
-      url: `${baseUrl}/sobre-nosotros`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.7
     },
     {
       url: `${baseUrl}/contacto`,
@@ -76,12 +52,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: currentDate,
       changeFrequency: "monthly",
       priority: 0.9
-    },
-    {
-      url: `${baseUrl}/casos-de-exito`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.6
     },
     {
       url: `${baseUrl}/politica-privacidad`,
