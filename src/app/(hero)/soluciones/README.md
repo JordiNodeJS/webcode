@@ -12,7 +12,7 @@ Esta carpeta contiene las páginas individuales de cada solución/servicio ofrec
 ├── e-commerce/
 │   └── page.tsx               # Tiendas online y e-commerce
 ├── seo/
-│   └── page.tsx               # SEO & Marketing digital
+│   └── page.tsx               # SEO digital
 ├── consulting/
 │   └── page.tsx               # Consultoría tecnológica
 └── layout.tsx                  # Layout compartido
@@ -30,7 +30,7 @@ Esta carpeta contiene las páginas individuales de cada solución/servicio ofrec
 - `/soluciones` - Índice de todas las soluciones
 - `/soluciones/web-development` - Desarrollo Web
 - `/soluciones/e-commerce` - E-commerce & Tiendas Online
-- `/soluciones/seo` - SEO & Marketing Digital
+- `/soluciones/seo` - SEO Digital
 - `/soluciones/consulting` - Consultoría Tecnológica
 
 ## Estilo Visual

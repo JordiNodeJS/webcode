@@ -48,7 +48,7 @@ export function FooterSection() {
                 href="/soluciones/seo"
                 className={cn(linkVariants({ variant: "default" }), "block")}
               >
-                SEO & Marketing
+                SEO
               </Link>
               <Link
                 href="/soluciones/consulting"

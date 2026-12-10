@@ -341,104 +341,6 @@ export default function SeoOnPage() {
         </div>
       </section>
 
-      {/* Results & Case Studies */}
-      <section className="bg-gradient-to-br from-primary/5 to-accent/5 dark:from-primary/10 dark:to-accent/10 py-20">
-        <div className="container mx-auto max-w-6xl px-4">
-          <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-            Resultados{" "}
-            <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-              Reales
-            </span>
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
-            {[
-              {
-                metric: "+185%",
-                description: "Mejora promedio en Core Web Vitals",
-                timeframe: "4-6 semanas"
-              },
-              {
-                metric: "+320%",
-                description: "Aumento en tráfico orgánico",
-                timeframe: "3 meses"
-              },
-              {
-                metric: "95/100",
-                description: "Puntuación promedio en PageSpeed",
-                timeframe: "Optimización completa"
-              }
-            ].map((result) => (
-              <SolucionCard key={result.metric}>
-                <div className="text-5xl font-bold mb-4 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-                  {result.metric}
-                </div>
-                <p className="text-lg text-foreground mb-2">
-                  {result.description}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {result.timeframe}
-                </p>
-              </SolucionCard>
-            ))}
-          </div>
-
-          {/* Case Study */}
-          <SolucionCard>
-            <h3 className="text-2xl font-bold mb-4">
-              Caso de Éxito: Clínica Dental
-            </h3>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div>
-                <h4 className="font-bold mb-2">Situación Inicial:</h4>
-                <ul className="text-sm space-y-1 text-muted-foreground">
-                  <li>• Core Web Vitals en rojo (LCP: 4.2s)</li>
-                  <li>• Meta tags duplicados en 80% de páginas</li>
-                  <li>• Contenido sin optimizar para keywords locales</li>
-                  <li>• Estructura de enlaces internos deficiente</li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-bold mb-2">
-                  Optimizaciones Implementadas:
-                </h4>
-                <ul className="text-sm space-y-1 text-muted-foreground">
-                  <li>• Optimización completa de imágenes y código</li>
-                  <li>• Meta tags únicos y optimizados</li>
-                  <li>
-                    • Contenido optimizado para &ldquo;dentista [ciudad]&rdquo;
-                  </li>
-                  <li>• Arquitectura de enlaces internos mejorada</li>
-                </ul>
-              </div>
-            </div>
-            <div className="mt-6 p-4 bg-gradient-to-r from-accent/10 to-primary/10 rounded-lg">
-              <h4 className="font-bold mb-2">Resultados en 6 semanas:</h4>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-                <div>
-                  <div className="font-bold text-accent">LCP: 1.8s</div>
-                  <div className="text-muted-foreground">-57% tiempo</div>
-                </div>
-                <div>
-                  <div className="font-bold text-accent">+450% tráfico</div>
-                  <div className="text-muted-foreground">Local orgánico</div>
-                </div>
-                <div>
-                  <div className="font-bold text-accent">Top 3</div>
-                  <div className="text-muted-foreground">
-                    8 keywords locales
-                  </div>
-                </div>
-                <div>
-                  <div className="font-bold text-accent">+65%</div>
-                  <div className="text-muted-foreground">Consultas online</div>
-                </div>
-              </div>
-            </div>
-          </SolucionCard>
-        </div>
-      </section>
-
       {/* Process */}
       <section className="container mx-auto max-w-6xl px-4 py-20">
         <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
@@ -542,7 +444,6 @@ export default function SeoOnPage() {
                   "Monitoreo continuo",
                   "Reporting mensual",
                   "Consultoría estratégica",
-                  "Account manager dedicado",
                   "Optimizaciones ilimitadas"
                 ],
                 popular: false

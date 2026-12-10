@@ -75,7 +75,7 @@ export default function ServicesIndexPage() {
     {
       slug: "seo",
       icon: "🔍",
-      title: "SEO & Marketing",
+      title: "SEO",
       subtitle: "Más visibilidad, más clientes",
       description:
         "Posicionamiento SEO técnico, marketing de contenidos y estrategias digitales para aparecer en Google y generar tráfico cualificado.",
@@ -301,23 +301,6 @@ export default function ServicesIndexPage() {
                     <h4 className="text-sm font-bold text-foreground">
                       Diseño Profesional & Optimizado
                     </h4>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="text-center p-3 bg-background/50 rounded-lg">
-                    <div className="text-2xl font-bold text-primary">+180%</div>
-                    <div className="text-xs text-muted-foreground">
-                      Tráfico orgánico
-                    </div>
-                  </div>
-                  <div className="text-center p-3 bg-background/50 rounded-lg">
-                    <div className="text-2xl font-bold text-secondary">
-                      95/100
-                    </div>
-                    <div className="text-xs text-muted-foreground">
-                      Core Web Vitals
-                    </div>
                   </div>
                 </div>
 

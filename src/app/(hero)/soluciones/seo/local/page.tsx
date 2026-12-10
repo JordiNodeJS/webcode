@@ -498,7 +498,6 @@ export default function SeoLocalPage() {
                   "Múltiples ubicaciones",
                   "Landing pages por zona",
                   "Estrategia personalizada",
-                  "Account manager dedicado",
                   "Reporting semanal",
                   "Soporte 24/7"
                 ],

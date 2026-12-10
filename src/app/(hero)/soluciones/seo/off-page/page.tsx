@@ -78,14 +78,14 @@ export default function SeoOffPage() {
               title: "Autoridad de Dominio",
               description:
                 "Los enlaces de calidad aumentan tu DA/DR y credibilidad ante Google.",
-              impact: "Mejora del 40-60% en rankings"
+              impact: "Mejora en rankings"
             },
             {
               icon: "🚀",
               title: "Tráfico de Referencia",
               description:
                 "Los enlaces generan tráfico directo desde sitios relevantes en tu sector.",
-              impact: "15-25% más tráfico orgánico"
+              impact: "Más tráfico orgánico"
             },
             {
               icon: "🎯",
@@ -312,100 +312,6 @@ export default function SeoOffPage() {
         </div>
       </section>
 
-      {/* Results & Case Studies */}
-      <section className="bg-gradient-to-br from-primary/5 to-accent/5 dark:from-primary/10 dark:to-accent/10 py-20">
-        <div className="container mx-auto max-w-6xl px-4">
-          <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-            Resultados{" "}
-            <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-              Reales
-            </span>
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
-            {[
-              {
-                metric: "+340%",
-                description: "Aumento promedio en Domain Authority en 12 meses",
-                timeframe: "12 meses"
-              },
-              {
-                metric: "+180%",
-                description: "Incremento en tráfico de referencia",
-                timeframe: "6 meses"
-              },
-              {
-                metric: "Top 5",
-                description: "Posiciones en keywords competitivas",
-                timeframe: "8 meses"
-              }
-            ].map((result) => (
-              <SolucionCard key={result.metric}>
-                <div className="text-5xl font-bold mb-4 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-                  {result.metric}
-                </div>
-                <p className="text-lg text-foreground mb-2">
-                  {result.description}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {result.timeframe}
-                </p>
-              </SolucionCard>
-            ))}
-          </div>
-
-          {/* Case Study */}
-          <SolucionCard>
-            <h3 className="text-2xl font-bold mb-4">
-              Caso de Éxito: E-commerce de Moda
-            </h3>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div>
-                <h4 className="font-bold mb-2">Situación Inicial:</h4>
-                <ul className="text-sm space-y-1 text-muted-foreground">
-                  <li>• DA: 15, tráfico orgánico: 2.000 visitas/mes</li>
-                  <li>• Competidores con DA 40+ dominando rankings</li>
-                  <li>• Presupuesto limitado para publicidad</li>
-                  <li>• Necesidad de aumentar autoridad rápidamente</li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-bold mb-2">Estrategia Implementada:</h4>
-                <ul className="text-sm space-y-1 text-muted-foreground">
-                  <li>• Guest posting en 15 blogs de moda</li>
-                  <li>• Broken link building en directorios</li>
-                  <li>• Digital PR con influencers del sector</li>
-                  <li>• Partnerships con marcas complementarias</li>
-                </ul>
-              </div>
-            </div>
-            <div className="mt-6 p-4 bg-gradient-to-r from-accent/10 to-primary/10 rounded-lg">
-              <h4 className="font-bold mb-2">Resultados en 8 meses:</h4>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-                <div>
-                  <div className="font-bold text-accent">DA: 45</div>
-                  <div className="text-muted-foreground">+200%</div>
-                </div>
-                <div>
-                  <div className="font-bold text-accent">8.500 visitas</div>
-                  <div className="text-muted-foreground">+325%</div>
-                </div>
-                <div>
-                  <div className="font-bold text-accent">Top 3</div>
-                  <div className="text-muted-foreground">15 keywords</div>
-                </div>
-                <div>
-                  <div className="font-bold text-accent">+€45K</div>
-                  <div className="text-muted-foreground">
-                    Ingresos mensuales
-                  </div>
-                </div>
-              </div>
-            </div>
-          </SolucionCard>
-        </div>
-      </section>
-
       {/* Process */}
       <section className="container mx-auto max-w-6xl px-4 py-20">
         <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
@@ -506,7 +412,6 @@ export default function SeoOffPage() {
                   "Digital PR avanzado",
                   "Partnerships estratégicos",
                   "Skyscraper technique",
-                  "Account manager dedicado",
                   "Reporting semanal",
                   "Consultoría estratégica"
                 ],

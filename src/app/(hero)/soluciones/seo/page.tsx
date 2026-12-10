@@ -5,13 +5,13 @@ import { Button } from "@/components/ui/button";
 import { MultipleOffersSchema } from "@/components/seo/MultipleOffersSchema";
 
 export const metadata: Metadata = {
-  title: "SEO & Marketing Digital | WEBCODE",
+  title: "SEO Digital | WEBCODE",
   description:
-    "Servicios de SEO, posicionamiento web y marketing digital. Aumenta tu visibilidad en Google y consigue más clientes.",
+    "Servicios de SEO y posicionamiento web. Aumenta tu visibilidad en Google y consigue más clientes.",
   openGraph: {
-    title: "SEO & Marketing Digital | WEBCODE",
+    title: "SEO Digital | WEBCODE",
     description:
-      "Servicios de SEO, posicionamiento web y marketing digital para conseguir más clientes."
+      "Servicios de SEO y posicionamiento web para conseguir más clientes."
   }
 };
 
@@ -23,7 +23,7 @@ export default function SeoPage() {
         <div className="container mx-auto max-w-6xl px-4 relative z-10">
           <div className="max-w-3xl">
             <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-accent/20 to-primary/20 dark:from-accent/30 dark:to-primary/30 text-accent dark:text-accent font-bold uppercase text-sm tracking-wider rounded-full border border-accent/30">
-              SEO & Marketing
+              SEO
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground">
               Aparece en Google y{" "}
@@ -32,7 +32,7 @@ export default function SeoPage() {
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Posicionamiento SEO, marketing de contenidos y estrategias
+              Posicionamiento SEO, contenido optimizado para buscadores y estrategias
               digitales que generan resultados reales.
             </p>
             <div className="flex flex-wrap gap-4">
@@ -73,7 +73,7 @@ export default function SeoPage() {
           {[
             {
               problem: "❌ No apareces en Google",
-              solution: "✅ Te posicionamos en primera página"
+              solution: "✅ Te dejo la web lista para que Google la entienda y la posicione"
             },
             {
               problem: "❌ Tus competidores te superan",
@@ -152,7 +152,7 @@ export default function SeoPage() {
               },
               {
                 icon: "✍️",
-                title: "Content Marketing",
+                title: "Contenido optimizado",
                 description:
                   "Creación de contenido optimizado que atrae y convierte.",
                 features: [
@@ -224,40 +224,6 @@ export default function SeoPage() {
               );
             })}
           </div>
-        </div>
-      </section>
-
-      {/* Results */}
-      <section className="container mx-auto max-w-6xl px-4 py-20">
-        <h2 className="text-3xl md:text-5xl font-bold mb-6 text-center">
-          Resultados que Hablan por Sí Solos
-        </h2>
-        <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
-          Casos reales de clientes que han multiplicado su tráfico orgánico.
-        </p>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            {
-              metric: "+245%",
-              description: "Tráfico orgánico promedio en 6 meses"
-            },
-            {
-              metric: "+180%",
-              description: "Conversiones desde búsqueda orgánica"
-            },
-            {
-              metric: "Top 3",
-              description: "Posiciones en keywords principales"
-            }
-          ].map((result) => (
-            <SolucionCard key={result.metric}>
-              <div className="text-5xl font-bold mb-4 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-                {result.metric}
-              </div>
-              <p className="text-lg text-foreground">{result.description}</p>
-            </SolucionCard>
-          ))}
         </div>
       </section>
 
@@ -341,8 +307,6 @@ export default function SeoPage() {
                 "Todo lo de Profesional",
                 "Contenidos ilimitados",
                 "Estrategia avanzada",
-                "Link building agresivo",
-                "Account manager dedicado",
                 "Reporting semanal"
               ]
             }
@@ -407,8 +371,8 @@ export default function SeoPage() {
 
       {/* Structured Data for SEO Services */}
       <MultipleOffersSchema
-        serviceName="Servicios de SEO y Marketing Digital"
-        serviceDescription="Posicionamiento SEO, marketing de contenidos y estrategias digitales que generan resultados reales para aumentar tu visibilidad en Google y conseguir más clientes."
+        serviceName="Servicios de SEO"
+        serviceDescription="Posicionamiento SEO, contenido optimizado para buscadores y estrategias digitales que generan resultados reales para aumentar tu visibilidad en Google y conseguir más clientes."
         offers={[
           {
             name: "SEO Básico",
@@ -427,7 +391,7 @@ export default function SeoPage() {
           {
             name: "SEO Enterprise",
             description:
-              "Todo lo de Profesional, Contenidos ilimitados, Estrategia avanzada, Link building agresivo, Account manager dedicado, Reporting semanal",
+              "Todo lo de Profesional, Contenidos ilimitados, Estrategia avanzada, Reporting semanal",
             price: "0", // Personalizado
             category: "SEO Enterprise"
           }
