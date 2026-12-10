@@ -186,9 +186,11 @@ export default function SeoPage() {
                   "Oportunidades de ranking"
                 ]
               }
-            ].map((service) => (
-              <SolucionCard key={service.title}>
-                <Link href={service.link || "#"}>
+            ].map((service) => {
+              // Solo las tarjetas con página real se envuelven en <Link>;
+              // las demás quedan como texto, sin enlace a "#".
+              const cardContent = (
+                <>
                   <div className="text-5xl mb-4">{service.icon}</div>
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="text-2xl font-bold">{service.title}</h3>
@@ -209,9 +211,18 @@ export default function SeoPage() {
                       </li>
                     ))}
                   </ul>
-                </Link>
-              </SolucionCard>
-            ))}
+                </>
+              );
+              return (
+                <SolucionCard key={service.title}>
+                  {service.link ? (
+                    <Link href={service.link}>{cardContent}</Link>
+                  ) : (
+                    cardContent
+                  )}
+                </SolucionCard>
+              );
+            })}
           </div>
         </div>
       </section>

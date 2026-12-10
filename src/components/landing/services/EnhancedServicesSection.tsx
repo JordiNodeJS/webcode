@@ -41,8 +41,9 @@ export function EnhancedServicesSection() {
         "Mantenimiento y soporte incluido"
       ],
       technologies: ["Next.js", "Strapi", "Appwrite", "Cloudflare"],
-      color: "primary",
-      href: "/soluciones/institucionales"
+      color: "primary"
+      // Sin href: la página de institucionales no existe todavía.
+      // La tarjeta queda como informativa hasta que se cree con contenido real.
     },
     {
       id: 3,

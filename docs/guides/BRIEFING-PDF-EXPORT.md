@@ -2,10 +2,7 @@
 
 ## **[Documento]** Descripción
 
-Sistema completo para generar documentos PDF del briefing de proyectos web. Incluye dos funcionalidades principales:
-
-1. **PDF del briefing completado** - Descarga del formulario con todos los datos del cliente
-2. **Plantilla en blanco** - Documento PDF vacío para rellenar manualmente
+Sistema completo para generar documentos PDF del briefing de proyectos web. La funcionalidad disponible es la descarga del PDF del briefing completado, con todos los datos del cliente. La generación de una plantilla en blanco existe como función (`generateBlankBriefingPDF()` en `src/lib/pdf-generator.ts`), pero ningún endpoint ni botón la expone.
 
 ## **[Lanzamiento]** Funcionalidades Implementadas
 
@@ -60,15 +57,9 @@ Genera y descarga el PDF con los datos del briefing completado.
 - Content-Disposition: `attachment; filename="briefing-{nombre}-{fecha}.pdf"`
 - PDF binario listo para descarga
 
-#### `/api/briefing/plantilla` (GET)
+#### Plantilla en blanco
 
-Descarga una plantilla PDF en blanco para completar manualmente.
-
-**Response:**
-
-- Content-Type: `application/pdf`
-- Content-Disposition: `attachment; filename="briefing-webcode-plantilla.pdf"`
-- Cache: Cacheado indefinidamente (inmutable)
+No hay ningún endpoint que sirva la plantilla en blanco. La función `generateBlankBriefingPDF()` existe en `src/lib/pdf-generator.ts`, pero ningún endpoint la expone, así que no se puede descargar desde la web.
 
 ### 3. Integración en el Formulario
 
@@ -79,13 +70,6 @@ Tras completar el briefing, el usuario puede:
 - **[Completado]** Descargar su briefing en PDF
 - **[Completado]** Volver al inicio
 - **[Completado]** Ver el proceso completo
-
-#### Plantilla Descargable en Página Principal
-
-En `/briefing`:
-
-- Botón destacado para descargar la plantilla PDF vacía
-- Permite a clientes completar el briefing offline
 
 ## **[Diseño]** Diseño del PDF
 
@@ -172,7 +156,6 @@ const downloadPDF = async () => {
 ## **[Web]** URLs Disponibles
 
 - **Formulario online**: `https://webcode.es/briefing/formulario`
-- **Descargar plantilla**: `https://webcode.es/api/briefing/plantilla`
 - **Página informativa**: `https://webcode.es/briefing`
 
 ## **[Magia]** Características Especiales
@@ -212,13 +195,7 @@ El sistema detecta cuando una sección no cabe en la página actual y añade un 
    - Lo revisa y lo comparte internamente
    - WEBCODE recibe copia por email
 
-2. **Cliente prefiere formato offline**
-   - Descarga la plantilla desde `/briefing`
-   - La imprime o la completa digitalmente
-   - Nos la envía por email
-   - WEBCODE digitaliza la información
-
-3. **Documentación del proyecto**
+2. **Documentación del proyecto**
    - El PDF sirve como documento de referencia
    - Se archiva con la propuesta
    - Se consulta durante el desarrollo
@@ -236,7 +213,6 @@ El sistema detecta cuando una sección no cabe en la página actual y añade un 
 - **Tiempo de generación**: ~100-300ms
 - **Tamaño típico**: 50-150 KB
 - **Compresión**: Ninguna (PDFs ya optimizados)
-- **Cache**: Plantilla en blanco cacheada indefinidamente
 
 ## 🐛 Manejo de Errores
 
