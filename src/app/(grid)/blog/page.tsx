@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "tecnología web",
     "programación web"
   ],
-  authors: [{ name: "WEBCODE Team" }],
+  authors: [{ name: "WEBCODE" }],
   creator: "WEBCODE",
   publisher: "WEBCODE",
   category: "Technology",
@@ -42,9 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Blog | WebCode",
     description:
-      "Artículos sobre desarrollo web y soluciones digitales en Barcelona",
-    creator: "@webcode_es",
-    site: "@webcode_es"
+      "Artículos sobre desarrollo web y soluciones digitales en Barcelona"
   }
 };
 

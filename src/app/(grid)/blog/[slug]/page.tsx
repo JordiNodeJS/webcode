@@ -95,9 +95,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
-      images: post.coverImage ? [post.coverImage] : [],
-      creator: "@webcode_es",
-      site: "@webcode_es"
+      images: post.coverImage ? [post.coverImage] : []
     }
   };
 }

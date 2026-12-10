@@ -183,16 +183,15 @@ export function EnhancedServicesSection() {
             Servicios de Diseño Web
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-            Nuestros{" "}
+            Mis{" "}
             <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
               servicios destacados
             </span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Al contar con una larga experiencia y un equipo de desarrolladores y
-            diseñadores web con diferentes especializaciones, somos capaces de
-            ofrecer una gran variedad de servicios en la realización de páginas
-            web a medida.
+            Llevo más de 5 años haciendo páginas web a medida. Hablas
+            directamente conmigo, sin intermediarios: te hago una web pensada
+            para tu negocio, desde la primera idea hasta que está publicada.
           </p>
         </div>
 

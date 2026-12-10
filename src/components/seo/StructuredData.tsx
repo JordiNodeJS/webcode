@@ -28,7 +28,7 @@ export function StructuredData({
     url: "https://webcode.es",
     logo: "https://webcode.es/favicon-96x96.png",
     description:
-      "Plataforma integral de desarrollo web y soluciones digitales para freelancers, pequeñas empresas y startups en Barcelona y España.",
+      "Desarrollo web a medida en Barcelona para pequeños comercios de barrio, negocios que quieren vender sus productos online y artistas y artesanos que quieren mostrar su obra.",
     address: {
       "@type": "PostalAddress",
       addressCountry: "ES",
@@ -39,14 +39,6 @@ export function StructuredData({
       "@type": "ContactPoint",
       contactType: "customer service",
       availableLanguage: ["Spanish", "Catalan", "English"]
-    },
-    sameAs: [
-      "https://linkedin.com/company/webcode",
-      "https://twitter.com/webcode_es"
-    ],
-    founder: {
-      "@type": "Person",
-      name: "WEBCODE Team"
     },
     foundingDate: "2025",
     areaServed: {
@@ -93,7 +85,6 @@ export function StructuredData({
       streetAddress: "Barcelona",
       addressLocality: "Barcelona",
       addressRegion: "Cataluña",
-      postalCode: "08000",
       addressCountry: "ES"
     },
     geo: {

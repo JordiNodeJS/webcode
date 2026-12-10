@@ -17,8 +17,8 @@ interface SEOMetadataProps {
 }
 
 export function generateSEOMetadata({
-  title = "WEBCODE - Soluciones Web Profesionales en Barcelona",
-  description = "Desarrollo web profesional, e-commerce y aplicaciones web para freelancers, PYMEs y startups en Barcelona y España. Soluciones digitales de calidad con tecnologías de vanguardia.",
+  title = "WEBCODE - Desarrollo Web Profesional en Barcelona | Soluciones Digitales",
+  description = "Desarrollo web a medida en Barcelona para pequeños comercios de barrio, negocios que quieren vender sus productos online y artistas y artesanos que quieren mostrar su obra. Webs rápidas, optimizadas para Google y hechas a medida.",
   keywords = [
     "desarrollo web Barcelona",
     "freelancer desarrollo web",
@@ -28,8 +28,7 @@ export function generateSEOMetadata({
     "soluciones digitales Catalunya",
     "diseño web responsive",
     "SEO Barcelona",
-    "desarrollo web moderno",
-    "startup web solutions"
+    "desarrollo web moderno"
   ],
   canonical = "https://webcode.es",
   ogImage = "https://webcode.es/og-image.jpg",
@@ -38,7 +37,7 @@ export function generateSEOMetadata({
   alternateLocales = ["ca_ES", "en_ES"],
   publishedTime,
   modifiedTime,
-  author = "WEBCODE Team",
+  author = "WEBCODE",
   section,
   tags = []
 }: SEOMetadataProps): Metadata {
@@ -110,8 +109,6 @@ export function generateSEOMetadata({
     // Twitter Card
     twitter: {
       card: "summary_large_image",
-      site: "@webcode_es",
-      creator: "@webcode_es",
       title,
       description,
       images: [ogImage]
@@ -129,7 +126,6 @@ export function generateSEOMetadata({
       "business:contact_data:street_address": "Barcelona, España",
       "business:contact_data:locality": "Barcelona",
       "business:contact_data:region": "Catalunya",
-      "business:contact_data:postal_code": "08000",
       "business:contact_data:country_name": "Spain",
 
       // Language and content

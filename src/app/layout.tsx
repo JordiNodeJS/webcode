@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title:
       "WEBCODE - Desarrollo Web Profesional en Barcelona | Soluciones Digitales",
     description:
-      "Desarrollo web profesional, e-commerce y aplicaciones web para freelancers, PYMEs y startups en Barcelona y España. Soluciones digitales de calidad con tecnologías de vanguardia.",
+      "Desarrollo web a medida en Barcelona para pequeños comercios de barrio, negocios que quieren vender sus productos online y artistas y artesanos que quieren mostrar su obra. Webs rápidas, optimizadas para Google y hechas a medida.",
     keywords: [
       "desarrollo web Barcelona",
       "freelancer desarrollo web",
@@ -40,7 +40,6 @@ export const metadata: Metadata = {
       "diseño web responsive",
       "SEO Barcelona",
       "desarrollo web moderno",
-      "startup web solutions",
       "Next.js desarrollo",
       "React Barcelona",
       "TypeScript web development"

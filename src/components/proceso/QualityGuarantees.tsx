@@ -174,7 +174,7 @@ export default function QualityGuarantees({
                             <span className="text-secondary font-bold text-lg flex-shrink-0 flex items-center justify-center w-5 h-5">
                               ✓
                             </span>
-                            <span>Escalación directa al equipo senior</span>
+                            <span>Revisión directa conmigo</span>
                           </li>
                           <li className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors duration-300">
                             <span className="text-secondary font-bold text-lg flex-shrink-0 flex items-center justify-center w-5 h-5">

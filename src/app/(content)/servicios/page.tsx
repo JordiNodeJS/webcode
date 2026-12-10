@@ -15,9 +15,9 @@ export default function ServiciosPage() {
       <header className="text-center mb-12">
         <h1 className="text-4xl font-bold text-foreground">Servicios</h1>
         <p className="text-muted-foreground mt-3">
-          Ofrecemos servicios de desarrollo web profesional adaptados a
-          freelancers, PYMEs y startups: desde landing pages hasta tiendas
-          online y aplicaciones a medida.
+          Hago webs profesionales a medida para pequeños comercios de barrio,
+          negocios que quieren vender sus productos y artistas y artesanos:
+          desde landing pages hasta tiendas online y aplicaciones a medida.
         </p>
       </header>
 

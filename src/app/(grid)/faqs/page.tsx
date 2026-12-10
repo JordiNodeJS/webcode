@@ -13,9 +13,10 @@ const faqs = [
     answer: (
       <>
         <p>
-          Ofrecemos un servicio integral de desarrollo web adaptado a PYMEs,
-          startups y profesionales: desde landing pages hasta tiendas online y
-          aplicaciones web.
+          Ofrezco un servicio integral de desarrollo web adaptado a pequeños
+          comercios de barrio, negocios que venden sus productos y artistas y
+          artesanos: desde landing pages hasta tiendas online y aplicaciones
+          web.
         </p>
 
         <ul className="mt-3 ml-5 list-disc space-y-2">
@@ -708,11 +709,11 @@ export default function FAQsPage() {
           Servicios de Desarrollo Web en Barcelona
         </h2>
         <p className="text-muted-foreground leading-relaxed mb-4">
-          En <strong>WEBCODE</strong>, nos especializamos en ofrecer soluciones
-          de <strong>desarrollo web profesional</strong> para freelancers, PYMEs
-          y startups en <strong>Barcelona</strong> y toda España. Nuestro equipo
-          utiliza las tecnologías más avanzadas de 2025, incluyendo{" "}
-          <strong>Next.js 15</strong>, <strong>React 19</strong>, y{" "}
+          En <strong>WEBCODE</strong>, hago webs profesionales para pequeños
+          comercios de barrio, negocios que quieren vender sus productos y
+          artistas y artesanos en <strong>Barcelona</strong> y toda España.
+          Utilizo las tecnologías más avanzadas, incluyendo{" "}
+          <strong>Next.js 16</strong>, <strong>React 19</strong>, y{" "}
           <strong>TypeScript</strong>, para crear sitios web de alto rendimiento
           que destacan en los motores de búsqueda.
         </p>
