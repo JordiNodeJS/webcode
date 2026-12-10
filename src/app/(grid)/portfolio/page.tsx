@@ -1,19 +1,21 @@
+import { MudanzasCard } from "@/components/faq/MudanzasCard";
+
 export const metadata = {
   title: "Portfolio - WEBCODE | Desarrollo Web Profesional",
   description:
-    "Explora el portfolio de WEBCODE: proyectos de desarrollo web, e-commerce y aplicaciones modernas realizadas en Barcelona. Tecnologías: Next.js, React, TypeScript.",
+    "El caso público de WEBCODE: la web de Mudanzas Andy, empresa de mudanzas en Barcelona, desarrollada con Astro y TypeScript. Un ejemplo real de lo que puedo hacer para tu negocio.",
   keywords: [
     "portfolio desarrollo web",
     "proyectos web Barcelona",
     "desarrollo web profesional",
-    "Next.js portfolio",
-    "React proyectos",
+    "Mudanzas Andy",
+    "Astro portfolio",
     "TypeScript desarrollo"
   ],
   openGraph: {
     title: "Portfolio - WEBCODE | Desarrollo Web Profesional",
     description:
-      "Explora el portfolio de WEBCODE: proyectos de desarrollo web, e-commerce y aplicaciones modernas realizadas en Barcelona.",
+      "El caso público de WEBCODE: la web de Mudanzas Andy, empresa de mudanzas en Barcelona.",
     url: "https://webcode.es/portfolio",
     siteName: "WEBCODE",
     images: [
@@ -32,7 +34,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Portfolio - WEBCODE | Desarrollo Web Profesional",
     description:
-      "Explora el portfolio de WEBCODE: proyectos de desarrollo web, e-commerce y aplicaciones modernas.",
+      "El caso público de WEBCODE: la web de Mudanzas Andy, empresa de mudanzas en Barcelona.",
     images: ["https://webcode.es/opengraph-image"]
   },
   robots: {
@@ -61,22 +63,17 @@ export default function PortfolioPage() {
             <span className="text-gradient-webcode">Portfolio</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl">
-            Explora mis proyectos y trabajos realizados. Desarrollo web moderno
-            con las últimas tecnologías.
+            De momento hay un caso público que puedes visitar: la web de
+            Mudanzas Andy, una empresa de mudanzas de Barcelona. Es el único
+            trabajo de un cliente real que enseño; en la página de soluciones
+            verás además demos que puedes probar.
           </p>
         </div>
       </div>
 
-      {/* Portfolio Iframe */}
-      <div className="flex-1 relative">
-        <iframe
-          src="https://jordinodejs.github.io/"
-          title="Portfolio de Jordi"
-          className="w-full h-full absolute inset-0 border-0"
-          style={{ minHeight: "calc(100vh - 200px)" }}
-          loading="lazy"
-          sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-        />
+      {/* Caso real: Mudanzas Andy */}
+      <div className="container mx-auto max-w-7xl px-4 py-12">
+        <MudanzasCard />
       </div>
     </div>
   );

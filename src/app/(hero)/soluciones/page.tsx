@@ -257,13 +257,14 @@ export default function ServicesIndexPage() {
         <div className="container mx-auto max-w-7xl px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-bold mb-4">
-              Casos de{" "}
+              Un caso real y{" "}
               <span className="bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">
-                Éxito
+                demos que puedes probar
               </span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Proyectos reales con resultados medibles
+              MudanzasAndy es un cliente real; el resto son demos para que
+              veas lo que puedo hacer para tu negocio.
             </p>
           </div>
 
@@ -309,12 +310,7 @@ export default function ServicesIndexPage() {
                     Stack Tecnológico
                   </h4>
                   <div className="flex flex-wrap gap-2">
-                    {[
-                      "Next.js 15",
-                      "React 19",
-                      "TypeScript",
-                      "Tailwind CSS"
-                    ].map((tech) => (
+                    {["Astro", "TypeScript"].map((tech) => (
                       <span
                         key={tech}
                         className="px-2 py-1 text-xs bg-primary/10 text-primary rounded-full border border-primary/30"
@@ -369,6 +365,9 @@ export default function ServicesIndexPage() {
                   <p className="text-sm text-muted-foreground">
                     Plantilla landing corporativa para estudio de interiorismo
                   </p>
+                  <span className="mt-2 inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+                    Demo, no es un cliente
+                  </span>
                 </div>
               </div>
 
@@ -463,6 +462,9 @@ export default function ServicesIndexPage() {
                   <p className="text-sm text-muted-foreground">
                     Landing corporativa para hotel de lujo
                   </p>
+                  <span className="mt-2 inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+                    Demo, no es un cliente
+                  </span>
                 </div>
               </div>
 
@@ -552,6 +554,9 @@ export default function ServicesIndexPage() {
                   <p className="text-sm text-muted-foreground">
                     Plantilla para galería de arte moderna
                   </p>
+                  <span className="mt-2 inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+                    Demo, no es un cliente
+                  </span>
                 </div>
               </div>
 
@@ -636,6 +641,9 @@ export default function ServicesIndexPage() {
                   <p className="text-sm text-muted-foreground">
                     Lector RSS moderno, offline y con scraping inteligente
                   </p>
+                  <span className="mt-2 inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+                    Demo, no es un cliente
+                  </span>
                 </div>
               </div>
 

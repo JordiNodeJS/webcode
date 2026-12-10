@@ -413,9 +413,15 @@ const faqs = [
         <MudanzasCard />
 
         <p className="mt-3">
-          Si deseas ver más proyectos (casos de estudio privados) podemos
-          mostrarlos durante la consulta inicial o preparar un dossier con
-          ejemplos similares a tu sector bajo petición.
+          En la{" "}
+          <Link
+            href="/soluciones"
+            className="text-primary underline"
+          >
+            página de soluciones
+          </Link>{" "}
+          hay además varias demos que puedes probar para hacerte una idea de
+          lo que puedo hacer para tu negocio.
         </p>
       </>
     )
