@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { WSFadeIn } from "@/components/animations/ws-fade-in";
 import { CallToAction } from "@/components/landing/hero/Hero.CallToAction";
-import { HeaderNavigation } from "@/components/landing/hero/Hero.HeaderNavigation";
 import { TrustIndicators } from "@/components/landing/hero/Hero.TrustIndicators";
 import { IdleOptimizedValuePropsGrid } from "@/components/landing/hero/Hero.ValuePropsGrid.Idle-Optimized";
 import { useReversibleScrollVisibility } from "@/hooks/use-reversible-scroll-visibility";
@@ -43,8 +42,7 @@ const HeroSection = () => {
       className="relative min-h-screen w-full overflow-hidden"
       data-animation-section="hero"
     >
-      {/* Navigation */}
-      <HeaderNavigation />
+      {/* Navigation en el layout global (src/app/layout.tsx) */}
 
       <div className="container relative z-10 mx-auto px-4 pt-24 pb-20 md:pb-32">
         <div className="flex flex-col items-center text-center">

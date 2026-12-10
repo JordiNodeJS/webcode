@@ -2,7 +2,6 @@
 
 export { CallToAction } from "./Hero.CallToAction";
 export { CloudLightningBackground } from "./Hero.CloudLightningBackground";
-export { HeroContent } from "./Hero.Content";
 // Componentes secundarios que cuelgan de HeroSection:
 export { HeaderNavigation } from "./Hero.HeaderNavigation";
 export { ThemeToggle } from "./Hero.ThemeToggle";
