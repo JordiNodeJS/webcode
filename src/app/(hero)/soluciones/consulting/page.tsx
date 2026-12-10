@@ -157,7 +157,7 @@ export default function ConsultingPage() {
                 icon: "💡",
                 title: "Experiencia Real",
                 description:
-                  "Más de 10 años construyendo productos digitales desde cero hasta scale."
+                  "Más de 5 años construyendo productos digitales desde cero hasta scale."
               },
               {
                 icon: "🎯",

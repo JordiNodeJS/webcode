@@ -83,8 +83,8 @@ export default function SeoLocalPage() {
               icon: "📍",
               title: "Google Maps",
               description:
-                "Más de 1 billón de personas usan Google Maps mensualmente",
-              stat: "1B+"
+                "Más de 1.000 millones de personas usan Google Maps cada mes",
+              stat: "+1.000 M"
             },
             {
               icon: "🎯",

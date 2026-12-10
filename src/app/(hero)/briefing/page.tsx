@@ -548,16 +548,6 @@ export default function BriefingPage() {
                 </div>
               </div>
 
-              {/* Testimonial o badge final */}
-              <div className="pt-8">
-                <div className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-primary/20 via-secondary/20 to-accent/20 border-4 border-primary/30 backdrop-blur-sm shadow-brutal">
-                  <span className="text-2xl">⭐</span>
-                  <span className="text-sm md:text-base font-black text-foreground">
-                    +50 proyectos exitosos gracias a un briefing sólido
-                  </span>
-                  <span className="text-2xl">⭐</span>
-                </div>
-              </div>
             </div>
           </WSFadeIn>
         </div>

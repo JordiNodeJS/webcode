@@ -483,16 +483,6 @@ export default function ProcesoPage() {
                 </div>
               </div>
 
-              {/* Testimonial o badge final */}
-              <div className="pt-8">
-                <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-primary/20 via-secondary/20 to-primary/20 border border-primary/30 backdrop-blur-sm">
-                  <span className="text-2xl">⭐</span>
-                  <span className="text-sm md:text-base font-semibold text-foreground">
-                    Más de 50 proyectos exitosos en Barcelona
-                  </span>
-                  <span className="text-2xl">⭐</span>
-                </div>
-              </div>
             </div>
           </WSFadeIn>
         </div>
