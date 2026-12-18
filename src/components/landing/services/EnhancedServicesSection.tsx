@@ -125,12 +125,12 @@ export function EnhancedServicesSection() {
       description:
         "Tiendas online completas optimizadas para conversión. Desde catálogos simples hasta e-commerce complejos con múltiples funcionalidades.",
       features: [
-        "Tiendas WordPress y Webflow",
+        "Tienda a medida, sin plantillas de terceros",
         "Integración de pagos segura",
         "Gestión de inventario automatizada",
         "Panel de administración intuitivo"
       ],
-      technologies: ["Wix Studio", "Webflow", "Stripe", "PayPal"],
+      technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       color: "secondary",
       href: "/soluciones/e-commerce"
     }

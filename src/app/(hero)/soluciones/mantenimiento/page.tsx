@@ -7,9 +7,9 @@ import { Icon } from "@/components/ui/Icon";
 import {
   SiNextdotjs,
   SiReact,
-  SiWebflow,
-  SiShopify,
-  SiWix
+  SiAstro,
+  SiTypescript,
+  SiTailwindcss
 } from "react-icons/si";
 import {
   Settings,
@@ -244,16 +244,16 @@ export default function MantenimientoPage() {
             <span className="font-semibold text-sm">React</span>
           </div>
           <div className="flex flex-col items-center justify-center w-32 h-32 p-4 rounded-2xl bg-gradient-to-br from-primary/5 to-primary/10 border border-primary/20 hover:shadow-lg transition-all duration-300">
-            <SiWebflow className="text-3xl text-primary mb-2" />
-            <span className="font-semibold text-sm">Webflow</span>
+            <SiAstro className="text-3xl text-primary mb-2" />
+            <span className="font-semibold text-sm">Astro</span>
           </div>
           <div className="flex flex-col items-center justify-center w-32 h-32 p-4 rounded-2xl bg-gradient-to-br from-secondary/5 to-secondary/10 border border-secondary/20 hover:shadow-lg transition-all duration-300">
-            <SiShopify className="text-3xl text-secondary mb-2" />
-            <span className="font-semibold text-sm">Shopify</span>
+            <SiTypescript className="text-3xl text-secondary mb-2" />
+            <span className="font-semibold text-sm">TypeScript</span>
           </div>
           <div className="flex flex-col items-center justify-center w-32 h-32 p-4 rounded-2xl bg-gradient-to-br from-accent/5 to-accent/10 border border-accent/20 hover:shadow-lg transition-all duration-300">
-            <SiWix className="text-3xl text-accent mb-2" />
-            <span className="font-semibold text-sm">Wix</span>
+            <SiTailwindcss className="text-3xl text-accent mb-2" />
+            <span className="font-semibold text-sm">Tailwind CSS</span>
           </div>
         </div>
       </section>

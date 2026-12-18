@@ -121,7 +121,7 @@ export default function SeoOnPage() {
                 <h4 className="font-bold text-accent mb-2">🎯 Control Total</h4>
                 <p className="text-sm text-muted-foreground">
                   Tienes control completo sobre todos los elementos de tu web, a
-                  diferencia del SEO Off-Page.
+                  diferencia de depender de enlaces de terceros.
                 </p>
               </div>
               <div className="p-4 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg">
@@ -130,7 +130,7 @@ export default function SeoOnPage() {
                 </h4>
                 <p className="text-sm text-muted-foreground">
                   Los cambios On-Page se reflejan en Google en 2-4 semanas,
-                  mucho más rápido que el link building.
+                  sin esperar a que nadie te enlace.
                 </p>
               </div>
               <div className="p-4 bg-gradient-to-r from-secondary/10 to-accent/10 rounded-lg">
@@ -413,7 +413,7 @@ export default function SeoOnPage() {
               {
                 title: "Optimización Básica",
                 price: "€400",
-                description: "Perfecto para sitios pequeños y startups",
+                description: "Para webs pequeñas de negocio",
                 features: [
                   "Auditoría técnica completa",
                   "Optimización de meta tags",

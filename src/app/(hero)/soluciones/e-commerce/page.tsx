@@ -7,11 +7,11 @@ import { Button } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "E-commerce & Tiendas Online | WEBCODE",
   description:
-    "Creamos tiendas online profesionales con Wix Studio, Webflow y soluciones personalizadas con Strapi. Optimizadas para vender desde el día uno.",
+    "Hago tiendas online a medida para vender tus productos: catálogo, pagos, pedidos y envíos, con la complejidad que necesite tu negocio.",
   openGraph: {
     title: "E-commerce & Tiendas Online | WEBCODE",
     description:
-      "Creamos tiendas online profesionales optimizadas para vender desde el día uno."
+      "Tiendas online a medida: catálogo, pagos, pedidos y envíos."
   }
 };
 
@@ -32,8 +32,8 @@ export default function EcommercePage() {
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Desarrollo de tiendas online completas. Desde catálogos básicos
-              hasta marketplaces complejos.
+              Hago tiendas online a medida. Desde un catálogo sencillo hasta
+              pedidos, envíos y logística para vender desde tu ciudad o tu comarca.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -164,35 +164,35 @@ export default function EcommercePage() {
       <section className="bg-gradient-to-br from-primary/5 to-secondary/5 dark:from-primary/10 dark:to-secondary/10 py-20">
         <div className="container mx-auto max-w-6xl px-4">
           <h2 className="text-3xl md:text-5xl font-bold mb-6 text-center">
-            Trabajamos con las{" "}
+            Cómo hago tu{" "}
             <span className="bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
-              Mejores Plataformas
+              tienda
             </span>
           </h2>
           <p className="text-xl text-muted-foreground text-center mb-12 max-w-3xl mx-auto">
-            Elegimos la tecnología perfecta para tu proyecto según tus
-            necesidades y presupuesto.
+            Desarrollo a medida, sin plantillas de terceros. El nivel de
+            complejidad lo marca lo que vendes y cómo lo envías.
           </p>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                name: "Wix Studio",
+                name: "Catálogo sencillo",
                 description:
-                  "Perfecta para empezar rápido. Setup en días, no en meses.",
-                best: "Tiendas pequeñas-medianas"
+                  "Tus productos bien presentados, con pedido por formulario o pago directo.",
+                best: "Comercio de barrio y artesanos"
               },
               {
-                name: "Webflow",
+                name: "Tienda a medida (Next.js)",
                 description:
-                  "Diseño visual avanzado con CMS integrado. Máxima flexibilidad visual.",
-                best: "Tiendas con diseño único"
+                  "Catálogo, pagos y gestión de pedidos hechos para tu forma de vender.",
+                best: "Quien vende desde su ciudad o comarca"
               },
               {
-                name: "Custom (Next.js)",
+                name: "Pedidos y logística",
                 description:
-                  "Desarrollo a medida. Control total, performance máximo.",
-                best: "Proyectos únicos y complejos"
+                  "Aplicación a medida para pedidos, envíos y seguimiento cuando el volumen lo pide.",
+                best: "Cooperativas y catálogos grandes"
               }
             ].map((platform) => (
               <SolucionCard key={platform.name}>
@@ -255,7 +255,7 @@ export default function EcommercePage() {
                 price: "Desde €2.500",
                 features: [
                   "Hasta 50 productos",
-                  "Wix Studio/Webflow",
+                  "Tienda a medida",
                   "Diseño semi-personalizado",
                   "Pagos y envíos integrados",
                   "Training básico"
@@ -268,7 +268,7 @@ export default function EcommercePage() {
                   "Hasta 500 productos",
                   "Diseño 100% personalizado",
                   "Integraciones avanzadas",
-                  "Email marketing",
+                  "Avisos de pedido por correo",
                   "SEO optimizado",
                   "Soporte 3 meses"
                 ]

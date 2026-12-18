@@ -5,13 +5,13 @@ import { Button } from "@/components/ui/button";
 import { MultipleOffersSchema } from "@/components/seo/MultipleOffersSchema";
 
 export const metadata: Metadata = {
-  title: "SEO Digital | WEBCODE",
+  title: "SEO técnico | WEBCODE",
   description:
-    "Servicios de SEO y posicionamiento web. Aumenta tu visibilidad en Google y consigue más clientes.",
+    "SEO técnico para tu web: velocidad, estructura, enlaces internos y datos claros para que Google la entienda y la posicione.",
   openGraph: {
-    title: "SEO Digital | WEBCODE",
+    title: "SEO técnico | WEBCODE",
     description:
-      "Servicios de SEO y posicionamiento web para conseguir más clientes."
+      "SEO técnico: velocidad, estructura y que Google entienda tu web."
   }
 };
 
@@ -32,8 +32,8 @@ export default function SeoPage() {
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Posicionamiento SEO, contenido optimizado para buscadores y estrategias
-              digitales que generan resultados reales.
+              Hago SEO técnico: dejo tu web rápida, bien estructurada y
+              clara para Google. No vendo anuncios ni publico contenidos por ti.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -65,7 +65,7 @@ export default function SeoPage() {
           </span>
         </h2>
         <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
-          Sabemos lo frustrante que es invertir en una web y que nadie la
+          Sé lo frustrante que es invertir en una web y que nadie la
           encuentre.
         </p>
 
@@ -77,15 +77,15 @@ export default function SeoPage() {
             },
             {
               problem: "❌ Tus competidores te superan",
-              solution: "✅ Analizamos y superamos su estrategia"
+              solution: "✅ Reviso qué falla en tu web y lo corrijo"
             },
             {
-              problem: "❌ Inviertes en anuncios sin resultados",
-              solution: "✅ Optimizamos cada euro invertido"
+              problem: "❌ Tu web tarda en cargar",
+              solution: "✅ Trabajo la velocidad y los Core Web Vitals"
             },
             {
               problem: "❌ No sabes qué está funcionando",
-              solution: "✅ Informes claros y métricas accionables"
+              solution: "✅ Te dejo Search Console configurado y te explico qué mirar"
             }
           ].map((item) => (
             <SolucionCard key={item.problem} hover={false}>
@@ -104,7 +104,7 @@ export default function SeoPage() {
       <section className="bg-gradient-to-br from-secondary/5 to-primary/5 dark:from-secondary/10 dark:to-primary/10 py-20">
         <div className="container mx-auto max-w-6xl px-4">
           <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-            Nuestros Servicios de SEO
+            El SEO que hago
           </h2>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -125,17 +125,17 @@ export default function SeoPage() {
               },
               {
                 icon: "🔗",
-                title: "SEO Off-Page",
+                title: "Enlaces y estructura",
                 description:
-                  "Estrategia de link building y autoridad de dominio.",
+                  "Enlaces internos, redirecciones y arquitectura para que Google recorra tu web sin perderse. No compro enlaces.",
                 features: [
-                  "Link building de calidad",
-                  "Guest posting",
-                  "Menciones de marca",
-                  "Estrategia de backlinks"
+                  "Enlaces internos",
+                  "Páginas huérfanas",
+                  "Redirecciones y enlaces rotos",
+                  "Sitemap e indexación"
                 ],
                 link: "/soluciones/seo/off-page",
-                tag: "servicios externos"
+                tag: "seo técnico"
               },
               {
                 icon: "📍",
@@ -143,47 +143,47 @@ export default function SeoPage() {
                 description:
                   "Posicionamiento en Google Maps y búsquedas locales.",
                 features: [
-                  "Google Business Profile",
-                  "Optimización local",
-                  "Reseñas y reputación",
-                  "Directorios locales"
+                  "Datos de Google Business correctos",
+                  "Datos estructurados locales",
+                  "Títulos con tu zona",
+                  "Horarios y contacto coherentes"
                 ],
                 link: "/soluciones/seo/local"
               },
               {
                 icon: "✍️",
-                title: "Contenido optimizado",
+                title: "Velocidad y Core Web Vitals",
                 description:
-                  "Creación de contenido optimizado que atrae y convierte.",
+                  "Que tu web cargue rápido también en el móvil de tus clientes.",
                 features: [
-                  "Blog posts SEO",
-                  "Páginas de servicio",
-                  "Landing pages",
-                  "Estrategia de contenidos"
+                  "Imágenes y fuentes",
+                  "JavaScript que sobra",
+                  "Core Web Vitals",
+                  "Caché y entrega"
                 ]
               },
               {
                 icon: "📊",
-                title: "Analytics & Reporting",
+                title: "Search Console e indexación",
                 description:
-                  "Seguimiento y análisis de resultados en tiempo real.",
+                  "Configuro la medición y reviso que Google indexe lo que debe indexar.",
                 features: [
-                  "Google Analytics 4",
                   "Search Console",
-                  "Informes mensuales",
-                  "ROI tracking"
+                  "Sitemap",
+                  "Errores de rastreo",
+                  "Páginas indexadas"
                 ]
               },
               {
                 icon: "🔍",
-                title: "Keyword Research",
+                title: "Títulos y datos estructurados",
                 description:
-                  "Investigación profunda de palabras clave para tu nicho.",
+                  "Títulos, descripciones y datos que Google entiende sin adivinar.",
                 features: [
-                  "Análisis de competencia",
-                  "Long-tail keywords",
-                  "Search intent",
-                  "Oportunidades de ranking"
+                  "Títulos y meta descripciones",
+                  "Encabezados con orden",
+                  "Datos estructurados",
+                  "Open Graph"
                 ]
               }
             ].map((service) => {
@@ -246,22 +246,22 @@ export default function SeoPage() {
               {
                 num: "01",
                 title: "Auditoría Inicial",
-                desc: "Análisis completo de tu web, competencia y oportunidades SEO."
+                desc: "Reviso tu web: velocidad, estructura, indexación y datos."
               },
               {
                 num: "02",
                 title: "Estrategia",
-                desc: "Plan personalizado con objetivos claros y timeline definido."
+                desc: "Te digo qué corregir primero y qué puede esperar."
               },
               {
                 num: "03",
                 title: "Implementación",
-                desc: "Ejecutamos optimizaciones técnicas, contenidos y link building."
+                desc: "Aplico las correcciones técnicas en tu web."
               },
               {
                 num: "04",
-                title: "Reporting",
-                desc: "Informes mensuales con métricas claras y próximos pasos."
+                title: "Revisión",
+                desc: "Comprobamos en Search Console que Google recoge los cambios."
               }
             ].map((step) => (
               <SolucionCard key={step.num}>
@@ -288,10 +288,10 @@ export default function SeoPage() {
               title: "SEO Básico",
               price: "€600/mes",
               features: [
-                "Optimización On-Page",
-                "5 artículos/mes",
-                "Google Business",
-                "Informe mensual",
+                "Optimización On-Page técnica",
+                "Velocidad y Core Web Vitals",
+                "Datos de Google Business",
+                "Search Console configurado",
                 "Soporte email"
               ]
             },
@@ -300,9 +300,9 @@ export default function SeoPage() {
               price: "€1.200/mes",
               features: [
                 "Todo lo de Básico",
-                "10 artículos/mes",
-                "Link building",
-                "Keyword research",
+                "Enlaces internos y estructura",
+                "Datos estructurados",
+                "Revisión de indexación",
                 "Soporte prioritario",
                 "Call mensual"
               ]
@@ -312,9 +312,9 @@ export default function SeoPage() {
               price: "Personalizado",
               features: [
                 "Todo lo de Profesional",
-                "Contenidos ilimitados",
-                "Estrategia avanzada",
-                "Reporting semanal"
+                "Varias ubicaciones o catálogo grande",
+                "Revisión técnica completa",
+                "Seguimiento de indexación"
               ]
             }
           ].map((plan) => (
@@ -379,26 +379,26 @@ export default function SeoPage() {
       {/* Structured Data for SEO Services */}
       <MultipleOffersSchema
         serviceName="Servicios de SEO"
-        serviceDescription="Posicionamiento SEO, contenido optimizado para buscadores y estrategias digitales que generan resultados reales para aumentar tu visibilidad en Google y conseguir más clientes."
+        serviceDescription="SEO técnico: velocidad, estructura, enlaces internos y datos claros para que Google entienda tu web y la posicione."
         offers={[
           {
             name: "SEO Básico",
             description:
-              "Optimización On-Page, 5 artículos/mes, Google Business, Informe mensual, Soporte email",
+              "Optimización On-Page técnica, velocidad, datos de Google Business, Search Console configurado, soporte email",
             price: "600",
             category: "SEO Básico"
           },
           {
             name: "SEO Profesional",
             description:
-              "Todo lo de Básico, 10 artículos/mes, Link building, Keyword research, Soporte prioritario, Call mensual",
+              "Todo lo de Básico, enlaces internos y estructura, datos estructurados, revisión de indexación, soporte prioritario, call mensual",
             price: "1200",
             category: "SEO Profesional"
           },
           {
             name: "SEO Enterprise",
             description:
-              "Todo lo de Profesional, Contenidos ilimitados, Estrategia avanzada, Reporting semanal",
+              "Todo lo de Profesional, varias ubicaciones o catálogo grande, revisión técnica completa, seguimiento de indexación",
             price: "0", // Personalizado
             category: "SEO Enterprise"
           }

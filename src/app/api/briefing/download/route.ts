@@ -305,7 +305,7 @@ function formatCMS(cms: string): string {
   const cmsLabels: Record<string, string> = {
     no: "No, prefiero delegar la gestión",
     "si-simple": "Sí, panel simple para textos e imágenes",
-    "si-avanzado": "Sí, CMS completo (WordPress, etc.)",
+    "si-avanzado": "Sí, panel completo para editar contenidos",
     "no-se": "No lo sé aún"
   };
   return cmsLabels[cms] || cms;

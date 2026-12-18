@@ -6,11 +6,11 @@ import { Button } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "SEO Local - Google Business Profile | WEBCODE",
   description:
-    "Optimización de Google Business Profile y SEO Local. Aparece en Google Maps y búsquedas locales para conseguir más clientes cerca de ti.",
+    "SEO local técnico: datos de Google Business correctos y coherentes con tu web para que te encuentren cerca de ti.",
   openGraph: {
     title: "SEO Local - Google Business Profile | WEBCODE",
     description:
-      "Optimización de Google Business Profile y SEO Local para aparecer en búsquedas locales y conseguir más clientes."
+      "Datos locales correctos en Google Business y en tu web, sin publicar contenidos por ti."
   }
 };
 
@@ -31,9 +31,9 @@ export default function SeoLocalPage() {
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Optimización completa de Google Business Profile y estrategias de
-              SEO Local para que te encuentren cuando buscan tu servicio cerca
-              de casa.
+              Dejo tus datos locales correctos y coherentes en Google
+              Business y en tu web, para que te encuentren cuando buscan tu
+              servicio cerca de casa.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -110,34 +110,33 @@ export default function SeoLocalPage() {
       <section className="bg-gradient-to-br from-primary/5 to-secondary/5 dark:from-primary/10 dark:to-secondary/10 py-20">
         <div className="container mx-auto max-w-6xl px-4">
           <h2 className="text-3xl md:text-5xl font-bold mb-6 text-center">
-            Problemas que Resolvemos
+            Problemas que resuelvo
           </h2>
           <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
-            ¿Tu negocio local no aparece cuando debería? Te ayudamos a
-            solucionarlo.
+            ¿Tu negocio local no aparece cuando debería? Reviso qué falla.
           </p>
 
           <div className="grid md:grid-cols-2 gap-6">
             {[
               {
                 problem: "❌ No apareces en Google Maps",
-                solution: "✅ Optimización completa de Google Business Profile"
+                solution: "✅ Datos de Google Business correctos y completos"
               },
               {
                 problem: "❌ Tus competidores aparecen primero",
-                solution: "✅ Estrategia de SEO Local para superarlos"
+                solution: "✅ Reviso tu web y tus datos locales y corrijo lo que falla"
               },
               {
-                problem: "❌ Pocas reseñas o reseñas negativas",
-                solution: "✅ Sistema de gestión de reseñas y reputación"
+                problem: "❌ Tu ficha dice una cosa y tu web otra",
+                solution: "✅ Nombre, dirección y teléfono coherentes en todas partes"
               },
               {
                 problem: "❌ Información inconsistente online",
-                solution: "✅ Optimización de directorios y citas NAP"
+                solution: "✅ Datos coherentes en tu web y en tu ficha"
               },
               {
                 problem: "❌ No sabes qué buscan tus clientes",
-                solution: "✅ Investigación de keywords locales"
+                solution: "✅ Títulos con tu servicio y tu zona"
               },
               {
                 problem: "❌ No apareces en búsquedas de voz",
@@ -160,7 +159,7 @@ export default function SeoLocalPage() {
       {/* Services */}
       <section className="container mx-auto max-w-6xl px-4 py-20">
         <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-          Nuestros Servicios de SEO Local
+          El SEO local que hago
         </h2>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -173,23 +172,23 @@ export default function SeoLocalPage() {
               features: [
                 "Configuración y verificación",
                 "Información completa y actualizada",
-                "Fotos y videos optimizados",
+                "Categorías correctas",
                 "Horarios y contacto correctos",
-                "Posts regulares y promociones"
+                "Enlace a tu web"
               ],
               price: "Desde €200/mes"
             },
             {
               icon: "⭐",
-              title: "Gestión de Reseñas",
+              title: "Datos locales en tu web",
               description:
-                "Sistema completo para generar y gestionar reseñas positivas.",
+                "Que tu web diga lo mismo que tu ficha, en un formato que Google entiende.",
               features: [
-                "Estrategia de solicitud de reseñas",
-                "Respuestas profesionales",
-                "Monitoreo de reputación",
-                "Análisis de sentimientos",
-                "Plan de mejora continua"
+                "Datos estructurados locales",
+                "Dirección y horarios visibles",
+                "Mapa y cómo llegar",
+                "Teléfono pulsable en móvil",
+                "Coherencia con Google Business"
               ],
               price: "Desde €150/mes"
             },
@@ -199,11 +198,11 @@ export default function SeoLocalPage() {
               description:
                 "Investigación y optimización para términos de búsqueda local.",
               features: [
-                "Análisis de competencia local",
-                'Keywords "near me" y de voz',
-                "Long-tail keywords locales",
-                "Optimización de contenido",
-                "Tracking de posiciones"
+                "Tu servicio y tu zona en los títulos",
+                'Búsquedas "cerca de mí"',
+                "Páginas por servicio",
+                "Encabezados con orden",
+                "Revisión en Search Console"
               ],
               price: "Desde €300/mes"
             },
@@ -213,11 +212,11 @@ export default function SeoLocalPage() {
               description:
                 "Consistencia de Name, Address, Phone en toda la web.",
               features: [
-                "Auditoría de directorios",
-                "Corrección de citas inconsistentes",
-                "Listados en directorios locales",
+                "Revisión de tus datos publicados",
+                "Corrección de datos contradictorios",
                 "Schema markup local",
-                "Verificación de datos"
+                "Verificación de datos",
+                "Coherencia web y ficha"
               ],
               price: "Desde €250/mes"
             },
@@ -227,25 +226,25 @@ export default function SeoLocalPage() {
               description:
                 "Optimización para búsquedas específicas de ubicación.",
               features: [
-                "Landing pages por ubicación",
-                "Contenido geo-localizado",
-                "Backlinks locales",
-                "Menciones en medios locales",
-                "Eventos y actividades locales"
+                "Páginas por ubicación si las necesitas",
+                "Títulos con cada zona",
+                "Enlaces internos entre zonas",
+                "Datos estructurados por ubicación",
+                "Sin páginas duplicadas"
               ],
               price: "Desde €400/mes"
             },
             {
               icon: "📊",
-              title: "Analytics Locales",
+              title: "Medición local",
               description:
-                "Seguimiento y análisis de métricas específicas locales.",
+                "Configuro la medición y te explico qué mirar, sin informes de humo.",
               features: [
-                "Google My Business Insights",
-                "Tráfico desde Maps",
-                "Llamadas y direcciones",
-                "Conversiones locales",
-                "Reportes personalizados"
+                "Search Console configurado",
+                "Búsquedas que te traen visitas",
+                "Llamadas desde tu ficha",
+                "Errores de indexación",
+                "Revisión contigo"
               ],
               price: "Desde €200/mes"
             }
@@ -276,7 +275,7 @@ export default function SeoLocalPage() {
       <section className="bg-gradient-to-br from-secondary/5 to-primary/5 dark:from-secondary/10 dark:to-primary/10 py-20">
         <div className="container mx-auto max-w-6xl px-4">
           <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-            Caso de Éxito: SEO Local
+            Un caso real
           </h2>
 
           <div className="grid md:grid-cols-2 gap-8">
@@ -295,35 +294,18 @@ export default function SeoLocalPage() {
               </div>
 
               <div className="space-y-4 mb-6">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="text-center p-3 bg-background/50 rounded-lg">
-                    <div className="text-2xl font-bold text-secondary">
-                      +320%
-                    </div>
-                    <div className="text-xs text-muted-foreground">
-                      Vistas en Google Maps
-                    </div>
-                  </div>
-                  <div className="text-center p-3 bg-background/50 rounded-lg">
-                    <div className="text-2xl font-bold text-primary">+150%</div>
-                    <div className="text-xs text-muted-foreground">
-                      Llamadas directas
-                    </div>
-                  </div>
-                </div>
-
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-center gap-2">
                     <span className="text-secondary">✓</span>
-                    <span>Google Business Profile optimizado</span>
+                    <span>Negocio de mudanzas en Barcelona</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-secondary">✓</span>
-                    <span>+25 reseñas positivas en 3 meses</span>
+                    <span>Web rápida hecha con Astro y TypeScript</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-secondary">✓</span>
-                    <span>Top 3 en &ldquo;mudanzas Barcelona&rdquo;</span>
+                    <span>Datos de contacto claros y coherentes</span>
                   </li>
                 </ul>
               </div>
@@ -358,23 +340,23 @@ export default function SeoLocalPage() {
                   },
                   {
                     step: "03",
-                    title: "Gestión de Reseñas",
-                    desc: "Estrategia para generar y gestionar reseñas positivas."
+                    title: "Datos en tu web",
+                    desc: "Datos estructurados locales y contacto coherente con tu ficha."
                   },
                   {
                     step: "04",
-                    title: "Contenido Local",
-                    desc: "Creación de contenido optimizado para tu zona."
+                    title: "Títulos y zonas",
+                    desc: "Títulos con tu servicio y tu zona, sin páginas duplicadas."
                   },
                   {
                     step: "05",
-                    title: "Link Building Local",
-                    desc: "Construcción de autoridad local y menciones."
+                    title: "Enlaces internos",
+                    desc: "Que tus servicios se enlacen entre sí y se encuentren."
                   },
                   {
                     step: "06",
-                    title: "Monitoreo",
-                    desc: "Seguimiento continuo y optimización de resultados."
+                    title: "Comprobación",
+                    desc: "Revisamos en Search Console que Google recoge los cambios."
                   }
                 ].map((step) => (
                   <div key={step.step} className="flex gap-4">
@@ -417,7 +399,7 @@ export default function SeoLocalPage() {
                 "Fotos y videos de calidad",
                 "Horarios actualizados",
                 "Categorías correctas",
-                "Posts regulares",
+                "Enlace a tu web",
                 "Respuestas a preguntas",
                 "Atributos de negocio"
               ].map((item) => (
@@ -439,9 +421,9 @@ export default function SeoLocalPage() {
                 "Páginas de ubicación",
                 "Optimización móvil",
                 "Velocidad de carga",
-                "Backlinks locales",
-                "Menciones en directorios",
-                "Contenido geo-localizado",
+                "Enlaces internos entre servicios",
+                "Datos coherentes con tu ficha",
+                "Títulos con tu zona",
                 'Keywords "near me"'
               ].map((item) => (
                 <li key={item} className="flex items-center gap-3">
@@ -467,11 +449,11 @@ export default function SeoLocalPage() {
                 title: "SEO Local Básico",
                 price: "€400/mes",
                 features: [
-                  "Optimización Google Business Profile",
-                  "Gestión básica de reseñas",
-                  "Optimización NAP básica",
-                  "5 posts/mes en Google Business Profile",
-                  "Informe mensual",
+                  "Datos de Google Business correctos",
+                  "Datos estructurados locales",
+                  "Coherencia de nombre, dirección y teléfono",
+                  "Search Console configurado",
+                  "Informe de correcciones",
                   "Soporte email"
                 ],
                 popular: false
@@ -481,10 +463,10 @@ export default function SeoLocalPage() {
                 price: "€800/mes",
                 features: [
                   "Todo lo de Básico",
-                  "Link building local",
-                  "Contenido geo-localizado",
-                  "Keywords locales research",
-                  "Gestión avanzada de reseñas",
+                  "Enlaces internos entre servicios",
+                  "Títulos con tu servicio y tu zona",
+                  "Páginas por ubicación si las necesitas",
+                  "Revisión de indexación",
                   "Soporte prioritario",
                   "Call mensual"
                 ],
@@ -564,22 +546,22 @@ export default function SeoLocalPage() {
               question:
                 "¿Qué es más importante: Google Business o SEO técnico?",
               answer:
-                "Ambos son importantes. Google Business es fundamental para búsquedas locales, pero el SEO técnico refuerza la autoridad."
+                "Los dos cuentan: tu ficha con los datos correctos y tu web rápida y clara para Google."
             },
             {
               question: "¿Cómo se miden los resultados del SEO Local?",
               answer:
-                "Medimos vistas en Google Maps, llamadas directas, direcciones solicitadas, reseñas generadas y posiciones en búsquedas locales."
+                "Miramos en Search Console qué búsquedas te traen visitas y si tus páginas están indexadas. Sin cifras inventadas."
             },
             {
               question: "¿Puedo hacer SEO Local para múltiples ubicaciones?",
               answer:
-                "Sí, tenemos planes específicos para empresas con múltiples sucursales o áreas de servicio."
+                "Sí. Si atiendes en varias zonas, lo ordenamos sin crear páginas duplicadas."
             },
             {
-              question: "¿Qué pasa con las reseñas negativas?",
+              question: "¿Publicas contenidos o reseñas por mí?",
               answer:
-                "Te ayudamos a responder profesionalmente a las reseñas negativas y desarrollamos estrategias para generar más reseñas positivas."
+                "No. Mi SEO es técnico: dejo tus datos y tu web correctos. Publicar contenidos y responder reseñas lo haces tú, que eres quien conoce a tus clientes."
             }
           ].map((faq) => (
             <SolucionCard key={faq.question} hover={false}>

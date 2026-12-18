@@ -110,9 +110,9 @@ export default function LandingPagesPage() {
                 "Ofrece valor a cambio del email. PDFs, checklists, mini-cursos o descuentos.",
               features: [
                 "Descargables automáticos",
-                "Email marketing integrado",
-                "Segmentación de leads",
-                "Secuencias de nurturing"
+                "Aviso automático a tu correo",
+                "Registro de contactos",
+                "Respuesta automática de confirmación"
               ]
             },
             {
@@ -122,7 +122,7 @@ export default function LandingPagesPage() {
                 "Mide todo. Conversiones, origen del tráfico, comportamiento de usuarios.",
               features: [
                 "Google Analytics 4",
-                "Pixel de Facebook/LinkedIn",
+                "Medición de conversiones",
                 "Heatmaps y grabaciones",
                 "Dashboard de métricas"
               ]
@@ -297,7 +297,7 @@ export default function LandingPagesPage() {
                   </h3>
                   <ul className="space-y-2 text-sm">
                     {[
-                      "Email marketing (Mailchimp, etc)",
+                      "Tu herramienta de correo, si ya usas una",
                       "CRM (HubSpot, Pipedrive, etc)",
                       "Analytics y pixels",
                       "Formularios avanzados"

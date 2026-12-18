@@ -1384,7 +1384,7 @@ function Step7TechAndConsent({
                   Sí, panel simple para textos e imágenes
                 </SelectItem>
                 <SelectItem value="si-avanzado">
-                  Sí, CMS completo (WordPress, etc.)
+                  Sí, panel completo para editar contenidos
                 </SelectItem>
                 <SelectItem value="no-se">No lo sé aún</SelectItem>
               </SelectContent>

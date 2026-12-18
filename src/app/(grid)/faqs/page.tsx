@@ -109,10 +109,9 @@ const faqs = [
         </ul>
 
         <p className="mt-3">
-          También trabajamos con plataformas no-code como{" "}
-          <strong>Wix Studio</strong>, <strong>Webflow</strong> o{" "}
-          <strong>Framer</strong> para desarrollo rápido cuando el proyecto no
-          requiere tanta lógica de programación o integraciones complejas.
+          No monto webs en plataformas no-code tipo Wix o Webflow: desarrollo
+          a medida, para que la web sea tuya y no dependa de una plantilla ni
+          de una cuota de plataforma.
         </p>
 
         <p className="mt-3">
@@ -317,7 +316,7 @@ const faqs = [
           </li>
           <li>
             <strong>
-              Sitio dinámico con CMS integrado (p. ej. WordPress, Strapi):
+              Sitio dinámico con panel de gestión a medida:
             </strong>
             ideal si necesitas roles de usuario, flujos de trabajo, o un
             ecosistema de plugins. Más flexible pero con mayor coste inicial y
@@ -336,7 +335,7 @@ const faqs = [
           Si quieres que te recomendemos la mejor opción para tu proyecto y un
           presupuesto claro (impacto en precio y timeline),{" "}
           <Link href="/contacto">contáctanos</Link>y te preparamos una propuesta
-          adaptada.pnpm self-update
+          adaptada.
         </p>
       </>
     )

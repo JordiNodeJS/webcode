@@ -55,22 +55,22 @@ export default function ServicesIndexPage() {
       title: "E-commerce",
       subtitle: "Tiendas online que venden",
       description:
-        "Tiendas online completas con Wix Studio, o desarrollo personalizado. Optimizadas para conversión y listas para vender desde el día uno.",
+        "Tiendas online a medida para vender tus productos: catálogo, pagos, pedidos y envíos, con el nivel de complejidad que necesite tu negocio.",
       highlights: [
-        "Tiendas profesionales",
-        "E-commerce WixStudio",
-        "Desarrollo personalizado",
-        "Integración de pagos completa"
+        "Catálogo de productos",
+        "Pagos integrados",
+        "Gestión de pedidos",
+        "Envíos y logística"
       ],
       subservices: [
-        "Tiendas WixStudio",
-        "E-commerce Webflow",
-        "Desarrollo personalizado",
-        "Integración de pagos (Stripe, PayPal)",
+        "Tienda a medida con Next.js",
+        "Catálogo y fichas de producto",
+        "Integración de pagos",
         "Gestión de inventario",
+        "Pedidos y envíos",
         "Panel de administración"
       ],
-      technologies: ["Webflow", "WixStudio", "Next.js", "Stripe"],
+      technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       color: "secondary"
     },
     {
@@ -79,26 +79,26 @@ export default function ServicesIndexPage() {
       title: "SEO",
       subtitle: "Más visibilidad, más clientes",
       description:
-        "Posicionamiento SEO técnico, marketing de contenidos y estrategias digitales para aparecer en Google y generar tráfico cualificado.",
+        "SEO técnico: velocidad, estructura y datos claros para que Google entienda tu web y la posicione. Sin anuncios ni publicación de contenidos.",
       highlights: [
-        "SEO técnico avanzado",
-        "SEO Local (Google Business)",
-        "Google Ads y Meta Ads",
-        "Marketing de contenidos"
+        "SEO técnico de tu web",
+        "Velocidad y Core Web Vitals",
+        "SEO local y Google Business",
+        "Indexación en Search Console"
       ],
       subservices: [
-        "SEO On-Page y Off-Page",
+        "SEO On-Page técnico",
+        "Enlaces internos y estructura",
         "SEO Local (Google Business)",
-        "Google Ads y Meta Ads",
-        "Marketing de contenidos",
-        "Analytics y reportes",
-        "Optimización de conversiones"
+        "Velocidad de carga",
+        "Datos estructurados",
+        "Search Console e indexación"
       ],
       technologies: [
-        "Google Analytics",
         "Search Console",
-        "Google Ads",
-        "Meta Ads"
+        "Core Web Vitals",
+        "Datos estructurados",
+        "Sitemap"
       ],
       color: "accent"
     },
@@ -113,13 +113,13 @@ export default function ServicesIndexPage() {
         "Arquitectura de software",
         "Transformación digital",
         "Optimización de procesos",
-        "CTO as a Service"
+        "Acompañamiento técnico"
       ],
       subservices: [
         "Arquitectura de software",
         "Transformación digital",
         "Optimización de procesos",
-        "CTO as a Service",
+        "Acompañamiento técnico",
         "Auditorías técnicas",
         "Migración de sistemas"
       ],

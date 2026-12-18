@@ -6,11 +6,11 @@ import { Button } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "Consultoría Tecnológica | WEBCODE",
   description:
-    "Consultoría tecnológica y estratégica para empresas. Optimización de procesos, arquitectura de software y transformación digital.",
+    "Consultoría técnica en primera persona: arquitectura de tu web o tienda, procesos de pedidos y decisiones tecnológicas sin intermediarios.",
   openGraph: {
     title: "Consultoría Tecnológica | WEBCODE",
     description:
-      "Consultoría tecnológica y estratégica para empresas en transformación digital."
+      "Consultoría técnica directa con quien desarrolla: arquitectura, procesos y decisiones sin humo."
   }
 };
 
@@ -25,15 +25,15 @@ export default function ConsultingPage() {
               Consultoría Tech
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground">
-              Transformamos tu{" "}
+              Pongo tu{" "}
               <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                Tecnología
+                tecnología
               </span>{" "}
-              en Ventaja Competitiva
+              a trabajar para tu negocio
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Consultoría tecnológica y estratégica para empresas que quieren
-              liderar en la era digital.
+              Soy el único desarrollador detrás de webcode. Te ayudo a decidir
+              qué construir, con qué y en qué orden, hablando directamente conmigo.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -71,54 +71,54 @@ export default function ConsultingPage() {
               icon: "🏗️",
               title: "Arquitectura de Software",
               description:
-                "Diseñamos la arquitectura técnica de tu producto digital.",
+                "Diseño la arquitectura técnica de tu web, tu tienda o tu aplicación de pedidos.",
               features: [
-                "Auditoría de arquitectura actual",
-                "Diseño de sistemas escalables",
-                "Microservicios vs Monolito",
-                "Cloud architecture (AWS, GCP, Azure)",
-                "APIs y integraciones",
+                "Revisión de lo que ya tienes",
+                "Diseño pensado para crecer",
+                "Catálogo, pedidos y envíos",
+                "Alojamiento y despliegue",
+                "APIs e integraciones",
                 "Documentación técnica"
               ]
             },
             {
               icon: "🚀",
-              title: "Transformación Digital",
-              description: "Acompañamos tu empresa en el cambio digital.",
+              title: "Digitalizar tu negocio",
+              description: "Paso tu forma de trabajar a la web sin complicarte la vida.",
               features: [
-                "Diagnóstico digital",
-                "Roadmap de transformación",
+                "Diagnóstico de tu situación",
+                "Plan por pasos, sin parar tu negocio",
                 "Selección de tecnologías",
-                "Gestión del cambio",
-                "Training y capacitación",
-                "Métricas y KPIs"
+                "Formación para que lo uses tú",
+                "Qué medir y qué no",
+                "Sin herramientas que no necesites"
               ]
             },
             {
               icon: "⚡",
               title: "Optimización de Procesos",
               description:
-                "Automatizamos y optimizamos tus procesos de negocio.",
+                "Automatizo lo repetitivo: pedidos, avisos y envíos.",
               features: [
-                "Análisis de procesos",
-                "Identificación de cuellos de botella",
-                "Automatización con IA",
+                "Análisis de tu proceso actual",
+                "Dónde se pierde tiempo",
+                "Automatización de avisos y pedidos",
                 "Integración de herramientas",
-                "DevOps y CI/CD",
+                "Despliegues sin sustos",
                 "Monitorización y alertas"
               ]
             },
             {
               icon: "👨‍💼",
-              title: "CTO as a Service",
-              description: "Un CTO senior a tu disposición sin contrato fijo.",
+              title: "Acompañamiento técnico",
+              description: "Un técnico de cabecera, sin equipo ni intermediarios: hablas conmigo.",
               features: [
-                "Estrategia tecnológica",
-                "Gestión de equipos técnicos",
-                "Roadmap de producto",
-                "Tech hiring",
-                "Code reviews",
-                "Budget planning"
+                "Decisiones tecnológicas",
+                "Revisión de presupuestos de terceros",
+                "Plan de producto por pasos",
+                "Revisión de código",
+                "Qué construir y qué no",
+                "Costes claros antes de empezar"
               ]
             }
           ].map((service) => (
@@ -145,10 +145,10 @@ export default function ConsultingPage() {
       <section className="bg-gradient-to-br from-accent/5 to-primary/5 dark:from-accent/10 dark:to-primary/10 py-20">
         <div className="container mx-auto max-w-6xl px-4">
           <h2 className="text-3xl md:text-5xl font-bold mb-6 text-center">
-            Por Qué Confiar en Nosotros
+            Por qué trabajar conmigo
           </h2>
           <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
-            Experiencia real en startups, scaleups y empresas consolidadas.
+            Trato directo con quien diseña, programa y mantiene tu web.
           </p>
 
           <div className="grid md:grid-cols-3 gap-8">
@@ -157,37 +157,37 @@ export default function ConsultingPage() {
                 icon: "💡",
                 title: "Experiencia Real",
                 description:
-                  "Más de 5 años construyendo productos digitales desde cero hasta scale."
+                  "Más de 5 años construyendo webs y tiendas para negocios reales."
               },
               {
                 icon: "🎯",
-                title: "Foco en Resultados",
+                title: "Foco en resultados",
                 description:
-                  "No solo recomendamos, ejecutamos. Acompañamos la implementación."
+                  "No solo te recomiendo: lo construyo y lo dejo funcionando."
               },
               {
                 icon: "🤝",
-                title: "Partnership Real",
+                title: "Sin humo",
                 description:
-                  "No somos consultores de PowerPoint. Nos ensuciamos las manos."
+                  "Nada de presentaciones vacías: trabajo sobre tu web y tu negocio."
               },
               {
                 icon: "⚙️",
-                title: "Tech Stack Moderno",
+                title: "Tecnología actual",
                 description:
-                  "Trabajamos con tecnologías actuales, no legacy obsoleto."
+                  "Trabajo con tecnología actual y mantenible, sin atarte a mí."
               },
               {
                 icon: "📈",
-                title: "Escalabilidad",
+                title: "Pensado para crecer",
                 description:
-                  "Diseñamos soluciones que crecen contigo, sin reescrituras."
+                  "Diseño soluciones que crecen contigo, sin rehacerlo todo."
               },
               {
                 icon: "💰",
-                title: "ROI Medible",
+                title: "Cuentas claras",
                 description:
-                  "Todas nuestras recomendaciones tienen métricas claras de éxito."
+                  "Te digo qué cuesta cada paso y qué obtienes a cambio, antes de empezar."
               }
             ].map((reason) => (
               <SolucionCard key={reason.title} hover={false}>
@@ -222,22 +222,22 @@ export default function ConsultingPage() {
             {
               num: "01",
               title: "Discovery",
-              desc: "Entendemos tu negocio, stack actual, equipo y objetivos."
+              desc: "Entiendo tu negocio, lo que ya tienes y qué quieres conseguir."
             },
             {
               num: "02",
               title: "Diagnóstico",
-              desc: "Auditoría completa e identificación de quick wins y mejoras estructurales."
+              desc: "Revisión completa: mejoras rápidas y problemas de fondo."
             },
             {
               num: "03",
               title: "Roadmap",
-              desc: "Plan de acción priorizado con timelines y recursos necesarios."
+              desc: "Plan de acción priorizado, con plazos y costes."
             },
             {
               num: "04",
               title: "Ejecución",
-              desc: "Implementación con tu equipo o el nuestro. Soporte continuo."
+              desc: "Lo implemento yo, hablando directamente contigo. Sin intermediarios."
             }
           ].map((step) => (
             <SolucionCard key={step.num}>
@@ -261,28 +261,28 @@ export default function ConsultingPage() {
           <div className="grid md:grid-cols-2 gap-8">
             {[
               {
-                scenario: "Startup Pre-Seed/Seed",
-                challenge: "Necesitas construir tu MVP rápido y escalable",
+                scenario: "Comercio de barrio",
+                challenge: "Quieres vender online y no sabes por dónde empezar",
                 solution:
-                  "Te ayudamos a definir el stack, arquitectura y priorizar features. Evitamos deuda técnica desde día 1."
+                  "Te ayudo a decidir qué necesitas de verdad: catálogo, pagos y envíos, sin pagar de más."
               },
               {
-                scenario: "Scaleup Series A/B",
-                challenge: "Tu stack actual no escala, necesitas refactorizar",
+                scenario: "Cooperativa o productor local",
+                challenge: "Vendes desde tu comarca y los pedidos te desbordan",
                 solution:
-                  "Auditoría técnica, roadmap de migración y ejecución. Sin parar el negocio."
+                  "Diseño la tienda y el proceso de pedidos y envíos a tu medida, sin parar tu negocio."
               },
               {
-                scenario: "Empresa Consolidada",
-                challenge: "Legacy tech que frena innovación",
+                scenario: "Artista o artesano",
+                challenge: "Tu obra merece una web a su altura, no una plantilla",
                 solution:
-                  "Modernización gradual, integraciones y APIs. Transformación sin riesgos."
+                  "Una web rápida y cuidada para mostrar tu trabajo y venderlo si quieres."
               },
               {
-                scenario: "Tech Team Building",
-                challenge: "No sabes cómo estructurar tu equipo técnico",
+                scenario: "Web que se ha quedado vieja",
+                challenge: "Tu web actual es lenta, difícil de actualizar o no vende",
                 solution:
-                  "Hiring strategy, roles definition, procesos y tech culture."
+                  "Reviso qué se puede aprovechar y qué conviene rehacer, con costes claros."
               }
             ].map((useCase) => (
               <SolucionCard key={useCase.scenario}>
@@ -313,7 +313,7 @@ export default function ConsultingPage() {
           Modalidades de Trabajo
         </h2>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {[
             {
               title: "Proyecto Puntual",
@@ -328,7 +328,7 @@ export default function ConsultingPage() {
             },
             {
               title: "Retainer Mensual",
-              description: "CTO as a Service",
+              description: "Acompañamiento técnico continuado",
               price: "€2.500 - €6.000/mes",
               features: [
                 "Disponibilidad continuada",
@@ -337,17 +337,6 @@ export default function ConsultingPage() {
                 "Soporte técnico permanente"
               ]
             },
-            {
-              title: "Equity Partnership",
-              description: "Para startups early-stage",
-              price: "Equity + cash",
-              features: [
-                "Skin in the game",
-                "Compromiso a largo plazo",
-                "Participación en producto",
-                "Network y fundraising support"
-              ]
-            }
           ].map((option) => (
             <SolucionCard key={option.title}>
               <h3 className="text-2xl font-bold mb-2">{option.title}</h3>

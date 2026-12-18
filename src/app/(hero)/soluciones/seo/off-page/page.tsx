@@ -4,13 +4,13 @@ import { SolucionCard } from "@/components/soluciones";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "SEO Off-Page & Link Building | WEBCODE",
+  title: "Enlaces internos y estructura | WEBCODE",
   description:
-    "Estrategias avanzadas de SEO Off-Page, link building de calidad y construcción de autoridad de dominio para mejorar tu posicionamiento en Google.",
+    "SEO técnico de enlaces: enlaces internos, redirecciones, páginas huérfanas y sitemap para que Google recorra tu web sin perderse. No compro enlaces.",
   openGraph: {
-    title: "SEO Off-Page & Link Building | WEBCODE",
+    title: "Enlaces internos y estructura | WEBCODE",
     description:
-      "Link building profesional, guest posting y estrategias de autoridad de dominio que generan resultados reales en SEO."
+      "Enlaces internos, redirecciones y estructura clara para que Google entienda tu web."
   }
 };
 
@@ -22,18 +22,19 @@ export default function SeoOffPage() {
         <div className="container mx-auto max-w-6xl px-4 relative z-10">
           <div className="max-w-3xl">
             <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-accent/20 to-primary/20 dark:from-accent/30 dark:to-primary/30 text-accent dark:text-accent font-bold uppercase text-sm tracking-wider rounded-full border border-accent/30">
-              SEO Off-Page
+              SEO técnico
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground">
-              Construye{" "}
+              Enlaces internos y{" "}
               <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-                Autoridad de Dominio
+                estructura clara
               </span>{" "}
-              con Link Building Estratégico
+              para que Google no se pierda
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Estrategias de SEO Off-Page que posicionan tu marca como autoridad
-              en tu sector y multiplican tu visibilidad en Google.
+              Trabajo los enlaces de tu propia web: que cada página importante
+              se encuentre, que no haya enlaces rotos ni callejones sin salida.
+              No compro enlaces ni hago guest posting.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -41,7 +42,7 @@ export default function SeoOffPage() {
                 size="lg"
                 className="font-bold text-lg px-8 py-6 bg-gradient-to-r from-accent to-primary hover:shadow-lg hover:scale-105 transition-all duration-300"
               >
-                <Link href="/contacto">Auditoría de Enlaces Gratis</Link>
+                <Link href="/contacto">Revisar mi web</Link>
               </Button>
               <Button
                 asChild
@@ -49,71 +50,71 @@ export default function SeoOffPage() {
                 size="lg"
                 className="font-bold text-lg px-8 py-6 hover:bg-gradient-to-r hover:from-accent/10 hover:to-primary/10 transition-all duration-300"
               >
-                <Link href="/faqs#casos-exito">Ver Casos de Éxito</Link>
+                <Link href="/soluciones/seo">Ver el SEO que hago</Link>
               </Button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Why Off-Page SEO Matters */}
+      {/* Why internal linking matters */}
       <section className="container mx-auto max-w-6xl px-4 py-20">
         <h2 className="text-3xl md:text-5xl font-bold mb-6 text-center">
-          ¿Por Qué el{" "}
+          ¿Por qué importan los{" "}
           <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-            SEO Off-Page
-          </span>{" "}
-          es Crucial?
+            enlaces de tu web
+          </span>
+          ?
         </h2>
         <p className="text-center text-muted-foreground mb-12 text-lg max-w-3xl mx-auto">
-          Google considera los enlaces externos como &ldquo;votos de
-          confianza&rdquo;. Cuantos más enlaces de calidad apunten a tu sitio,
-          mayor será tu autoridad y posicionamiento.
+          Google descubre tus páginas siguiendo enlaces. Si una página no está
+          enlazada desde ningún sitio, o los enlaces apuntan a direcciones que
+          ya no existen, esa página se queda fuera aunque sea importante.
         </p>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {[
             {
-              icon: "🏆",
-              title: "Autoridad de Dominio",
+              icon: "🧭",
+              title: "Páginas que se encuentran",
               description:
-                "Los enlaces de calidad aumentan tu DA/DR y credibilidad ante Google.",
-              impact: "Mejora en rankings"
+                "Cada servicio y cada producto enlazados desde donde tiene sentido llegar a ellos.",
+              impact: "Nada importante escondido"
             },
             {
-              icon: "🚀",
-              title: "Tráfico de Referencia",
+              icon: "🚫",
+              title: "Sin páginas huérfanas",
               description:
-                "Los enlaces generan tráfico directo desde sitios relevantes en tu sector.",
-              impact: "Más tráfico orgánico"
+                "Detecto las páginas que existen pero no reciben ningún enlace interno.",
+              impact: "Todo tu catálogo visible"
             },
             {
-              icon: "🎯",
-              title: "Relevancia Temática",
+              icon: "🔀",
+              title: "Redirecciones limpias",
               description:
-                "Enlaces contextuales mejoran la relevancia de tu sitio para keywords específicas.",
-              impact: "Rankings más estables"
+                "Si una dirección cambió, la antigua lleva a la nueva sin cadenas ni errores.",
+              impact: "Sin callejones sin salida"
             },
             {
-              icon: "⚡",
-              title: "Velocidad de Indexación",
+              icon: "🗺️",
+              title: "Sitemap coherente",
               description:
-                "Google indexa más rápido sitios con enlaces de autoridad.",
-              impact: "Indexación 3x más rápida"
+                "El sitemap lista las páginas que quieres en Google, y solo esas.",
+              impact: "Indexación ordenada"
             },
             {
-              icon: "🛡️",
-              title: "Resistencia a Algoritmos",
+              icon: "🏷️",
+              title: "Textos de enlace claros",
               description:
-                "Una estrategia de enlaces sólida protege contra penalizaciones.",
-              impact: "Mayor estabilidad SEO"
+                "El texto de cada enlace dice a dónde lleva, para tus clientes y para Google.",
+              impact: "Se entiende sin adivinar"
             },
             {
-              icon: "💰",
-              title: "ROI a Largo Plazo",
+              icon: "🔁",
+              title: "Migraciones sin perder páginas",
               description:
-                "Los enlaces de calidad generan resultados duraderos sin coste recurrente.",
-              impact: "ROI del 300-500% anual"
+                "Al rehacer una web, las direcciones antiguas se redirigen a las nuevas.",
+              impact: "No pierdes lo posicionado"
             }
           ].map((benefit) => (
             <SolucionCard key={benefit.title}>
@@ -130,89 +131,65 @@ export default function SeoOffPage() {
         </div>
       </section>
 
-      {/* Link Building Strategies */}
+      {/* What I check */}
       <section className="bg-gradient-to-br from-secondary/5 to-primary/5 dark:from-secondary/10 dark:to-primary/10 py-20">
         <div className="container mx-auto max-w-6xl px-4">
           <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-            Estrategias de{" "}
+            Lo que{" "}
             <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-              Link Building
+              reviso y corrijo
             </span>
           </h2>
 
           <div className="grid md:grid-cols-2 gap-8">
             {[
               {
-                strategy: "Guest Posting Estratégico",
+                strategy: "Arquitectura de la web",
                 description:
-                  "Artículos de valor en blogs relevantes de tu sector.",
+                  "Cómo se ordenan servicios, productos y páginas para que se llegue a todo en pocos clics.",
                 process: [
-                  "Identificación de blogs de autoridad",
-                  "Creación de contenido de alta calidad",
-                  "Negociación de enlaces contextuales",
-                  "Seguimiento y medición de resultados"
+                  "Mapa de páginas actual",
+                  "Profundidad de cada página",
+                  "Menús y migas de pan",
+                  "Enlaces entre servicios y productos"
                 ],
-                results: "5-15 enlaces de calidad/mes"
+                results: "Estructura que se entiende"
               },
               {
-                strategy: "Link Building de Recursos",
+                strategy: "Enlaces rotos y redirecciones",
                 description:
-                  "Inclusión en directorios y listas de recursos del sector.",
+                  "Enlaces que dan error y redirecciones en cadena que hacen perder tiempo a Google y a tus clientes.",
                 process: [
-                  "Auditoría de directorios relevantes",
-                  "Optimización de perfiles empresariales",
-                  "Solicitud en listas de recursos",
-                  "Mantenimiento de presencia activa"
+                  "Rastreo completo de la web",
+                  "Errores 404 internos",
+                  "Cadenas de redirecciones",
+                  "Corrección en el origen"
                 ],
-                results: "20-40 enlaces dofollow/mes"
+                results: "Cero enlaces internos rotos"
               },
               {
-                strategy: "Digital PR & Menciones",
+                strategy: "Indexación y sitemap",
                 description:
-                  "Estrategia de relaciones públicas digitales para menciones naturales.",
+                  "Que Google indexe las páginas que venden y deje fuera las que no deben salir.",
                 process: [
-                  "Identificación de oportunidades de noticias",
-                  "Creación de contenido newsworthy",
-                  "Outreach a periodistas y bloggers",
-                  "Conversión de menciones en enlaces"
+                  "Revisión en Search Console",
+                  "Sitemap actualizado",
+                  "Etiquetas canonical",
+                  "Páginas duplicadas"
                 ],
-                results: "2-5 enlaces de alta autoridad/mes"
+                results: "Lo importante, indexado"
               },
               {
-                strategy: "Broken Link Building",
+                strategy: "Enlaces que ya tienes",
                 description:
-                  "Identificación y reemplazo de enlaces rotos con tu contenido.",
+                  "Si otras webs enlazan a direcciones tuyas antiguas, que esos enlaces sigan llegando a buen puerto.",
                 process: [
-                  "Auditoría de sitios relevantes",
-                  "Identificación de enlaces rotos",
-                  "Creación de contenido de reemplazo",
-                  "Outreach personalizado a webmasters"
+                  "Direcciones antiguas con enlaces",
+                  "Redirección a la página equivalente",
+                  "Comprobación tras el cambio",
+                  "Sin comprar enlaces nuevos"
                 ],
-                results: "10-25 enlaces recuperados/mes"
-              },
-              {
-                strategy: "Skyscraper Technique",
-                description:
-                  "Creación de contenido superior para reemplazar contenido ranking.",
-                process: [
-                  "Análisis de contenido top ranking",
-                  "Creación de contenido mejorado",
-                  "Identificación de sitios que enlazan al original",
-                  "Outreach con el nuevo contenido"
-                ],
-                results: "3-8 enlaces de alta calidad/mes"
-              },
-              {
-                strategy: "Partnerships & Colaboraciones",
-                description:
-                  "Colaboraciones estratégicas para enlaces mutuos de calidad.",
-                process: [
-                  "Identificación de partners complementarios",
-                  "Propuesta de colaboraciones de valor",
-                  "Creación de contenido conjunto",
-                  "Estrategia de enlaces recíprocos"
-                ],
-                results: "Enlaces sostenibles a largo plazo"
+                results: "No pierdes los que ya tienes"
               }
             ].map((strategy) => (
               <SolucionCard key={strategy.strategy}>
@@ -242,82 +219,12 @@ export default function SeoOffPage() {
         </div>
       </section>
 
-      {/* Tools & Technology */}
-      <section className="container mx-auto max-w-6xl px-4 py-20">
-        <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-          Herramientas{" "}
-          <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-            Profesionales
-          </span>
-        </h2>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            {
-              tool: "Ahrefs",
-              purpose: "Análisis de backlinks y competencia",
-              features: [
-                "Site Explorer",
-                "Content Explorer",
-                "Keyword Gap",
-                "Link Intersect"
-              ]
-            },
-            {
-              tool: "SEMrush",
-              purpose: "Investigación de enlaces y oportunidades",
-              features: [
-                "Backlink Analytics",
-                "Link Building Tool",
-                "Brand Monitoring",
-                "PR Monitoring"
-              ]
-            },
-            {
-              tool: "Majestic",
-              purpose: "Métricas de autoridad y calidad",
-              features: [
-                "Trust Flow",
-                "Citation Flow",
-                "Topical Trust",
-                "Link Context"
-              ]
-            },
-            {
-              tool: "Pitchbox",
-              purpose: "Automatización de outreach",
-              features: [
-                "Prospect Discovery",
-                "Email Templates",
-                "Follow-up Sequences",
-                "Campaign Tracking"
-              ]
-            }
-          ].map((tool) => (
-            <SolucionCard key={tool.tool}>
-              <h3 className="text-lg font-bold mb-2">{tool.tool}</h3>
-              <p className="text-sm text-muted-foreground mb-3">
-                {tool.purpose}
-              </p>
-              <ul className="space-y-1 text-xs">
-                {tool.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2">
-                    <span className="text-accent font-bold">✓</span>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </SolucionCard>
-          ))}
-        </div>
-      </section>
-
       {/* Process */}
       <section className="container mx-auto max-w-6xl px-4 py-20">
         <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
           Mi proceso de{" "}
           <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-            Link Building
+            revisión de enlaces
           </span>
         </h2>
         <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
@@ -332,27 +239,27 @@ export default function SeoOffPage() {
           {[
             {
               num: "01",
-              title: "Auditoría de Enlaces",
-              desc: "Análisis completo de tu perfil de enlaces actual, competencia y oportunidades.",
-              duration: "1-2 semanas"
+              title: "Rastreo de la web",
+              desc: "Recorro tu web como lo hace Google y anoto enlaces rotos, huérfanas y redirecciones.",
+              duration: "Primera revisión"
             },
             {
               num: "02",
-              title: "Estrategia Personalizada",
-              desc: "Plan de link building adaptado a tu sector, objetivos y presupuesto.",
-              duration: "1 semana"
+              title: "Mapa de correcciones",
+              desc: "Te digo qué corregir primero: lo que afecta a tus páginas que venden.",
+              duration: "Antes de tocar nada"
             },
             {
               num: "03",
-              title: "Prospección & Outreach",
-              desc: "Identificación de oportunidades y campañas de outreach personalizadas.",
-              duration: "Ongoing"
+              title: "Corrección",
+              desc: "Arreglo enlaces, redirecciones, sitemap y canonical en tu web.",
+              duration: "En tu código"
             },
             {
               num: "04",
-              title: "Medición & Optimización",
-              desc: "Seguimiento de resultados, ajustes estratégicos y reportes mensuales.",
-              duration: "Mensual"
+              title: "Comprobación",
+              desc: "Vuelvo a rastrear y revisamos en Search Console que Google recoge los cambios.",
+              duration: "Tras publicar"
             }
           ].map((step) => (
             <SolucionCard key={step.num}>
@@ -362,7 +269,7 @@ export default function SeoOffPage() {
               <h3 className="text-xl font-bold mb-3">{step.title}</h3>
               <p className="text-muted-foreground mb-3 text-sm">{step.desc}</p>
               <div className="text-xs font-bold bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
-                Duración: {step.duration}
+                {step.duration}
               </div>
             </SolucionCard>
           ))}
@@ -375,52 +282,51 @@ export default function SeoOffPage() {
           <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
             Planes de{" "}
             <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-              Link Building
+              revisión técnica
             </span>
           </h2>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                title: "Link Building Básico",
+                title: "Revisión básica",
                 price: "€800/mes",
-                description: "Perfecto para sitios pequeños y startups",
+                description: "Para webs pequeñas de negocio",
                 features: [
-                  "5-10 enlaces de calidad/mes",
-                  "Guest posting básico",
-                  "Inclusión en directorios",
-                  "Informe mensual",
+                  "Rastreo completo de enlaces",
+                  "Enlaces rotos corregidos",
+                  "Sitemap revisado",
+                  "Informe de correcciones",
                   "Soporte email"
                 ],
                 popular: false
               },
               {
-                title: "Link Building Profesional",
+                title: "Revisión profesional",
                 price: "€1.500/mes",
-                description: "Para empresas en crecimiento",
+                description: "Para catálogos y webs con muchas páginas",
                 features: [
-                  "15-25 enlaces de calidad/mes",
-                  "Guest posting premium",
-                  "Digital PR básico",
-                  "Broken link building",
-                  "Keyword research incluido",
+                  "Todo lo de básica",
+                  "Arquitectura de enlaces internos",
+                  "Redirecciones y canonical",
+                  "Páginas huérfanas resueltas",
+                  "Revisión de indexación",
                   "Soporte prioritario",
                   "Call mensual"
                 ],
                 popular: true
               },
               {
-                title: "Link Building Enterprise",
+                title: "Revisión completa",
                 price: "€2.800/mes",
-                description: "Para sitios competitivos y grandes",
+                description: "Para webs grandes o migraciones",
                 features: [
-                  "30-50 enlaces de calidad/mes",
-                  "Estrategia completa multi-canal",
-                  "Digital PR avanzado",
-                  "Partnerships estratégicos",
-                  "Skyscraper technique",
-                  "Reporting semanal",
-                  "Consultoría estratégica"
+                  "Todo lo de profesional",
+                  "Mapa de redirecciones de migración",
+                  "Varias ubicaciones o idiomas",
+                  "Seguimiento en Search Console",
+                  "Revisión tras cada publicación",
+                  "Consultoría técnica"
                 ],
                 popular: false
               }
@@ -457,8 +363,8 @@ export default function SeoOffPage() {
 
           <div className="mt-12 text-center">
             <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-              También ofrecemos proyectos puntuales de link building y
-              auditorías de enlaces. Contratos flexibles sin permanencia.
+              También hago revisiones puntuales de enlaces e indexación, sin
+              permanencia.
             </p>
             <Button
               asChild
@@ -466,7 +372,7 @@ export default function SeoOffPage() {
               size="lg"
               className="font-bold text-lg px-8 py-6 hover:bg-gradient-to-r hover:from-accent/10 hover:to-primary/10 transition-all duration-300"
             >
-              <Link href="/contacto">Consultar Proyectos Personalizados</Link>
+              <Link href="/contacto">Consultar una revisión puntual</Link>
             </Button>
           </div>
         </div>
@@ -480,11 +386,11 @@ export default function SeoOffPage() {
 
         <div className="container relative z-10 mx-auto max-w-4xl px-4 text-center">
           <h2 className="neon-cyan-title mb-6 text-3xl font-display font-bold md:text-5xl lg:text-6xl">
-            ¿Listo para Construir Autoridad?
+            ¿Google se pierde en tu web?
           </h2>
           <p className="mb-8 text-lg font-sans md:text-xl lg:text-2xl text-slate-600 dark:text-white/95">
-            Auditoría gratuita de tu perfil de enlaces y propuesta personalizada
-            de link building sin compromiso.
+            Cuéntame qué vendes y reviso si tus páginas importantes se
+            encuentran y se indexan como deben.
           </p>
           <Button
             asChild
@@ -503,7 +409,7 @@ export default function SeoOffPage() {
               boxShadow: "var(--shadow-3d-sm)"
             }}
           >
-            <Link href="/contacto">Solicitar Auditoría de Enlaces</Link>
+            <Link href="/contacto">Solicitar revisión de enlaces</Link>
           </Button>
         </div>
       </section>
