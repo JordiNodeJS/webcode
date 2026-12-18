@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { SolucionCard } from "@/components/soluciones";
+import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
+import { precios } from "@/lib/precios";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/Icon";
 import {
@@ -18,7 +20,6 @@ import {
   Database,
   Monitor,
   Zap,
-  Rocket,
   Target
 } from "@/lib/icons";
 
@@ -64,166 +65,24 @@ export default function MantenimientoPage() {
         </div>
       </section>
 
-      {/* Services Grid */}
-      <section className="container mx-auto max-w-6xl px-4 py-20">
-        <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-          Planes de Mantenimiento{" "}
-          <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Adaptados a Tu Necesidad
-          </span>
-        </h2>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {/* Mantenimiento Básico */}
-          <SolucionCard>
-            <div className="mb-4 flex justify-center">
-              <Icon
-                icon={Shield}
-                size="3xl"
-                variant="primary"
-                aria-label="Mantenimiento Básico"
-              />
-            </div>
-            <h3 className="text-2xl font-bold mb-3">Mantenimiento Básico</h3>
-            <p className="text-muted-foreground mb-4">
-              Plan esencial para mantener tu web funcionando sin problemas
-              básicos.
-            </p>
-            <ul className="space-y-2 text-sm">
-              <li className="flex items-start gap-2">
-                <span className="text-primary font-bold">✓</span>
-                <span>Actualizaciones de seguridad mensuales</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary font-bold">✓</span>
-                <span>Backups automáticos semanales</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary font-bold">✓</span>
-                <span>Soporte técnico por email</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary font-bold">✓</span>
-                <span>Monitoreo básico de uptime</span>
-              </li>
-            </ul>
-            <div className="mt-6 pt-4 border-t border-border/30">
-              <div className="text-2xl font-bold text-primary mb-2">
-                Desde 99€/mes
-              </div>
-              <p className="text-sm text-muted-foreground">
-                Perfecto para webs pequeñas
-              </p>
-            </div>
-          </SolucionCard>
-
-          {/* Mantenimiento Profesional */}
-          <SolucionCard>
-            <div className="mb-4 flex justify-center">
-              <Icon
-                icon={Zap}
-                size="3xl"
-                variant="secondary"
-                aria-label="Mantenimiento Profesional"
-              />
-            </div>
-            <h3 className="text-2xl font-bold mb-3">
-              Mantenimiento Profesional
-            </h3>
-            <p className="text-muted-foreground mb-4">
-              Plan completo con optimización continua y soporte prioritario.
-            </p>
-            <ul className="space-y-2 text-sm">
-              <li className="flex items-start gap-2">
-                <span className="text-secondary font-bold">✓</span>
-                <span>Actualizaciones de seguridad semanales</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-secondary font-bold">✓</span>
-                <span>Backups diarios automáticos</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-secondary font-bold">✓</span>
-                <span>Soporte técnico prioritario</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-secondary font-bold">✓</span>
-                <span>Optimización de rendimiento</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-secondary font-bold">✓</span>
-                <span>Monitoreo avanzado 24/7</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-secondary font-bold">✓</span>
-                <span>Reportes mensuales de estado</span>
-              </li>
-            </ul>
-            <div className="mt-6 pt-4 border-t border-border/30">
-              <div className="text-2xl font-bold text-secondary mb-2">
-                Desde 199€/mes
-              </div>
-              <p className="text-sm text-muted-foreground">
-                Ideal para empresas
-              </p>
-            </div>
-          </SolucionCard>
-
-          {/* Mantenimiento Premium */}
-          <SolucionCard>
-            <div className="mb-4 flex justify-center">
-              <Icon
-                icon={Rocket}
-                size="3xl"
-                variant="accent"
-                aria-label="Mantenimiento Premium"
-              />
-            </div>
-            <h3 className="text-2xl font-bold mb-3">Mantenimiento Premium</h3>
-            <p className="text-muted-foreground mb-4">
-              Plan premium con gestión completa y soporte 24/7.
-            </p>
-            <ul className="space-y-2 text-sm">
-              <li className="flex items-start gap-2">
-                <span className="text-accent font-bold">✓</span>
-                <span>Actualizaciones inmediatas de seguridad</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-accent font-bold">✓</span>
-                <span>Backups múltiples diarios</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-accent font-bold">✓</span>
-                <span>Soporte técnico 24/7</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-accent font-bold">✓</span>
-                <span>Optimización continua</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-accent font-bold">✓</span>
-                <span>Monitoreo avanzado con alertas</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-accent font-bold">✓</span>
-                <span>Gestión de contenido incluida</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-accent font-bold">✓</span>
-                <span>Análisis SEO mensual</span>
-              </li>
-            </ul>
-            <div className="mt-6 pt-4 border-t border-border/30">
-              <div className="text-2xl font-bold text-accent mb-2">
-                Desde 399€/mes
-              </div>
-              <p className="text-sm text-muted-foreground">
-                Para proyectos críticos
-              </p>
-            </div>
-          </SolucionCard>
-        </div>
-      </section>
+      {/* Precio base único (punto 12) */}
+      <PrecioServicio
+        titulo="Precio"
+        precio={precios.mantenimiento.etiqueta}
+        resumen="Me encargo de que tu web siga rápida, segura y actualizada, sin que tengas que pelearte con la técnica. Si la web la hice yo, el hosting del primer año ya va incluido en el proyecto; después va dentro de este mantenimiento."
+        incluye={[
+          "Actualizaciones de seguridad",
+          "Copias de seguridad automáticas",
+          "Monitoreo automático de caídas",
+          "Soporte técnico directo conmigo por correo",
+          "Pequeños cambios de contenido"
+        ]}
+        sube={[
+          "Tienda o catálogo que cambia a menudo",
+          "Cambios de contenido frecuentes",
+          "Varias webs a la vez"
+        ]}
+      />
 
       {/* Technologies Section */}
       <section className="container mx-auto max-w-6xl px-4 py-20">
@@ -412,8 +271,8 @@ export default function MantenimientoPage() {
             <div className="text-5xl mb-4">⚡</div>
             <h3 className="text-2xl font-bold mb-3">Respuesta Rápida</h3>
             <p className="text-muted-foreground">
-              Tiempo de respuesta promedio de 2 horas en planes profesionales.
-              Tu web siempre funcionando sin interrupciones.
+              Tiempo de respuesta promedio de 2 horas. Tu web siempre
+              funcionando sin interrupciones.
             </p>
           </SolucionCard>
 
@@ -421,8 +280,8 @@ export default function MantenimientoPage() {
             <div className="text-5xl mb-4">💰</div>
             <h3 className="text-2xl font-bold mb-3">Precios Justos</h3>
             <p className="text-muted-foreground">
-              Planes de mantenimiento transparentes sin costes ocultos. Solo
-              pagas por lo que realmente necesitas.
+              Un precio base claro, sin costes ocultos. Solo pagas por lo que
+              realmente necesitas.
             </p>
           </SolucionCard>
         </div>
@@ -439,9 +298,8 @@ export default function MantenimientoPage() {
               </span>
             </h2>
             <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-              No esperes a que algo se rompa. Con nuestros planes de
-              mantenimiento, tu página web estará siempre segura, rápida y
-              funcionando perfectamente.
+              No esperes a que algo se rompa. Yo me encargo del mantenimiento
+              y tu web se queda segura, rápida y funcionando.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button

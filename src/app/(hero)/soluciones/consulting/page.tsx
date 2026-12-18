@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SolucionCard } from "@/components/soluciones";
+import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
+import { precios } from "@/lib/precios";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -33,7 +35,8 @@ export default function ConsultingPage() {
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
               Soy el único desarrollador detrás de webcode. Te ayudo a decidir
-              qué construir, con qué y en qué orden, hablando directamente conmigo.
+              qué construir, con qué y en qué orden, hablando directamente
+              conmigo.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -84,7 +87,8 @@ export default function ConsultingPage() {
             {
               icon: "🚀",
               title: "Digitalizar tu negocio",
-              description: "Paso tu forma de trabajar a la web sin complicarte la vida.",
+              description:
+                "Paso tu forma de trabajar a la web sin complicarte la vida.",
               features: [
                 "Diagnóstico de tu situación",
                 "Plan por pasos, sin parar tu negocio",
@@ -111,7 +115,8 @@ export default function ConsultingPage() {
             {
               icon: "👨‍💼",
               title: "Acompañamiento técnico",
-              description: "Un técnico de cabecera, sin equipo ni intermediarios: hablas conmigo.",
+              description:
+                "Un técnico de cabecera, sin equipo ni intermediarios: hablas conmigo.",
               features: [
                 "Decisiones tecnológicas",
                 "Revisión de presupuestos de terceros",
@@ -210,7 +215,8 @@ export default function ConsultingPage() {
           Cómo trabajo la consultoría
         </h2>
         <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
-          Este es el recorrido de una consultoría. Si el proyecto acaba en una web nueva, sigo mi proceso habitual.{" "}
+          Este es el recorrido de una consultoría. Si el proyecto acaba en una
+          web nueva, sigo mi proceso habitual.{" "}
           <Link href="/proceso" className="text-primary underline">
             Ver mi proceso completo, en 6 fases
           </Link>
@@ -274,13 +280,15 @@ export default function ConsultingPage() {
               },
               {
                 scenario: "Artista o artesano",
-                challenge: "Tu obra merece una web a su altura, no una plantilla",
+                challenge:
+                  "Tu obra merece una web a su altura, no una plantilla",
                 solution:
                   "Una web rápida y cuidada para mostrar tu trabajo y venderlo si quieres."
               },
               {
                 scenario: "Web que se ha quedado vieja",
-                challenge: "Tu web actual es lenta, difícil de actualizar o no vende",
+                challenge:
+                  "Tu web actual es lenta, difícil de actualizar o no vende",
                 solution:
                   "Reviso qué se puede aprovechar y qué conviene rehacer, con costes claros."
               }
@@ -307,57 +315,22 @@ export default function ConsultingPage() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section className="container mx-auto max-w-6xl px-4 py-20">
-        <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-          Modalidades de Trabajo
-        </h2>
-
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {[
-            {
-              title: "Proyecto Puntual",
-              description: "Auditoría o consultoría específica",
-              price: "€3.000 - €10.000",
-              features: [
-                "Alcance definido",
-                "Entregable final (informe + roadmap)",
-                "1-2 semanas de trabajo",
-                "Ideal para diagnóstico"
-              ]
-            },
-            {
-              title: "Retainer Mensual",
-              description: "Acompañamiento técnico continuado",
-              price: "€2.500 - €6.000/mes",
-              features: [
-                "Disponibilidad continuada",
-                "Estrategia + ejecución",
-                "Calls semanales",
-                "Soporte técnico permanente"
-              ]
-            },
-          ].map((option) => (
-            <SolucionCard key={option.title}>
-              <h3 className="text-2xl font-bold mb-2">{option.title}</h3>
-              <p className="text-sm text-muted-foreground mb-4">
-                {option.description}
-              </p>
-              <div className="text-3xl font-bold mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                {option.price}
-              </div>
-              <ul className="space-y-2 text-sm">
-                {option.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2">
-                    <span className="text-primary font-bold">✓</span>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </SolucionCard>
-          ))}
-        </div>
-      </section>
+      {/* Precio base único (punto 12) */}
+      <PrecioServicio
+        titulo="Precio"
+        precio={precios.consultoria.etiqueta}
+        resumen="La primera llamada es gratuita: me cuentas qué necesitas y te digo si puedo ayudarte. Si seguimos, el proyecto de consultoría parte de este precio."
+        incluye={[
+          "Primera llamada gratuita",
+          "Revisión de tu web o de tu forma de trabajar",
+          "Informe con qué haría yo y en qué orden"
+        ]}
+        sube={[
+          "Alcance amplio o varios sistemas a revisar",
+          "Acompañamiento continuado, que presupuesto a medida",
+          "Ejecución de los cambios, que va aparte"
+        ]}
+      />
 
       {/* CTA */}
       <section className="relative overflow-hidden bg-gradient-webcode py-20 md:py-28">
@@ -370,7 +343,8 @@ export default function ConsultingPage() {
             ¿Hablamos de tu proyecto técnico?
           </h2>
           <p className="mb-8 text-lg font-sans md:text-xl lg:text-2xl text-slate-600 dark:text-white/95">
-            Primera llamada sin compromiso. Me cuentas qué necesitas y te digo si puedo ayudarte.
+            Primera llamada sin compromiso. Me cuentas qué necesitas y te digo
+            si puedo ayudarte.
           </p>
           <Button
             asChild

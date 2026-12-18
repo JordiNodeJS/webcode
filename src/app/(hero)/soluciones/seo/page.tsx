@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SolucionCard } from "@/components/soluciones";
+import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
+import { precios } from "@/lib/precios";
 import { Button } from "@/components/ui/button";
 import { MultipleOffersSchema } from "@/components/seo/MultipleOffersSchema";
 
@@ -32,8 +34,8 @@ export default function SeoPage() {
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Hago SEO técnico: dejo tu web rápida, bien estructurada y
-              clara para Google. No vendo anuncios ni publico contenidos por ti.
+              Hago SEO técnico: dejo tu web rápida, bien estructurada y clara
+              para Google. No vendo anuncios ni publico contenidos por ti.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -65,15 +67,15 @@ export default function SeoPage() {
           </span>
         </h2>
         <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
-          Sé lo frustrante que es invertir en una web y que nadie la
-          encuentre.
+          Sé lo frustrante que es invertir en una web y que nadie la encuentre.
         </p>
 
         <div className="grid md:grid-cols-2 gap-6">
           {[
             {
               problem: "❌ No apareces en Google",
-              solution: "✅ Te dejo la web lista para que Google la entienda y la posicione"
+              solution:
+                "✅ Te dejo la web lista para que Google la entienda y la posicione"
             },
             {
               problem: "❌ Tus competidores te superan",
@@ -85,7 +87,8 @@ export default function SeoPage() {
             },
             {
               problem: "❌ No sabes qué está funcionando",
-              solution: "✅ Te dejo Search Console configurado y te explico qué mirar"
+              solution:
+                "✅ Te dejo Search Console configurado y te explico qué mirar"
             }
           ].map((item) => (
             <SolucionCard key={item.problem} hover={false}>
@@ -233,13 +236,14 @@ export default function SeoPage() {
           <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
             Cómo trabajo el SEO
           </h2>
-        <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
-          Este es el recorrido del trabajo SEO sobre una web que ya existe. Si hay que hacer la web de nuevo, sigo mi proceso habitual.{" "}
-          <Link href="/proceso" className="text-primary underline">
-            Ver mi proceso completo, en 6 fases
-          </Link>
-          .
-        </p>
+          <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
+            Este es el recorrido del trabajo SEO sobre una web que ya existe. Si
+            hay que hacer la web de nuevo, sigo mi proceso habitual.{" "}
+            <Link href="/proceso" className="text-primary underline">
+              Ver mi proceso completo, en 6 fases
+            </Link>
+            .
+          </p>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
@@ -276,69 +280,25 @@ export default function SeoPage() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section className="container mx-auto max-w-6xl px-4 py-20">
-        <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-          Planes de SEO
-        </h2>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            {
-              title: "SEO Básico",
-              price: "€600/mes",
-              features: [
-                "Optimización On-Page técnica",
-                "Velocidad y Core Web Vitals",
-                "Datos de Google Business",
-                "Search Console configurado",
-                "Soporte email"
-              ]
-            },
-            {
-              title: "SEO Profesional",
-              price: "€1.200/mes",
-              features: [
-                "Todo lo de Básico",
-                "Enlaces internos y estructura",
-                "Datos estructurados",
-                "Revisión de indexación",
-                "Soporte prioritario",
-                "Call mensual"
-              ]
-            },
-            {
-              title: "SEO Enterprise",
-              price: "Personalizado",
-              features: [
-                "Todo lo de Profesional",
-                "Varias ubicaciones o catálogo grande",
-                "Revisión técnica completa",
-                "Seguimiento de indexación"
-              ]
-            }
-          ].map((plan) => (
-            <SolucionCard key={plan.title}>
-              <h3 className="text-2xl font-bold mb-2">{plan.title}</h3>
-              <div className="text-3xl font-bold mb-6 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-                {plan.price}
-              </div>
-              <ul className="space-y-2 text-sm">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2">
-                    <span className="text-accent font-bold">✓</span>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </SolucionCard>
-          ))}
-        </div>
-
-        <p className="text-center text-muted-foreground mt-12 max-w-2xl mx-auto">
-          Contratos flexibles. Sin permanencia. Cancela cuando quieras.
-        </p>
-      </section>
+      {/* Precio base único (punto 12) */}
+      <PrecioServicio
+        titulo="Precio"
+        precio={`${precios.seo.etiqueta} pago único`}
+        resumen="Auditoría y puesta a punto técnica de tu web, en un pago único. Sin permanencia y sin publicar contenidos por ti."
+        incluye={[
+          "Auditoría técnica completa",
+          "Velocidad y Core Web Vitals",
+          "Enlaces internos y estructura",
+          "Datos estructurados y datos locales",
+          "Google Business y Search Console revisados"
+        ]}
+        sube={[
+          "Catálogo grande o muchas páginas",
+          "Varias ubicaciones o idiomas",
+          "Migración de una web a otra"
+        ]}
+        nota={`Si después quieres que lo siga revisando, el seguimiento mensual es opcional: ${precios.seoSeguimiento.etiqueta}.`}
+      />
 
       {/* CTA */}
       <section className="relative overflow-hidden bg-gradient-webcode py-20 md:py-28">
@@ -382,25 +342,11 @@ export default function SeoPage() {
         serviceDescription="SEO técnico: velocidad, estructura, enlaces internos y datos claros para que Google entienda tu web y la posicione."
         offers={[
           {
-            name: "SEO Básico",
+            name: "Auditoría y puesta a punto SEO",
             description:
-              "Optimización On-Page técnica, velocidad, datos de Google Business, Search Console configurado, soporte email",
-            price: "600",
-            category: "SEO Básico"
-          },
-          {
-            name: "SEO Profesional",
-            description:
-              "Todo lo de Básico, enlaces internos y estructura, datos estructurados, revisión de indexación, soporte prioritario, call mensual",
-            price: "1200",
-            category: "SEO Profesional"
-          },
-          {
-            name: "SEO Enterprise",
-            description:
-              "Todo lo de Profesional, varias ubicaciones o catálogo grande, revisión técnica completa, seguimiento de indexación",
-            price: "0", // Personalizado
-            category: "SEO Enterprise"
+              "Auditoría técnica, velocidad, enlaces internos, datos estructurados, Google Business y Search Console revisados. Pago único.",
+            price: String(precios.seo.desde),
+            category: "SEO técnico"
           }
         ]}
       />

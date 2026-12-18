@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SolucionCard } from "@/components/soluciones";
+import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
+import { precios } from "@/lib/precios";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -31,9 +33,9 @@ export default function SeoLocalPage() {
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Dejo tus datos locales correctos y coherentes en Google
-              Business y en tu web, para que te encuentren cuando buscan tu
-              servicio cerca de casa.
+              Dejo tus datos locales correctos y coherentes en Google Business y
+              en tu web, para que te encuentren cuando buscan tu servicio cerca
+              de casa.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -124,11 +126,13 @@ export default function SeoLocalPage() {
               },
               {
                 problem: "❌ Tus competidores aparecen primero",
-                solution: "✅ Reviso tu web y tus datos locales y corrijo lo que falla"
+                solution:
+                  "✅ Reviso tu web y tus datos locales y corrijo lo que falla"
               },
               {
                 problem: "❌ Tu ficha dice una cosa y tu web otra",
-                solution: "✅ Nombre, dirección y teléfono coherentes en todas partes"
+                solution:
+                  "✅ Nombre, dirección y teléfono coherentes en todas partes"
               },
               {
                 problem: "❌ Información inconsistente online",
@@ -175,8 +179,7 @@ export default function SeoLocalPage() {
                 "Categorías correctas",
                 "Horarios y contacto correctos",
                 "Enlace a tu web"
-              ],
-              price: "Desde €200/mes"
+              ]
             },
             {
               icon: "⭐",
@@ -189,8 +192,7 @@ export default function SeoLocalPage() {
                 "Mapa y cómo llegar",
                 "Teléfono pulsable en móvil",
                 "Coherencia con Google Business"
-              ],
-              price: "Desde €150/mes"
+              ]
             },
             {
               icon: "🔍",
@@ -203,8 +205,7 @@ export default function SeoLocalPage() {
                 "Páginas por servicio",
                 "Encabezados con orden",
                 "Revisión en Search Console"
-              ],
-              price: "Desde €300/mes"
+              ]
             },
             {
               icon: "📋",
@@ -217,8 +218,7 @@ export default function SeoLocalPage() {
                 "Schema markup local",
                 "Verificación de datos",
                 "Coherencia web y ficha"
-              ],
-              price: "Desde €250/mes"
+              ]
             },
             {
               icon: "🗺️",
@@ -231,8 +231,7 @@ export default function SeoLocalPage() {
                 "Enlaces internos entre zonas",
                 "Datos estructurados por ubicación",
                 "Sin páginas duplicadas"
-              ],
-              price: "Desde €400/mes"
+              ]
             },
             {
               icon: "📊",
@@ -245,8 +244,7 @@ export default function SeoLocalPage() {
                 "Llamadas desde tu ficha",
                 "Errores de indexación",
                 "Revisión contigo"
-              ],
-              price: "Desde €200/mes"
+              ]
             }
           ].map((service) => (
             <SolucionCard key={service.title}>
@@ -255,9 +253,6 @@ export default function SeoLocalPage() {
               <p className="text-muted-foreground mb-4">
                 {service.description}
               </p>
-              <div className="text-lg font-bold mb-4 bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
-                {service.price}
-              </div>
               <ul className="space-y-2 text-sm">
                 {service.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2">
@@ -436,93 +431,23 @@ export default function SeoLocalPage() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section className="bg-gradient-to-br from-accent/5 to-secondary/5 dark:from-accent/10 dark:to-secondary/10 py-20">
-        <div className="container mx-auto max-w-6xl px-4">
-          <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-            Planes SEO Local
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "SEO Local Básico",
-                price: "€400/mes",
-                features: [
-                  "Datos de Google Business correctos",
-                  "Datos estructurados locales",
-                  "Coherencia de nombre, dirección y teléfono",
-                  "Search Console configurado",
-                  "Informe de correcciones",
-                  "Soporte email"
-                ],
-                popular: false
-              },
-              {
-                title: "SEO Local Profesional",
-                price: "€800/mes",
-                features: [
-                  "Todo lo de Básico",
-                  "Enlaces internos entre servicios",
-                  "Títulos con tu servicio y tu zona",
-                  "Páginas por ubicación si las necesitas",
-                  "Revisión de indexación",
-                  "Soporte prioritario",
-                  "Call mensual"
-                ],
-                popular: true
-              },
-              {
-                title: "SEO Local Enterprise",
-                price: "Personalizado",
-                features: [
-                  "Todo lo de Profesional",
-                  "Múltiples ubicaciones",
-                  "Landing pages por zona",
-                  "Estrategia personalizada",
-                  "Reporting semanal",
-                  "Soporte 24/7"
-                ],
-                popular: false
-              }
-            ].map((plan) => (
-              <SolucionCard
-                key={plan.title}
-                className={
-                  plan.popular
-                    ? "border-2 border-secondary/50 bg-gradient-to-br from-secondary/5 to-primary/5"
-                    : ""
-                }
-              >
-                {plan.popular && (
-                  <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                    <span className="px-4 py-1 bg-gradient-to-r from-secondary to-primary text-white text-sm font-bold rounded-full">
-                      Más Popular
-                    </span>
-                  </div>
-                )}
-                <h3 className="text-2xl font-bold mb-2">{plan.title}</h3>
-                <div className="text-3xl font-bold mb-6 bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
-                  {plan.price}
-                </div>
-                <ul className="space-y-2 text-sm">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2">
-                      <span className="text-secondary font-bold">✓</span>
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </SolucionCard>
-            ))}
-          </div>
-
-          <p className="text-center text-muted-foreground mt-12 max-w-2xl mx-auto">
-            Todos los planes incluyen auditoría inicial gratuita. Sin
-            permanencia.
-          </p>
-        </div>
-      </section>
+      {/* Precio base único (punto 12) */}
+      <PrecioServicio
+        titulo="Precio"
+        precio={`${precios.seo.etiqueta} pago único`}
+        resumen="El SEO local no tiene tarifa aparte: forma parte de la auditoría y puesta a punto SEO, en un pago único."
+        incluye={[
+          "Datos de Google Business correctos",
+          "Datos locales coherentes en tu web",
+          "Nombre, dirección y teléfono sin contradicciones",
+          "Search Console configurado y revisado"
+        ]}
+        sube={[
+          "Varias ubicaciones",
+          "Páginas por zona o servicio",
+          `Seguimiento mensual opcional, ${precios.seoSeguimiento.etiqueta}`
+        ]}
+      />
 
       {/* FAQ Section */}
       <section className="container mx-auto max-w-6xl px-4 py-20">

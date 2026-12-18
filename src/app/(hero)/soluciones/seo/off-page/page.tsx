@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SolucionCard } from "@/components/soluciones";
+import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
+import { precios } from "@/lib/precios";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -228,7 +230,8 @@ export default function SeoOffPage() {
           </span>
         </h2>
         <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
-          Este es el recorrido del trabajo de enlaces sobre una web que ya existe.{" "}
+          Este es el recorrido del trabajo de enlaces sobre una web que ya
+          existe.{" "}
           <Link href="/proceso" className="text-primary underline">
             Ver mi proceso completo, en 6 fases
           </Link>
@@ -276,107 +279,23 @@ export default function SeoOffPage() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section className="bg-gradient-to-br from-secondary/5 to-accent/5 dark:from-secondary/10 dark:to-accent/10 py-20">
-        <div className="container mx-auto max-w-6xl px-4">
-          <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-            Planes de{" "}
-            <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-              revisión técnica
-            </span>
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Revisión básica",
-                price: "€800/mes",
-                description: "Para webs pequeñas de negocio",
-                features: [
-                  "Rastreo completo de enlaces",
-                  "Enlaces rotos corregidos",
-                  "Sitemap revisado",
-                  "Informe de correcciones",
-                  "Soporte email"
-                ],
-                popular: false
-              },
-              {
-                title: "Revisión profesional",
-                price: "€1.500/mes",
-                description: "Para catálogos y webs con muchas páginas",
-                features: [
-                  "Todo lo de básica",
-                  "Arquitectura de enlaces internos",
-                  "Redirecciones y canonical",
-                  "Páginas huérfanas resueltas",
-                  "Revisión de indexación",
-                  "Soporte prioritario",
-                  "Call mensual"
-                ],
-                popular: true
-              },
-              {
-                title: "Revisión completa",
-                price: "€2.800/mes",
-                description: "Para webs grandes o migraciones",
-                features: [
-                  "Todo lo de profesional",
-                  "Mapa de redirecciones de migración",
-                  "Varias ubicaciones o idiomas",
-                  "Seguimiento en Search Console",
-                  "Revisión tras cada publicación",
-                  "Consultoría técnica"
-                ],
-                popular: false
-              }
-            ].map((plan) => (
-              <SolucionCard
-                key={plan.title}
-                className={plan.popular ? "ring-2 ring-accent" : ""}
-              >
-                {plan.popular && (
-                  <div className="absolute -top-6 left-1/2 transform -translate-x-1/2">
-                    <span className="bg-gradient-to-r from-accent to-primary text-white px-4 py-1 rounded-full text-sm font-bold">
-                      Más Popular
-                    </span>
-                  </div>
-                )}
-                <h3 className="text-2xl font-bold mb-2 mt-4">{plan.title}</h3>
-                <p className="text-sm text-muted-foreground mb-4">
-                  {plan.description}
-                </p>
-                <div className="text-3xl font-bold mb-6 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-                  {plan.price}
-                </div>
-                <ul className="space-y-2 text-sm">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2">
-                      <span className="text-accent font-bold">✓</span>
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </SolucionCard>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-              También hago revisiones puntuales de enlaces e indexación, sin
-              permanencia.
-            </p>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="font-bold text-lg px-8 py-6 hover:bg-gradient-to-r hover:from-accent/10 hover:to-primary/10 transition-all duration-300"
-            >
-              <Link href="/contacto">Consultar una revisión puntual</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      {/* Precio base único (punto 12) */}
+      <PrecioServicio
+        titulo="Precio"
+        precio={`${precios.seo.etiqueta} pago único`}
+        resumen="Esta revisión no tiene tarifa aparte: forma parte de la auditoría y puesta a punto SEO, en un pago único. No compro enlaces ni hago guest posting."
+        incluye={[
+          "Rastreo de enlaces internos y rotos",
+          "Redirecciones y canonical revisados",
+          "Páginas huérfanas resueltas",
+          "Sitemap e indexación en Search Console"
+        ]}
+        sube={[
+          "Webs grandes o migraciones",
+          "Varias ubicaciones o idiomas",
+          `Seguimiento mensual opcional, ${precios.seoSeguimiento.etiqueta}`
+        ]}
+      />
 
       {/* CTA */}
       <section className="relative overflow-hidden bg-gradient-webcode py-20 md:py-28">

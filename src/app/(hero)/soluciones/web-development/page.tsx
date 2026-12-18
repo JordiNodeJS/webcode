@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SolucionCard } from "@/components/soluciones";
+import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
+import { precios } from "@/lib/precios";
 import { fasesProceso } from "@/lib/proceso";
 import { Button } from "@/components/ui/button";
 import {
@@ -319,7 +321,8 @@ export default function WebDevelopmentPage() {
           Mi proceso, en 6 fases
         </h2>
         <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
-          En una web a medida sigo estas 6 fases. El detalle de cada una está en la página de proceso.{" "}
+          En una web a medida sigo estas 6 fases. El detalle de cada una está en
+          la página de proceso.{" "}
           <Link href="/proceso" className="text-primary underline">
             Ver el proceso completo
           </Link>
@@ -333,12 +336,36 @@ export default function WebDevelopmentPage() {
                 {fase.numero}
               </div>
               <h3 className="text-xl font-bold mb-3">{fase.titulo}</h3>
-              <p className="text-sm font-semibold text-primary/80 mb-2">{fase.duracion}</p>
-              <p className="text-muted-foreground text-sm">{fase.descripcion}</p>
+              <p className="text-sm font-semibold text-primary/80 mb-2">
+                {fase.duracion}
+              </p>
+              <p className="text-muted-foreground text-sm">
+                {fase.descripcion}
+              </p>
             </SolucionCard>
           ))}
         </div>
       </section>
+
+      {/* Precio base único (punto 12) */}
+      <PrecioServicio
+        titulo="Precio"
+        precio={precios.desarrollo.etiqueta}
+        resumen={`Una web corporativa a medida para tu negocio, con el hosting del primer año incluido. Si solo necesitas una página, mira landing pages: ${precios.landing.etiqueta}.`}
+        incluye={[
+          "Diseño a medida, que se ve bien en el móvil",
+          "Secciones de tu negocio y formulario de contacto",
+          "SEO técnico básico y medición de visitas",
+          "Formación para que la gestiones tú",
+          "Hosting el primer año incluido"
+        ]}
+        sube={[
+          "Aplicación web o panel de gestión a medida",
+          "Tienda online integrada",
+          "Varios idiomas",
+          "Integraciones con reservas, pagos u otros sistemas"
+        ]}
+      />
 
       {/* CTA */}
       <section className="relative overflow-hidden bg-[image:linear-gradient(to_right,rgb(var(--primary-rgb)_/_0.03),rgb(var(--secondary-rgb)_/_0.03),rgb(var(--accent-rgb)_/_0.03)),linear-gradient(to_bottom_right,rgb(var(--primary-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05),rgb(var(--accent-rgb)_/_0.05))] dark:bg-[image:linear-gradient(to_right,rgb(var(--primary-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05),rgb(var(--accent-rgb)_/_0.05)),linear-gradient(to_bottom_right,rgb(var(--primary-rgb)_/_0.10),rgb(var(--secondary-rgb)_/_0.10),rgb(var(--accent-rgb)_/_0.10))] py-20 md:py-28">

@@ -540,11 +540,14 @@ Para responder al cliente, simplemente responde a este email.
 function formatPresupuesto(presupuesto: string): string {
   const presupuestoLabels: Record<string, string> = {
     "no-definido": "No definido",
+    "<1000": "Menos de 1.000€",
+    "1000-3000": "1.000€ - 3.000€",
     "<3000": "Menos de 3.000€",
     "3000-8000": "3.000€ - 8.000€",
     "8000-15000": "8.000€ - 15.000€",
     "15000-30000": "15.000€ - 30.000€",
-    "30000+": "Más de 30.000€"
+    "30000+": "Más de 30.000€",
+    ">30000": "Más de 30.000€"
   };
   return presupuestoLabels[presupuesto] || presupuesto;
 }

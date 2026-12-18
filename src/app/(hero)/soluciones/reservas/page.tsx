@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SolucionCard } from "@/components/soluciones";
+import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
+import { precios } from "@/lib/precios";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -229,7 +231,8 @@ export default function ReservasPage() {
           Cómo funciona
         </h2>
         <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
-          Esto es la puesta en marcha del sistema de reservas. Si además necesitas la web completa, sigo mi proceso habitual.{" "}
+          Esto es la puesta en marcha del sistema de reservas. Si además
+          necesitas la web completa, sigo mi proceso habitual.{" "}
           <Link href="/proceso" className="text-primary underline">
             Ver mi proceso completo, en 6 fases
           </Link>
@@ -270,75 +273,24 @@ export default function ReservasPage() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section className="bg-gradient-to-br from-secondary/5 to-accent/5 dark:from-secondary/10 dark:to-accent/10 py-20">
-        <div className="container mx-auto max-w-6xl px-4">
-          <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-            Inversión Mensual
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Plan Básico",
-                price: "€49/mes",
-                features: [
-                  "Hasta 100 reservas/mes",
-                  "1 profesional/recurso",
-                  "Recordatorios por email",
-                  "Panel básico de gestión",
-                  "Soporte por email"
-                ]
-              },
-              {
-                title: "Plan Profesional",
-                price: "€99/mes",
-                features: [
-                  "Reservas ilimitadas",
-                  "Hasta 5 profesionales",
-                  "SMS + Email",
-                  "Pagos integrados",
-                  "Múltiples servicios",
-                  "Reportes avanzados",
-                  "Soporte prioritario"
-                ]
-              },
-              {
-                title: "Plan Enterprise",
-                price: "A medida",
-                features: [
-                  "Todo del Plan Profesional",
-                  "Profesionales ilimitados",
-                  "Múltiples sucursales",
-                  "API personalizada",
-                  "Integraciones custom",
-                  "Gestor de cuenta dedicado"
-                ]
-              }
-            ].map((plan) => (
-              <SolucionCard key={plan.title}>
-                <h3 className="text-2xl font-bold mb-2">{plan.title}</h3>
-                <div className="text-3xl font-bold mb-6 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-                  {plan.price}
-                </div>
-                <ul className="space-y-2 text-sm">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2">
-                      <span className="text-accent font-bold">✓</span>
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </SolucionCard>
-            ))}
-          </div>
-
-          <p className="text-center text-muted-foreground mt-12 max-w-2xl mx-auto">
-            Sin permanencia. Cancela cuando quieras. Setup inicial incluido en
-            el primer mes.
-          </p>
-        </div>
-      </section>
+      {/* Precio base único (punto 12) */}
+      <PrecioServicio
+        titulo="Precio"
+        precio={precios.reservas.etiqueta}
+        resumen="Tu agenda en la web, con la puesta en marcha incluida en el primer mes. Sin permanencia: si no te sirve, lo dejas."
+        incluye={[
+          "Puesta en marcha inicial incluida en el primer mes",
+          "Calendario de reservas online",
+          "Recordatorios automáticos por correo",
+          "Panel para gestionar servicios y horarios"
+        ]}
+        sube={[
+          "Varios profesionales o locales",
+          "Pagos o depósitos al reservar",
+          "Recordatorios por SMS",
+          "Integraciones con tu web o tu gestión"
+        ]}
+      />
 
       {/* CTA */}
       <section className="relative overflow-hidden bg-gradient-webcode py-20 md:py-28">
@@ -351,8 +303,8 @@ export default function ReservasPage() {
             ¿Listo para Automatizar tu Agenda?
           </h2>
           <p className="mb-8 text-lg font-sans md:text-xl lg:text-2xl text-slate-600 dark:text-white/95">
-            Empieza gratis 14 días. Sin tarjeta. Sin compromiso. Solo
-            resultados.
+            Cuéntame cómo funciona tu agenda y te digo qué necesitas, sin
+            compromiso.
           </p>
           <Button
             asChild
@@ -371,7 +323,7 @@ export default function ReservasPage() {
               boxShadow: "var(--shadow-3d-sm)"
             }}
           >
-            <Link href="/contacto">Probar Gratis 14 Días</Link>
+            <Link href="/contacto">Pedir información</Link>
           </Button>
         </div>
       </section>

@@ -10,6 +10,7 @@ import { AnimatedRocketIcon } from "@/components/soluciones/AnimatedRocketIcon";
 import { Button } from "@/components/ui/button";
 import { SplineBackgroundThemed } from "@/components/custom/SplineBackgroundThemed";
 import { fasesProceso } from "@/lib/proceso";
+import { notaPrecios, precios } from "@/lib/precios";
 import { SPLINE_SCENES } from "@/lib/spline-paths";
 
 export const metadata: Metadata = {
@@ -27,6 +28,7 @@ export default function ServicesIndexPage() {
   const solutions = [
     {
       slug: "web-development",
+      precio: precios.desarrollo.etiqueta,
       icon: "🚀",
       title: "Desarrollo Web",
       subtitle: "Sitios web profesionales",
@@ -51,6 +53,7 @@ export default function ServicesIndexPage() {
     },
     {
       slug: "mantenimiento",
+      precio: precios.mantenimiento.etiqueta,
       icon: "🛠️",
       title: "Mantenimiento",
       subtitle: "Tu web siempre funcionando",
@@ -75,6 +78,7 @@ export default function ServicesIndexPage() {
     },
     {
       slug: "e-commerce",
+      precio: precios.ecommerce.etiqueta,
       icon: "🛒",
       title: "E-commerce",
       subtitle: "Tiendas online que venden",
@@ -99,6 +103,7 @@ export default function ServicesIndexPage() {
     },
     {
       slug: "landing-pages",
+      precio: precios.landing.etiqueta,
       icon: "🎯",
       title: "Landing Pages",
       subtitle: "Una página, un objetivo",
@@ -123,6 +128,7 @@ export default function ServicesIndexPage() {
     },
     {
       slug: "rediseno",
+      precio: precios.rediseno.etiqueta,
       icon: "✨",
       title: "Rediseño Web",
       subtitle: "Tu web vieja, como nueva",
@@ -147,6 +153,7 @@ export default function ServicesIndexPage() {
     },
     {
       slug: "reservas",
+      precio: precios.reservas.etiqueta,
       icon: "📅",
       title: "Reservas y Citas",
       subtitle: "Tu agenda en la web",
@@ -171,6 +178,7 @@ export default function ServicesIndexPage() {
     },
     {
       slug: "seo",
+      precio: `${precios.seo.etiqueta} pago único`,
       icon: "🔍",
       title: "SEO",
       subtitle: "Más visibilidad, más clientes",
@@ -200,6 +208,7 @@ export default function ServicesIndexPage() {
     },
     {
       slug: "consulting",
+      precio: precios.consultoria.etiqueta,
       icon: "💡",
       title: "Consultoría",
       subtitle: "Antes de construir, lo pensamos",
@@ -282,9 +291,11 @@ export default function ServicesIndexPage() {
               </div>
 
               {/* Description */}
-              <p className="text-muted-foreground mb-6 text-lg">
+              <p className="text-muted-foreground mb-4 text-lg">
                 {solution.description}
               </p>
+
+              <p className="text-2xl font-bold mb-6">{solution.precio}</p>
 
               {/* Technologies */}
               <div className="mb-6">
@@ -347,6 +358,7 @@ export default function ServicesIndexPage() {
             </SolucionCard>
           ))}
         </div>
+        <p className="text-center text-muted-foreground mt-12">{notaPrecios}</p>
       </section>
 
       {/* Credentials & Case Study */}
@@ -360,8 +372,8 @@ export default function ServicesIndexPage() {
               </span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              MudanzasAndy es un cliente real; el resto son demos para que
-              veas lo que puedo hacer para tu negocio.
+              MudanzasAndy es un cliente real; el resto son demos para que veas
+              lo que puedo hacer para tu negocio.
             </p>
           </div>
 
@@ -928,9 +940,8 @@ export default function ServicesIndexPage() {
 
               {/* Description */}
               <p className="text-lg md:text-xl text-foreground/90 mb-10 max-w-2xl mx-auto leading-relaxed">
-                Cuéntame qué necesitas y te envío un presupuesto
-                personalizado en{" "}
-                <span className="text-primary font-semibold">24h</span>. Sin
+                Cuéntame qué necesitas y te envío un presupuesto personalizado
+                en <span className="text-primary font-semibold">24h</span>. Sin
                 compromiso.
               </p>
 

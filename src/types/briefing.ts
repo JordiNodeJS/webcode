@@ -24,6 +24,8 @@ export const briefingFormSchema = z.object({
   // Presupuesto y plazos
   presupuestoEstimado: z.enum([
     "no-definido",
+    "<1000",
+    "1000-3000",
     "<3000",
     "3000-8000",
     "8000-15000",

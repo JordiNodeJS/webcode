@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SolucionCard } from "@/components/soluciones";
+import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
+import { precios } from "@/lib/precios";
 import { fasesProceso } from "@/lib/proceso";
 import { Button } from "@/components/ui/button";
 
@@ -10,8 +12,7 @@ export const metadata: Metadata = {
     "Hago tiendas online a medida para vender tus productos: catálogo, pagos, pedidos y envíos, con la complejidad que necesite tu negocio.",
   openGraph: {
     title: "E-commerce & Tiendas Online | WEBCODE",
-    description:
-      "Tiendas online a medida: catálogo, pagos, pedidos y envíos."
+    description: "Tiendas online a medida: catálogo, pagos, pedidos y envíos."
   }
 };
 
@@ -33,7 +34,8 @@ export default function EcommercePage() {
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
               Hago tiendas online a medida. Desde un catálogo sencillo hasta
-              pedidos, envíos y logística para vender desde tu ciudad o tu comarca.
+              pedidos, envíos y logística para vender desde tu ciudad o tu
+              comarca.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -220,7 +222,8 @@ export default function EcommercePage() {
           De la idea a las ventas, en 6 fases
         </h2>
         <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
-          En una tienda sigo las mismas 6 fases; lo que cambia es el peso de catálogo, pagos y envíos en desarrollo e integración.{" "}
+          En una tienda sigo las mismas 6 fases; lo que cambia es el peso de
+          catálogo, pagos y envíos en desarrollo e integración.{" "}
           <Link href="/proceso" className="text-primary underline">
             Ver el proceso completo
           </Link>
@@ -234,81 +237,36 @@ export default function EcommercePage() {
                 {fase.numero}
               </div>
               <h3 className="text-xl font-bold mb-3">{fase.titulo}</h3>
-              <p className="text-sm font-semibold text-primary/80 mb-2">{fase.duracion}</p>
-              <p className="text-muted-foreground text-sm">{fase.descripcion}</p>
+              <p className="text-sm font-semibold text-primary/80 mb-2">
+                {fase.duracion}
+              </p>
+              <p className="text-muted-foreground text-sm">
+                {fase.descripcion}
+              </p>
             </SolucionCard>
           ))}
         </div>
       </section>
 
-      {/* Pricing Hint */}
-      <section className="bg-gradient-to-br from-accent/5 to-secondary/5 dark:from-accent/10 dark:to-secondary/10 py-20">
-        <div className="container mx-auto max-w-6xl px-4">
-          <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-            Inversión Aproximada
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Tienda Básica",
-                price: "Desde €2.500",
-                features: [
-                  "Hasta 50 productos",
-                  "Tienda a medida",
-                  "Diseño semi-personalizado",
-                  "Pagos y envíos integrados",
-                  "Training básico"
-                ]
-              },
-              {
-                title: "Tienda Profesional",
-                price: "Desde €5.000",
-                features: [
-                  "Hasta 500 productos",
-                  "Diseño 100% personalizado",
-                  "Integraciones avanzadas",
-                  "Avisos de pedido por correo",
-                  "SEO optimizado",
-                  "Soporte 3 meses"
-                ]
-              },
-              {
-                title: "E-commerce Enterprise",
-                price: "Desde €15.000",
-                features: [
-                  "Productos ilimitados",
-                  "Desarrollo custom",
-                  "Multi-idioma y multi-moneda",
-                  "CRM integrado",
-                  "API personalizada",
-                  "Soporte prioritario 12 meses"
-                ]
-              }
-            ].map((tier) => (
-              <SolucionCard key={tier.title}>
-                <h3 className="text-2xl font-bold mb-2">{tier.title}</h3>
-                <div className="text-3xl font-bold mb-6 bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
-                  {tier.price}
-                </div>
-                <ul className="space-y-2 text-sm">
-                  {tier.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2">
-                      <span className="text-secondary font-bold">✓</span>
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </SolucionCard>
-            ))}
-          </div>
-
-          <p className="text-center text-muted-foreground mt-12 max-w-2xl mx-auto">
-            Precios orientativos. Cada proyecto es único. Solicita presupuesto
-            personalizado sin compromiso.
-          </p>
-        </div>
-      </section>
+      {/* Precio base único (punto 12) */}
+      <PrecioServicio
+        titulo="Precio"
+        precio={precios.ecommerce.etiqueta}
+        resumen="Una tienda a medida para vender tus productos, con el hosting del primer año incluido. El precio final depende de tu catálogo y de cómo gestionas los pedidos."
+        incluye={[
+          "Catálogo de productos y fichas",
+          "Pagos y envíos integrados",
+          "Diseño a medida para tu negocio",
+          "Formación para gestionar la tienda",
+          "Hosting el primer año incluido"
+        ]}
+        sube={[
+          "Catálogo grande o muchas variantes",
+          "Varios idiomas o monedas",
+          "Integraciones con tu logística o tu gestión",
+          "Panel de pedidos a medida"
+        ]}
+      />
 
       {/* CTA */}
       <section className="relative overflow-hidden bg-gradient-webcode py-20 md:py-28">

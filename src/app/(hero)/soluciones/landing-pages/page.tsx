@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SolucionCard } from "@/components/soluciones";
+import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
+import { precios } from "@/lib/precios";
 import { fasesProceso } from "@/lib/proceso";
 import { Button } from "@/components/ui/button";
 
@@ -239,7 +241,8 @@ export default function LandingPagesPage() {
           De la idea a las conversiones, en 6 fases
         </h2>
         <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
-          En una landing sigo las mismas 6 fases, con el foco puesto en el mensaje y en medir si convierte.{" "}
+          En una landing sigo las mismas 6 fases, con el foco puesto en el
+          mensaje y en medir si convierte.{" "}
           <Link href="/proceso" className="text-primary underline">
             Ver el proceso completo
           </Link>
@@ -253,8 +256,12 @@ export default function LandingPagesPage() {
                 {fase.numero}
               </div>
               <h3 className="text-xl font-bold mb-3">{fase.titulo}</h3>
-              <p className="text-sm font-semibold text-primary/80 mb-2">{fase.duracion}</p>
-              <p className="text-muted-foreground text-sm">{fase.descripcion}</p>
+              <p className="text-sm font-semibold text-primary/80 mb-2">
+                {fase.duracion}
+              </p>
+              <p className="text-muted-foreground text-sm">
+                {fase.descripcion}
+              </p>
             </SolucionCard>
           ))}
         </div>
@@ -351,75 +358,25 @@ export default function LandingPagesPage() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section className="container mx-auto max-w-6xl px-4 py-20">
-        <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-          Inversión
-        </h2>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            {
-              title: "Landing Simple",
-              price: "Desde €1.200",
-              features: [
-                "Diseño personalizado",
-                "1 página optimizada",
-                "Formulario de contacto",
-                "Analytics básico",
-                "3 revisiones incluidas",
-                "Entrega en 7-10 días"
-              ]
-            },
-            {
-              title: "Landing Avanzada",
-              price: "Desde €2.500",
-              features: [
-                "Todo de Landing Simple +",
-                "Lead magnet integrado",
-                "Email automation",
-                "A/B testing setup",
-                "5 revisiones",
-                "CRM integrado",
-                "Copywriting profesional",
-                "Entrega en 14 días"
-              ]
-            },
-            {
-              title: "Funnel Completo",
-              price: "Desde €5.000",
-              features: [
-                "Todo de Landing Avanzada +",
-                "Múltiples páginas (funnel)",
-                "Secuencias de email",
-                "Chatbot integrado",
-                "Analytics avanzado",
-                "Optimización continua 3 meses",
-                "Gestor de proyecto dedicado"
-              ]
-            }
-          ].map((tier) => (
-            <SolucionCard key={tier.title}>
-              <h3 className="text-2xl font-bold mb-2">{tier.title}</h3>
-              <div className="text-3xl font-bold mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                {tier.price}
-              </div>
-              <ul className="space-y-2 text-sm">
-                {tier.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2">
-                    <span className="text-primary font-bold">✓</span>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </SolucionCard>
-          ))}
-        </div>
-
-        <p className="text-center text-muted-foreground mt-12 max-w-2xl mx-auto">
-          Pago único. Sin mensualidades. Hosting primer año incluido.
-        </p>
-      </section>
+      {/* Precio base único (punto 12) */}
+      <PrecioServicio
+        titulo="Precio"
+        precio={precios.landing.etiqueta}
+        resumen="Pago único, sin mensualidades. Una página pensada para que quien llegue te escriba o te compre, con el hosting del primer año incluido."
+        incluye={[
+          "Diseño personalizado de una página",
+          "Formulario de contacto",
+          "Medición básica de visitas",
+          "SEO técnico básico",
+          "Hosting el primer año incluido"
+        ]}
+        sube={[
+          "Más páginas o un embudo completo",
+          "Integraciones con CRM, pagos o reservas",
+          "Textos escritos por mí",
+          "Varios idiomas"
+        ]}
+      />
 
       {/* CTA */}
       <section className="relative overflow-hidden bg-gradient-webcode py-20 md:py-28">

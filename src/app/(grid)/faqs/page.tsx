@@ -5,6 +5,7 @@ import { MudanzasCard } from "@/components/faq/MudanzasCard";
 import { FAQStructuredData } from "@/components/seo/FAQStructuredData";
 import { ArrowRight } from "@/lib/icons";
 import { generateSEOMetadata } from "@/lib/seo-metadata";
+import { notaPrecios, precios } from "@/lib/precios";
 
 // Contenido de preguntas frecuentes optimizado para SEO
 const faqs = [
@@ -64,21 +65,39 @@ const faqs = [
 
         <ul className="mt-3 ml-5 list-disc space-y-2">
           <li>
-            Landing page profesional: desde <strong>800€</strong>
+            Landing page: <strong>{precios.landing.etiqueta}</strong>
           </li>
           <li>
-            Sitio corporativo: desde <strong>1.500€</strong>
+            Web corporativa: <strong>{precios.desarrollo.etiqueta}</strong>
           </li>
           <li>
-            E-commerce: desde <strong>2.500€</strong>
+            E-commerce: <strong>{precios.ecommerce.etiqueta}</strong>
+          </li>
+          <li>
+            Rediseño de tu web actual:{" "}
+            <strong>{precios.rediseno.etiqueta}</strong>
+          </li>
+          <li>
+            Mantenimiento: <strong>{precios.mantenimiento.etiqueta}</strong>
+          </li>
+          <li>
+            Reservas y citas: <strong>{precios.reservas.etiqueta}</strong>
+          </li>
+          <li>
+            SEO técnico (auditoría y puesta a punto, pago único):{" "}
+            <strong>{precios.seo.etiqueta}</strong>, con seguimiento mensual
+            opcional {precios.seoSeguimiento.etiqueta}
+          </li>
+          <li>
+            Consultoría: primera llamada gratuita y proyecto{" "}
+            <strong>{precios.consultoria.etiqueta}</strong>
           </li>
         </ul>
 
         <p className="mt-3">
-          Todas las propuestas incluyen diseño responsive, optimización básica
-          SEO, hosting el primer año y formación. Ofrecemos una consulta
-          gratuita para evaluar tu caso y darte un presupuesto detallado sin
-          compromiso.
+          Los proyectos web incluyen diseño que se ve bien en el móvil, SEO
+          técnico básico, hosting el primer año y formación para que gestiones
+          tu web. {notaPrecios}
         </p>
       </>
     )
@@ -109,9 +128,9 @@ const faqs = [
         </ul>
 
         <p className="mt-3">
-          No monto webs en plataformas no-code tipo Wix o Webflow: desarrollo
-          a medida, para que la web sea tuya y no dependa de una plantilla ni
-          de una cuota de plataforma.
+          No monto webs en plataformas no-code tipo Wix o Webflow: desarrollo a
+          medida, para que la web sea tuya y no dependa de una plantilla ni de
+          una cuota de plataforma.
         </p>
 
         <p className="mt-3">
@@ -175,9 +194,10 @@ const faqs = [
         </ul>
 
         <p className="mt-3">
-          Ofrecemos planes desde <strong>49€/mes</strong> adaptados a cada
-          necesidad. El primer año de hosting suele ir incluido en nuestros
-          proyectos.
+          El mantenimiento parte de{" "}
+          <strong>{precios.mantenimiento.etiqueta}</strong>, sin IVA. El primer
+          año de hosting va incluido en los proyectos web; después va dentro del
+          mantenimiento.
         </p>
       </>
     )
@@ -228,9 +248,10 @@ const faqs = [
             con uptime garantizado (99.9%) y soporte técnico para incidencias.
           </li>
           <li>
-            <strong>Planes tras el primer año:</strong> ofrecemos hosting y
-            mantenimiento desde <strong>8€/mes</strong> con todo incluido
-            (soporte, actualizaciones de seguridad y backups).
+            <strong>Tras el primer año:</strong> el hosting va dentro del
+            mantenimiento, que parte de{" "}
+            <strong>{precios.mantenimiento.etiqueta}</strong> sin IVA e incluye
+            soporte, actualizaciones de seguridad y copias de seguridad.
           </li>
           <li>
             <strong>¿Ya tienes hosting?</strong> Podemos trabajar con tu
@@ -275,8 +296,8 @@ const faqs = [
             optimización de rendimiento y validación final.
           </li>
           <li>
-            <strong>Launch & Soporte:</strong> despliegue en producción,
-            te enseño a gestionarla y soporte después del lanzamiento.
+            <strong>Launch & Soporte:</strong> despliegue en producción, te
+            enseño a gestionarla y soporte después del lanzamiento.
           </li>
         </ol>
         <p className="mt-3">
@@ -315,9 +336,7 @@ const faqs = [
             estático simple por la integración y licencias (si aplican).
           </li>
           <li>
-            <strong>
-              Sitio dinámico con panel de gestión a medida:
-            </strong>
+            <strong>Sitio dinámico con panel de gestión a medida:</strong>
             ideal si necesitas roles de usuario, flujos de trabajo, o un
             ecosistema de plugins. Más flexible pero con mayor coste inicial y
             requisitos de mantenimiento continuo.
@@ -327,8 +346,8 @@ const faqs = [
         <p className="mt-3">
           También ofrecemos formación práctica (normalmente 2–3 horas) y
           documentación en vídeo para que puedas gestionar el contenido por tu
-          cuenta. Si prefieres delegarlo, tenemos planes de mantenimiento y
-          actualización desde <strong>49€/mes</strong>.
+          cuenta. Si prefieres delegarlo, el mantenimiento parte de{" "}
+          <strong>{precios.mantenimiento.etiqueta}</strong> sin IVA.
         </p>
 
         <p>
@@ -414,14 +433,11 @@ const faqs = [
 
         <p className="mt-3">
           En la{" "}
-          <Link
-            href="/soluciones"
-            className="text-primary underline"
-          >
+          <Link href="/soluciones" className="text-primary underline">
             página de soluciones
           </Link>{" "}
-          hay además varias demos que puedes probar para hacerte una idea de
-          lo que puedo hacer para tu negocio.
+          hay además varias demos que puedes probar para hacerte una idea de lo
+          que puedo hacer para tu negocio.
         </p>
       </>
     )
@@ -585,9 +601,7 @@ const faqs = [
           </strong>
         </p>
 
-        <p className="mt-3">
-          Mi proceso está pensado para trabajar en remoto:
-        </p>
+        <p className="mt-3">Mi proceso está pensado para trabajar en remoto:</p>
         <ul className="mt-3 ml-5 list-disc space-y-2">
           <li>
             <strong>Comunicación:</strong> videollamadas semanales, Slack/Teams

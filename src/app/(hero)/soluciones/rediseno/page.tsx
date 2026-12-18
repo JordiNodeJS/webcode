@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SolucionCard } from "@/components/soluciones";
+import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
+import { precios } from "@/lib/precios";
 import { fasesProceso } from "@/lib/proceso";
 import { Button } from "@/components/ui/button";
 import {
@@ -321,7 +323,8 @@ export default function RedisenoPage() {
           Mi proceso de rediseño, en 6 fases
         </h2>
         <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
-          En un rediseño sigo las mismas 6 fases, empezando por auditar tu web actual para no perder lo que ya funciona.{" "}
+          En un rediseño sigo las mismas 6 fases, empezando por auditar tu web
+          actual para no perder lo que ya funciona.{" "}
           <Link href="/proceso" className="text-primary underline">
             Ver el proceso completo
           </Link>
@@ -335,158 +338,36 @@ export default function RedisenoPage() {
                 {fase.numero}
               </div>
               <h3 className="text-xl font-bold mb-3">{fase.titulo}</h3>
-              <p className="text-sm font-semibold text-primary/80 mb-2">{fase.duracion}</p>
-              <p className="text-muted-foreground text-sm">{fase.descripcion}</p>
+              <p className="text-sm font-semibold text-primary/80 mb-2">
+                {fase.duracion}
+              </p>
+              <p className="text-muted-foreground text-sm">
+                {fase.descripcion}
+              </p>
             </SolucionCard>
           ))}
         </div>
       </section>
 
-      {/* Pricing */}
-      <section className="bg-gradient-to-br from-accent/5 to-primary/5 dark:from-accent/10 dark:to-primary/10 py-20">
-        <div className="container mx-auto max-w-6xl px-4">
-          <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-            Paquetes de{" "}
-            <span className="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
-              Rediseño
-            </span>
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Básico */}
-            <SolucionCard>
-              <div className="text-center mb-6">
-                <h3 className="text-2xl font-bold mb-2">Rediseño Básico</h3>
-                <div className="text-4xl font-bold bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent mb-2">
-                  €1.990
-                </div>
-                <p className="text-muted-foreground">
-                  Ideal para webs pequeñas
-                </p>
-              </div>
-              <ul className="space-y-3 mb-8">
-                <li className="flex items-start gap-3">
-                  <span className="text-secondary font-bold">✓</span>
-                  <span>Diseño moderno responsive</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-secondary font-bold">✓</span>
-                  <span>Migración SEO preservada</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-secondary font-bold">✓</span>
-                  <span>Optimización rendimiento</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-secondary font-bold">✓</span>
-                  <span>Hasta 10 páginas</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-secondary font-bold">✓</span>
-                  <span>Soporte 30 días</span>
-                </li>
-              </ul>
-              <Button asChild variant="outline" className="w-full font-bold">
-                <Link href="/contacto">Solicitar Presupuesto</Link>
-              </Button>
-            </SolucionCard>
-
-            {/* Profesional */}
-            <SolucionCard>
-              <div className="relative">
-                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <span className="bg-gradient-to-r from-secondary to-primary text-white px-4 py-1 rounded-full text-sm font-bold">
-                    Más Popular
-                  </span>
-                </div>
-                <div className="text-center mb-6">
-                  <h3 className="text-2xl font-bold mb-2">
-                    Rediseño Profesional
-                  </h3>
-                  <div className="text-4xl font-bold bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent mb-2">
-                    €3.990
-                  </div>
-                  <p className="text-muted-foreground">
-                    Para empresas en crecimiento
-                  </p>
-                </div>
-                <ul className="space-y-3 mb-8">
-                  <li className="flex items-start gap-3">
-                    <span className="text-secondary font-bold">✓</span>
-                    <span>Todo lo del Básico</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-secondary font-bold">✓</span>
-                    <span>Hasta 25 páginas</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-secondary font-bold">✓</span>
-                    <span>CMS moderno incluido</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-secondary font-bold">✓</span>
-                    <span>Formularios avanzados</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-secondary font-bold">✓</span>
-                    <span>Analytics & tracking</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-secondary font-bold">✓</span>
-                    <span>Soporte 90 días</span>
-                  </li>
-                </ul>
-                <Button
-                  asChild
-                  className="w-full font-bold bg-gradient-to-r from-secondary to-primary"
-                >
-                  <Link href="/contacto">Solicitar Presupuesto</Link>
-                </Button>
-              </div>
-            </SolucionCard>
-
-            {/* Enterprise */}
-            <SolucionCard>
-              <div className="text-center mb-6">
-                <h3 className="text-2xl font-bold mb-2">Rediseño Enterprise</h3>
-                <div className="text-4xl font-bold bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent mb-2">
-                  €7.990+
-                </div>
-                <p className="text-muted-foreground">Para grandes empresas</p>
-              </div>
-              <ul className="space-y-3 mb-8">
-                <li className="flex items-start gap-3">
-                  <span className="text-secondary font-bold">✓</span>
-                  <span>Todo lo del Profesional</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-secondary font-bold">✓</span>
-                  <span>Páginas ilimitadas</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-secondary font-bold">✓</span>
-                  <span>Integraciones complejas</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-secondary font-bold">✓</span>
-                  <span>Multi-idioma</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-secondary font-bold">✓</span>
-                  <span>API personalizada</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-secondary font-bold">✓</span>
-                  <span>Soporte 6 meses</span>
-                </li>
-              </ul>
-              <Button asChild variant="outline" className="w-full font-bold">
-                <Link href="/contacto">Contactar Ventas</Link>
-              </Button>
-            </SolucionCard>
-          </div>
-        </div>
-      </section>
+      {/* Precio base único (punto 12) */}
+      <PrecioServicio
+        titulo="Precio"
+        precio={precios.rediseno.etiqueta}
+        resumen="Rehago tu web actual con tecnología de hoy, cuidando que Google no pierda lo que ya conoce de ti. Hosting del primer año incluido."
+        incluye={[
+          "Nuevo diseño que se ve bien en el móvil",
+          "Migración de tus contenidos",
+          "Redirecciones para no perder posicionamiento",
+          "Mejora de velocidad",
+          "Hosting el primer año incluido"
+        ]}
+        sube={[
+          "Muchas páginas o secciones nuevas",
+          "Tienda o funcionalidades que hoy no tienes",
+          "Varios idiomas",
+          "Integraciones con otros sistemas"
+        ]}
+      />
 
       {/* CTA */}
       <section className="relative overflow-hidden bg-[image:linear-gradient(to_right,rgb(var(--secondary-rgb)_/_0.03),rgb(var(--primary-rgb)_/_0.03),rgb(var(--accent-rgb)_/_0.03)),linear-gradient(to_bottom_right,rgb(var(--secondary-rgb)_/_0.05),rgb(var(--primary-rgb)_/_0.05),rgb(var(--accent-rgb)_/_0.05))] dark:bg-[image:linear-gradient(to_right,rgb(var(--secondary-rgb)_/_0.05),rgb(var(--primary-rgb)_/_0.05),rgb(var(--accent-rgb)_/_0.05)),linear-gradient(to_bottom_right,rgb(var(--secondary-rgb)_/_0.10),rgb(var(--primary-rgb)_/_0.10),rgb(var(--accent-rgb)_/_0.10))] py-20 md:py-28">

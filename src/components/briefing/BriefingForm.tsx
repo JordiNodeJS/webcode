@@ -694,11 +694,12 @@ function Step2ProjectGoals({
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  <SelectItem value="<3000">Menos de 3.000€</SelectItem>
+                  <SelectItem value="<1000">Menos de 1.000€</SelectItem>
+                  <SelectItem value="1000-3000">1.000€ - 3.000€</SelectItem>
                   <SelectItem value="3000-8000">3.000€ - 8.000€</SelectItem>
                   <SelectItem value="8000-15000">8.000€ - 15.000€</SelectItem>
                   <SelectItem value="15000-30000">15.000€ - 30.000€</SelectItem>
-                  <SelectItem value=">30000">Más de 30.000€</SelectItem>
+                  <SelectItem value="30000+">Más de 30.000€</SelectItem>
                   <SelectItem value="no-definido">Aún no definido</SelectItem>
                 </SelectContent>
               </Select>
