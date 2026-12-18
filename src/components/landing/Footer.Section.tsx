@@ -39,10 +39,34 @@ export function FooterSection() {
                 Desarrollo Web
               </Link>
               <Link
+                href="/soluciones/mantenimiento"
+                className={cn(linkVariants({ variant: "default" }), "block")}
+              >
+                Mantenimiento
+              </Link>
+              <Link
                 href="/soluciones/e-commerce"
                 className={cn(linkVariants({ variant: "default" }), "block")}
               >
                 E-commerce
+              </Link>
+              <Link
+                href="/soluciones/landing-pages"
+                className={cn(linkVariants({ variant: "default" }), "block")}
+              >
+                Landing Pages
+              </Link>
+              <Link
+                href="/soluciones/rediseno"
+                className={cn(linkVariants({ variant: "default" }), "block")}
+              >
+                Rediseño Web
+              </Link>
+              <Link
+                href="/soluciones/reservas"
+                className={cn(linkVariants({ variant: "default" }), "block")}
+              >
+                Reservas y Citas
               </Link>
               <Link
                 href="/soluciones/seo"

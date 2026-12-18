@@ -24,6 +24,72 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8
     },
     {
+      url: `${baseUrl}/soluciones`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.9
+    },
+    {
+      url: `${baseUrl}/soluciones/web-development`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.8
+    },
+    {
+      url: `${baseUrl}/soluciones/e-commerce`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.8
+    },
+    {
+      url: `${baseUrl}/soluciones/landing-pages`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.8
+    },
+    {
+      url: `${baseUrl}/soluciones/rediseno`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.8
+    },
+    {
+      url: `${baseUrl}/soluciones/reservas`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.8
+    },
+    {
+      url: `${baseUrl}/soluciones/seo`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.8
+    },
+    {
+      url: `${baseUrl}/soluciones/seo/on-page`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.7
+    },
+    {
+      url: `${baseUrl}/soluciones/seo/off-page`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.7
+    },
+    {
+      url: `${baseUrl}/soluciones/seo/local`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.7
+    },
+    {
+      url: `${baseUrl}/soluciones/consulting`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.7
+    },
+    {
       url: `${baseUrl}/contacto`,
       lastModified: currentDate,
       changeFrequency: "monthly",

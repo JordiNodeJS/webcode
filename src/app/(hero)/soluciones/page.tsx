@@ -15,11 +15,11 @@ import { SPLINE_SCENES } from "@/lib/spline-paths";
 export const metadata: Metadata = {
   title: "Soluciones Digitales | WEBCODE",
   description:
-    "Desarrollo web, e-commerce, SEO y consultoría tecnológica. Soluciones digitales completas para empresas que quieren crecer online.",
+    "Desarrollo web, mantenimiento, tiendas online, landing pages, rediseño, reservas, SEO técnico y consultoría. Hago webs para tu negocio, desde tu barrio hasta donde vendas.",
   openGraph: {
     title: "Soluciones Digitales | WEBCODE",
     description:
-      "Desarrollo web, e-commerce, SEO y consultoría tecnológica para empresas."
+      "Desarrollo web, mantenimiento, e-commerce, landing pages, rediseño, reservas, SEO técnico y consultoría para tu negocio."
   }
 };
 
@@ -50,6 +50,30 @@ export default function ServicesIndexPage() {
       color: "primary"
     },
     {
+      slug: "mantenimiento",
+      icon: "🛠️",
+      title: "Mantenimiento",
+      subtitle: "Tu web siempre funcionando",
+      description:
+        "Me encargo de que tu web siga rápida, segura y actualizada: copias de seguridad, actualizaciones y pequeños cambios sin que tengas que pelearte con la técnica.",
+      highlights: [
+        "Actualizaciones y seguridad",
+        "Copias de seguridad",
+        "Velocidad y rendimiento",
+        "Pequeños cambios de contenido"
+      ],
+      subservices: [
+        "Actualizaciones de seguridad",
+        "Copias de seguridad",
+        "Monitoreo automático de caídas",
+        "Optimización de velocidad",
+        "Cambios de contenido",
+        "Soporte técnico directo conmigo"
+      ],
+      technologies: ["Next.js", "React", "Astro", "TypeScript"],
+      color: "accent"
+    },
+    {
       slug: "e-commerce",
       icon: "🛒",
       title: "E-commerce",
@@ -72,6 +96,78 @@ export default function ServicesIndexPage() {
       ],
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       color: "secondary"
+    },
+    {
+      slug: "landing-pages",
+      icon: "🎯",
+      title: "Landing Pages",
+      subtitle: "Una página, un objetivo",
+      description:
+        "Una página directa para presentar un producto, un servicio o una campaña y que quien llegue te escriba o te compre, sin rodeos.",
+      highlights: [
+        "Diseño enfocado en conversión",
+        "Carga rápida en el móvil",
+        "Formulario de contacto",
+        "Medición de resultados"
+      ],
+      subservices: [
+        "Página de campaña o producto",
+        "Formulario de contacto",
+        "Diseño mobile-first",
+        "Velocidad de carga",
+        "Analítica integrada",
+        "SEO técnico básico"
+      ],
+      technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+      color: "secondary"
+    },
+    {
+      slug: "rediseno",
+      icon: "✨",
+      title: "Rediseño Web",
+      subtitle: "Tu web vieja, como nueva",
+      description:
+        "Si tu web se ha quedado vieja, lenta o no se ve bien en el móvil, la rehago con tecnología actual cuidando que Google no pierda lo que ya te conoce.",
+      highlights: [
+        "Diseño actual y responsive",
+        "Migración sin perder SEO",
+        "Más velocidad",
+        "Contenido reorganizado"
+      ],
+      subservices: [
+        "Auditoría de tu web actual",
+        "Nuevo diseño responsive",
+        "Migración de contenidos",
+        "Redirecciones y SEO técnico",
+        "Optimización de rendimiento",
+        "Formación para gestionarla"
+      ],
+      technologies: ["Next.js", "React", "Astro", "TypeScript"],
+      color: "primary"
+    },
+    {
+      slug: "reservas",
+      icon: "📅",
+      title: "Reservas y Citas",
+      subtitle: "Tu agenda en la web",
+      description:
+        "Para peluquerías, consultas y negocios con cita: tus clientes reservan desde la web a cualquier hora y tú recibes la agenda ordenada, con recordatorios automáticos.",
+      highlights: [
+        "Calendario online",
+        "Recordatorios automáticos",
+        "Gestión de servicios y horarios",
+        "Pagos y depósitos si los necesitas"
+      ],
+      subservices: [
+        "Reserva online de citas",
+        "Recordatorios automáticos",
+        "Servicios, horarios y profesionales",
+        "Pagos y depósitos",
+        "Panel de gestión",
+        "Integración con tu web"
+      ],
+      technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+      color: "accent"
     },
     {
       slug: "seo",
@@ -105,22 +201,22 @@ export default function ServicesIndexPage() {
     {
       slug: "consulting",
       icon: "💡",
-      title: "Consultoría Tech",
-      subtitle: "Estrategia y transformación",
+      title: "Consultoría",
+      subtitle: "Antes de construir, lo pensamos",
       description:
-        "Consultoría tecnológica especializada. Arquitectura de software, optimización de procesos y transformación digital para empresas.",
+        "Si no sabes qué necesita tu negocio o tu web se ha quedado vieja, lo revisamos juntos y te digo qué haría yo, sin venderte humo.",
       highlights: [
-        "Arquitectura de software",
-        "Transformación digital",
-        "Optimización de procesos",
+        "Revisión de tu web actual",
+        "Qué construir y qué no",
+        "Digitalizar tu forma de trabajar",
         "Acompañamiento técnico"
       ],
       subservices: [
+        "Revisión de tu web actual",
         "Arquitectura de software",
-        "Transformación digital",
+        "Digitalizar tu negocio",
         "Optimización de procesos",
         "Acompañamiento técnico",
-        "Auditorías técnicas",
         "Migración de sistemas"
       ],
       technologies: ["Next.js", "React", "Node.js", "Cloud Services"],
@@ -152,7 +248,7 @@ export default function ServicesIndexPage() {
 
             {/* Título - Sin caja en light mode, igual que dark mode */}
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground dark:text-white drop-shadow-lg">
-              Impulsamos tu Negocio con{" "}
+              Impulso tu negocio con{" "}
               <span className="bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">
                 Tecnología
               </span>
@@ -160,8 +256,8 @@ export default function ServicesIndexPage() {
 
             {/* Subtítulo - Sin caja en light mode, igual que dark mode */}
             <p className="text-xl md:text-2xl text-foreground/90 dark:text-white/90 mb-8 max-w-3xl drop-shadow-md">
-              Desde webs profesionales hasta transformación digital completa.
-              Soluciones a medida para cada etapa de tu negocio.
+              Hago webs para tu negocio, desde tu barrio hasta donde vendas.
+              Esto es todo lo que puedo hacer por ti, sin intermediarios.
             </p>
           </div>
         </div>
