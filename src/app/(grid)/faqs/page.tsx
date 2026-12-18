@@ -252,7 +252,7 @@ const faqs = [
     question: "¿Cómo es el proceso de trabajo en un proyecto web?",
     answer: (
       <>
-        <p>Nuestro proceso de trabajo está estructurado en 6 fases claras:</p>
+        <p>Mi proceso de trabajo tiene 6 fases:</p>
         <ol className="mt-3 ml-5 list-decimal space-y-2">
           <li>
             <strong>Discovery & Briefing:</strong> análisis profundo de tu
@@ -277,12 +277,12 @@ const faqs = [
           </li>
           <li>
             <strong>Launch & Soporte:</strong> despliegue en producción,
-            formación del equipo y soporte post-lanzamiento.
+            te enseño a gestionarla y soporte después del lanzamiento.
           </li>
         </ol>
         <p className="mt-3">
-          Durante todo el proceso mantenemos comunicación constante, entregas
-          parciales para revisión, y total transparencia en tiempos y costes.
+          Durante todo el proceso hablamos cada semana, ves entregas parciales
+          para revisarlas y sabes en todo momento tiempos y costes.
         </p>
       </>
     )
@@ -587,7 +587,7 @@ const faqs = [
         </p>
 
         <p className="mt-3">
-          Nuestro proceso está optimizado para trabajo remoto:
+          Mi proceso está pensado para trabajar en remoto:
         </p>
         <ul className="mt-3 ml-5 list-disc space-y-2">
           <li>

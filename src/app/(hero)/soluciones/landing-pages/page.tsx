@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SolucionCard } from "@/components/soluciones";
+import { fasesProceso } from "@/lib/proceso";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -235,38 +236,25 @@ export default function LandingPagesPage() {
       {/* Process */}
       <section className="container mx-auto max-w-6xl px-4 py-20">
         <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-          De la Idea a las Conversiones
+          De la idea a las conversiones, en 6 fases
         </h2>
+        <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
+          En una landing sigo las mismas 6 fases, con el foco puesto en el mensaje y en medir si convierte.{" "}
+          <Link href="/proceso" className="text-primary underline">
+            Ver el proceso completo
+          </Link>
+          .
+        </p>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {[
-            {
-              num: "01",
-              title: "Estrategia",
-              desc: "Definimos objetivo, público target, propuesta de valor y KPIs a medir."
-            },
-            {
-              num: "02",
-              title: "Diseño & Copy",
-              desc: "Creamos diseño persuasivo y copywriting que conecta con tu audiencia."
-            },
-            {
-              num: "03",
-              title: "Desarrollo",
-              desc: "Programamos, integramos herramientas y optimizamos para máxima velocidad."
-            },
-            {
-              num: "04",
-              title: "Testing & Optimización",
-              desc: "Lanzamos, analizamos datos, testeamos variantes y mejoramos conversión."
-            }
-          ].map((step) => (
-            <SolucionCard key={step.num}>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {fasesProceso.map((fase) => (
+            <SolucionCard key={fase.numero}>
               <div className="text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                {step.num}
+                {fase.numero}
               </div>
-              <h3 className="text-xl font-bold mb-3">{step.title}</h3>
-              <p className="text-muted-foreground text-sm">{step.desc}</p>
+              <h3 className="text-xl font-bold mb-3">{fase.titulo}</h3>
+              <p className="text-sm font-semibold text-primary/80 mb-2">{fase.duracion}</p>
+              <p className="text-muted-foreground text-sm">{fase.descripcion}</p>
             </SolucionCard>
           ))}
         </div>
@@ -454,7 +442,7 @@ export default function LandingPagesPage() {
             className={`
               font-bold text-base md:text-lg px-6 py-4 md:px-8 md:py-5
               hover:opacity-90 hover:-translate-y-0.5
-              transition-all duration-200 
+              transition-all duration-200
               ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
               border-0
             `}

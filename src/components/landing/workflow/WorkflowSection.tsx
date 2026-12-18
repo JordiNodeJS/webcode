@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useAnimationContext } from "@/contexts/AnimationContext";
+import { fasesProceso } from "@/lib/proceso";
 import { cn } from "@/lib/utils";
 
 export function WorkflowSection() {
@@ -9,73 +10,14 @@ export function WorkflowSection() {
   const { disableAnimationsForSection: _disableAnimationsForSection } =
     useAnimationContext();
 
-  const workflowSteps = [
-    {
-      number: "01",
-      title: "Estudio y Análisis",
-      description:
-        "Analizamos tu negocio, objetivos y competencia para definir la estrategia digital que tu proyecto necesita.",
-      icon: "🔍",
-      details: [
-        "Análisis de mercado y competencia",
-        "Definición de objetivos digitales",
-        "Identificación del público objetivo",
-        "Estrategia de posicionamiento"
-      ]
-    },
-    {
-      number: "02",
-      title: "Definición del Mensaje",
-      description:
-        "Definimos el mensaje que deseas comunicar para implementar los elementos comunicativos necesarios en el diseño.",
-      icon: "💬",
-      details: [
-        "Arquitectura de la información",
-        "Propuesta de valor única",
-        "Estrategia de contenidos",
-        "Tonality y comunicación"
-      ]
-    },
-    {
-      number: "03",
-      title: "Diseño y Desarrollo",
-      description:
-        "Realizamos el diseño web y la programación de la página web con las últimas tecnologías.",
-      icon: "⚡",
-      details: [
-        "Diseño UX/UI personalizado",
-        "Desarrollo con Next.js 15",
-        "Optimización para móviles",
-        "Integración de funcionalidades"
-      ]
-    },
-    {
-      number: "04",
-      title: "Marketing Digital",
-      description:
-        "Desplegamos acciones de marketing digital para atraer tráfico de calidad y maximizar las conversiones.",
-      icon: "📈",
-      details: [
-        "SEO técnico y de contenidos",
-        "Google Ads y Meta Ads",
-        "Analytics y tracking",
-        "Optimización de conversiones"
-      ]
-    },
-    {
-      number: "05",
-      title: "Monitoreo y Resultados",
-      description:
-        "Monitorizamos todo el proceso, asesorándote y acompañándote para obtener los mejores resultados.",
-      icon: "🎯",
-      details: [
-        "Reportes mensuales de resultados",
-        "Optimización continua",
-        "Mantenimiento y actualizaciones",
-        "Soporte técnico especializado"
-      ]
-    }
-  ];
+  const workflowIcons = ["🔍", "🎯", "🎨", "⚡", "✅", "🚀"];
+  const workflowSteps = fasesProceso.map((fase, index) => ({
+    number: fase.numero,
+    title: fase.titulo,
+    description: fase.descripcion,
+    icon: workflowIcons[index],
+    details: fase.detalles
+  }));
 
   return (
     <section
@@ -88,18 +30,18 @@ export function WorkflowSection() {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-            Nuestro Proceso
+            Mi proceso, en 6 fases
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-            ¿Cómo trabajamos el{" "}
+            ¿Cómo trabajo tu{" "}
             <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              diseño web?
+              página web?
             </span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            En WebSnack entendemos el proceso de creación de páginas web como un
-            proceso integral, que incluye desde el servicio de diseño web hasta
-            su completa implementación y marketing digital.
+            Trabajo cada proyecto en las mismas 6 fases, desde la primera
+            conversación hasta que la web está publicada y sabes gestionarla.
+            Hablas conmigo en todo momento, sin intermediarios.
           </p>
         </div>
 
@@ -164,8 +106,7 @@ export function WorkflowSection() {
               ¿Listo para empezar tu proyecto?
             </h3>
             <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Cada empresa es única. Te creamos un servicio de diseño web a
-              medida:
+              Cada negocio es distinto. Te hago la web a medida:
               <strong className="text-foreground"> webs únicas</strong> con
               diseños originales y
               <strong className="text-foreground">

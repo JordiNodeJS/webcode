@@ -32,7 +32,7 @@ const BriefingBenefits = dynamic(
 );
 
 export const metadata: Metadata = generateSEOMetadata({
-  title: "Briefing & Levantamiento de Requerimientos | WEBCODE Barcelona",
+  title: "Briefing del proyecto | WEBCODE Barcelona",
   description:
     "Proceso profesional de briefing y análisis de requisitos para proyectos web. Definimos objetivos, funcionalidades y estrategia digital antes de iniciar el desarrollo.",
   keywords: [
@@ -48,14 +48,14 @@ export const metadata: Metadata = generateSEOMetadata({
   canonical: "https://webcode.es/briefing"
 });
 
-// Datos de las fases del ciclo de vida
+// Datos de las 6 fases. Títulos y duraciones: ver src/lib/proceso.ts
 const cicloFases = [
   {
     numero: 1,
-    titulo: "Levantamiento de Requerimientos",
-    subtitulo: "Briefing Inicial",
+    titulo: "Discovery & Briefing",
+    subtitulo: "Briefing inicial",
     emoji: "📋",
-    duracion: "1-2 días",
+    duracion: "Semana 1",
     descripcion:
       "Recopilación completa de información del cliente: objetivos, público, funcionalidades, estilo visual y restricciones técnicas.",
     actividades: [
@@ -74,10 +74,10 @@ const cicloFases = [
   },
   {
     numero: 2,
-    titulo: "Análisis Funcional y Técnico",
+    titulo: "Estrategia & Arquitectura",
     subtitulo: "Especificaciones",
     emoji: "🔍",
-    duracion: "2-3 días",
+    duracion: "Semana 1-2",
     descripcion:
       "Traducción de requisitos en especificaciones técnicas y funcionales concretas. Definición de arquitectura y stack tecnológico.",
     actividades: [
@@ -97,9 +97,9 @@ const cicloFases = [
   {
     numero: 3,
     titulo: "Diseño UX/UI",
-    subtitulo: "Prototipado Visual",
+    subtitulo: "Prototipado visual",
     emoji: "🎨",
-    duracion: "1-2 semanas",
+    duracion: "Semana 2-3",
     descripcion:
       "Creación de wireframes, mockups y prototipos interactivos. Definición del sistema de diseño y experiencia de usuario.",
     actividades: [
@@ -118,10 +118,10 @@ const cicloFases = [
   },
   {
     numero: 4,
-    titulo: "Desarrollo",
+    titulo: "Desarrollo & Integración",
     subtitulo: "Implementación",
     emoji: "⚡",
-    duracion: "2-6 semanas",
+    duracion: "Semana 3-5",
     descripcion:
       "Implementación del diseño con código limpio y tecnologías modernas. Desarrollo de funcionalidades e integraciones.",
     actividades: [
@@ -140,10 +140,10 @@ const cicloFases = [
   },
   {
     numero: 5,
-    titulo: "Testing y Validación",
-    subtitulo: "Control de Calidad",
+    titulo: "Testing & Optimización",
+    subtitulo: "Control de calidad",
     emoji: "✅",
-    duracion: "3-5 días",
+    duracion: "Semana 5-6",
     descripcion:
       "Pruebas exhaustivas de funcionalidad, rendimiento, compatibilidad y accesibilidad. Validación con el cliente.",
     actividades: [
@@ -162,12 +162,12 @@ const cicloFases = [
   },
   {
     numero: 6,
-    titulo: "Entrega y Mantenimiento",
-    subtitulo: "Launch & Soporte",
+    titulo: "Launch & Soporte",
+    subtitulo: "Publicación y acompañamiento",
     emoji: "🚀",
-    duracion: "Continuo",
+    duracion: "Semana 6+",
     descripcion:
-      "Lanzamiento a producción, formación del equipo y soporte post-lanzamiento. Mantenimiento y mejoras continuas.",
+      "Publico la web, te enseño a gestionarla y sigo cerca con soporte y mantenimiento después del lanzamiento.",
     actividades: [
       "Deploy a producción",
       "Configuración de analytics",
@@ -315,7 +315,7 @@ export default function BriefingPage() {
 
               {/* Título principal */}
               <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-gradient-webcode leading-tight">
-                Briefing & Levantamiento de Requerimientos
+                El briefing de tu proyecto
               </h1>
 
               {/* Subtítulo */}

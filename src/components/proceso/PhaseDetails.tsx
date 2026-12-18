@@ -22,59 +22,81 @@ interface PhaseDetailsProps {
   fases: Fase[];
 }
 
-// Explicaciones claras y sin tecnicismos para cada actividad
+// Explicaciones claras y sin tecnicismos para cada actividad.
+// Las claves son las 30 actividades exactas de proceso/page.tsx:
+// si allí cambia un texto, hay que cambiarlo también aquí.
 const activityExplanations: Record<string, string> = {
-  // Fase 1: Discovery & Strategy
-  "Análisis de necesidades del negocio":
-    "Nos reunimos contigo para entender tu negocio, tus objetivos y lo que quieres conseguir con tu web. Es como una consulta donde nos cuentas tu visión y nosotros tomamos nota de todo lo importante.",
+  // Fase 1: Discovery & Briefing
+  "Entrevistas y cuestionarios con stakeholders":
+    "Hablamos de tu negocio y de qué quieres conseguir con la web. Si hay más gente implicada, también les pregunto a ellos.",
+  "Análisis de competencia y mercado":
+    "Miro qué están haciendo negocios parecidos al tuyo, para que tu web no sea una copia más y aproveche lo que ellos dejan sin cubrir.",
+  "Definición de objetivos y KPIs SMART":
+    "Dejamos claro qué tiene que conseguir la web y cómo lo vamos a medir: consultas, reservas, ventas o lo que toque en tu caso.",
+  "Arquitectura de información y sitemap":
+    "Decido qué secciones tendrá la web y cómo se enlazan entre sí, para que quien entre encuentre lo que busca sin dar vueltas.",
+  "Recopilación de contenidos y assets":
+    "Reunimos textos, fotos, logo y todo el material que ya tengas. Si falta algo, lo vemos en esta fase y no a última hora.",
 
-  "Research de competencia y mercado":
-    "Investigamos qué están haciendo otros negocios similares al tuyo en Barcelona y online. Esto nos ayuda a identificar oportunidades para que tu web destaque y ofrezca algo único a tus clientes.",
+  // Fase 2: Estrategia & Arquitectura
+  "Arquitectura de información detallada":
+    "Bajo la estructura a detalle: qué va en cada página y en qué orden, antes de diseñar nada.",
+  "Especificación de funcionalidades":
+    "Dejo por escrito qué hará la web exactamente, para que no haya sorpresas de alcance a mitad de proyecto.",
+  "Definición de stack tecnológico (Next.js 15 + React 19)":
+    "Elijo la tecnología según lo que necesita tu proyecto, no por moda. Te explico el porqué en lenguaje normal.",
+  "Identificación de integraciones necesarias":
+    "Veo qué hay que conectar con la web: pagos, reservas, correo, analítica o las herramientas que ya uses.",
+  "Planificación de fases y entregables":
+    "Te dejo un calendario con qué entrego en cada fase y cuándo necesito tu revisión.",
 
-  "Definición de objetivos y KPIs":
-    "Establecemos metas claras y medibles para tu web. Por ejemplo: '20 consultas al mes' o 'aumentar ventas online un 30%'. Así sabremos si la web está funcionando bien.",
-
-  "Arquitectura de información":
-    "Organizamos todo el contenido de tu web de forma lógica. Decidimos qué secciones tendrá (Inicio, Servicios, Contacto, etc.) y cómo se conectarán entre sí para que tus clientes encuentren lo que buscan fácilmente.",
-
-  // Fase 2: Diseño & Experiencia
+  // Fase 3: Diseño UX/UI
   "Design system personalizado":
-    "Creamos una guía visual única para tu marca: colores, tipografías, botones y estilos que reflejen tu identidad. Es como el 'manual de estilo' de tu web para que todo se vea consistente y profesional.",
-
-  "Wireframes y flujos básicos":
-    "Hacemos bocetos simples (como planos de arquitecto) que muestran dónde irá cada elemento en tu web. Sin colores ni diseño final, solo la estructura básica para que apruebes cómo funcionará.",
-
+    "Defino colores, tipografías y botones con tu identidad, para que toda la web se vea como una sola cosa.",
+  "Wireframes de baja y alta fidelidad":
+    "Primero bocetos de estructura y después el diseño con detalle. Así validamos el orden de las cosas antes de pulir lo visual.",
   "Mockups high-fidelity":
-    "Diseñamos la versión final visual de tu web con todos los detalles: colores, imágenes, textos y efectos. Es como ver tu web terminada antes de empezar a programarla.",
-
+    "Te enseño la web tal como se verá, con textos e imágenes reales, antes de programarla.",
+  "Prototipo interactivo":
+    "Un prototipo que puedes pulsar y recorrer, para que compruebes cómo se navega sin esperar al desarrollo.",
   "Testing de usabilidad + Microsoft Clarity":
-    "Probamos que tu web sea fácil de usar en diferentes dispositivos. Usamos herramientas que nos muestran cómo los visitantes navegan tu web para mejorar su experiencia.",
+    "Compruebo que se entiende cómo usarla. Clarity me ayuda a ver dónde se atasca la gente una vez publicada.",
 
-  // Fase 3: Desarrollo & Integración
-  "Código limpio y escalable (Next.js 15 + React 19)":
-    "Programamos tu web usando las tecnologías más modernas y profesionales del mercado. El código es ordenado y está preparado para crecer cuando tu negocio lo necesite, sin empezar desde cero.",
+  // Fase 4: Desarrollo & Integración
+  "Desarrollo front-end y back-end (Next.js 15 + React 19)":
+    "Programo la parte que se ve y la que no se ve, con código ordenado para poder mantenerla y hacerla crecer después.",
+  "Integración de APIs y servicios externos":
+    "Conecto la web con los servicios que necesites: pagos, correo, mapas, reservas o lo que hayamos definido.",
+  "Implementación de funcionalidades core":
+    "Construyo primero lo esencial de tu web y lo dejo funcionando antes de añadir extras.",
+  "Testing automatizado y manual":
+    "Pruebo formularios, botones y flujos principales, en parte con pruebas automáticas y en parte a mano, como lo haría un cliente.",
+  "Optimización de performance (Core Web Vitals)":
+    "Cuido que la web cargue rápido en el móvil, que es donde te va a visitar la mayoría de la gente.",
 
-  "Integración de herramientas (Analytics, pagos, APIs)":
-    "Conectamos tu web con otras plataformas que necesites: sistema de pagos online, herramientas de estadísticas para saber cuántos visitantes recibes, formularios de contacto, redes sociales, etc.",
+  // Fase 5: Testing & Optimización
+  "Testing funcional completo":
+    "Repaso la web entera buscando fallos antes de publicarla: enlaces, formularios, pagos y mensajes de error.",
+  "Pruebas de rendimiento (Core Web Vitals)":
+    "Mido la velocidad real de carga y corrijo lo que la frene, sobre todo imágenes y scripts pesados.",
+  "Testing cross-browser y dispositivos":
+    "La pruebo en Chrome, Safari y Firefox, y en móvil, tablet y ordenador, para que se vea bien en todos.",
+  "Validación de accesibilidad (WCAG 2.1 AA)":
+    "Compruebo contraste, tamaños de texto y navegación con teclado, para que pueda usarla todo el mundo.",
+  "Revisión y feedback del cliente":
+    "La revisas con calma y me dices qué ajustar. Esta es la última ronda antes de publicar.",
 
-  "Testing automatizado":
-    "Realizamos pruebas exhaustivas de forma automática para asegurarnos de que todo funcione correctamente: formularios, botones, enlaces, pagos... Todo antes de que tus clientes lo vean.",
-
-  "Optimización de performance":
-    "Hacemos que tu web cargue súper rápido (menos de 3 segundos). Esto es crucial porque los clientes abandonan webs lentas y Google penaliza las webs que tardan mucho en cargar.",
-
-  // Fase 4: Launch & Optimización
+  // Fase 6: Launch & Soporte
   "Deploy en producción (blue-green deployment)":
-    "Publicamos tu web en internet de forma segura y sin interrupciones. Usamos una técnica profesional que permite tener la web antigua y nueva funcionando simultáneamente, haciendo el cambio sin que tus clientes noten nada.",
-
+    "Publico la web nueva sin dejar la antigua caída mientras tanto. Si algo sale mal, se puede volver atrás.",
   "Configuración de analytics completa":
-    "Instalamos y configuramos herramientas para que puedas ver estadísticas de tu web: cuántos visitantes recibes, de dónde vienen, qué páginas miran más, cuánto tiempo se quedan, etc.",
-
+    "Dejo la analítica instalada y comprobada, para que sepas cuánta gente entra y qué hace en la web.",
   "Interpretación de analytics y herramientas":
-    "Te enseñamos a entender los números y gráficos de las estadísticas. No solo instalarlas, sino saber interpretarlas para tomar decisiones inteligentes sobre tu negocio.",
-
+    "Te explico qué mirar en los números y qué no, para que no dependas de mí para entenderlos.",
   "Training del cliente (presencial BCN o remoto)":
-    "Te damos formación personalizada para que sepas gestionar tu web tú mismo: actualizar contenidos, subir fotos, cambiar precios, publicar noticias... Todo de forma visual y fácil, sin necesidad de saber programar."
+    "Te enseño a actualizar textos, fotos y precios tú mismo, en persona si estás en Barcelona o por videollamada.",
+  "Soporte y mantenimiento continuo":
+    "Después del lanzamiento sigo cerca: actualizaciones, copias de seguridad y los ajustes que vayan saliendo."
 };
 
 export default function PhaseDetails({ fases }: PhaseDetailsProps) {
@@ -110,7 +132,7 @@ export default function PhaseDetails({ fases }: PhaseDetailsProps) {
               Detalles de Cada Fase
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-              Qué hacemos, qué entregas recibes y cuánto tiempo necesitas
+              Qué hago, qué recibes y cuánto tiempo necesitas
               dedicar
             </p>
           </div>

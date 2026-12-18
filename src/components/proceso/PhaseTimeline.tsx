@@ -4,19 +4,23 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { WSFadeIn } from "@/components/animations/ws-fade-in";
 import { Icon } from "@/components/ui/Icon";
 import {
+  HiOutlineCheckCircle as CheckCircle,
   HiOutlineCodeBracket as Code,
   HiOutlinePaintBrush as Palette,
+  HiOutlineRocketLaunch as RocketLaunch,
   Search,
-  TrendingUp
+  Target
 } from "@/lib/icons";
 
 // Componente para iconos SVG de las fases usando el sistema centralizado
 const PhaseIcon = ({ phase }: { phase: number }) => {
   const icons = {
-    1: Search, // Fase 1: Investigación y Análisis
-    2: Palette, // Fase 2: Diseño y Prototipado
-    3: Code, // Fase 3: Desarrollo
-    4: TrendingUp // Fase 4: Launch & Optimización
+    1: Search, // Discovery & Briefing
+    2: Target, // Estrategia & Arquitectura
+    3: Palette, // Diseño UX/UI
+    4: Code, // Desarrollo & Integración
+    5: CheckCircle, // Testing & Optimización
+    6: RocketLaunch // Launch & Soporte
   };
 
   const IconComponent = icons[phase as keyof typeof icons];
@@ -181,7 +185,7 @@ export default function PhaseTimeline({ fases }: PhaseTimelineProps) {
         <WSFadeIn delay={0.2}>
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gradient-webcode mb-4">
-              Las 4 Fases del Proceso
+              Las 6 fases del proceso
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
               Un recorrido estructurado de 6 semanas con entregas claras en cada
@@ -205,7 +209,7 @@ export default function PhaseTimeline({ fases }: PhaseTimelineProps) {
                 />
               </div>
 
-              <div className="grid grid-cols-4 gap-8 relative z-20">
+              <div className="grid grid-cols-3 xl:grid-cols-6 gap-6 relative z-20">
                 {fases.map((fase, _index) => (
                   <div
                     key={fase.numero}

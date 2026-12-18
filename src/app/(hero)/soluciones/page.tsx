@@ -9,6 +9,7 @@ import {
 import { AnimatedRocketIcon } from "@/components/soluciones/AnimatedRocketIcon";
 import { Button } from "@/components/ui/button";
 import { SplineBackgroundThemed } from "@/components/custom/SplineBackgroundThemed";
+import { fasesProceso } from "@/lib/proceso";
 import { SPLINE_SCENES } from "@/lib/spline-paths";
 
 export const metadata: Metadata = {
@@ -770,48 +771,35 @@ export default function ServicesIndexPage() {
         </div>
       </section>
 
-      {/* Process Overview */}
+      {/* Process Overview: las mismas 6 fases que en /proceso */}
       <section className="relative z-10 container mx-auto max-w-6xl px-4 py-20">
         <h2 className="text-3xl md:text-5xl font-bold mb-6 text-center">
           Cómo{" "}
           <span className="bg-linear-to-r from-secondary to-accent bg-clip-text text-transparent">
-            Trabajamos
+            trabajo
           </span>
         </h2>
         <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
-          Un proceso claro y transparente de principio a fin.
+          El mismo proceso de 6 fases en cada proyecto, de la primera
+          conversación a la web publicada.{" "}
+          <Link href="/proceso" className="text-primary underline">
+            Ver el proceso completo
+          </Link>
+          .
         </p>
 
-        <div className="grid md:grid-cols-4 gap-6">
-          {[
-            {
-              step: "01",
-              title: "Consulta",
-              description: "Hablamos de tu proyecto y necesidades"
-            },
-            {
-              step: "02",
-              title: "Propuesta",
-              description: "Presupuesto detallado en 24-48h"
-            },
-            {
-              step: "03",
-              title: "Desarrollo",
-              description: "Construimos tu solución con updates regulares"
-            },
-            {
-              step: "04",
-              title: "Lanzamiento",
-              description: "Deploy, training y soporte continuo"
-            }
-          ].map((phase) => (
-            <SolucionCard key={phase.step}>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {fasesProceso.map((fase) => (
+            <SolucionCard key={fase.numero}>
               <div className="text-4xl font-bold text-secondary/30 dark:text-secondary/40 mb-3">
-                {phase.step}
+                {fase.numero}
               </div>
-              <h3 className="text-xl font-bold mb-2">{phase.title}</h3>
+              <h3 className="text-xl font-bold mb-2">{fase.titulo}</h3>
+              <p className="text-sm font-semibold text-primary/80 mb-2">
+                {fase.duracion}
+              </p>
               <p className="text-sm text-muted-foreground">
-                {phase.description}
+                {fase.descripcion}
               </p>
             </SolucionCard>
           ))}
@@ -844,7 +832,7 @@ export default function ServicesIndexPage() {
 
               {/* Description */}
               <p className="text-lg md:text-xl text-foreground/90 mb-10 max-w-2xl mx-auto leading-relaxed">
-                Cuéntanos qué necesitas y te enviaremos un presupuesto
+                Cuéntame qué necesitas y te envío un presupuesto
                 personalizado en{" "}
                 <span className="text-primary font-semibold">24h</span>. Sin
                 compromiso.

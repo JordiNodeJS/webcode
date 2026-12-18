@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SolucionCard } from "@/components/soluciones";
+import { fasesProceso } from "@/lib/proceso";
 import { Button } from "@/components/ui/button";
 import {
   SiNextdotjs,
@@ -323,38 +324,25 @@ export default function RedisenoPage() {
       {/* Process */}
       <section className="container mx-auto max-w-6xl px-4 py-20">
         <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-          Proceso de Rediseño
+          Mi proceso de rediseño, en 6 fases
         </h2>
+        <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
+          En un rediseño sigo las mismas 6 fases, empezando por auditar tu web actual para no perder lo que ya funciona.{" "}
+          <Link href="/proceso" className="text-primary underline">
+            Ver el proceso completo
+          </Link>
+          .
+        </p>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {[
-            {
-              num: "01",
-              title: "Auditoría Completa",
-              desc: "Analizamos tu web actual: SEO, rendimiento, diseño y funcionalidades. Identificamos oportunidades de mejora."
-            },
-            {
-              num: "02",
-              title: "Plan de Migración",
-              desc: "Creamos un plan detallado que preserva tu SEO actual y mejora todos los aspectos de tu web."
-            },
-            {
-              num: "03",
-              title: "Desarrollo & Testing",
-              desc: "Desarrollamos la nueva versión en paralelo, probamos exhaustivamente antes del lanzamiento."
-            },
-            {
-              num: "04",
-              title: "Migración & Lanzamiento",
-              desc: "Migración segura en horario de menor tráfico. Monitoreo 24/7 durante las primeras 48h."
-            }
-          ].map((step) => (
-            <SolucionCard key={step.num}>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {fasesProceso.map((fase) => (
+            <SolucionCard key={fase.numero}>
               <div className="text-5xl font-bold mb-4 bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
-                {step.num}
+                {fase.numero}
               </div>
-              <h3 className="text-xl font-bold mb-3">{step.title}</h3>
-              <p className="text-muted-foreground text-sm">{step.desc}</p>
+              <h3 className="text-xl font-bold mb-3">{fase.titulo}</h3>
+              <p className="text-sm font-semibold text-primary/80 mb-2">{fase.duracion}</p>
+              <p className="text-muted-foreground text-sm">{fase.descripcion}</p>
             </SolucionCard>
           ))}
         </div>
@@ -523,7 +511,7 @@ export default function RedisenoPage() {
             className={`
               font-bold text-base md:text-lg px-6 py-4 md:px-8 md:py-5
               hover:opacity-90 hover:-translate-y-0.5
-              transition-all duration-200 
+              transition-all duration-200
               ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
               border-0
             `}

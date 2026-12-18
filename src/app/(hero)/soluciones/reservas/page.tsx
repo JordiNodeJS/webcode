@@ -226,8 +226,15 @@ export default function ReservasPage() {
       {/* How It Works */}
       <section className="container mx-auto max-w-6xl px-4 py-20">
         <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-          Cómo Funciona
+          Cómo funciona
         </h2>
+        <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
+          Esto es la puesta en marcha del sistema de reservas. Si además necesitas la web completa, sigo mi proceso habitual.{" "}
+          <Link href="/proceso" className="text-primary underline">
+            Ver mi proceso completo, en 6 fases
+          </Link>
+          .
+        </p>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {[
@@ -354,7 +361,7 @@ export default function ReservasPage() {
             className={`
               font-bold text-base md:text-lg px-6 py-4 md:px-8 md:py-5
               hover:opacity-90 hover:-translate-y-0.5
-              transition-all duration-200 
+              transition-all duration-200
               ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
               border-0
             `}

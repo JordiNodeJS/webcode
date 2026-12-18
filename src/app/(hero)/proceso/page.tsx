@@ -42,7 +42,7 @@ const CommunicationChannels = dynamic(
 export const metadata: Metadata = generateSEOMetadata({
   title: "Proceso de Desarrollo Web | WEBCODE Barcelona",
   description:
-    "Nuestro proceso de desarrollo web en 4 fases: Discovery, Diseño, Desarrollo y Launch. Transparencia total, actualizaciones semanales y garantías de calidad.",
+    "Mi proceso de desarrollo web en 6 fases: Discovery & Briefing, Estrategia & Arquitectura, Diseño UX/UI, Desarrollo & Integración, Testing & Optimización y Launch & Soporte.",
   keywords: [
     "proceso desarrollo web",
     "metodología agile",
@@ -54,7 +54,7 @@ export const metadata: Metadata = generateSEOMetadata({
   canonical: "https://webcode.es/proceso"
 });
 
-// Datos de las fases - Expandido a 6 fases como La Teva Web
+// Datos de las 6 fases. Títulos y duraciones: ver src/lib/proceso.ts
 const fases = [
   {
     numero: 1,
@@ -292,13 +292,13 @@ export default function ProcesoPage() {
 
               {/* Título principal */}
               <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-gradient-webcode leading-tight">
-                Nuestro Proceso de Desarrollo
+                Mi proceso de desarrollo
               </h1>
 
               {/* Subtítulo */}
               <p className="text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-                Metodología probada en 6 fases para garantizar el éxito de tu
-                proyecto digital
+                El mismo proceso de 6 fases en cada proyecto, para que sepas en
+                qué punto estamos en todo momento
               </p>
 
               {/* Trust Indicators Mejorados */}
@@ -328,7 +328,7 @@ export default function ProcesoPage() {
                   href="/contacto"
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-primary to-primary/80 text-primary-foreground font-semibold shadow-lg hover:shadow-xl hover:shadow-primary/50 transition-all duration-300 hover:scale-105"
                 >
-                  <span>Descubre cómo trabajamos</span>
+                  <span>Cuéntame tu proyecto</span>
                   <svg
                     className="w-5 h-5"
                     fill="none"
@@ -410,8 +410,7 @@ export default function ProcesoPage() {
 
               {/* Subtítulo */}
               <p className="text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                Agenda una consulta gratuita de 30 minutos y descubre cómo
-                podemos ayudarte a alcanzar tus objetivos digitales
+                Cuéntame qué necesitas y te digo cómo lo haría, sin compromiso
               </p>
 
               {/* Botones CTA con diseño mejorado */}

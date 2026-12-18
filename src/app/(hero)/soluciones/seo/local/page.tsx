@@ -342,7 +342,7 @@ export default function SeoLocalPage() {
             {/* SEO Local Process */}
             <SolucionCard>
               <h3 className="text-2xl font-bold mb-6">
-                Nuestro Proceso SEO Local
+                Mi proceso de SEO local
               </h3>
               <div className="space-y-6">
                 {[
@@ -613,7 +613,7 @@ export default function SeoLocalPage() {
             className={`
               font-bold text-base md:text-lg px-6 py-4 md:px-8 md:py-5
               hover:opacity-90 hover:-translate-y-0.5
-              transition-all duration-200 
+              transition-all duration-200
               ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
               border-0
             `}

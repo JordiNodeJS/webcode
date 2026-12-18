@@ -40,7 +40,7 @@ export function CallToAction() {
 
   return (
     <div className="flex flex-col sm:flex-row items-center gap-6 mt-8">
-      {/* CTA Principal - Estilo La Teva Web: "¿Hablamos?" */}
+      {/* CTA principal */}
       <Link
         href="/contacto"
         onClick={onClickCTA}

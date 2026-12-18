@@ -207,8 +207,15 @@ export default function ConsultingPage() {
       {/* How We Work */}
       <section className="container mx-auto max-w-6xl px-4 py-20">
         <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-          Cómo Trabajamos
+          Cómo trabajo la consultoría
         </h2>
+        <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
+          Este es el recorrido de una consultoría. Si el proyecto acaba en una web nueva, sigo mi proceso habitual.{" "}
+          <Link href="/proceso" className="text-primary underline">
+            Ver mi proceso completo, en 6 fases
+          </Link>
+          .
+        </p>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {[
@@ -371,10 +378,10 @@ export default function ConsultingPage() {
 
         <div className="container relative z-10 mx-auto max-w-4xl px-4 text-center">
           <h2 className="text-white mb-6 text-3xl font-display font-bold md:text-5xl lg:text-6xl dark:neon-cyan-title">
-            ¿Hablamos de tu Proyecto?
+            ¿Hablamos de tu proyecto técnico?
           </h2>
           <p className="mb-8 text-lg font-sans md:text-xl lg:text-2xl text-slate-600 dark:text-white/95">
-            Primera consulta gratis. Sin compromiso. Solo value.
+            Primera llamada sin compromiso. Me cuentas qué necesitas y te digo si puedo ayudarte.
           </p>
           <Button
             asChild
@@ -383,7 +390,7 @@ export default function ConsultingPage() {
             className={`
               font-bold text-base md:text-lg px-6 py-4 md:px-8 md:py-5
               hover:opacity-90 hover:-translate-y-0.5
-              transition-all duration-200 
+              transition-all duration-200
               ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
               border-0
             `}
@@ -393,7 +400,7 @@ export default function ConsultingPage() {
               boxShadow: "var(--shadow-3d-sm)"
             }}
           >
-            <Link href="/contacto">Agendar Consulta Gratis</Link>
+            <Link href="/contacto">Pedir una llamada</Link>
           </Button>
         </div>
       </section>

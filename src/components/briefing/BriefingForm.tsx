@@ -280,7 +280,7 @@ export function BriefingForm() {
               <Link href="/">Volver al inicio</Link>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <Link href="/proceso">Ver nuestro proceso</Link>
+              <Link href="/proceso">Ver mi proceso</Link>
             </Button>
           </div>
         </CardContent>
