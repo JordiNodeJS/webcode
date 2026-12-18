@@ -187,7 +187,7 @@ const faqs = [
         <ul className="mt-3 ml-5 list-disc space-y-2">
           <li>Actualizaciones de seguridad mensuales</li>
           <li>Copias de seguridad automáticas semanales</li>
-          <li>Monitoreo 24/7 del tiempo de actividad</li>
+          <li>Monitoreo automático de caídas</li>
           <li>Actualizaciones de contenido (textos, imágenes)</li>
           <li>Soporte prioritario por email y chat</li>
           <li>Optimización de rendimiento e informes mensuales</li>

@@ -229,7 +229,7 @@ export default function RedisenoPage() {
             <div className="text-5xl mb-4">🛠️</div>
             <h3 className="text-2xl font-bold mb-3">Soporte Continuo</h3>
             <p className="text-muted-foreground mb-4">
-              Te acompañamos durante y después del rediseño con soporte técnico
+              Te acompaño durante y después del rediseño con soporte técnico
               especializado.
             </p>
             <ul className="space-y-2 text-sm">
@@ -247,7 +247,7 @@ export default function RedisenoPage() {
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-secondary font-bold">✓</span>
-                <span>Soporte 24/7</span>
+                <span>Soporte técnico</span>
               </li>
             </ul>
           </SolucionCard>

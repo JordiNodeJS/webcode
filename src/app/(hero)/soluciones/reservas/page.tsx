@@ -8,11 +8,11 @@ import { Button } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "Sistema de Reservas y Citas | WEBCODE",
   description:
-    "Agenda digital automática 24/7 para tu negocio. Reservas online, recordatorios automáticos y gestión de citas sin complicaciones.",
+    "Agenda online para tu negocio: reservas, recordatorios automáticos y gestión de citas sin complicaciones.",
   openGraph: {
     title: "Sistema de Reservas y Citas | WEBCODE",
     description:
-      "Agenda digital automática para negocios por citas. Reservas 24/7, recordatorios y gestión simplificada."
+      "Agenda online para negocios por citas, con recordatorios automáticos y gestión simplificada."
   }
 };
 
@@ -29,12 +29,12 @@ export default function ReservasPage() {
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground">
               Tu Agenda Digital{" "}
               <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-                Automática 24/7
+                sin llamadas
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Deja que tus clientes reserven cuando quieran. Tu agenda se
-              actualiza sola y envía recordatorios automáticos.
+              Tus clientes reservan online en los huecos que tú abras. Tu agenda
+              se actualiza sola y envía recordatorios automáticos.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -71,9 +71,9 @@ export default function ReservasPage() {
           {[
             {
               icon: "📅",
-              title: "Calendario Online 24/7",
+              title: "Calendario online",
               description:
-                "Tus clientes reservan cuando quieren, desde cualquier dispositivo. Sin llamadas ni mensajes.",
+                "Tus clientes reservan online en los horarios que tú defines, desde cualquier dispositivo. Sin llamadas ni mensajes.",
               features: [
                 "Disponibilidad en tiempo real",
                 "Sincronización con Google Calendar",

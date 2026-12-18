@@ -103,7 +103,7 @@ export function ServicesSection() {
       title: "Reservas y Citas",
       subtitle: "AGENDA DIGITAL AUTOMÁTICA",
       features: [
-        "Calendario online 24/7 — Tus clientes reservan cuando quieren, tu agenda se actualiza sola. Evita llamadas constantes y dobles reservas. Sincronización con Google Calendar.",
+        "Calendario online — Tus clientes reservan en los horarios que tú defines y tu agenda se actualiza sola. Evita llamadas constantes y dobles reservas. Sincronización con Google Calendar.",
         "Recordatorios automáticos — SMS y emails de confirmación se envían solos. Menos no-shows, más organización. Tus clientes nunca olvidan su cita.",
         "Gestión de servicios — Define duración, precio y disponibilidad de cada servicio. El sistema calcula automáticamente horarios libres y slots disponibles.",
         "Pagos y depósitos — Opcional: cobra anticipos o el servicio completo al reservar. Reduce cancelaciones de última hora y asegura tu tiempo."

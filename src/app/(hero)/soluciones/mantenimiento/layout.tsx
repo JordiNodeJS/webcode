@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
+import { precios } from "@/lib/precios";
 
 export const metadata: Metadata = {
   title: "Mantenimiento Web Profesional | WEBCODE",
-  description:
-    "Mantenimiento continuo, actualizaciones de seguridad y soporte técnico especializado para tu página web. Planes de soporte 24/7.",
+  description: `Mantenimiento, actualizaciones de seguridad y soporte técnico para tu página web, ${precios.mantenimiento.etiqueta} sin IVA.`,
   openGraph: {
     title: "Mantenimiento Web Profesional | WEBCODE",
     description:
-      "Mantenimiento continuo, actualizaciones de seguridad y soporte técnico especializado para tu página web."
+      "Mantenimiento, actualizaciones de seguridad y soporte técnico para tu página web."
   }
 };
 

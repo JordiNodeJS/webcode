@@ -227,7 +227,7 @@ const canales = [
   {
     icono: "📧",
     titulo: "Email prioritario",
-    descripcion: "Respuesta <4h en horario laboral"
+    descripcion: "Respuesta <4h"
   },
   {
     icono: "💬",

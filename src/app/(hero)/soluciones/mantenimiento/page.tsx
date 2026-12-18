@@ -190,14 +190,16 @@ export default function MantenimientoPage() {
                   icon={Monitor}
                   size="lg"
                   className="text-white"
-                  aria-label="Monitoreo 24/7"
+                  aria-label="Monitoreo automático de caídas"
                 />
               </div>
               <div>
-                <h3 className="text-xl font-bold mb-2">Monitoreo 24/7</h3>
+                <h3 className="text-xl font-bold mb-2">
+                  Monitoreo automático de caídas
+                </h3>
                 <p className="text-muted-foreground">
-                  Supervisión continua del uptime, alertas automáticas y
-                  respuesta rápida ante incidencias.
+                  Alertas automáticas si tu web deja de responder, para
+                  enterarme antes de que te lo diga un cliente.
                 </p>
               </div>
             </div>

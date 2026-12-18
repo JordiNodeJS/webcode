@@ -77,7 +77,7 @@ export function EnhancedServicesSection() {
       features: [
         "Actualizaciones de seguridad",
         "Backups automáticos",
-        "Soporte técnico 24/7",
+        "Soporte técnico",
         "Optimización continua"
       ],
       technologies: [

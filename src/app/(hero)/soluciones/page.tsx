@@ -158,7 +158,7 @@ export default function ServicesIndexPage() {
       title: "Reservas y Citas",
       subtitle: "Tu agenda en la web",
       description:
-        "Para peluquerías, consultas y negocios con cita: tus clientes reservan desde la web a cualquier hora y tú recibes la agenda ordenada, con recordatorios automáticos.",
+        "Para peluquerías, consultas y negocios con cita: tus clientes reservan desde la web en los huecos que tú abras y tú recibes la agenda ordenada, con recordatorios automáticos.",
       highlights: [
         "Calendario online",
         "Recordatorios automáticos",

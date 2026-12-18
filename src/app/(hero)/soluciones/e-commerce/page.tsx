@@ -27,9 +27,9 @@ export default function EcommercePage() {
               E-commerce
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground">
-              Tiendas Online que{" "}
+              Tiendas online que venden{" "}
               <span className="bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
-                Venden 24/7
+                también fuera de tu horario
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
@@ -134,7 +134,7 @@ export default function EcommercePage() {
               icon: "🔐",
               title: "Seguridad & Performance",
               description:
-                "SSL, backups diarios, CDN global y monitorización 24/7.",
+                "SSL, backups diarios, CDN global y monitorización automática de caídas.",
               features: [
                 "Certificado SSL incluido",
                 "Backups automáticos",

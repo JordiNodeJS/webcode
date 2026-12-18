@@ -121,8 +121,7 @@ export default function CommunicationChannels({
                       <span className="font-semibold text-foreground">
                         Tiempo de respuesta garantizado:
                       </span>{" "}
-                      Menos de 4 horas en horario laboral (9:00 - 18:00 CET).{" "}
-                      Para urgencias críticas, disponemos de línea directa 24/7.
+                      Menos de 4 horas.
                     </p>
                   </div>
                 </div>
