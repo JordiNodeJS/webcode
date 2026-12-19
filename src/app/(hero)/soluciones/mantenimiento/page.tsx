@@ -271,10 +271,10 @@ export default function MantenimientoPage() {
 
           <SolucionCard>
             <div className="text-5xl mb-4">⚡</div>
-            <h3 className="text-2xl font-bold mb-3">Respuesta Rápida</h3>
+            <h3 className="text-2xl font-bold mb-3">Trato directo</h3>
             <p className="text-muted-foreground">
-              Tiempo de respuesta promedio de 2 horas. Tu web siempre
-              funcionando sin interrupciones.
+              Hablas directamente conmigo, la persona que mantiene tu web.
+              Sin intermediarios.
             </p>
           </SolucionCard>
 

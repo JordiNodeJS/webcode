@@ -189,9 +189,8 @@ export function ContactForm() {
             ¡Mensaje enviado!
           </h3>
           <p className="text-muted-foreground max-w-md mx-auto">
-            Gracias por contactarnos. Hemos recibido tu mensaje y te
-            responderemos lo antes posible a la dirección de email
-            proporcionada.
+            Gracias por escribirme. He recibido tu mensaje y te respondo a
+            la dirección de email proporcionada.
           </p>
           <Button
             onClick={() => {

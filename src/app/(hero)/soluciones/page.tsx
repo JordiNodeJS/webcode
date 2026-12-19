@@ -940,9 +940,8 @@ export default function ServicesIndexPage() {
 
               {/* Description */}
               <p className="text-lg md:text-xl text-foreground/90 mb-10 max-w-2xl mx-auto leading-relaxed">
-                Cuéntame qué necesitas y te envío un presupuesto personalizado
-                en <span className="text-primary font-semibold">24h</span>. Sin
-                compromiso.
+                Cuéntame qué necesitas y te envío un presupuesto
+                personalizado. Sin compromiso.
               </p>
 
               {/* CTA Buttons */}

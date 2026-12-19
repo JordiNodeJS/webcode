@@ -227,7 +227,7 @@ const canales = [
   {
     icono: "📧",
     titulo: "Email prioritario",
-    descripcion: "Respuesta <4h"
+    descripcion: "Canal principal del proyecto"
   },
   {
     icono: "💬",
@@ -463,7 +463,7 @@ export default function ProcesoPage() {
               <div className="pt-8">
                 <div className="flex flex-wrap justify-center gap-4 md:gap-6">
                   {[
-                    { icon: "⚡", text: "Respuesta en menos de 24h" },
+                    { icon: "⚡", text: "Trato directo conmigo" },
                     { icon: "🤝", text: "Sin compromiso" },
                     { icon: "📍", text: "Barcelona local" }
                   ].map((item) => (

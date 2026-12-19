@@ -374,8 +374,7 @@ export default function WebDevelopmentPage() {
             ¿Listo para Crear tu Web?
           </h2>
           <p className="mb-8 text-lg font-sans md:text-xl lg:text-2xl text-muted-foreground">
-            Cuéntanos tu proyecto y te enviaremos un presupuesto personalizado
-            en 24h.
+            Cuéntame tu proyecto y te envío un presupuesto personalizado.
           </p>
           <Button
             asChild

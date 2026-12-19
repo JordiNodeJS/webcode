@@ -247,9 +247,8 @@ export function BriefingForm() {
             ¡Briefing Recibido!
           </h2>
           <p className="text-lg text-muted-foreground max-w-md mx-auto">
-            Gracias por completar el formulario de briefing. Hemos recibido toda
-            la información y te responderemos en las próximas 24 horas con una
-            propuesta personalizada.
+            Gracias por completar el formulario de briefing. He recibido toda
+            la información y te respondo con una propuesta personalizada.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
             <Button

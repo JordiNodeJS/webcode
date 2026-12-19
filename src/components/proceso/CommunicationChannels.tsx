@@ -35,7 +35,7 @@ export default function CommunicationChannels({
               Canales de Comunicación
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-              Siempre disponibles para mantenerte informado y resolver dudas
+              Para mantenerte informado y resolver dudas durante el proyecto
             </p>
           </div>
         </WSFadeIn>
@@ -75,13 +75,6 @@ export default function CommunicationChannels({
                         {canal.descripcion}
                       </p>
 
-                      {/* Indicador de disponibilidad */}
-                      <div className="mt-4 flex items-center gap-2">
-                        <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                        <span className="text-xs font-medium text-green-600 dark:text-green-400">
-                          Disponible ahora
-                        </span>
-                      </div>
                     </div>
                   </div>
 
@@ -119,9 +112,9 @@ export default function CommunicationChannels({
                   <div className="flex-1">
                     <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
                       <span className="font-semibold text-foreground">
-                        Tiempo de respuesta garantizado:
+                        Hablas directamente conmigo:
                       </span>{" "}
-                      Menos de 4 horas.
+                      sin intermediarios, la misma persona que hace tu web.
                     </p>
                   </div>
                 </div>

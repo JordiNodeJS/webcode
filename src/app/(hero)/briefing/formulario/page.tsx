@@ -82,7 +82,7 @@ export default function BriefingFormularioPage() {
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-card/80 backdrop-blur-sm border-2 border-border">
               <span className="text-primary">📧</span>
               <span className="text-xs font-bold text-muted-foreground">
-                Respuesta en 24h
+                Propuesta personalizada
               </span>
             </div>
           </div>
