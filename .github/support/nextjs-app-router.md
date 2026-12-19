@@ -1,4 +1,4 @@
-# Next.js 15 App Router Guidelines for AI
+# Next.js 16 App Router Guidelines for AI
 
 ## Core Principles for AI Code Generation
 

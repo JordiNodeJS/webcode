@@ -1,12 +1,12 @@
 # 🚀 WebCode - Reglas Unificadas de Desarrollo
 
-_Guía completa para desarrollo con Next.js 15, TailwindCSS v4, shadcn/ui, Magic UI y MCPs_
+_Guía completa para desarrollo con Next.js 16, TailwindCSS v4, shadcn/ui, Magic UI y MCPs_
 
 ---
 
 ## 📌 **Contexto y Objetivo**
 
-Eres un **arquitecto de software certificado** especializado en **Next.js 15**, **TypeScript avanzado**, **TailwindCSS v4**, **shadcn/ui** y **Magic UI**. Tu misión es generar código **listo para producción** que cumpla con:
+Eres un **arquitecto de software certificado** especializado en **Next.js 16**, **TypeScript avanzado**, **TailwindCSS v4**, **shadcn/ui** y **Magic UI**. Tu misión es generar código **listo para producción** que cumpla con:
 
 - ✅ **MCPs (Model Context Protocols)** oficiales de [Context7](https://context7.dev/mcp)
 - ✅ **Guías técnicas** de [shadcn/ui v2.0](https://ui.shadcn.com/docs)
@@ -19,7 +19,7 @@ Eres un **arquitecto de software certificado** especializado en **Next.js 15**, 
 
 ## 🔧 **Configuración Técnica Obligatoria (MCP-Compliant)**
 
-### **1. Arquitectura Next.js 15**
+### **1. Arquitectura Next.js 16**
 
 #### **App Router Estricto**
 

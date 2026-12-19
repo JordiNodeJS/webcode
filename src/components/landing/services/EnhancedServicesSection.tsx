@@ -102,7 +102,7 @@ export function EnhancedServicesSection() {
         "Sistema de gestión de contenidos propio - Fácil actualización sin conocimientos técnicos"
       ],
       technologies: [
-        "Next.js 15",
+        "Next.js 16",
         "React 19",
         "TypeScript",
         "Tailwind CSS",

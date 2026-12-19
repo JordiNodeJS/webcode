@@ -4,7 +4,7 @@ applyTo: "src/app/**/*.{ts,tsx}"
 
 # Instrucciones para App Router y APIs WebCode
 
-## App Router Next.js 15
+## App Router Next.js 16
 
 ### Estructura de Rutas
 
@@ -20,10 +20,10 @@ applyTo: "src/app/**/*.{ts,tsx}"
 - `error.tsx` para manejo de errores
 - `not-found.tsx` para páginas 404
 
-### APIs Asíncronas (Next.js 15)
+### APIs Asíncronas (Next.js 16)
 
 ```tsx
-// ✅ CORRECTO - APIs son Promises en Next.js 15
+// ✅ CORRECTO - APIs son Promises en Next.js 16
 export default async function Page({
   params,
   searchParams

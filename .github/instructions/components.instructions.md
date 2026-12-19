@@ -242,7 +242,7 @@ export function CTAButton({ children, className, ...props }: CTAButtonProps) {
 #### **Default Exports Solo para Páginas Next.js**
 
 - Usar `export default` únicamente en `page.tsx` y `layout.tsx`
-- Requerido por el App Router de Next.js 15
+- Requerido por el App Router de Next.js 16
 
 ```tsx
 // src/components/custom/hero-section.tsx

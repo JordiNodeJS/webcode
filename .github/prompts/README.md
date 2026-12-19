@@ -2,7 +2,7 @@
 
 > **Última actualización**: 2025-10-23  
 > **Estado del Proyecto**: Release Candidate 98%  
-> **Stack**: Next.js 15.5.2 + React 19.1.0 + Tailwind v4
+> **Stack**: Next.js 16.0.10 + React 19.2.3 + Tailwind v4
 
 ## 📋 **Descripción**
 
@@ -36,7 +36,7 @@ Consolidación de: `arquitectura`, `layout`
 
 **Contenido**:
 
-- **Next.js 15 App Router**: Principios fundamentales, Server Components
+- **Next.js 16 App Router**: Principios fundamentales, Server Components
 - **Layouts jerárquicos**: Root, sección, funcionalidad
 - **Patrones de componentes**: Naming conventions, colocación cercana vs features
 - **Route Groups**: Organización sin afectar URLs

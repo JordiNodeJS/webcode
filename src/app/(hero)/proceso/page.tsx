@@ -86,7 +86,7 @@ const fases = [
     actividades: [
       "Arquitectura de información detallada",
       "Especificación de funcionalidades",
-      "Definición de stack tecnológico (Next.js 15 + React 19)",
+      "Definición de stack tecnológico (Next.js 16 + React 19)",
       "Identificación de integraciones necesarias",
       "Planificación de fases y entregables"
     ],
@@ -126,7 +126,7 @@ const fases = [
     descripcion:
       "Implementación técnica con código limpio, escalable y tecnología moderna",
     actividades: [
-      "Desarrollo front-end y back-end (Next.js 15 + React 19)",
+      "Desarrollo front-end y back-end (Next.js 16 + React 19)",
       "Integración de APIs y servicios externos",
       "Implementación de funcionalidades core",
       "Testing automatizado y manual",

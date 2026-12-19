@@ -91,7 +91,7 @@ Consulta el documento unificado para el setup, uso diario, comandos y ejemplos. 
 
 - **Fase**: Desarrollo → Componentes UI (45% progreso)
 - **Última actividad**: ContactForm completado con validación
-- **Stack**: Next.js 15 + React 19 + TypeScript + Tailwind v4
+- **Stack**: Next.js 16 + React 19 + TypeScript + Tailwind v4
 
 ## Últimos Commits
 
@@ -276,7 +276,7 @@ Ahora tienes un **sistema de memoria persistente** para tu proyecto WebCode. Cad
 
 1. ✅ Sistema configurado y funcionando
 2. 🔄 Usar regularmente en tu workflow diario
-3. 🚀 Inicializar proyecto Next.js 15 con contexto automático
+3. 🚀 Inicializar proyecto Next.js 16 con contexto automático
 4. 🎯 Desarrollar WebCode con LLMs super-informados
 
 ---

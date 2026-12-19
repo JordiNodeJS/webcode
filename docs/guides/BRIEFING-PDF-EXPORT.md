@@ -243,7 +243,7 @@ Todos los endpoints manejan errores gracefully:
 2. Los PDFs se generan en memoria, no se guardan en disco
 3. La plantilla en blanco usa el mismo generador con datos vacíos
 4. El sistema es completamente stateless
-5. Compatible con Next.js 15 y App Router
+5. Compatible con Next.js 16 y App Router
 
 ## **[Teléfono]** Contacto
 

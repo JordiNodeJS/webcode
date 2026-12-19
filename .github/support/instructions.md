@@ -4,9 +4,9 @@ This document contains AI coding assistant instructions converted from Qoder rul
 
 ## Project Overview
 
-WebCode is a modern Next.js 15 application built with:
+WebCode is a modern Next.js 16 application built with:
 
-- **Framework**: Next.js 15 with App Router
+- **Framework**: Next.js 16 with App Router
 - **Styling**: Tailwind CSS with shadcn/ui components
 - **Animations**: Magic UI components with Framer Motion
 - **Package Manager**: pnpm (mandatory)

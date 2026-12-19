@@ -152,7 +152,7 @@ const OriginalCard = React.memo(() => {
 
             <ul className="space-y-2 text-sm text-muted-foreground mt-4 transition-all duration-300 group-hover:[transform:translateZ(20px)]">
               <li className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-teal-500 group-hover:[transform:translateZ(15px)_scale(1.05)] font-medium transition-all duration-300">
-                Next.js 15 - App Router
+                Next.js 16 - App Router
               </li>
               <li className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-teal-500 group-hover:[transform:translateZ(15px)_scale(1.05)] font-medium transition-all duration-300">
                 React 19 - Server Components
@@ -181,7 +181,7 @@ const OptimizedCard = React.memo(() => {
         </h3>
 
         <ul className="space-y-2 text-sm text-muted-foreground mt-4">
-          <li className="text-muted-foreground">Next.js 15 - App Router</li>
+          <li className="text-muted-foreground">Next.js 16 - App Router</li>
           <li className="text-muted-foreground">
             React 19 - Server Components
           </li>
@@ -204,7 +204,7 @@ const StaticCard = React.memo(() => {
       <h3 className="text-lg font-bold text-gray-900 mb-4">Tecnología 2025</h3>
 
       <ul className="space-y-2 text-sm text-gray-600 mt-4">
-        <li>Next.js 15 - App Router</li>
+        <li>Next.js 16 - App Router</li>
         <li>React 19 - Server Components</li>
       </ul>
     </div>
@@ -362,7 +362,7 @@ const IdleOptimizedCard = React.memo(() => {
             {/* Lista de características - IGUAL QUE ORIGINAL pero con contenido optimizado */}
             <ul className="space-y-2 text-sm text-muted-foreground mt-4 transition-all duration-300 group-hover:[transform:translateZ(20px)]">
               <li className="flex items-center justify-center text-center text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-teal-500 group-hover:[transform:translateZ(15px)_scale(1.05)] font-medium transition-all duration-300">
-                Next.js 15 - App Router
+                Next.js 16 - App Router
               </li>
               <li className="flex items-center justify-center text-center text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-teal-500 group-hover:[transform:translateZ(15px)_scale(1.05)] font-medium transition-all duration-300">
                 React 19 - Server Components

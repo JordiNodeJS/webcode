@@ -49,7 +49,7 @@
 
 ### **✅ Desarrollo Core (100% Completado)**
 
-1. **✅ Infraestructura tecnológica** - Next.js 15 + React 19 + Tailwind v4 + React Compiler
+1. **✅ Infraestructura tecnológica** - Next.js 16 + React 19 + Tailwind v4 + React Compiler
 2. **✅ Sistema de componentes** - shadcn/ui + Magic UI completamente integrados
 3. **✅ Landing Page Hero** - 8 componentes optimizados y funcionales
 4. **✅ Blog Notion CMS** - Sistema completo con ISR y 6 scripts CLI
@@ -107,7 +107,7 @@
 
 ### **Stack Confirmado**
 
-- ✅ **Next.js 15** con App Router (obligatorio)
+- ✅ **Next.js 16** con App Router (obligatorio)
 - ✅ **React 19** para nuevas funcionalidades
 - ✅ **TypeScript** modo estricto
 - ✅ **pnpm** como package manager

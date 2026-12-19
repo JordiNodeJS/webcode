@@ -42,7 +42,7 @@ WebCode es una plataforma integral de desarrollo web y soluciones digitales para
 **Público objetivo**: Freelancers, PYMEs, startups en mercado español (principalmente Barcelona).
 
 ### Stack Tecnológico Confirmado
-- **Framework**: Next.js 15 con App Router (obligatorio)
+- **Framework**: Next.js 16 con App Router (obligatorio)
 - **UI Library**: React 19 con TypeScript modo estricto
 - **Styling**: Tailwind CSS v4 + shadcn/ui components
 - **Package Manager**: pnpm (nunca npm/yarn)
@@ -51,14 +51,14 @@ WebCode es una plataforma integral de desarrollo web y soluciones digitales para
 
 ### Estado Actual del Desarrollo
 - **Fase**: Planificación → Setup inicial (15% progreso)
-- **Prioridad**: Configuración inicial de Next.js 15
+- **Prioridad**: Configuración inicial de Next.js 16
 - **Bloqueadores**: Ninguno crítico identificado
 - **Próximos pasos**: Setup de Next.js, shadcn/ui, Tailwind v4
 
 ### Estructura del Proyecto
 ```
 src/
-├── app/                    # App Router (Next.js 15)
+├── app/                    # App Router (Next.js 16)
 ├── components/
 │   ├── ui/                # shadcn/ui (NO MODIFICAR)
 │   ├── magicui/           # Magic UI animations  
@@ -70,7 +70,7 @@ src/
 
 ### **REGLAS FUNDAMENTALES DE DESARROLLO**
 
-#### **Patrones de Next.js 15**
+#### **Patrones de Next.js 16**
 
 - Usar **App Router exclusivamente** (directorio app/)
 - **Server Components por defecto**, 'use client' solo cuando sea necesario
@@ -127,14 +127,14 @@ pnpm dlx shadcn@latest init
 ```
 
 ### Decisiones Técnicas Recientes
-- Confirmado Next.js 15 con App Router como framework principal
+- Confirmado Next.js 16 con App Router como framework principal
 - Tailwind CSS v4 para styling system (nueva sintaxis)
 - pnpm como package manager oficial del proyecto
 - TypeScript en modo estricto (configuración establecida)
 - shadcn/ui para componentes base (no modificar archivos ui/)
 
 ### Tareas Inmediatas (Esta Semana)
-1. **Crear aplicación Next.js 15** con configuración WebCode
+1. **Crear aplicación Next.js 16** con configuración WebCode
 2. **Instalar shadcn/ui** con componentes base necesarios
 3. **Configurar Tailwind v4** con sistema de temas personalizado
 4. **Establecer estructura de carpetas** siguiendo convenciones
@@ -157,7 +157,7 @@ pnpm dlx shadcn@latest init
 Para tareas específicas, consulta estos prompts especializados en `.qoder/prompts/`:
 
 - **`herramientas-desarrollo.prompt.md`** - MCPs, Testing automatizado, Playwright
-- **`shadcn.prompt.md`** - Componentes shadcn/ui v4 con Next.js 15
+- **`shadcn.prompt.md`** - Componentes shadcn/ui v4 con Next.js 16
 - **`ui-ux.prompt.md`** - Diseño UI/UX con Tailwind CSS v4
 - **`llm.prompt.md`** - Generación de archivos llms.txt optimizados
 

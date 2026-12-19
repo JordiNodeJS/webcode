@@ -2,11 +2,11 @@
 
 ## **Contexto y Objetivo**
 
-Prompt consolidado para patrones de arquitectura, layouts, estructura de componentes y organización de código en el proyecto WebCode con Next.js 15 App Router.
+Prompt consolidado para patrones de arquitectura, layouts, estructura de componentes y organización de código en el proyecto WebCode con Next.js 16 App Router.
 
 ---
 
-## **1. ARQUITECTURA DE NEXT.JS 15 APP ROUTER**
+## **1. ARQUITECTURA DE NEXT.JS 16 APP ROUTER**
 
 ### **Principios Fundamentales**
 
@@ -381,6 +381,6 @@ export function Counter() {
 
 ## **REFERENCIAS**
 
-- Next.js 15 App Router Documentation
+- Next.js 16 App Router Documentation
 - React 19 Server Components
 - File-based Routing Patterns

@@ -4,9 +4,9 @@
 
 ### Obligatorias
 
-- **title**: Cómo Implementar un Blog con Notion y Next.js 15
+- **title**: Cómo Implementar un Blog con Notion y Next.js 16
 - **slug**: blog-notion-nextjs-15
-- **excerpt**: Aprende a crear un blog moderno conectando Notion como CMS con Next.js 15, incluyendo Server Components, TypeScript y optimización SEO.
+- **excerpt**: Aprende a crear un blog moderno conectando Notion como CMS con Next.js 16, incluyendo Server Components, TypeScript y optimización SEO.
 - **published**: ☑ (marca cuando esté listo)
 - **date**: 2025-01-12
 
@@ -23,11 +23,11 @@
 
 # Introducción
 
-En este artículo, te mostraré cómo crear un blog profesional utilizando Notion como sistema de gestión de contenido (CMS) y Next.js 15 como framework frontend. Esta combinación ofrece lo mejor de ambos mundos: la simplicidad de Notion para escribir y la potencia de Next.js para el rendimiento.
+En este artículo, te mostraré cómo crear un blog profesional utilizando Notion como sistema de gestión de contenido (CMS) y Next.js 16 como framework frontend. Esta combinación ofrece lo mejor de ambos mundos: la simplicidad de Notion para escribir y la potencia de Next.js para el rendimiento.
 
 ## ¿Por qué Notion + Next.js?
 
-Notion se ha convertido en una herramienta popular para la gestión de contenido gracias a su interfaz intuitiva y sus capacidades de colaboración. Combinado con Next.js 15, obtienes:
+Notion se ha convertido en una herramienta popular para la gestión de contenido gracias a su interfaz intuitiva y sus capacidades de colaboración. Combinado con Next.js 16, obtienes:
 
 - ✅ Editor visual fácil de usar
 - ✅ Colaboración en tiempo real
@@ -150,7 +150,7 @@ export default async function BlogPage() {
 
 ### Cache y Revalidación
 
-Next.js 15 permite configurar la revalidación de datos fácilmente:
+Next.js 16 permite configurar la revalidación de datos fácilmente:
 
 ```typescript
 export const revalidate = 3600; // 1 hora
@@ -169,7 +169,7 @@ export async function generateStaticParams() {
 
 ## Mejores Prácticas
 
-1. **Usa Server Components**: Aprovecha Next.js 15 para fetch en servidor
+1. **Usa Server Components**: Aprovecha Next.js 16 para fetch en servidor
 2. **Implementa ISR**: Revalida contenido periódicamente
 3. **Optimiza imágenes**: Usa `next/image` para todas las imágenes
 4. **Añade metadata SEO**: Genera metadata dinámica por artículo
@@ -183,7 +183,7 @@ export async function generateStaticParams() {
 
 ## Conclusión
 
-Implementar un blog con Notion y Next.js 15 te da lo mejor de ambos mundos: una experiencia de edición intuitiva y un sitio web de alto rendimiento. Con Server Components, ISR y TypeScript, obtienes una solución profesional y escalable.
+Implementar un blog con Notion y Next.js 16 te da lo mejor de ambos mundos: una experiencia de edición intuitiva y un sitio web de alto rendimiento. Con Server Components, ISR y TypeScript, obtienes una solución profesional y escalable.
 
 ¿Tienes preguntas? Déjame un comentario abajo o contáctame en [tu email].
 

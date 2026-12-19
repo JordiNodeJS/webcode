@@ -1,6 +1,6 @@
-# Configuración de Netlify para Next.js 15
+# Configuración de Netlify para Next.js 16
 # Proyecto: WEBCODE
-# Framework: Next.js 15.5.2 con App Router + Turbopack
+# Framework: Next.js 16.0.10 con App Router + Turbopack
 
 [build]
   # Comando de build para Next.js con Turbopack
@@ -11,7 +11,7 @@
   
   # Variables de entorno para el build
   [build.environment]
-    # Node.js version (recomendado: 20.x para Next.js 15)
+    # Node.js version (recomendado: 20.x para Next.js 16)
     NODE_VERSION = "20"
     
     # pnpm como package manager

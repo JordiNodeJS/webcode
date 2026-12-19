@@ -2,7 +2,7 @@
 
 ## **Contexto y Objetivo**
 
-Prompt consolidado para optimización de rendimiento, Core Web Vitals, animaciones performantes y mejores prácticas de performance en Next.js 15 + React 19.
+Prompt consolidado para optimización de rendimiento, Core Web Vitals, animaciones performantes y mejores prácticas de performance en Next.js 16 + React 19.
 
 ---
 
@@ -416,7 +416,7 @@ async function SlowPostsList() {
 
 ## **8. CACHING STRATEGIES**
 
-### **Next.js 15 Cache Options**
+### **Next.js 16 Cache Options**
 
 ```tsx
 // Static (ISG - Incremental Static Generation)

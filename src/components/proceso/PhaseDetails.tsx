@@ -42,7 +42,7 @@ const activityExplanations: Record<string, string> = {
     "Bajo la estructura a detalle: qué va en cada página y en qué orden, antes de diseñar nada.",
   "Especificación de funcionalidades":
     "Dejo por escrito qué hará la web exactamente, para que no haya sorpresas de alcance a mitad de proyecto.",
-  "Definición de stack tecnológico (Next.js 15 + React 19)":
+  "Definición de stack tecnológico (Next.js 16 + React 19)":
     "Elijo la tecnología según lo que necesita tu proyecto, no por moda. Te explico el porqué en lenguaje normal.",
   "Identificación de integraciones necesarias":
     "Veo qué hay que conectar con la web: pagos, reservas, correo, analítica o las herramientas que ya uses.",
@@ -62,7 +62,7 @@ const activityExplanations: Record<string, string> = {
     "Compruebo que se entiende cómo usarla. Clarity me ayuda a ver dónde se atasca la gente una vez publicada.",
 
   // Fase 4: Desarrollo & Integración
-  "Desarrollo front-end y back-end (Next.js 15 + React 19)":
+  "Desarrollo front-end y back-end (Next.js 16 + React 19)":
     "Programo la parte que se ve y la que no se ve, con código ordenado para poder mantenerla y hacerla crecer después.",
   "Integración de APIs y servicios externos":
     "Conecto la web con los servicios que necesites: pagos, correo, mapas, reservas o lo que hayamos definido.",

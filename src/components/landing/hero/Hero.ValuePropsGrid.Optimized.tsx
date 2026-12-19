@@ -67,10 +67,10 @@ const valueProps: ValueProp[] = [
   {
     id: "tecnologia",
     icon: <Rocket className="h-8 w-8 text-primary" />,
-    title: "Tecnología 2025",
+    title: "Tecnología actual",
     staticGradient: "pink",
     features: [
-      "Next.js 15 - App Router",
+      "Next.js 16 - App Router",
       "React 19 - Server Components",
       "Astro 5 - Static sites",
       "Tailwind CSS v4 - Performance"

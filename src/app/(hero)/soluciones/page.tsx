@@ -34,7 +34,7 @@ export default function ServicesIndexPage() {
       title: "Desarrollo Web",
       subtitle: "Sitios web profesionales",
       description:
-        "Desarrollo web moderno con Next.js 15 y React 19. Páginas web corporativas, landing pages de alta conversión y aplicaciones web escalables.",
+        "Desarrollo web moderno con Next.js 16 y React 19. Páginas web corporativas, landing pages de alta conversión y aplicaciones web escalables.",
       highlights: [
         "Páginas web corporativas",
         "Landing pages de alta conversión",
@@ -49,7 +49,7 @@ export default function ServicesIndexPage() {
         "Webs institucionales",
         "Microsites y campañas"
       ],
-      technologies: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS"],
+      technologies: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS"],
       color: "primary"
     },
     {
@@ -848,7 +848,7 @@ export default function ServicesIndexPage() {
                 icon: "⚡",
                 title: "Tecnología Moderna",
                 description:
-                  "Next.js 15 + React 19. Lo último en desarrollo web."
+                  "Next.js 16 + React 19, la base con la que programo tu web."
               },
               {
                 icon: "🎯",

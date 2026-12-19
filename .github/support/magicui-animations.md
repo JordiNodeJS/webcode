@@ -97,7 +97,7 @@ import {
 const features = [
   {
     title: "Modern Framework",
-    description: "Built with Next.js 15 and App Router for optimal performance."
+    description: "Built with Next.js 16 and App Router for optimal performance."
   },
   {
     title: "Beautiful UI",

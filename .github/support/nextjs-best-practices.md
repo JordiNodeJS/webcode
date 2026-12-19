@@ -2,7 +2,7 @@
 
 ## **Contexto**
 
-Guía consolidada de mejores prácticas para Next.js 15 App Router, estructura de proyecto y patrones de arquitectura en el proyecto WebCode.
+Guía consolidada de mejores prácticas para Next.js 16 App Router, estructura de proyecto y patrones de arquitectura en el proyecto WebCode.
 
 ---
 
@@ -31,10 +31,10 @@ export default async function ProductsPage() {
 // - Librerías client-only (framer-motion, etc.)
 ```
 
-### **APIs Asíncronas de Next.js 15**
+### **APIs Asíncronas de Next.js 16**
 
 ```tsx
-// Next.js 15: cookies, headers, params, searchParams son ahora Promises
+// Next.js 16: cookies, headers, params, searchParams son ahora Promises
 import { cookies, headers } from "next/headers";
 
 export default async function Page({
@@ -320,7 +320,7 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const { id } = await params; // Next.js 15: await params
+  const { id } = await params; // Next.js 16: await params
 
   const service = await fetchService(id);
 
@@ -492,7 +492,7 @@ export default function DashboardPage() {
 ### **✅ DO**
 
 - Usar Server Components por defecto
-- Await params, searchParams, cookies, headers en Next.js 15
+- Await params, searchParams, cookies, headers en Next.js 16
 - Implementar Suspense para contenido lento
 - Usar Route Groups para organización
 - Colocar componentes cerca de donde se usan
@@ -505,7 +505,7 @@ export default function DashboardPage() {
 - No usar 'use client' innecesariamente
 - No fetch datos en Client Components
 - No ignorar TypeScript errors
-- No olvidar await en APIs asíncronas de Next.js 15
+- No olvidar await en APIs asíncronas de Next.js 16
 - No modificar componentes de shadcn/ui
 - No hardcodear configuración (usar env variables)
 
@@ -528,7 +528,7 @@ export default function DashboardPage() {
 
 ## **REFERENCIAS**
 
-- [Next.js 15 Documentation](https://nextjs.org/docs)
+- [Next.js 16 Documentation](https://nextjs.org/docs)
 - [App Router Guide](https://nextjs.org/docs/app)
 - [Server Components](https://nextjs.org/docs/app/building-your-application/rendering/server-components)
 - [Data Fetching](https://nextjs.org/docs/app/building-your-application/data-fetching)

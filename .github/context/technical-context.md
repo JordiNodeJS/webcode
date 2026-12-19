@@ -9,7 +9,7 @@
 
 ```json
 {
-  "framework": "Next.js 15.5.2",
+  "framework": "Next.js 16.5.2",
   "react": "React 19.1.0",
   "typescript": "TypeScript 5.x strict mode",
   "packageManager": "pnpm (latest)",
@@ -38,7 +38,7 @@
   "testing": "Playwright 1.55.0 + Performance Testing",
   "linting": "ESLint 9.37.0 + eslint-config-next",
   "automation": "Performance monitoring + Bundle analysis",
-  "deployment": "Vercel (optimized for Next.js 15)"
+  "deployment": "Vercel (optimized for Next.js 16)"
 }
 ```
 
@@ -83,7 +83,7 @@
 
 ```
 src/
-├── app/                    # App Router (Next.js 15)
+├── app/                    # App Router (Next.js 16)
 │   ├── (marketing)/       # Route groups
 │   ├── (dashboard)/
 │   └── api/               # API routes
@@ -108,7 +108,7 @@ src/
 
 ## **Patrones de Desarrollo**
 
-### **Next.js 15 Patterns**
+### **Next.js 16 Patterns**
 
 ```typescript
 // ✅ Server Component (default)
@@ -160,7 +160,7 @@ const form = useForm<z.infer<typeof ContactSchema>>({
 ### **SEO Requirements**
 
 ```typescript
-// ✅ Metadata API (Next.js 15)
+// ✅ Metadata API (Next.js 16)
 export const metadata: Metadata = {
   title: "WebCode - Desarrollo Web Barcelona",
   description: "Soluciones web profesionales para freelancers y PYMEs",

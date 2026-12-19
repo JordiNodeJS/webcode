@@ -103,7 +103,7 @@ const faqs = [
 
         <ul className="mt-3 ml-5 list-disc space-y-2">
           <li>
-            <strong>Next.js 15</strong> (App Router) y <strong>React 19</strong>
+            <strong>Next.js 16</strong> (App Router) y <strong>React 19</strong>
           </li>
           <li>
             <strong>Astro</strong> para sitios estáticos ultra-rápidos
@@ -362,8 +362,8 @@ const faqs = [
 
         <ul className="mt-3 ml-5 list-disc space-y-2">
           <li>
-            <strong>Tecnología de vanguardia:</strong> trabajamos con Next.js 15
-            y React 19 para obtener rendimiento y escalabilidad.
+            <strong>Tecnología actual:</strong> trabajo con Next.js 16 y React
+            19, con código ordenado que se puede mantener y hacer crecer.
           </li>
           <li>
             <strong>Sistema de animación propio (WAS):</strong>{" "}
@@ -435,42 +435,37 @@ const faqs = [
     )
   },
   {
-    question: "¿Qué es Next.js 15 y por qué lo utilizáis?",
+    question: "¿Qué es Next.js 16 y por qué lo utilizas?",
     answer: (
       <>
         <p>
-          <strong>Next.js 15</strong> es el framework de React más avanzado para
-          2025, que nos permite crear aplicaciones web ultra-rápidas y
-          optimizadas.
+          <strong>Next.js 16</strong> es el framework de React con el que
+          programo las webs. Me permite hacer la parte que se ve y la que no se
+          ve con el mismo código, sin montar piezas sueltas.
         </p>
 
         <ul className="mt-3 ml-5 list-disc space-y-2">
           <li>
-            <strong>App Router:</strong> nuevo sistema de enrutamiento que
-            mejora la performance
+            <strong>App Router:</strong> las páginas y las rutas salen de la
+            estructura de carpetas del proyecto
           </li>
           <li>
-            <strong>Server Components:</strong> renderizado en servidor para
-            mayor velocidad
+            <strong>Server Components:</strong> parte del trabajo se hace en el
+            servidor, así el navegador recibe menos código
           </li>
           <li>
-            <strong>Optimización automática:</strong> imágenes, fuentes y código
-            optimizados
+            <strong>Optimización de imágenes y fuentes:</strong> viene de serie,
+            sin añadir complementos
           </li>
           <li>
-            <strong>SEO nativo:</strong> metadatos y estructura optimizada para
-            buscadores
-          </li>
-          <li>
-            <strong>Core Web Vitals:</strong> puntuaciones perfectas en Google
-            PageSpeed
+            <strong>Metadatos por página:</strong> cada página lleva su título y
+            su descripción para que Google la entienda
           </li>
         </ul>
 
         <p className="mt-3">
-          Esto se traduce en sitios web que cargan hasta 3x más rápido que
-          WordPress tradicional, mejor posicionamiento en Google y una
-          experiencia de usuario superior.
+          En la práctica: una web rápida de cargar, fácil de mantener y que
+          puede crecer si tu negocio lo pide, sin rehacerla desde cero.
         </p>
       </>
     )

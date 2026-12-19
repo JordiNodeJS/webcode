@@ -269,7 +269,7 @@ export default function RedisenoPage() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { icon: SiNextdotjs, name: "Next.js 15" },
+              { icon: SiNextdotjs, name: "Next.js 16" },
               { icon: SiReact, name: "React 19" },
               { icon: SiTypescript, name: "TypeScript" },
               { icon: SiTailwindcss, name: "TailwindCSS" },

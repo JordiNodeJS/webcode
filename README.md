@@ -1,6 +1,6 @@
 # 🚀 WEBCODE - Plataforma de Desarrollo Web Profesional
 
-> **Última actualización**: 17 Octubre 2025  
+> **Última actualización**: 19 Diciembre 2026  
 > **Versión**: 1.0.0-rc  
 > **Estado**: Release Candidate - Preparación para Producción
 
@@ -10,8 +10,8 @@ WEBCODE es una plataforma integral de desarrollo web profesional para freelancer
 
 ### Core
 
-- **Next.js** 15.5.2 (App Router + Turbopack + React Compiler)
-- **React** 19.1.0 (Server Components + React Compiler)
+- **Next.js** 16.0.10 (App Router + Turbopack + React Compiler)
+- **React** 19.2.3 (Server Components + React Compiler)
 - **TypeScript** 5.x (strict mode)
 - **Tailwind CSS** 4.x (con sistema de diseño WAS personalizado)
 
@@ -214,9 +214,6 @@ webcode/
 
 ### Performance
 
-- **Lighthouse Score**: 100/100
-- **Core Web Vitals**: Todos en verde
-- **FPS Promedio**: >60 FPS
 - **Bundle Size**: Optimizado con tree-shaking
 - **Lazy Loading**: Componentes e imágenes optimizadas
 
@@ -224,7 +221,7 @@ webcode/
 
 - Meta tags optimizados
 - Structured data (JSON-LD)
-- WCAG 2.1 AA compliant
+- Buenas prácticas de accesibilidad (semántica, foco visible, contraste)
 - Sitemap automático
 - robots.txt configurado
 - Open Graph optimizado
@@ -309,7 +306,7 @@ El proyecto está optimizado para deployment en **Netlify** y **Vercel**.
 
 ### Netlify (Recomendado) ⭐
 
-Soporte completo para Next.js 15 con configuración lista para usar:
+Soporte completo para Next.js 16 con configuración lista para usar:
 
 **📖 Documentación Completa**:
 
