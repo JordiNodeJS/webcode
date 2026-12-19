@@ -58,14 +58,10 @@ const HeroSection = () => {
 
           <WSFadeIn delay={0.2} sectionId="hero">
             <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl">
-              Creamos{" "}
-              <strong className="text-foreground">páginas web únicas</strong>{" "}
-              con diseños originales y
-              <strong className="text-foreground">
-                {" "}
-                100% orientados a los resultados
-              </strong>{" "}
-              que buscas. Diseño web a medida para tu negocio en Barcelona.
+              Hago{" "}
+              <strong className="text-foreground">páginas web a medida</strong>{" "}
+              para tu negocio en Barcelona, desde tu barrio hasta donde
+              vendas.
             </p>
           </WSFadeIn>
 

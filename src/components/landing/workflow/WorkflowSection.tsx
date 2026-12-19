@@ -106,14 +106,8 @@ export function WorkflowSection() {
               ¿Listo para empezar tu proyecto?
             </h3>
             <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Cada negocio es distinto. Te hago la web a medida:
-              <strong className="text-foreground"> webs únicas</strong> con
-              diseños originales y
-              <strong className="text-foreground">
-                {" "}
-                100% orientados a los resultados
-              </strong>{" "}
-              que buscas.
+              Cada negocio es distinto. Te hago la web a medida y hablas
+              directamente conmigo, sin intermediarios.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a

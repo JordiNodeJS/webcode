@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/features/contact/ContactForm";
 export const metadata: Metadata = {
   title: "Contacto - WEBCODE | ¿Hablamos?",
   description:
-    "¿Hablamos? Ponte en contacto con WEBCODE para solicitar presupuesto o consultar sobre nuestros servicios de diseño web profesional en Barcelona.",
+    "¿Hablamos? Ponte en contacto con WEBCODE para solicitar presupuesto o consultar sobre mis servicios de diseño web profesional en Barcelona.",
   robots: {
     index: true,
     follow: true
@@ -23,15 +23,13 @@ export default function ContactoPage() {
           ¿Hablamos?
         </h1>
         <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-          Cada empresa es única. Te creamos un{" "}
+          Cada negocio es distinto. Cuéntame qué necesitas y te digo qué
+          te haría yo:{" "}
           <strong className="text-foreground">
-            servicio de diseño web a medida
+            una web a medida, un presupuesto cerrado antes de empezar y 30
+            días de soporte incluido tras el lanzamiento
           </strong>
-          : webs únicas con diseños originales y{" "}
-          <strong className="text-foreground">
-            100% orientados a los resultados
-          </strong>{" "}
-          que buscas.
+          .
         </p>
       </div>
 
@@ -45,7 +43,7 @@ export default function ContactoPage() {
         <div className="space-y-8">
           <div>
             <h2 className="text-2xl font-semibold mb-4 text-foreground">
-              Nuestra ventaja: diseño web a medida
+              Lo que te entrego
             </h2>
             <ul className="space-y-3 text-muted-foreground">
               <li className="flex items-start gap-3">
@@ -54,7 +52,7 @@ export default function ContactoPage() {
               </li>
               <li className="flex items-start gap-3">
                 <span className="text-primary font-bold">✓</span>
-                <span>100% orientados a los resultados que buscas</span>
+                <span>Presupuesto cerrado antes de empezar, sin sorpresas</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="text-primary font-bold">✓</span>
@@ -81,7 +79,7 @@ export default function ContactoPage() {
                     Consulta inicial
                   </h4>
                   <p className="text-sm text-muted-foreground">
-                    Analizamos tus necesidades y objetivos
+                    Reviso tu caso y qué necesita tu negocio
                   </p>
                 </div>
               </div>
@@ -94,7 +92,7 @@ export default function ContactoPage() {
                     Propuesta personalizada
                   </h4>
                   <p className="text-sm text-muted-foreground">
-                    Te enviamos un presupuesto detallado
+                    Te envío un presupuesto detallado
                   </p>
                 </div>
               </div>
@@ -105,7 +103,7 @@ export default function ContactoPage() {
                 <div>
                   <h4 className="font-medium text-foreground">Desarrollo</h4>
                   <p className="text-sm text-muted-foreground">
-                    Creamos tu solución web profesional
+                    Te hago la web y la dejo publicada
                   </p>
                 </div>
               </div>
@@ -117,8 +115,8 @@ export default function ContactoPage() {
               Privacidad garantizada
             </h3>
             <p className="text-sm text-muted-foreground">
-              Solo recopilamos tu email para responder a tu consulta. No
-              compartimos tus datos con terceros y puedes ejercer tus derechos
+              Solo uso tu email para responder a tu consulta. No
+              comparto tus datos con terceros y puedes ejercer tus derechos
               en cualquier momento.
             </p>
           </div>
