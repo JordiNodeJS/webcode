@@ -4,6 +4,7 @@ import { SolucionCard } from "@/components/soluciones";
 import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
 import { precios } from "@/lib/precios";
 import { fasesProceso } from "@/lib/proceso";
+import { soporteIncluido } from "@/lib/garantia";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -340,7 +341,7 @@ export default function LandingPagesPage() {
                   </h3>
                   <ul className="space-y-2 text-sm">
                     {[
-                      "3 meses de soporte incluido",
+                      soporteIncluido,
                       "Modificaciones de contenido",
                       "Backups automáticos",
                       "Actualizaciones de seguridad"

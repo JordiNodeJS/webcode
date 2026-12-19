@@ -146,7 +146,7 @@ export function QualityIcon({
       role="img"
       aria-label="Calidad WebCode"
     >
-      <title>Garantía de Calidad</title>
+      <title>Calidad</title>
       <path
         strokeLinecap="round"
         strokeLinejoin="round"

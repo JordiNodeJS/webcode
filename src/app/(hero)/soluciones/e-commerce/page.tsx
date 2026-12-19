@@ -139,7 +139,7 @@ export default function EcommercePage() {
                 "Certificado SSL incluido",
                 "Backups automáticos",
                 "CDN global (Cloudflare)",
-                "Uptime 99.9%"
+                "Monitorización de caídas"
               ]
             }
           ].map((feature) => (

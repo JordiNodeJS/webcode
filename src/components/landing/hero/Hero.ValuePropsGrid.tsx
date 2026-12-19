@@ -73,10 +73,10 @@ const valueProps: ValueProp[] = [
   {
     id: "performance",
     icon: <Zap className="h-8 w-8 text-secondary-foreground" />,
-    title: "Performance Garantizado",
+    title: "Rendimiento cuidado",
     features: [
       "<2.5s tiempo de carga",
-      "99.9% uptime garantizado",
+      "Hosting incluido el primer año",
       "Core Web Vitals en verde",
       "CDN global optimizado"
     ]
@@ -87,7 +87,7 @@ const valueProps: ValueProp[] = [
     title: "Mobile-First",
     features: [
       "Responsive design",
-      "Accesible WCAG 2.1 AA",
+      "Accesibilidad cuidada",
       "Progressive Web Apps",
       "Touch-friendly UX"
     ]

@@ -49,9 +49,8 @@ export default function RedisenoPage() {
               sin Perder Posicionamiento
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Rediseñamos tu página web existente con las últimas tecnologías y
-              tendencias. Migración segura, sin pérdida de SEO y con mejoras de
-              rendimiento garantizadas.
+              Rediseño tu página web actual con tecnología de hoy: migración
+              cuidada para no perder posicionamiento y una web más rápida.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button

@@ -9,6 +9,7 @@ const WSFadeIn = dynamic(() =>
 );
 
 import { generateSEOMetadata } from "@/lib/seo-metadata";
+import { soporteIncluido } from "@/lib/garantia";
 
 // Lazy load componentes pesados
 const PhaseTimeline = dynamic(
@@ -183,7 +184,7 @@ const fases = [
       "Sitio web live y optimizado",
       "Documentación de gestión",
       "Credenciales de herramientas",
-      "30 días de soporte premium incluido"
+      soporteIncluido
     ],
     participacion: "4-6 horas (training, launch)",
     icono: "🚀"
@@ -213,8 +214,8 @@ const garantias = [
   },
   {
     icono: "🛡️",
-    titulo: "30 días soporte",
-    descripcion: "Post-lanzamiento incluido"
+    titulo: "30 días de soporte incluido",
+    descripcion: "Tras el lanzamiento"
   },
   {
     icono: "🔒",
@@ -306,7 +307,7 @@ export default function ProcesoPage() {
                 {[
                   { icon: "✓", text: "Transparencia total" },
                   { icon: "✓", text: "Updates semanales" },
-                  { icon: "✓", text: "Garantías de calidad" }
+                  { icon: "✓", text: "Compromisos por escrito" }
                 ].map((item) => (
                   <div
                     key={item.text}
@@ -371,7 +372,7 @@ export default function ProcesoPage() {
         <PhaseDetails fases={fases} />
       </Suspense>
 
-      {/* Garantías de Calidad - Componente optimizado */}
+      {/* Compromisos - Componente optimizado */}
       <Suspense
         fallback={<div className="h-96 animate-pulse bg-muted/50 rounded-lg" />}
       >

@@ -6,6 +6,7 @@ import { FAQStructuredData } from "@/components/seo/FAQStructuredData";
 import { ArrowRight } from "@/lib/icons";
 import { generateSEOMetadata } from "@/lib/seo-metadata";
 import { notaPrecios, precios } from "@/lib/precios";
+import { soporteIncluido } from "@/lib/garantia";
 
 // Contenido de preguntas frecuentes optimizado para SEO
 const faqs = [
@@ -244,8 +245,8 @@ const faqs = [
             seguridad automáticas y medidas básicas de protección.
           </li>
           <li>
-            <strong>Disponibilidad y soporte:</strong> servidores seleccionados
-            con uptime garantizado (99.9%) y soporte técnico para incidencias.
+            <strong>Soporte:</strong> {soporteIncluido.toLowerCase()} para
+            incidencias de la web.
           </li>
           <li>
             <strong>Tras el primer año:</strong> el hosting va dentro del
@@ -406,9 +407,8 @@ const faqs = [
     )
   },
   {
-    question: "¿Ofrecéis garantía en vuestros desarrollos web?",
-    answer:
-      "Sí, todos nuestros proyectos incluyen garantía de 3 meses desde el lanzamiento que cubre cualquier error de programación, bug funcional, o problema técnico relacionado con nuestro desarrollo. Durante este período, cualquier corrección está incluida sin coste adicional. Además, el primer año de hosting incluye soporte técnico y actualizaciones de seguridad. Nuestro objetivo es tu satisfacción completa y una relación a largo plazo, por lo que siempre estamos disponibles para resolver cualquier duda o incidencia."
+    question: "¿Qué soporte incluye mi web tras el lanzamiento?",
+    answer: `Incluyo ${soporteIncluido.toLowerCase()}: si algo de la web falla o tienes dudas de uso, me escribes y lo miro. Además, el hosting va incluido el primer año. Pasados esos 30 días, el soporte y el hosting van dentro del mantenimiento, que parte de ${precios.mantenimiento.etiqueta} sin IVA.`
   },
   {
     question: "¿Puedo ver ejemplos de vuestros trabajos anteriores?",
@@ -514,43 +514,18 @@ const faqs = [
     )
   },
   {
-    question: "¿Qué garantías ofrecéis en vuestros proyectos?",
+    question: "¿Ofreces alguna garantía en tus proyectos?",
     answer: (
       <>
         <p>
-          Ofrecemos <strong>garantías específicas y medibles</strong> que
-          demuestran nuestra confianza en la calidad de nuestro trabajo:
+          La regla es una sola y la misma en todos los proyectos:{" "}
+          <strong>{soporteIncluido.toLowerCase()}</strong>, y el hosting
+          incluido el primer año.
         </p>
-
-        <ul className="mt-3 ml-5 list-disc space-y-2">
-          <li>
-            <strong>Core Web Vitals en verde:</strong> garantizamos puntuación
-            90+ en Google PageSpeed
-          </li>
-          <li>
-            <strong>Accesibilidad WCAG 2.1 AA:</strong> cumplimiento total de
-            estándares
-          </li>
-          <li>
-            <strong>Garantía de funcionamiento:</strong> 3 meses de correcciones
-            gratuitas
-          </li>
-          <li>
-            <strong>Hosting incluido:</strong> primer año sin coste adicional
-          </li>
-          <li>
-            <strong>Soporte 30 días:</strong> post-lanzamiento incluido
-          </li>
-          <li>
-            <strong>Entrega a tiempo:</strong> o descuento del 10% por cada
-            semana de retraso
-          </li>
-        </ul>
-
         <p className="mt-3">
-          Si no cumplimos estas garantías,{" "}
-          <strong>reembolsamos el 50% del proyecto</strong>o trabajamos gratis
-          hasta cumplirlas.
+          No prometo puntuaciones ni porcentajes: trabajo la velocidad, la
+          estructura y la accesibilidad de cada web, y te enseño el resultado
+          antes de publicarla.
         </p>
       </>
     )

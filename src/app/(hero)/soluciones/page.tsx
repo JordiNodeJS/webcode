@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { SplineBackgroundThemed } from "@/components/custom/SplineBackgroundThemed";
 import { fasesProceso } from "@/lib/proceso";
 import { notaPrecios, precios } from "@/lib/precios";
+import { soporteIncluido } from "@/lib/garantia";
 import { SPLINE_SCENES } from "@/lib/spline-paths";
 
 export const metadata: Metadata = {
@@ -862,9 +863,8 @@ export default function ServicesIndexPage() {
               },
               {
                 icon: "🤝",
-                title: "Soporte Continuo",
-                description:
-                  "30 días de soporte premium incluido post-lanzamiento."
+                title: "Soporte incluido",
+                description: soporteIncluido + "."
               }
             ].map((benefit) => (
               <SolucionCard key={benefit.title} className="text-center">

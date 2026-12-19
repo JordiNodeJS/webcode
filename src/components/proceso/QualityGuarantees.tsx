@@ -2,6 +2,7 @@
 
 import { WSFadeIn } from "@/components/animations/ws-fade-in";
 import { SingleEmojiToSvg } from "@/components/ui/emoji-to-svg";
+import { soporteIncluido } from "@/lib/garantia";
 
 interface Garantia {
   icono: string;
@@ -32,10 +33,10 @@ export default function QualityGuarantees({
         <WSFadeIn delay={0.2}>
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gradient-webcode mb-4">
-              Garantías de Calidad
+              Compromisos
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-              Compromisos claros que garantizan la excelencia de tu proyecto
+              Lo que incluyo en cada proyecto, por escrito y sin letra pequeña
             </p>
           </div>
         </WSFadeIn>
@@ -151,7 +152,7 @@ export default function QualityGuarantees({
                             <span className="text-primary font-bold text-lg flex-shrink-0 flex items-center justify-center w-5 h-5">
                               ✓
                             </span>
-                            <span>Garantía de satisfacción 15 días</span>
+                            <span>Hosting incluido el primer año</span>
                           </li>
                         </ul>
                       </div>
@@ -186,7 +187,7 @@ export default function QualityGuarantees({
                             <span className="text-secondary font-bold text-lg flex-shrink-0 flex items-center justify-center w-5 h-5">
                               ✓
                             </span>
-                            <span>30 días de soporte premium incluido</span>
+                            <span>{soporteIncluido}</span>
                           </li>
                         </ul>
                       </div>
@@ -198,7 +199,7 @@ export default function QualityGuarantees({
                     <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-primary/20 via-secondary/20 to-primary/20 border border-primary/30">
                       <span className="text-2xl">⭐</span>
                       <span className="text-sm font-semibold text-foreground">
-                        100% de satisfacción en proyectos completados
+                        Hablas directamente conmigo, sin intermediarios
                       </span>
                       <span className="text-2xl">⭐</span>
                     </div>
