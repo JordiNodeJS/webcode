@@ -237,9 +237,6 @@ export default function EcommercePage() {
                 {fase.numero}
               </div>
               <h3 className="text-xl font-bold mb-3">{fase.titulo}</h3>
-              <p className="text-sm font-semibold text-primary/80 mb-2">
-                {fase.duracion}
-              </p>
               <p className="text-muted-foreground text-sm">
                 {fase.descripcion}
               </p>
@@ -279,8 +276,8 @@ export default function EcommercePage() {
             ¿Listo para Empezar a Vender Online?
           </h2>
           <p className="mb-8 text-lg font-sans md:text-xl lg:text-2xl text-slate-600 dark:text-white/95">
-            Te ayudamos a montar tu tienda y empezar a vender en semanas, no en
-            meses.
+            Te monto tu tienda para que puedas vender tus productos online,
+            desde tu barrio hasta donde vendas.
           </p>
           <Button
             asChild

@@ -40,7 +40,6 @@ const PhaseIcon = ({ phase }: { phase: number }) => {
 interface Fase {
   numero: number;
   titulo: string;
-  duracion: string;
   descripcion: string;
 }
 
@@ -188,8 +187,7 @@ export default function PhaseTimeline({ fases }: PhaseTimelineProps) {
               Las 6 fases del proceso
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-              Un recorrido estructurado de 6 semanas con entregas claras en cada
-              etapa
+              Un recorrido estructurado con entregas claras en cada etapa
             </p>
           </div>
         </WSFadeIn>
@@ -251,9 +249,6 @@ export default function PhaseTimeline({ fases }: PhaseTimelineProps) {
                           <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors duration-300">
                             {fase.titulo}
                           </h3>
-                          <p className="text-sm font-semibold text-primary/80 px-3 py-1 rounded-full bg-primary/10 inline-block">
-                            {fase.duracion}
-                          </p>
                           <p className="text-sm text-muted-foreground leading-relaxed">
                             {fase.descripcion}
                           </p>
@@ -299,9 +294,6 @@ export default function PhaseTimeline({ fases }: PhaseTimelineProps) {
                       <h3 className="text-xl font-bold text-foreground mb-1">
                         {fase.titulo}
                       </h3>
-                      <p className="text-sm font-semibold text-primary/80 px-3 py-1 rounded-full bg-primary/10 inline-block">
-                        {fase.duracion}
-                      </p>
                     </div>
                   </div>
                   <p className="text-sm text-muted-foreground leading-relaxed">
@@ -321,10 +313,8 @@ export default function PhaseTimeline({ fases }: PhaseTimelineProps) {
               <div className="relative bg-gradient-to-r from-primary/10 via-primary/5 to-secondary/10 border-2 border-primary/30 rounded-2xl px-8 py-6 backdrop-blur-sm">
                 <p className="text-lg md:text-xl font-semibold text-foreground">
                   <span className="text-primary font-bold text-2xl">
-                    ⏱️ Tiempo Total:
+                    ⏱️ Participación cliente:
                   </span>{" "}
-                  <span className="text-gradient-webcode">6 semanas</span> |
-                  Participación cliente:{" "}
                   <span className="text-primary">~25-30 horas</span>
                 </p>
               </div>

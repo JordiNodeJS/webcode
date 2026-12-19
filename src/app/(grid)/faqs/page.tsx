@@ -38,19 +38,11 @@ const faqs = [
     answer: (
       <>
         <p>
-          El plazo depende del alcance y funcionalidades requeridas.
-          Orientación:
-        </p>
-
-        <ul className="mt-3 ml-5 list-disc space-y-2">
-          <li>Landing page básica: 1–2 semanas</li>
-          <li>Sitio corporativo: 3–4 semanas</li>
-          <li>E-commerce o aplicaciones personalizadas: 6–12 semanas</li>
-        </ul>
-
-        <p className="mt-3">
-          En la consulta inicial entregamos un calendario detallado y revisiones
-          regulares para que el proyecto avance con transparencia.
+          Depende del alcance: no es lo mismo una landing que una tienda o una
+          web con reservas y pagos. No te doy una cifra sin ver tu caso; el
+          plazo lo concretamos en la propuesta, antes de empezar, y durante el
+          proyecto ves avances y revisiones regulares para que sepas en qué
+          punto está.
         </p>
       </>
     )

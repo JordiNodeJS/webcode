@@ -9,7 +9,6 @@ interface Fase {
   titulo: string;
   subtitulo: string;
   emoji: string;
-  duracion: string;
   descripcion: string;
   actividades: string[];
   entregables: string[];
@@ -92,11 +91,6 @@ export default function BriefingPhases({ fases }: BriefingPhasesProps) {
                 <p className="text-sm font-bold text-primary">
                   {fase.subtitulo}
                 </p>
-                <div className="inline-block px-3 py-1 rounded-full bg-primary/10 border-2 border-primary/30">
-                  <p className="text-xs font-bold text-primary">
-                    ⏱️ {fase.duracion}
-                  </p>
-                </div>
               </div>
 
               {/* Descripción */}

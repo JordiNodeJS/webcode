@@ -48,14 +48,13 @@ export const metadata: Metadata = generateSEOMetadata({
   canonical: "https://webcode.es/briefing"
 });
 
-// Datos de las 6 fases. Títulos y duraciones: ver src/lib/proceso.ts
+// Datos de las 6 fases. Títulos: ver src/lib/proceso.ts
 const cicloFases = [
   {
     numero: 1,
     titulo: "Discovery & Briefing",
     subtitulo: "Briefing inicial",
     emoji: "📋",
-    duracion: "Semana 1",
     descripcion:
       "Recopilación completa de información del cliente: objetivos, público, funcionalidades, estilo visual y restricciones técnicas.",
     actividades: [
@@ -77,7 +76,6 @@ const cicloFases = [
     titulo: "Estrategia & Arquitectura",
     subtitulo: "Especificaciones",
     emoji: "🔍",
-    duracion: "Semana 1-2",
     descripcion:
       "Traducción de requisitos en especificaciones técnicas y funcionales concretas. Definición de arquitectura y stack tecnológico.",
     actividades: [
@@ -99,7 +97,6 @@ const cicloFases = [
     titulo: "Diseño UX/UI",
     subtitulo: "Prototipado visual",
     emoji: "🎨",
-    duracion: "Semana 2-3",
     descripcion:
       "Creación de wireframes, mockups y prototipos interactivos. Definición del sistema de diseño y experiencia de usuario.",
     actividades: [
@@ -121,7 +118,6 @@ const cicloFases = [
     titulo: "Desarrollo & Integración",
     subtitulo: "Implementación",
     emoji: "⚡",
-    duracion: "Semana 3-5",
     descripcion:
       "Implementación del diseño con código limpio y tecnologías modernas. Desarrollo de funcionalidades e integraciones.",
     actividades: [
@@ -143,7 +139,6 @@ const cicloFases = [
     titulo: "Testing & Optimización",
     subtitulo: "Control de calidad",
     emoji: "✅",
-    duracion: "Semana 5-6",
     descripcion:
       "Pruebas exhaustivas de funcionalidad, rendimiento, compatibilidad y accesibilidad. Validación con el cliente.",
     actividades: [
@@ -165,7 +160,6 @@ const cicloFases = [
     titulo: "Launch & Soporte",
     subtitulo: "Publicación y acompañamiento",
     emoji: "🚀",
-    duracion: "Semana 6+",
     descripcion:
       "Publico la web, te enseño a gestionarla y sigo cerca con soporte y mantenimiento después del lanzamiento.",
     actividades: [

@@ -55,12 +55,11 @@ export const metadata: Metadata = generateSEOMetadata({
   canonical: "https://webcode.es/proceso"
 });
 
-// Datos de las 6 fases. Títulos y duraciones: ver src/lib/proceso.ts
+// Datos de las 6 fases. Títulos: ver src/lib/proceso.ts
 const fases = [
   {
     numero: 1,
     titulo: "Discovery & Briefing",
-    duracion: "Semana 1",
     descripcion:
       "Análisis profundo de tu proyecto, objetivos y definición estratégica completa",
     actividades: [
@@ -82,7 +81,6 @@ const fases = [
   {
     numero: 2,
     titulo: "Estrategia & Arquitectura",
-    duracion: "Semana 1-2",
     descripcion:
       "Definición de arquitectura técnica, stack tecnológico y especificaciones funcionales",
     actividades: [
@@ -104,7 +102,6 @@ const fases = [
   {
     numero: 3,
     titulo: "Diseño UX/UI",
-    duracion: "Semana 2-3",
     descripcion:
       "Creación de interfaces visuales, sistema de diseño y experiencia de usuario optimizada",
     actividades: [
@@ -126,7 +123,6 @@ const fases = [
   {
     numero: 4,
     titulo: "Desarrollo & Integración",
-    duracion: "Semana 3-5",
     descripcion:
       "Implementación técnica con código limpio, escalable y tecnología moderna",
     actividades: [
@@ -148,7 +144,6 @@ const fases = [
   {
     numero: 5,
     titulo: "Testing & Optimización",
-    duracion: "Semana 5-6",
     descripcion:
       "Pruebas exhaustivas, optimización de rendimiento y validación final",
     actividades: [
@@ -170,7 +165,6 @@ const fases = [
   {
     numero: 6,
     titulo: "Launch & Soporte",
-    duracion: "Semana 6+",
     descripcion:
       "Despliegue en producción, formación del equipo y soporte post-lanzamiento",
     actividades: [

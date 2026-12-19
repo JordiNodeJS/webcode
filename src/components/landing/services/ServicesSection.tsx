@@ -66,8 +66,8 @@ export function ServicesSection() {
     {
       id: 1,
       icon: "🚀",
-      title: "Web Express",
-      subtitle: "PRESENCIA DIGITAL EN 7 DÍAS",
+      title: "Web para tu negocio",
+      subtitle: "PRESENCIA DIGITAL PARA TU NEGOCIO",
       features: [
         "Sitio profesional listo para usar — Plantilla premium personalizada con tu contenido, colores de marca y logo. Responsive en todos los dispositivos y optimizado para Google desde el primer día.",
         "Gestión de contenido fácil — Panel simple donde puedes editar textos, cambiar imágenes y añadir nuevos servicios sin conocimientos técnicos. Todo visual, todo intuitivo.",
@@ -75,8 +75,8 @@ export function ServicesSection() {
         "Formulario de contacto integrado — Los clientes pueden contactarte directamente desde tu web. Recibes los mensajes por email al instante y puedes responder desde tu móvil."
       ],
       target:
-        "Freelancers, consultores, pequeños negocios locales, profesionales que necesitan presencia online YA.",
-      ctaText: "Empezar Web Express",
+        "Freelancers, consultores, pequeños negocios locales, profesionales que necesitan presencia online.",
+      ctaText: "Empezar mi web",
       href: "/soluciones/web-development",
       delay: 0
     },

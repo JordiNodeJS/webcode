@@ -903,9 +903,6 @@ export default function ServicesIndexPage() {
                 {fase.numero}
               </div>
               <h3 className="text-xl font-bold mb-2">{fase.titulo}</h3>
-              <p className="text-sm font-semibold text-primary/80 mb-2">
-                {fase.duracion}
-              </p>
               <p className="text-sm text-muted-foreground">
                 {fase.descripcion}
               </p>

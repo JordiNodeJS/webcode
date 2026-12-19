@@ -337,9 +337,6 @@ export default function RedisenoPage() {
                 {fase.numero}
               </div>
               <h3 className="text-xl font-bold mb-3">{fase.titulo}</h3>
-              <p className="text-sm font-semibold text-primary/80 mb-2">
-                {fase.duracion}
-              </p>
               <p className="text-muted-foreground text-sm">
                 {fase.descripcion}
               </p>

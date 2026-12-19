@@ -128,11 +128,12 @@ export default function SeoOnPage() {
               </div>
               <div className="p-4 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg">
                 <h4 className="font-bold text-primary mb-2">
-                  ⚡ Resultados Rápidos
+                  ⚡ Resultados con su tiempo
                 </h4>
                 <p className="text-sm text-muted-foreground">
-                  Los cambios On-Page se reflejan en Google en 2-4 semanas, sin
-                  esperar a que nadie te enlace.
+                  Los primeros resultados se ven en 2-4 semanas, pero los
+                  resultados significativos requieren 3-6 meses de trabajo
+                  constante.
                 </p>
               </div>
               <div className="p-4 bg-gradient-to-r from-secondary/10 to-accent/10 rounded-lg">
@@ -365,25 +366,21 @@ export default function SeoOnPage() {
               num: "01",
               title: "Auditoría Técnica",
               desc: "Análisis completo de tu web: velocidad, estructura, contenido y aspectos técnicos.",
-              duration: "1-2 semanas"
             },
             {
               num: "02",
               title: "Plan de Optimización",
               desc: "Estrategia personalizada con prioridades, timeline y objetivos medibles.",
-              duration: "3-5 días"
             },
             {
               num: "03",
               title: "Implementación",
               desc: "Optimización de contenido, estructura técnica y elementos SEO On-Page.",
-              duration: "2-4 semanas"
             },
             {
               num: "04",
               title: "Monitoreo & Ajustes",
               desc: "Seguimiento de resultados, ajustes continuos y reportes de progreso.",
-              duration: "Continuo"
             }
           ].map((step) => (
             <SolucionCard key={step.num}>
@@ -392,9 +389,6 @@ export default function SeoOnPage() {
               </div>
               <h3 className="text-xl font-bold mb-3">{step.title}</h3>
               <p className="text-muted-foreground mb-3 text-sm">{step.desc}</p>
-              <div className="text-xs font-bold bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
-                Duración: {step.duration}
-              </div>
             </SolucionCard>
           ))}
         </div>
