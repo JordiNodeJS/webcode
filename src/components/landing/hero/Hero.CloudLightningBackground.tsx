@@ -293,7 +293,7 @@ export function CloudLightningBackground() {
       // Dibujar partícula con efecto de resplandor
       ctx.save();
 
-      // Efecto de resplandor mejorado con sombras 3D del sistema WAS
+      // Efecto de resplandor mejorado con sombras 3D 
       if (lighting > 0.1) {
         // Usar colores del tema WebCode para el resplandor
         const glowColor =

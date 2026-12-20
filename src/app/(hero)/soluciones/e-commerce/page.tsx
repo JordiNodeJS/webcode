@@ -4,16 +4,17 @@ import { SolucionCard } from "@/components/soluciones";
 import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
 import { precios } from "@/lib/precios";
 import { fasesProceso } from "@/lib/proceso";
+import { soporteIncluido } from "@/lib/garantia";
 import { Button } from "@/components/ui/button";
-import { BarChart3, Check, CreditCard, Lock, Package, Palette, Truck } from "@/lib/icons";
+import { Check, Lock, Package, Palette, ShoppingCart, Store, Truck } from "@/lib/icons";
 
 export const metadata: Metadata = {
   title: "E-commerce & Tiendas Online | WEBCODE",
   description:
-    "Hago tiendas online a medida para vender tus productos: catálogo, pagos, pedidos y envíos, con la complejidad que necesite tu negocio.",
+    "Hago tiendas online a medida para vender tus productos: catálogo, gestión de pedidos y preparación de envíos, con la complejidad que necesite tu negocio.",
   openGraph: {
     title: "E-commerce & Tiendas Online | WEBCODE",
-    description: "Tiendas online a medida: catálogo, pagos, pedidos y envíos."
+    description: "Tiendas online a medida: catálogo, pedidos y envíos."
   }
 };
 
@@ -52,7 +53,7 @@ export default function EcommercePage() {
                 size="lg"
                 className="font-bold text-lg px-8 py-6 hover:bg-gradient-to-r hover:from-secondary/10 hover:to-primary/10 transition-all duration-300"
               >
-                <Link href="/portfolio">Ver Tiendas Creadas</Link>
+                <Link href="/portfolio">Ver ejemplos</Link>
               </Button>
             </div>
           </div>
@@ -72,75 +73,75 @@ export default function EcommercePage() {
         <div className="grid md:grid-cols-2 gap-8">
           {[
             {
-              icon: CreditCard,
-              title: "Pagos Integrados",
+              icon: Package,
+              title: "Catálogo de productos",
               description:
-                "Acepta tarjetas, Bizum, PayPal, transferencias y más. PCI-compliant y seguro.",
+                "Tus productos bien presentados, con la información que tu cliente necesita para decidirse.",
               features: [
-                "Stripe, PayPal, Redsys",
-                "Bizum integrado",
-                "Pago contra reembolso",
-                "Subscripciones recurrentes"
+                "Fichas con fotos y descripción",
+                "Variantes, como talla o color",
+                "Precios claros en cada producto",
+                "Categorías para encontrarlo todo"
               ]
             },
             {
-              icon: Package,
-              title: "Gestión de Inventario",
+              icon: ShoppingCart,
+              title: "Gestión de pedidos",
               description:
-                "Control total de stock, variantes, precios y descuentos. Todo automatizado.",
+                "Los pedidos te llegan ordenados a tu panel, sin hojas de cálculo sueltas ni mensajes perdidos.",
               features: [
-                "Stock en tiempo real",
-                "Variantes de producto",
-                "Importación masiva",
-                "Alertas de stock bajo"
+                "Pedidos ordenados en tu panel",
+                "Estado de cada pedido",
+                "Datos de tu cliente para prepararlo",
+                "Qué ha pedido, de un vistazo"
               ]
             },
             {
               icon: Truck,
-              title: "Envíos Automatizados",
+              title: "Envíos y logística",
               description:
-                "Integración con transportistas españoles. Tarifas automáticas y tracking.",
+                "Preparo tu tienda según cómo envías tú: recogida en tienda, reparto local o mensajería.",
               features: [
-                "Correos, SEUR, MRW, GLS",
-                "Cálculo automático de tarifas",
-                "Tracking de pedidos",
-                "Etiquetas automáticas"
-              ]
-            },
-            {
-              icon: BarChart3,
-              title: "Panel de Administración",
-              description:
-                "Dashboard completo para gestionar pedidos, clientes y productos.",
-              features: [
-                "Gestión de pedidos",
-                "CRM de clientes",
-                "Informes de ventas",
-                "Métricas en tiempo real"
+                "Recogida en tienda, si la ofreces",
+                "Gastos de envío según tu criterio",
+                "Zonas de reparto que tú defines",
+                "Pedidos listos para preparar y enviar"
               ]
             },
             {
               icon: Palette,
-              title: "Diseño Personalizado",
+              title: "Diseño a medida",
               description:
-                "Diseño 100% a medida de tu marca. Sin plantillas genéricas.",
+                "Diseño hecho para tu marca y tus productos. Sin plantillas genéricas.",
               features: [
-                "Diseño único",
-                "UX optimizada para conversión",
-                "Mobile-first",
-                "A/B Testing disponible"
+                "Diseño único para tu negocio",
+                "Pensado primero para el móvil",
+                "Fichas claras y fáciles de leer",
+                "Pedido sencillo, sin pasos de más"
+              ]
+            },
+            {
+              icon: Store,
+              title: "Pensada para tu negocio",
+              description:
+                "Para el comercio de barrio, el artesano que vende su obra o quien vende desde su ciudad o su comarca.",
+              features: [
+                "Comercio de barrio",
+                "Artistas y artesanos",
+                "Cooperativas y productores",
+                "Trato directo conmigo"
               ]
             },
             {
               icon: Lock,
-              title: "Seguridad & Performance",
+              title: "Hosting y puesta en marcha",
               description:
-                "SSL, copias de seguridad y monitorización automática de caídas.",
+                "Te dejo la tienda funcionando y te enseño a gestionarla, para que no dependas de nadie en el día a día.",
               features: [
-                "Certificado SSL incluido",
-                "Backups automáticos",
                 "Hosting incluido el primer año",
-                "Monitorización de caídas"
+                "Certificado SSL incluido",
+                "Te explico cómo gestionar catálogo y pedidos",
+                soporteIncluido
               ]
             }
           ].map((feature) => (
@@ -182,19 +183,19 @@ export default function EcommercePage() {
               {
                 name: "Catálogo sencillo",
                 description:
-                  "Tus productos bien presentados, con pedido por formulario o pago directo.",
+                  "Tus productos bien presentados, con el pedido desde la propia web.",
                 best: "Comercio de barrio y artesanos"
               },
               {
                 name: "Tienda a medida (Next.js)",
                 description:
-                  "Catálogo, pagos y gestión de pedidos hechos para tu forma de vender.",
+                  "Catálogo y gestión de pedidos hechos para tu forma de vender.",
                 best: "Quien vende desde su ciudad o comarca"
               },
               {
                 name: "Pedidos y logística",
                 description:
-                  "Aplicación a medida para pedidos, envíos y seguimiento cuando el volumen lo pide.",
+                  "Aplicación a medida para pedidos, catálogo y envíos cuando el volumen lo pide.",
                 best: "Cooperativas y catálogos grandes"
               }
             ].map((platform) => (
@@ -224,7 +225,7 @@ export default function EcommercePage() {
         </h2>
         <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
           En una tienda sigo las mismas 6 fases; lo que cambia es el peso de
-          catálogo, pagos y envíos en desarrollo e integración.{" "}
+          catálogo, pedidos y envíos en desarrollo e integración.{" "}
           <Link href="/proceso" className="text-primary underline">
             Ver el proceso completo
           </Link>
@@ -253,16 +254,16 @@ export default function EcommercePage() {
         resumen="Una tienda a medida para vender tus productos, con el hosting del primer año incluido. El precio final depende de tu catálogo y de cómo gestionas los pedidos."
         incluye={[
           "Catálogo de productos y fichas",
-          "Pagos y envíos integrados",
+          "Gestión de pedidos en tu panel",
+          "Preparación de envíos según tu forma de trabajar",
           "Diseño a medida para tu negocio",
-          "Formación para gestionar la tienda",
+          "Te explico cómo gestionar la tienda",
           "Hosting el primer año incluido"
         ]}
         sube={[
           "Catálogo grande o muchas variantes",
-          "Varios idiomas o monedas",
-          "Integraciones con tu logística o tu gestión",
-          "Panel de pedidos a medida"
+          "Panel de pedidos a medida",
+          "Envíos y logística con más complejidad"
         ]}
       />
 

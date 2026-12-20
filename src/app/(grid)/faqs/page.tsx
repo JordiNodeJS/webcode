@@ -11,7 +11,7 @@ import { soporteIncluido } from "@/lib/garantia";
 // Contenido de preguntas frecuentes optimizado para SEO
 const faqs = [
   {
-    question: "¿Qué servicios de desarrollo web ofrecéis en Barcelona?",
+    question: "¿Qué servicios de desarrollo web ofreces en Barcelona?",
     answer: (
       <>
         <p>
@@ -24,10 +24,9 @@ const faqs = [
         <ul className="mt-3 ml-5 list-disc space-y-2">
           <li>Diseño y desarrollo de páginas web a medida</li>
           <li>Tiendas online (e-commerce) y pasarelas de pago</li>
-          <li>Aplicaciones web progresivas (PWA)</li>
           <li>Optimización técnica y SEO</li>
           <li>Mantenimiento, actualizaciones y soporte</li>
-          <li>Migración de sitios y consultoría técnica</li>
+          <li>Consultoría técnica</li>
         </ul>
       </>
     )
@@ -89,17 +88,17 @@ const faqs = [
 
         <p className="mt-3">
           Los proyectos web incluyen diseño que se ve bien en el móvil, SEO
-          técnico básico, hosting el primer año y formación para que gestiones
+          técnico básico, hosting el primer año y te enseño a gestionar
           tu web. {notaPrecios}
         </p>
       </>
     )
   },
   {
-    question: "¿Qué tecnologías utilizáis para desarrollar páginas web?",
+    question: "¿Qué tecnologías utilizas para desarrollar páginas web?",
     answer: (
       <>
-        <p>Trabajamos con un stack moderno y probado para 2025:</p>
+        <p>Trabajo con un stack moderno y probado:</p>
 
         <ul className="mt-3 ml-5 list-disc space-y-2">
           <li>
@@ -115,8 +114,8 @@ const faqs = [
             <strong>Tailwind CSS v4</strong> para estilos utility-first
           </li>
           <li>
-            <strong>WAS</strong> (nuestro sistema de animaciones) para
-            microinteracciones optimizadas
+            <strong>Animaciones cuidadas</strong> para microinteracciones sin
+            cargar la web
           </li>
         </ul>
 
@@ -127,43 +126,43 @@ const faqs = [
         </p>
 
         <p className="mt-3">
-          Este stack nos permite entregar sitios rápidos, accesibles y fáciles
+          Este stack me permite entregar sitios rápidos, accesibles y fáciles
           de mantener, con foco en Core Web Vitals y SEO técnico.
         </p>
       </>
     )
   },
   {
-    question: "¿Hacéis diseño responsive y mobile-first?",
+    question: "¿Haces diseño responsive y mobile-first?",
     answer: (
       <>
         <p>
-          Sí. Aplicamos un enfoque <strong>mobile-first</strong>: diseñamos
-          pensando primero en móviles y escalamos a tablet y escritorio.
+          Sí. Aplico un enfoque <strong>mobile-first</strong>: diseño
+          pensando primero en móviles y escalo a tablet y escritorio.
         </p>
 
         <p className="mt-3">
-          Probamos en múltiples dispositivos y navegadores para asegurar una
+          Pruebo en múltiples dispositivos y navegadores para asegurar una
           experiencia consistente y accesible en todos los tamaños de pantalla.
         </p>
       </>
     )
   },
   {
-    question: "¿Ofrecéis servicios de SEO en Barcelona?",
+    question: "¿Ofreces servicios de SEO en Barcelona?",
     answer: (
       <>
         <p>
-          Sí — ofrecemos SEO técnico y estratégico para nuevos y existentes
-          sitios.
+          Sí — ofrezco SEO técnico para webs nuevas y existentes: velocidad,
+          estructura y que Google entienda tu web.
         </p>
 
         <ul className="mt-3 ml-5 list-disc space-y-2">
-          <li>Investigación de palabras clave y estrategia de contenidos</li>
+          <li>Títulos, encabezados y datos estructurados</li>
           <li>Optimización técnica (velocidad, estructura, Core Web Vitals)</li>
           <li>SEO on-page: metadatos, headings y enlaces internos</li>
           <li>SEO local específico para Barcelona y Catalunya</li>
-          <li>Auditorías completas y planes de optimización</li>
+          <li>Auditoría técnica, sitemap e indexación</li>
         </ul>
       </>
     )
@@ -173,17 +172,15 @@ const faqs = [
     answer: (
       <>
         <p>
-          Nuestro mantenimiento cubre las tareas necesarias para mantener tu web
-          sana y segura:
+          El mantenimiento cubre las tareas necesarias para mantener tu web
+          al día:
         </p>
 
         <ul className="mt-3 ml-5 list-disc space-y-2">
-          <li>Actualizaciones de seguridad mensuales</li>
-          <li>Copias de seguridad automáticas semanales</li>
-          <li>Monitoreo automático de caídas</li>
-          <li>Actualizaciones de contenido (textos, imágenes)</li>
-          <li>Soporte prioritario por email y chat</li>
-          <li>Optimización de rendimiento e informes mensuales</li>
+          <li>Actualizaciones de seguridad</li>
+          <li>Pequeños cambios de textos e imágenes</li>
+          <li>Soporte por correo</li>
+          <li>Hosting tras el primer año</li>
         </ul>
 
         <p className="mt-3">
@@ -196,45 +193,42 @@ const faqs = [
     )
   },
   {
-    question: "¿Trabajáis con clientes de toda España o solo en Barcelona?",
+    question: "¿Trabajas con clientes de toda España o solo en Barcelona?",
     answer: (
       <>
         <p>
-          Aunque estamos basados en Barcelona, trabajamos con clientes de toda
-          España y también internacionalmente.
+          Estoy en Barcelona y trabajo con clientes de toda España.
         </p>
 
         <p className="mt-3">
-          Usamos herramientas de comunicación online (videollamadas, gestión de
-          proyectos y repositorios en la nube) para colaborar de forma
-          eficiente. Para clientes locales ofrecemos reuniones presenciales si
-          es necesario.
+          Trabajo en remoto y hablas directamente conmigo durante todo el
+          proyecto.
         </p>
       </>
     )
   },
   {
-    question: "¿Proporcionáis hosting y dominio?",
+    question: "¿Proporcionas hosting y dominio?",
     answer: (
       <>
         <p>
-          Sí — nos encargamos de todo lo necesario para que tu web esté en
+          Sí — me encargo de lo necesario para que tu web esté en
           producción de forma segura y fiable.
         </p>
 
         <ul className="mt-3 ml-5 list-disc space-y-2">
           <li>
-            <strong>Registro de dominio:</strong> te asesoramos y gestionamos el
+            <strong>Registro de dominio:</strong> te asesoro y gestiono el
             registro (.es, .com, .cat, etc.) como parte del proyecto.
           </li>
           <li>
             <strong>Hosting incluido el primer año:</strong> el primer año de
-            hosting va incluido en nuestros proyectos para que no tengas que
+            hosting va incluido en mis proyectos para que no tengas que
             preocuparte por la infraestructura inicial.
           </li>
           <li>
-            <strong>Seguridad y backups:</strong> certificados SSL, copias de
-            seguridad automáticas y medidas básicas de protección.
+            <strong>Seguridad:</strong> certificados SSL y medidas básicas de
+            protección.
           </li>
           <li>
             <strong>Soporte:</strong> {soporteIncluido.toLowerCase()} para
@@ -244,18 +238,17 @@ const faqs = [
             <strong>Tras el primer año:</strong> el hosting va dentro del
             mantenimiento, que parte de{" "}
             <strong>{precios.mantenimiento.etiqueta}</strong> sin IVA e incluye
-            soporte, actualizaciones de seguridad y copias de seguridad.
+            soporte por correo, actualizaciones y pequeños cambios.
           </li>
           <li>
-            <strong>¿Ya tienes hosting?</strong> Podemos trabajar con tu
-            proveedor actual y ayudarte en la migración si procede.
+            <strong>¿Ya tienes hosting?</strong> Puedo trabajar con tu
+            proveedor actual.
           </li>
         </ul>
 
         <p className="mt-3">
-          Si quieres un desglose de precios o comparar opciones (cloud
-          gestionado, VPS o compartido){" "}
-          <Link href="/contacto">contáctanos</Link>y te preparamos una
+          Si quieres un desglose de precios,{" "}
+          <Link href="/contacto">escríbeme</Link> y te preparo una
           recomendación adaptada a tu proyecto.
         </p>
       </>
@@ -319,16 +312,6 @@ const faqs = [
             deploy).
           </li>
           <li>
-            <strong>
-              Sitio estático con CMS headless (p. ej. Sanity, Contentful,
-              Netlify CMS):
-            </strong>
-            el contenido se edita desde un panel sin necesidad de tocar código.
-            Mantiene buena performance y permite que el equipo no técnico
-            gestione textos e imágenes. El coste aumenta respecto al sitio
-            estático simple por la integración y licencias (si aplican).
-          </li>
-          <li>
             <strong>Sitio dinámico con panel de gestión a medida:</strong>
             ideal si necesitas roles de usuario, flujos de trabajo, o un
             ecosistema de plugins. Más flexible pero con mayor coste inicial y
@@ -337,17 +320,15 @@ const faqs = [
         </ol>
 
         <p className="mt-3">
-          También ofrecemos formación práctica (normalmente 2–3 horas) y
-          documentación en vídeo para que puedas gestionar el contenido por tu
-          cuenta. Si prefieres delegarlo, el mantenimiento parte de{" "}
+          Te enseño a gestionar tu web tras el lanzamiento. Si prefieres
+          delegar los cambios, el mantenimiento parte de{" "}
           <strong>{precios.mantenimiento.etiqueta}</strong> sin IVA.
         </p>
 
         <p>
-          Si quieres que te recomendemos la mejor opción para tu proyecto y un
-          presupuesto claro (impacto en precio y timeline),{" "}
-          <Link href="/contacto">contáctanos</Link>y te preparamos una propuesta
-          adaptada.
+          Si quieres que te recomiende la mejor opción para tu proyecto y un
+          presupuesto claro, <Link href="/contacto">escríbeme</Link> y te
+          preparo una propuesta adaptada.
         </p>
       </>
     )
@@ -357,7 +338,7 @@ const faqs = [
     answer: (
       <>
         <p>
-          Nos diferenciamos por varios aspectos clave que aportan valor real:
+          Trabajo solo, sin intermediarios, y eso se nota en varias cosas:
         </p>
 
         <ul className="mt-3 ml-5 list-disc space-y-2">
@@ -366,12 +347,11 @@ const faqs = [
             19, con código ordenado que se puede mantener y hacer crecer.
           </li>
           <li>
-            <strong>Sistema de animación propio (WAS):</strong>{" "}
-            microinteracciones y animaciones optimizadas que mejoran la
-            experiencia de usuario.
+            <strong>Animaciones cuidadas:</strong> microinteracciones que
+            mejoran la experiencia de usuario sin cargar la web.
           </li>
           <li>
-            <strong>Enfoque en performance:</strong> optimizamos para Core Web
+            <strong>Enfoque en rendimiento:</strong> optimizo para Core Web
             Vitals y mejores prácticas de carga (prioridad en velocidad).
           </li>
           <li>
@@ -383,8 +363,9 @@ const faqs = [
             entregas y costes siempre documentados y acordados.
           </li>
           <li>
-            <strong>Soporte postventa y formación:</strong> formación para tu
-            equipo y planes de mantenimiento adaptados.
+            <strong>Soporte tras el lanzamiento:</strong>{" "}
+            {soporteIncluido.toLowerCase()} y mantenimiento después si lo
+            quieres.
           </li>
           <li>
             <strong>Conocimiento del mercado local:</strong> experiencia en
@@ -403,11 +384,11 @@ const faqs = [
     answer: `Incluyo ${soporteIncluido.toLowerCase()}: si algo de la web falla o tienes dudas de uso, me escribes y lo miro. Además, el hosting va incluido el primer año. Pasados esos 30 días, el soporte y el hosting van dentro del mantenimiento, que parte de ${precios.mantenimiento.etiqueta} sin IVA.`
   },
   {
-    question: "¿Puedo ver ejemplos de vuestros trabajos anteriores?",
+    question: "¿Puedo ver ejemplos de tus trabajos anteriores?",
     answer: (
       <>
         <p>
-          Sí. Actualmente tenemos un ejemplo público que puedes visitar:
+          Sí. Tengo un caso real público que puedes visitar:
           <a
             href="https://mudanzasandy.es"
             target="_blank"
@@ -472,11 +453,11 @@ const faqs = [
   },
   {
     question:
-      "¿Hacéis desarrollo con WordPress o solo con tecnologías modernas?",
+      "¿Haces desarrollo con WordPress o solo con tecnologías modernas?",
     answer: (
       <>
         <p>
-          Nos especializamos en <strong>tecnologías modernas</strong> (Next.js,
+          Me especializo en <strong>tecnologías modernas</strong> (Next.js,
           React, Astro) porque ofrecen mejor rendimiento, seguridad y
           escalabilidad.
         </p>
@@ -485,7 +466,7 @@ const faqs = [
           <strong>¿Por qué no WordPress?</strong>
         </p>
         <ul className="mt-3 ml-5 list-disc space-y-2">
-          <li>Velocidad: Next.js es 3-5x más rápido que WordPress</li>
+          <li>Velocidad: una web a medida, sin complementos que sobren</li>
           <li>Seguridad: menos vulnerabilidades y ataques</li>
           <li>SEO: mejor optimización técnica nativa</li>
           <li>Mantenimiento: menos actualizaciones y problemas</li>
@@ -493,9 +474,8 @@ const faqs = [
         </ul>
 
         <p className="mt-3">
-          Si necesitas un CMS, utilizamos <strong>headless CMS</strong> como
-          Sanity o Contentful, que ofrecen la flexibilidad de WordPress pero con
-          la velocidad de las tecnologías modernas.
+          No trabajo con WordPress. Si necesitas cambiar textos o imágenes, lo
+          resolvemos en el proyecto o con el mantenimiento.
         </p>
       </>
     )
@@ -536,36 +516,34 @@ const faqs = [
     )
   },
   {
-    question: "¿Trabajáis con empresas fuera de Barcelona?",
+    question: "¿Trabajas con clientes fuera de Barcelona?",
     answer: (
       <>
         <p>
           <strong>
-            Sí, trabajamos con clientes de toda España y también
-            internacionalmente.
+            Sí, trabajo con clientes de toda España.
           </strong>
         </p>
 
         <p className="mt-3">Mi proceso está pensado para trabajar en remoto:</p>
         <ul className="mt-3 ml-5 list-disc space-y-2">
           <li>
-            <strong>Comunicación:</strong> videollamadas semanales, Slack/Teams
+            <strong>Comunicación:</strong> hablas directamente conmigo
           </li>
           <li>
-            <strong>Gestión:</strong> herramientas en la nube para seguimiento
+            <strong>Seguimiento:</strong> ves los avances del proyecto
           </li>
           <li>
-            <strong>Entregas:</strong> demos en vivo cada semana
+            <strong>Entregas:</strong> entregas parciales para revisarlas
           </li>
           <li>
-            <strong>Formación:</strong> sesiones online con grabación
+            <strong>Al publicar:</strong> te enseño a gestionar tu web
           </li>
         </ul>
 
         <p className="mt-3">
-          Para clientes en <strong>Barcelona</strong> ofrecemos reuniones
-          presenciales si es necesario. Para el resto de España, el trabajo
-          remoto es igual de eficiente y transparente.
+          Trabajo en remoto, estés en <strong>Barcelona</strong> o en otra
+          parte de España.
         </p>
       </>
     )
@@ -584,9 +562,9 @@ export const metadata: Metadata = generateSEOMetadata({
     "cuánto cuesta una web profesional",
     "servicios web Barcelona",
     "desarrollo web preguntas",
-    "agencia web FAQ",
+    "desarrollo web FAQ",
     "tiempo desarrollo web",
-    "tecnologías desarrollo web 2025",
+    "tecnologías desarrollo web",
     "SEO Barcelona preguntas",
     "e-commerce FAQ",
     "mantenimiento web Barcelona",
@@ -608,7 +586,7 @@ export default function FAQsPage() {
           Preguntas Frecuentes
         </h1>
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-          Encuentra respuestas a las dudas más comunes sobre nuestros servicios
+          Encuentra respuestas a las dudas más comunes sobre mis servicios
           de desarrollo web, diseño, SEO y soluciones digitales en Barcelona.
         </p>
       </div>
@@ -624,7 +602,7 @@ export default function FAQsPage() {
               index={index}
               id={
                 faq.question ===
-                "¿Puedo ver ejemplos de vuestros trabajos anteriores?"
+                "¿Puedo ver ejemplos de tus trabajos anteriores?"
                   ? "casos-exito"
                   : undefined
               }
@@ -639,8 +617,7 @@ export default function FAQsPage() {
           ¿No encuentras lo que buscas?
         </h2>
         <p className="text-muted-foreground max-w-xl mx-auto">
-          Estamos aquí para ayudarte. Contáctanos y resolveremos todas tus dudas
-          sobre tu proyecto web.
+          Escríbeme y resuelvo tus dudas sobre tu proyecto web.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Link
@@ -680,16 +657,14 @@ export default function FAQsPage() {
           <strong>tiendas online completas</strong> y{" "}
           <strong>aplicaciones web personalizadas</strong>, cada proyecto se
           desarrolla con un enfoque en el <strong>rendimiento</strong>, la{" "}
-          <strong>accesibilidad</strong> y el <strong>SEO</strong>. Integramos
+          <strong>accesibilidad</strong> y el <strong>SEO</strong>. Integro
           animaciones y microinteracciones diseñadas para mejorar la experiencia
           de usuario, reforzar la personalidad de la marca y favorecer la
           conversión.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          ¿Buscas una <strong>agencia de desarrollo web en Barcelona</strong>{" "}
-          que combine tecnología de vanguardia con comprensión del mercado
-          local? Contáctanos para una <strong>consulta gratuita</strong> y
-          descubre cómo podemos ayudarte a alcanzar tus objetivos digitales.
+          ¿Buscas quien haga tu web en <strong>Barcelona</strong> hablando
+          directamente contigo? Escríbeme y te cuento cómo puedo ayudarte.
         </p>
       </div>
     </>

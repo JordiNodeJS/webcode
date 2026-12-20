@@ -509,7 +509,7 @@ function getStepTitle(step: number): string {
 function getStepDescription(step: number): string {
   const descriptions = [
     "Comencemos con tus datos para poder contactarte",
-    "Cuéntanos qué quieres lograr con tu proyecto web",
+    "Cuéntame qué quieres lograr con tu proyecto web",
     "Define a quién va dirigido tu proyecto",
     "Especifica qué debe hacer tu sitio web",
     "Describe cómo quieres que se vea tu web",
@@ -663,7 +663,7 @@ function Step2ProjectGoals({
             <FormLabel>¿Qué problemas quieres resolver? *</FormLabel>
             <FormControl>
               <Textarea
-                placeholder="Ej: Mi web actual está anticuada, no recibo consultas online, la competencia me supera..."
+                placeholder="Ej: Mi web actual está anticuada y no recibo consultas online..."
                 className="min-h-24"
                 {...field}
               />
@@ -870,7 +870,7 @@ function Step3TargetAudience({
         name="idiomasNecesarios"
         render={() => (
           <FormItem>
-            <FormLabel>Idiomas necesarios * (selecciona todos)</FormLabel>
+            <FormLabel>¿En qué idioma irá tu web? *</FormLabel>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2">
               {[
                 { value: "es", label: "Español" },
@@ -968,7 +968,6 @@ function Step4Functionality({
               {[
                 "Formulario de contacto",
                 "Mapa interactivo",
-                "Chat en vivo",
                 "Reservas/Citas online",
                 "Pago online",
                 "Registro de usuarios",
@@ -976,8 +975,7 @@ function Step4Functionality({
                 "Galería de imágenes",
                 "Descargas (PDFs, docs)",
                 "Área de clientes",
-                "Integración redes sociales",
-                "Newsletter"
+                "Enlaces a tus redes sociales"
               ].map((funcionalidad) => (
                 <FormField
                   key={funcionalidad}
@@ -1036,15 +1034,15 @@ function Step4Functionality({
         name="integracionesNecesarias"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Integraciones necesarias</FormLabel>
+            <FormLabel>¿Algo más que deba tener en cuenta?</FormLabel>
             <FormControl>
               <Textarea
-                placeholder="Ej: CRM, ERP, herramientas de email marketing, pasarelas de pago específicas..."
+                placeholder="Cuéntame cualquier requisito especial de tu proyecto..."
                 className="min-h-20"
                 {...field}
               />
             </FormControl>
-            <FormDescription>APIs, servicios externos, etc.</FormDescription>
+            <FormDescription>Solo si aplica; si no, déjalo en blanco.</FormDescription>
             <FormMessage />
           </FormItem>
         )}
@@ -1230,63 +1228,6 @@ function Step6Content({ form }: { form: UseFormReturn<BriefingFormData> }) {
         )}
       />
 
-      <div className="space-y-3 rounded-lg border-2 border-border p-4">
-        <p className="text-sm font-medium">¿Necesitas ayuda con...?</p>
-
-        <FormField
-          control={form.control}
-          name="necesitaRedaccion"
-          render={({ field }) => (
-            <FormItem className="flex items-center space-x-2">
-              <FormControl>
-                <Checkbox
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
-                />
-              </FormControl>
-              <FormLabel className="font-normal cursor-pointer">
-                Redacción de contenidos
-              </FormLabel>
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="necesitaFotografia"
-          render={({ field }) => (
-            <FormItem className="flex items-center space-x-2">
-              <FormControl>
-                <Checkbox
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
-                />
-              </FormControl>
-              <FormLabel className="font-normal cursor-pointer">
-                Fotografía profesional
-              </FormLabel>
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="necesitaVideos"
-          render={({ field }) => (
-            <FormItem className="flex items-center space-x-2">
-              <FormControl>
-                <Checkbox
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
-                />
-              </FormControl>
-              <FormLabel className="font-normal cursor-pointer">
-                Producción de videos
-              </FormLabel>
-            </FormItem>
-          )}
-        />
-      </div>
     </div>
   );
 }
@@ -1349,7 +1290,7 @@ function Step7TechAndConsent({
                 />
               </FormControl>
               <FormLabel className="font-normal cursor-pointer">
-                Necesito migración desde web existente
+                Tengo una web actual que hay que rehacer
               </FormLabel>
             </FormItem>
           )}
@@ -1403,7 +1344,7 @@ function Step7TechAndConsent({
                 />
               </FormControl>
               <FormLabel className="font-normal cursor-pointer">
-                Optimización SEO básica incluida
+                Quiero SEO técnico básico
               </FormLabel>
             </FormItem>
           )}
@@ -1433,7 +1374,7 @@ function Step7TechAndConsent({
         name="comoConociste"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>¿Cómo nos conociste?</FormLabel>
+            <FormLabel>¿Cómo me conociste?</FormLabel>
             <Select onValueChange={field.onChange} defaultValue={field.value}>
               <FormControl>
                 <SelectTrigger>
@@ -1461,7 +1402,7 @@ function Step7TechAndConsent({
             <FormLabel>Información adicional</FormLabel>
             <FormControl>
               <Textarea
-                placeholder="¿Algo más que quieras contarnos sobre tu proyecto?"
+                placeholder="¿Algo más que quieras contarme sobre tu proyecto?"
                 className="min-h-24"
                 {...field}
               />
@@ -1491,7 +1432,7 @@ function Step7TechAndConsent({
                 </FormLabel>
                 <FormDescription className="text-xs">
                   Al enviar este formulario, consientes el tratamiento de tus
-                  datos para elaborar una propuesta según nuestra{" "}
+                  datos para elaborar una propuesta según la{" "}
                   <Link
                     href="/politica-privacidad"
                     className="underline text-primary font-medium"

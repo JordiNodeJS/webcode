@@ -7,13 +7,13 @@ import { Button } from "@/components/ui/button";
 import { BarChart3, Check, ClipboardList, Map, MapPin, Search, Smartphone, Star, Store, Target, CheckCircle} from "@/lib/icons";
 
 export const metadata: Metadata = {
-  title: "SEO Local - Google Business Profile | WEBCODE",
+  title: "SEO local técnico | WEBCODE",
   description:
-    "SEO local técnico: datos de Google Business correctos y coherentes con tu web para que te encuentren cerca de ti.",
+    "SEO local técnico: datos locales correctos y coherentes en tu web con tu ficha, para que te encuentren cerca de ti.",
   openGraph: {
-    title: "SEO Local - Google Business Profile | WEBCODE",
+    title: "SEO local técnico | WEBCODE",
     description:
-      "Datos locales correctos en Google Business y en tu web, sin publicar contenidos por ti."
+      "Datos locales correctos y coherentes en tu web con tu ficha."
   }
 };
 
@@ -28,15 +28,15 @@ export default function SeoLocalPage() {
               SEO Local
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground">
-              Aparece en Google Maps y{" "}
+              Datos locales correctos y{" "}
               <span className="bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
-                Atrae Clientes Locales
+                coherentes con tu ficha
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Dejo tus datos locales correctos y coherentes en Google Business y
-              en tu web, para que te encuentren cuando buscan tu servicio cerca
-              de casa.
+              Dejo tus datos locales correctos y coherentes en tu web con tu
+              ficha, para que te encuentren cuando buscan tu servicio cerca de
+              casa.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -44,7 +44,7 @@ export default function SeoLocalPage() {
                 size="lg"
                 className="font-bold text-lg px-8 py-6 bg-gradient-to-r from-secondary to-primary hover:shadow-lg hover:scale-105 transition-all duration-300"
               >
-                <Link href="/contacto">Optimizar Google Business</Link>
+                <Link href="/contacto">Revisar mis datos locales</Link>
               </Button>
               <Button
                 asChild
@@ -68,40 +68,34 @@ export default function SeoLocalPage() {
           </span>
         </h2>
         <p className="text-center text-muted-foreground mb-12 text-lg max-w-3xl mx-auto">
-          El 46% de las búsquedas en Google tienen intención local. Si tu
-          negocio no aparece cuando buscan cerca de ti, estás perdiendo clientes
-          potenciales.
+          Cuando alguien busca tu servicio cerca de casa, tu web y tu ficha
+          tienen que decir lo mismo: dónde estás, cuándo abres y cómo
+          contactarte.
         </p>
 
         <div className="grid md:grid-cols-3 gap-8">
           {[
             {
               icon: Smartphone,
-              title: "Búsquedas Móviles",
+              title: "Búsquedas desde el móvil",
               description:
-                "El 78% de búsquedas locales en móvil resultan en compra",
-              stat: "78%"
+                "Quien busca cerca de casa suele hacerlo desde el móvil: tu teléfono y tu dirección tienen que verse y pulsarse sin esfuerzo"
             },
             {
               icon: MapPin,
-              title: "Google Maps",
+              title: "Tu ficha y tu web",
               description:
-                "Más de 1.000 millones de personas usan Google Maps cada mes",
-              stat: "+1.000 M"
+                "Si tu ficha dice una cosa y tu web otra, Google y tus clientes se quedan con la duda"
             },
             {
               icon: Target,
-              title: "Conversión Local",
+              title: "Clientes de tu zona",
               description:
-                "Los clientes locales tienen 5x más probabilidad de comprar",
-              stat: "5x"
+                "Datos claros de zona, horarios y contacto ayudan a que te elijan a ti y no al de al lado"
             }
           ].map((item) => (
             <SolucionCard key={item.title}>
               <item.icon className="mb-4 h-12 w-12 text-primary" />
-              <div className="text-4xl font-bold mb-2 bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
-                {item.stat}
-              </div>
               <h3 className="text-xl font-bold mb-3">{item.title}</h3>
               <p className="text-muted-foreground">{item.description}</p>
             </SolucionCard>
@@ -122,8 +116,8 @@ export default function SeoLocalPage() {
           <div className="grid md:grid-cols-2 gap-6">
             {[
               {
-                problem: "No apareces en Google Maps",
-                solution: "Datos de Google Business correctos y completos"
+                problem: "Tus datos locales no cuadran",
+                solution: "Datos correctos y coherentes en tu web con tu ficha"
               },
               {
                 problem: "Tus competidores aparecen primero",
@@ -137,15 +131,15 @@ export default function SeoLocalPage() {
               },
               {
                 problem: "Información inconsistente online",
-                solution: "Datos coherentes en tu web y en tu ficha"
+                solution: "Datos coherentes en tu web con tu ficha"
               },
               {
                 problem: "No sabes qué buscan tus clientes",
                 solution: "Títulos con tu servicio y tu zona"
               },
               {
-                problem: "No apareces en búsquedas de voz",
-                solution: 'Optimización para búsquedas por voz y "near me"'
+                problem: "Horarios o teléfono distintos según dónde se mire",
+                solution: "Unifico tus datos en tu web con tu ficha"
               }
             ].map((item) => (
               <SolucionCard key={item.problem} hover={false}>
@@ -172,15 +166,15 @@ export default function SeoLocalPage() {
           {[
             {
               icon: Store,
-              title: "Google Business Profile",
+              title: "Coherencia con tu ficha",
               description:
-                "Optimización completa de tu perfil de Google Business.",
+                "Reviso que los datos de tu web coincidan con los de tu ficha.",
               features: [
-                "Configuración y verificación",
-                "Información completa y actualizada",
-                "Categorías correctas",
-                "Horarios y contacto correctos",
-                "Enlace a tu web"
+                "Nombre, dirección y teléfono coherentes",
+                "Horarios y contacto correctos en tu web",
+                "Zona de servicio clara",
+                "Datos sin contradicciones",
+                "Contacto visible y pulsable"
               ]
             },
             {
@@ -193,32 +187,32 @@ export default function SeoLocalPage() {
                 "Dirección y horarios visibles",
                 "Mapa y cómo llegar",
                 "Teléfono pulsable en móvil",
-                "Coherencia con Google Business"
+                "Coherencia con tu ficha"
               ]
             },
             {
               icon: Search,
-              title: "Keywords Locales",
+              title: "Títulos con tu zona",
               description:
-                "Investigación y optimización para términos de búsqueda local.",
+                "Títulos y encabezados que dicen qué ofreces y dónde.",
               features: [
                 "Tu servicio y tu zona en los títulos",
-                'Búsquedas "cerca de mí"',
+                "Servicio y zona claros",
                 "Páginas por servicio",
                 "Encabezados con orden",
-                "Revisión en Search Console"
+                "Sitemap e indexación"
               ]
             },
             {
               icon: ClipboardList,
               title: "Optimización NAP",
               description:
-                "Consistencia de Name, Address, Phone en toda la web.",
+                "Nombre, dirección y teléfono sin contradicciones en toda tu web.",
               features: [
                 "Revisión de tus datos publicados",
                 "Corrección de datos contradictorios",
                 "Schema markup local",
-                "Verificación de datos",
+                "Horarios coherentes",
                 "Coherencia web y ficha"
               ]
             },
@@ -237,15 +231,15 @@ export default function SeoLocalPage() {
             },
             {
               icon: BarChart3,
-              title: "Medición local",
+              title: "Sitemap e indexación",
               description:
-                "Configuro la medición y te explico qué mirar, sin informes de humo.",
+                "Dejo el sitemap en orden y reviso que tus páginas se indexen.",
               features: [
-                "Search Console configurado",
-                "Búsquedas que te traen visitas",
-                "Llamadas desde tu ficha",
+                "Sitemap actualizado",
+                "Páginas que deben indexarse",
                 "Errores de indexación",
-                "Revisión contigo"
+                "Datos estructurados locales",
+                "Comprobación tras publicar"
               ]
             }
           ].map((service) => (
@@ -328,12 +322,12 @@ export default function SeoLocalPage() {
                   {
                     step: "01",
                     title: "Auditoría Local",
-                    desc: "Análisis de tu presencia actual en Google Maps y directorios."
+                    desc: "Reviso los datos locales de tu web y su coherencia con tu ficha."
                   },
                   {
                     step: "02",
-                    title: "Optimización GBP",
-                    desc: "Configuración completa de Google Business Profile."
+                    title: "Coherencia con tu ficha",
+                    desc: "Nombre, dirección, teléfono y horarios sin contradicciones."
                   },
                   {
                     step: "03",
@@ -353,7 +347,7 @@ export default function SeoLocalPage() {
                   {
                     step: "06",
                     title: "Comprobación",
-                    desc: "Revisamos en Search Console que Google recoge los cambios."
+                    desc: "Compruebo el sitemap y la indexación tras publicar los cambios."
                   }
                 ].map((step) => (
                   <div key={step.step} className="flex gap-4">
@@ -387,18 +381,18 @@ export default function SeoLocalPage() {
         <div className="grid md:grid-cols-2 gap-8">
           <SolucionCard>
             <h3 className="text-2xl font-bold mb-6 text-secondary">
-              Google Business Profile
+              Datos coherentes con tu ficha
             </h3>
             <ul className="space-y-3">
               {[
-                "Perfil verificado y completo",
-                "Información NAP consistente",
-                "Fotos y videos de calidad",
-                "Horarios actualizados",
-                "Categorías correctas",
-                "Enlace a tu web",
-                "Respuestas a preguntas",
-                "Atributos de negocio"
+                "Nombre correcto",
+                "Dirección correcta",
+                "Teléfono coherente",
+                "Horarios correctos en tu web",
+                "Zona de servicio clara",
+                "Contacto visible y pulsable",
+                "Mapa y cómo llegar",
+                "Coherencia con tu ficha"
               ].map((item) => (
                 <li key={item} className="flex items-center gap-3">
                   <Check className="h-5 w-5 shrink-0 text-secondary" />
@@ -421,7 +415,7 @@ export default function SeoLocalPage() {
                 "Enlaces internos entre servicios",
                 "Datos coherentes con tu ficha",
                 "Títulos con tu zona",
-                'Keywords "near me"'
+                "Sitemap e indexación"
               ].map((item) => (
                 <li key={item} className="flex items-center gap-3">
                   <Check className="h-5 w-5 shrink-0 text-primary" />
@@ -439,10 +433,10 @@ export default function SeoLocalPage() {
         precio={`${precios.seo.etiqueta} pago único`}
         resumen="El SEO local no tiene tarifa aparte: forma parte de la auditoría y puesta a punto SEO, en un pago único."
         incluye={[
-          "Datos de Google Business correctos",
+          "Títulos con tu servicio y tu zona",
           "Datos locales coherentes en tu web",
           "Nombre, dirección y teléfono sin contradicciones",
-          "Search Console configurado y revisado"
+          "Sitemap e indexación revisados"
         ]}
         sube={[
           "Varias ubicaciones",
@@ -470,15 +464,14 @@ export default function SeoLocalPage() {
                 "No necesariamente. Los negocios de servicios pueden beneficiarse del SEO Local si atienden clientes en una zona específica."
             },
             {
-              question:
-                "¿Qué es más importante: Google Business o SEO técnico?",
+              question: "¿Qué cuenta más: tu ficha o tu web?",
               answer:
                 "Los dos cuentan: tu ficha con los datos correctos y tu web rápida y clara para Google."
             },
             {
               question: "¿Cómo se miden los resultados del SEO Local?",
               answer:
-                "Miramos en Search Console qué búsquedas te traen visitas y si tus páginas están indexadas. Sin cifras inventadas."
+                "Reviso el sitemap y que tus páginas estén indexadas. Sin cifras inventadas."
             },
             {
               question: "¿Puedo hacer SEO Local para múltiples ubicaciones?",
@@ -486,9 +479,9 @@ export default function SeoLocalPage() {
                 "Sí. Si atiendes en varias zonas, lo ordenamos sin crear páginas duplicadas."
             },
             {
-              question: "¿Publicas contenidos o reseñas por mí?",
+              question: "¿Publicas reseñas por mí?",
               answer:
-                "No. Mi SEO es técnico: dejo tus datos y tu web correctos. Publicar contenidos y responder reseñas lo haces tú, que eres quien conoce a tus clientes."
+                "No. Mi SEO es técnico: dejo tus datos y tu web correctos. Responder reseñas lo haces tú, que eres quien conoce a tus clientes."
             }
           ].map((faq) => (
             <SolucionCard key={faq.question} hover={false}>
@@ -509,11 +502,11 @@ export default function SeoLocalPage() {
 
         <div className="container relative z-10 mx-auto max-w-4xl px-4 text-center">
           <h2 className="neon-cyan-title mb-6 text-3xl font-display font-bold md:text-5xl lg:text-6xl">
-            ¿Listo para Aparecer en Google Maps?
+            ¿Tus datos locales cuadran?
           </h2>
           <p className="mb-8 text-lg font-sans md:text-xl lg:text-2xl text-slate-600 dark:text-white/95">
-            Optimiza tu presencia local y consigue más clientes cerca de ti.
-            Auditoría SEO Local gratuita.
+            Reviso que tu web y tu ficha digan lo mismo: nombre, dirección,
+            teléfono y horarios.
           </p>
           <Button
             asChild

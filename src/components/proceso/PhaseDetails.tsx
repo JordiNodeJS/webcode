@@ -45,10 +45,10 @@ const activityExplanations: Record<string, string> = {
     "Dejo por escrito qué hará la web exactamente, para que no haya sorpresas de alcance a mitad de proyecto.",
   "Definición de stack tecnológico (Next.js 16 + React 19)":
     "Elijo la tecnología según lo que necesita tu proyecto, no por moda. Te explico el porqué en lenguaje normal.",
-  "Identificación de integraciones necesarias":
-    "Veo qué hay que conectar con la web: pagos, reservas, correo, analítica o las herramientas que ya uses.",
+  "Qué necesita conectar tu web":
+    "Veo qué tiene que hacer tu web: formularios, catálogo, reservas o correo, según tu negocio.",
   "Planificación de fases y entregables":
-    "Te dejo un calendario con qué entrego en cada fase y cuándo necesito tu revisión.",
+    "Te dejo claro qué entrego en cada fase y cuándo necesito tu revisión.",
 
   // Fase 3: Diseño UX/UI
   "Design system personalizado":
@@ -59,44 +59,44 @@ const activityExplanations: Record<string, string> = {
     "Te enseño la web tal como se verá, con textos e imágenes reales, antes de programarla.",
   "Prototipo interactivo":
     "Un prototipo que puedes pulsar y recorrer, para que compruebes cómo se navega sin esperar al desarrollo.",
-  "Testing de usabilidad + Microsoft Clarity":
-    "Compruebo que se entiende cómo usarla. Clarity me ayuda a ver dónde se atasca la gente una vez publicada.",
+  "Pruebas de usabilidad":
+    "Compruebo que se entiende cómo usarla: que los botones y los textos digan lo que hacen y nadie se pierda.",
 
   // Fase 4: Desarrollo & Integración
   "Desarrollo front-end y back-end (Next.js 16 + React 19)":
     "Programo la parte que se ve y la que no se ve, con código ordenado para poder mantenerla y hacerla crecer después.",
-  "Integración de APIs y servicios externos":
-    "Conecto la web con los servicios que necesites: pagos, correo, mapas, reservas o lo que hayamos definido.",
+  "Formularios y correo":
+    "Conecto la web con lo que hayamos definido: formularios, correo, catálogo o reservas.",
   "Implementación de funcionalidades core":
     "Construyo primero lo esencial de tu web y lo dejo funcionando antes de añadir extras.",
-  "Testing automatizado y manual":
-    "Pruebo formularios, botones y flujos principales, en parte con pruebas automáticas y en parte a mano, como lo haría un cliente.",
+  "Pruebas de formularios y flujos":
+    "Pruebo formularios, botones y flujos principales a mano, como lo haría un cliente, y corrijo lo que falle.",
   "Optimización de performance (Core Web Vitals)":
     "Cuido que la web cargue rápido en el móvil, que es donde te va a visitar la mayoría de la gente.",
 
   // Fase 5: Testing & Optimización
   "Testing funcional completo":
-    "Repaso la web entera buscando fallos antes de publicarla: enlaces, formularios, pagos y mensajes de error.",
+    "Repaso la web entera buscando fallos antes de publicarla: enlaces, formularios y mensajes de error.",
   "Pruebas de rendimiento (Core Web Vitals)":
     "Mido la velocidad real de carga y corrijo lo que la frene, sobre todo imágenes y scripts pesados.",
-  "Testing cross-browser y dispositivos":
+  "Pruebas en navegadores y dispositivos reales":
     "La pruebo en Chrome, Safari y Firefox, y en móvil, tablet y ordenador, para que se vea bien en todos.",
-  "Validación de accesibilidad (WCAG 2.1 AA)":
-    "Compruebo contraste, tamaños de texto y navegación con teclado, para que pueda usarla todo el mundo.",
+  "Revisión de accesibilidad":
+    "Reviso contraste, tamaños de texto y navegación con teclado, para que pueda usarla todo el mundo.",
   "Revisión y feedback del cliente":
-    "La revisas con calma y me dices qué ajustar. Esta es la última ronda antes de publicar.",
+    "La revisas con calma y me dices qué ajustar antes de publicar.",
 
   // Fase 6: Launch & Soporte
-  "Deploy en producción (blue-green deployment)":
-    "Publico la web nueva sin dejar la antigua caída mientras tanto. Si algo sale mal, se puede volver atrás.",
-  "Configuración de analytics completa":
-    "Dejo la analítica instalada y comprobada, para que sepas cuánta gente entra y qué hace en la web.",
-  "Interpretación de analytics y herramientas":
-    "Te explico qué mirar en los números y qué no, para que no dependas de mí para entenderlos.",
-  "Training del cliente (presencial BCN o remoto)":
-    "Te enseño a actualizar textos, fotos y precios tú mismo, en persona si estás en Barcelona o por videollamada.",
-  "Soporte y mantenimiento continuo":
-    "Después del lanzamiento sigo cerca: actualizaciones, copias de seguridad y los ajustes que vayan saliendo."
+  "Despliegue en producción":
+    "Publico la web en producción y compruebo que todo funciona ya en su dirección real.",
+  "Comprobación final de formularios y correo":
+    "Pruebo que los formularios llegan a tu correo y que la confirmación sale bien.",
+  "Revisión final contigo":
+    "Miramos la web publicada juntos y ajusto lo que veas antes de cerrar.",
+  "Explicación de uso de tu web":
+    "Te explico cómo actualizar textos, fotos y precios tú mismo, para que no dependas de mí en lo cotidiano.",
+  "Soporte tras el lanzamiento":
+    "Después del lanzamiento sigo cerca con el soporte incluido y, si quieres, con mantenimiento: actualizaciones y pequeños cambios."
 };
 
 export default function PhaseDetails({ fases }: PhaseDetailsProps) {

@@ -5,32 +5,26 @@ import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
 import { precios } from "@/lib/precios";
 import { fasesProceso } from "@/lib/proceso";
 import { Button } from "@/components/ui/button";
-import { Briefcase, Building2, Check, Palette, Rocket, Wrench, Zap } from "@/lib/icons";
+import { Briefcase, Building2, Check, Palette, Rocket, ShoppingCart, Wrench } from "@/lib/icons";
 import {
   SiNextdotjs,
   SiReact,
   SiTypescript,
   SiTailwindcss,
   SiNodedotjs,
-  SiPostgresql,
-  SiMongodb,
+  SiAstro,
   SiVercel,
-  SiRender,
-  SiRailway,
-  SiAppwrite,
-  SiSanity,
-  SiStrapi,
   SiNetlify
 } from "react-icons/si";
 
 export const metadata: Metadata = {
   title: "Desarrollo Web Profesional | WEBCODE",
   description:
-    "Creamos sitios web profesionales, landing pages optimizadas y aplicaciones web a medida con Next.js, React y las últimas tecnologías.",
+    "Hago webs a medida para tu negocio: webs corporativas, landing pages, tiendas online y aplicaciones de pedidos y gestión, con Next.js, React y TypeScript.",
   openGraph: {
     title: "Desarrollo Web Profesional | WEBCODE",
     description:
-      "Creamos sitios web profesionales, landing pages optimizadas y aplicaciones web a medida."
+      "Hago webs a medida para tu negocio, desde tu barrio hasta donde vendas."
   }
 };
 
@@ -52,8 +46,8 @@ export default function WebDevelopmentPage() {
               en Clientes
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Desarrollo web profesional con Next.js, React y TailwindCSS.
-              Diseños modernos, rápidos y optimizados para SEO.
+              Desarrollo web a medida con Next.js, React y Tailwind CSS.
+              Diseños modernos y rápidos, con SEO técnico básico.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -86,39 +80,36 @@ export default function WebDevelopmentPage() {
         </h2>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {/* Landing Pages */}
           <SolucionCard>
             <Rocket className="h-12 w-12  mb-4" />
             <h3 className="text-2xl font-bold mb-3">Landing Pages</h3>
             <p className="text-muted-foreground mb-4">
-              Páginas de alta conversión diseñadas para captar leads y vender.
+              Una página enfocada a que te contacten o te pidan presupuesto.
             </p>
             <ul className="space-y-2 text-sm">
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Diseño optimizado para conversión</span>
+                <span>Diseño enfocado a contacto</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>A/B Testing integrado</span>
+                <span>Formulario con aviso a tu correo</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Formularios optimizados</span>
+                <span>Confirmación automática a quien escribe</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Analytics y tracking</span>
+                <span>Velocidad cuidada y SEO técnico básico</span>
               </li>
             </ul>
           </SolucionCard>
-
-          {/* Corporate Websites */}
           <SolucionCard>
             <Building2 className="h-12 w-12  mb-4" />
             <h3 className="text-2xl font-bold mb-3">Webs Corporativas</h3>
             <p className="text-muted-foreground mb-4">
-              Presencia profesional online para tu empresa o negocio.
+              La web de tu negocio: quién eres, qué haces y cómo contactarte.
             </p>
             <ul className="space-y-2 text-sm">
               <li className="flex items-start gap-2">
@@ -127,123 +118,115 @@ export default function WebDevelopmentPage() {
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>CMS para gestión de contenido</span>
+                <span>Secciones de tu negocio</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Multi-idioma disponible</span>
+                <span>Formulario de contacto</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>SEO avanzado incluido</span>
+                <span>SEO técnico básico</span>
               </li>
             </ul>
           </SolucionCard>
-
-          {/* Portfolios */}
           <SolucionCard>
             <Palette className="h-12 w-12  mb-4" />
             <h3 className="text-2xl font-bold mb-3">Portfolios</h3>
             <p className="text-muted-foreground mb-4">
-              Muestra tu trabajo de forma impactante y profesional.
+              Tu trabajo o tu obra bien presentado, para artistas y artesanos.
             </p>
             <ul className="space-y-2 text-sm">
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Galerías optimizadas</span>
+                <span>Galerías de tu obra o tu trabajo</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Casos de estudio detallados</span>
+                <span>Fichas de cada pieza o proyecto</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Animaciones fluidas</span>
+                <span>Animaciones cuidadas</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Responsive perfecto</span>
+                <span>Se ve bien en el móvil</span>
               </li>
             </ul>
           </SolucionCard>
-
-          {/* Web Apps */}
           <SolucionCard>
-            <Zap className="h-12 w-12  mb-4" />
-            <h3 className="text-2xl font-bold mb-3">Web Apps</h3>
+            <ShoppingCart className="h-12 w-12  mb-4" />
+            <h3 className="text-2xl font-bold mb-3">Tiendas Online</h3>
             <p className="text-muted-foreground mb-4">
-              Aplicaciones web complejas y escalables.
+              Vende tus productos con una tienda hecha para tu forma de vender.
             </p>
             <ul className="space-y-2 text-sm">
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Arquitectura escalable</span>
+                <span>Catálogo de productos y fichas</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>APIs REST y GraphQL</span>
+                <span>Gestión de pedidos en tu panel</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Autenticación y roles</span>
+                <span>Preparación de envíos según tu forma de trabajar</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Dashboard admin</span>
+                <span>Diseño a medida, sin plantillas genéricas</span>
               </li>
             </ul>
           </SolucionCard>
-
-          {/* SaaS Products */}
           <SolucionCard>
             <Briefcase className="h-12 w-12  mb-4" />
-            <h3 className="text-2xl font-bold mb-3">SaaS Products</h3>
+            <h3 className="text-2xl font-bold mb-3">Aplicación a Medida</h3>
             <p className="text-muted-foreground mb-4">
-              Plataformas SaaS completas listas para escalar.
+              Una aplicación para tu día a día: pedidos, catálogo, envíos y logística según cómo trabajas.
             </p>
             <ul className="space-y-2 text-sm">
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Multi-tenancy</span>
+                <span>Pedidos y catálogo a tu manera</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Pagos recurrentes</span>
+                <span>Envíos y logística de tu negocio</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Planes y subscripciones</span>
+                <span>Panel para gestionar tu día a día</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Analytics y métricas</span>
+                <span>Hecha según cómo trabajas tú</span>
               </li>
             </ul>
           </SolucionCard>
-
-          {/* Custom Development */}
           <SolucionCard>
             <Wrench className="h-12 w-12  mb-4" />
             <h3 className="text-2xl font-bold mb-3">A Medida</h3>
             <p className="text-muted-foreground mb-4">
-              Desarrollo personalizado para necesidades específicas.
+              Si lo tuyo no encaja en lo anterior, lo hablamos y lo hago a tu medida.
             </p>
             <ul className="space-y-2 text-sm">
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Soluciones únicas</span>
+                <span>Hecha para tu caso concreto</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Integraciones complejas</span>
+                <span>Sin plantillas genéricas</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Lógica de negocio custom</span>
+                <span>Trato directo conmigo</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Consultoría incluida</span>
+                <span>Crece si tu negocio crece</span>
               </li>
             </ul>
           </SolucionCard>
@@ -256,12 +239,12 @@ export default function WebDevelopmentPage() {
           <h2 className="text-3xl md:text-5xl font-bold mb-6 text-center">
             Tecnologías que{" "}
             <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Dominamos
+              Uso
             </span>
           </h2>
           <p className="text-xl text-muted-foreground text-center mb-12 max-w-3xl mx-auto">
-            Utilizamos las tecnologías más modernas y probadas para garantizar
-            rendimiento, escalabilidad y mantenibilidad.
+            Trabajo con estas tecnologías en las webs que hago, y las
+            despliego en Vercel o Netlify.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -269,17 +252,10 @@ export default function WebDevelopmentPage() {
               { icon: SiNextdotjs, name: "Next.js 16" },
               { icon: SiReact, name: "React 19" },
               { icon: SiTypescript, name: "TypeScript" },
-              { icon: SiTailwindcss, name: "TailwindCSS" },
+              { icon: SiTailwindcss, name: "Tailwind CSS" },
               { icon: SiNodedotjs, name: "Node.js" },
-              { icon: SiPostgresql, name: "PostgreSQL" },
-              { icon: SiMongodb, name: "MongoDB" },
+              { icon: SiAstro, name: "Astro" },
               { icon: SiVercel, name: "Vercel" },
-              { icon: SiRender, name: "Render" },
-              { icon: SiRailway, name: "Railway" },
-              { icon: SiAppwrite, name: "Appwrite" },
-              { icon: SiSanity, name: "Sanity" },
-              { icon: SiPostgresql, name: "Neon" },
-              { icon: SiStrapi, name: "Strapi" },
               { icon: SiNetlify, name: "Netlify" }
             ].map((tech) => {
               const IconComponent = tech.icon;
@@ -353,15 +329,14 @@ export default function WebDevelopmentPage() {
         incluye={[
           "Diseño a medida, que se ve bien en el móvil",
           "Secciones de tu negocio y formulario de contacto",
-          "SEO técnico básico y medición de visitas",
-          "Formación para que la gestiones tú",
+          "SEO técnico básico",
+          "Te explico cómo gestionarla",
           "Hosting el primer año incluido"
         ]}
         sube={[
           "Aplicación web o panel de gestión a medida",
           "Tienda online integrada",
-          "Varios idiomas",
-          "Integraciones con reservas, pagos u otros sistemas"
+          "Catálogo o gestión de pedidos a medida"
         ]}
       />
 

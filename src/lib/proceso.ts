@@ -10,7 +10,7 @@ export const fasesProceso = [
       "Hablamos de tu negocio, de qué quieres conseguir con la web y de quién te va a visitar. De ahí sale el briefing que guía todo lo demás.",
     detalles: [
       "Entrevistas y cuestionarios",
-      "Análisis de competencia y mercado",
+      "Tu negocio y tu público",
       "Objetivos claros desde el principio",
       "Contenidos y material que ya tienes"
     ]
@@ -24,7 +24,7 @@ export const fasesProceso = [
       "Arquitectura de información",
       "Especificación de funcionalidades",
       "Stack tecnológico",
-      "Integraciones necesarias"
+      "Funcionalidades que necesitas"
     ]
   },
   {
@@ -43,10 +43,10 @@ export const fasesProceso = [
     numero: "04",
     titulo: "Desarrollo & Integración",
     descripcion:
-      "Programo la web con Next.js 16 y conecto lo que necesites: formularios, pagos, reservas o lo que pida tu negocio.",
+      "Programo la web con Next.js 16 y conecto lo que necesites: formularios, catálogo, reservas o lo que pida tu negocio.",
     detalles: [
       "Desarrollo con Next.js 16",
-      "Integración de APIs y servicios",
+      "Formularios y correo",
       "Funcionalidades principales",
       "Optimización de rendimiento"
     ]
@@ -70,8 +70,8 @@ export const fasesProceso = [
       "Publico la web, te enseño a gestionarla y me quedo cerca por si necesitas ajustes después del lanzamiento.",
     detalles: [
       "Publicación en producción",
-      "Analítica configurada",
-      "Formación para que la gestiones tú",
+      "Revisión final contigo",
+      "Te explico cómo gestionarla",
       "Soporte y mantenimiento"
     ]
   }

@@ -35,7 +35,7 @@ const BriefingBenefits = dynamic(
 export const metadata: Metadata = generateSEOMetadata({
   title: "Briefing del proyecto | WEBCODE Barcelona",
   description:
-    "Proceso profesional de briefing y análisis de requisitos para proyectos web. Definimos objetivos, funcionalidades y estrategia digital antes de iniciar el desarrollo.",
+    "Briefing de tu proyecto web: defino contigo objetivos y funcionalidades antes de empezar a desarrollar.",
   keywords: [
     "briefing desarrollo web",
     "levantamiento de requisitos",
@@ -60,14 +60,14 @@ const cicloFases = [
       "Recopilación completa de información del cliente: objetivos, público, funcionalidades, estilo visual y restricciones técnicas.",
     actividades: [
       "Entrevistas y cuestionarios con stakeholders",
-      "Análisis de competencia y mercado",
+      "Revisión de tu web actual, si la tienes",
       "Identificación de objetivos y KPIs",
       "Definición de público objetivo",
       "Recopilación de contenidos y assets"
     ],
     entregables: [
       "Documento de briefing completo",
-      "Análisis de competencia",
+      "Lista de funcionalidades necesarias",
       "Definición de objetivos SMART",
       "Perfil de público objetivo"
     ]
@@ -83,7 +83,7 @@ const cicloFases = [
       "Arquitectura de información",
       "Especificación de funcionalidades",
       "Definición de stack tecnológico",
-      "Identificación de integraciones necesarias",
+      "Qué debe hacer tu web y qué no",
       "Planificación de fases y entregables"
     ],
     entregables: [
@@ -120,19 +120,19 @@ const cicloFases = [
     subtitulo: "Implementación",
     emoji: "Zap",
     descripcion:
-      "Implementación del diseño con código limpio y tecnologías modernas. Desarrollo de funcionalidades e integraciones.",
+      "Implementación del diseño con código limpio y tecnología actual. Desarrollo de las funcionalidades acordadas.",
     actividades: [
       "Desarrollo front-end y back-end",
-      "Integración de APIs y servicios",
+      "Formulario de contacto y aviso a tu correo",
       "Implementación de funcionalidades",
       "Optimización de rendimiento",
-      "Testing automatizado"
+      "Pruebas en dispositivos reales"
     ],
     entregables: [
       "Sitio web funcional",
-      "Panel de administración",
-      "Documentación técnica",
-      "Suite de tests"
+      "Web lista para revisar",
+      "Material que ya tienes",
+      "Web probada en móvil y escritorio"
     ]
   },
   {
@@ -165,16 +165,16 @@ const cicloFases = [
       "Publico la web, te enseño a gestionarla y sigo cerca con soporte y mantenimiento después del lanzamiento.",
     actividades: [
       "Deploy a producción",
-      "Configuración de analytics",
-      "Formación del cliente",
+      "Revisión de sitemap e indexación",
+      "Te enseño a gestionarla",
       "Documentación de usuario",
       "Soporte y mantenimiento"
     ],
     entregables: [
       "Sitio web en producción",
       "Documentación completa",
-      "Sesión de formación",
-      "Plan de mantenimiento"
+      "Explicación de uso",
+      "Mantenimiento si lo quieres"
     ]
   }
 ] as const;
@@ -187,7 +187,7 @@ const categoriasInfo = [
     descripcion: "¿Qué quieres lograr con esta web?",
     items: [
       "Objetivos de negocio principales",
-      "KPIs y métricas de éxito",
+      "Qué quieres conseguir con la web",
       "Problemas a resolver",
       "Expectativas y timeline",
       "Presupuesto disponible"
@@ -198,7 +198,7 @@ const categoriasInfo = [
     titulo: "Público Objetivo",
     descripcion: "¿A quién va dirigido tu proyecto?",
     items: [
-      "Demografía (edad, ubicación, idioma)",
+      "Demografía (edad y ubicación)",
       "Comportamiento y necesidades",
       "Nivel tecnológico",
       "Dispositivos que utilizan",
@@ -212,7 +212,7 @@ const categoriasInfo = [
     items: [
       "Funcionalidades core (esenciales)",
       "Funcionalidades deseadas (nice-to-have)",
-      "Integraciones necesarias (pagos, CRM, etc.)",
+      "Qué debe pasar cuando te contactan",
       "Requisitos de rendimiento",
       "Requisitos de seguridad"
     ]
@@ -236,8 +236,8 @@ const categoriasInfo = [
     items: [
       "Estructura de contenido",
       "Textos, imágenes y videos",
-      "Idiomas necesarios",
-      "Estrategia de contenidos",
+      "Zona a la que vendes",
+      "Orden de páginas y secciones",
       "Responsable de crear contenido"
     ]
   },
@@ -246,7 +246,7 @@ const categoriasInfo = [
     titulo: "Restricciones Técnicas",
     descripcion: "¿Hay limitaciones o requisitos técnicos?",
     items: [
-      "Sistemas existentes (integración)",
+      "Sistemas que ya usas",
       "Hosting actual o preferido",
       "Dominios y emails",
       "Requisitos de accesibilidad",
@@ -275,12 +275,12 @@ const beneficios = [
   {
     icono: "CheckCircle",
     titulo: "Expectativas alineadas",
-    descripcion: "Cliente y equipo en la misma página desde el día 1"
+    descripcion: "Tú y yo en la misma página desde el día 1"
   },
   {
     icono: "BarChart3",
-    titulo: "Decisiones basadas en datos",
-    descripcion: "Análisis de mercado y competencia informan el diseño"
+    titulo: "Decisiones con criterio",
+    descripcion: "Objetivos claros informan el diseño"
   },
   {
     icono: "RefreshCw",
@@ -344,20 +344,11 @@ export default function BriefingPage() {
               <div className="pt-6">
                 <div className="inline-block p-6 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 border-4 border-primary/30 backdrop-blur-sm shadow-brutal">
                   <p className="text-3xl md:text-4xl font-black text-primary mb-2">
-                    47% de los proyectos fallidos
+                    Definir antes de programar
                   </p>
                   <p className="text-base md:text-lg text-muted-foreground">
-                    Se deben a gestión deficiente de requisitos
+                    Un briefing claro evita rehacer la web a mitad de proyecto
                   </p>
-                  <p className="text-sm text-muted-foreground/70 mt-2">
-                    Fuente: PMI Pulse of the Profession 2014
-                  </p>
-                  <a
-                    href="/sources"
-                    className="text-xs text-primary hover:text-primary/80 underline mt-1 inline-block transition-colors"
-                  >
-                    Ver fuentes y metodología →
-                  </a>
                 </div>
               </div>
             </div>
@@ -427,7 +418,7 @@ export default function BriefingPage() {
           <WSFadeIn delay={0.2}>
             <div className="text-center max-w-4xl mx-auto mb-16 space-y-4">
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-foreground">
-                ¿Qué información recopilamos?
+                ¿Qué información recopilo?
               </h2>
               <p className="text-lg md:text-xl text-muted-foreground">
                 Un briefing completo cubre 6 categorías fundamentales de
@@ -471,8 +462,8 @@ export default function BriefingPage() {
 
               {/* Subtítulo */}
               <p className="text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                Agenda una consulta gratuita de 30 minutos y comenzaremos a
-                definir juntos los requisitos de tu proyecto digital
+                Agenda una consulta gratuita y definimos juntos los requisitos de
+                tu proyecto
               </p>
 
               {/* Botones CTA con diseño mejorado */}
@@ -524,7 +515,7 @@ export default function BriefingPage() {
               <div className="pt-8">
                 <div className="flex flex-wrap justify-center gap-4 md:gap-6">
                   {[
-                    { icon: Zap, text: "Consulta gratuita 30 min" },
+                    { icon: Zap, text: "Consulta gratuita" },
                     { icon: Handshake, text: "Sin compromiso" },
                     { icon: MapPin, text: "Barcelona & Online" }
                   ].map((item) => (

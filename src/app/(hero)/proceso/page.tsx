@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Suspense } from "react";
 import { NetworkBackground } from "@/components/proceso/NetworkBackground";
-import { Building2, Check, CheckCircle, ClipboardList, Handshake, MapPin, Palette, Rocket, Zap } from "@/lib/icons";
+import { Check, ClipboardList, Handshake, MapPin, Rocket, Zap } from "@/lib/icons";
 
 const WSFadeIn = dynamic(() =>
   import("@/components/animations/ws-fade-in").then((m) => m.WSFadeIn)
@@ -88,7 +88,7 @@ const fases = [
       "Arquitectura de información detallada",
       "Especificación de funcionalidades",
       "Definición de stack tecnológico (Next.js 16 + React 19)",
-      "Identificación de integraciones necesarias",
+      "Qué necesita conectar tu web",
       "Planificación de fases y entregables"
     ],
     entregables: [
@@ -110,7 +110,7 @@ const fases = [
       "Wireframes de baja y alta fidelidad",
       "Mockups high-fidelity",
       "Prototipo interactivo",
-      "Testing de usabilidad + Microsoft Clarity"
+      "Pruebas de usabilidad"
     ],
     entregables: [
       "Diseños finales listos para desarrollo",
@@ -128,16 +128,16 @@ const fases = [
       "Implementación técnica con código limpio, escalable y tecnología moderna",
     actividades: [
       "Desarrollo front-end y back-end (Next.js 16 + React 19)",
-      "Integración de APIs y servicios externos",
+      "Formularios y correo",
       "Implementación de funcionalidades core",
-      "Testing automatizado y manual",
+      "Pruebas de formularios y flujos",
       "Optimización de performance (Core Web Vitals)"
     ],
     entregables: [
       "Sitio web completamente funcional",
       "Panel de administración",
-      "Suite de testing automatizado",
-      "Documentación técnica completa"
+      "Pruebas en dispositivos reales",
+      "Revisión contigo"
     ],
     participacion: "1-2 horas/semana (testing, reviews)",
     icono: "Zap"
@@ -150,14 +150,14 @@ const fases = [
     actividades: [
       "Testing funcional completo",
       "Pruebas de rendimiento (Core Web Vitals)",
-      "Testing cross-browser y dispositivos",
-      "Validación de accesibilidad (WCAG 2.1 AA)",
+      "Pruebas en navegadores y dispositivos reales",
+      "Revisión de accesibilidad",
       "Revisión y feedback del cliente"
     ],
     entregables: [
       "Reporte de testing completo",
       "Correcciones implementadas",
-      "Validación de accesibilidad",
+      "Revisión de accesibilidad realizada",
       "Aprobación final del cliente"
     ],
     participacion: "3-4 horas (testing, validación)",
@@ -167,21 +167,21 @@ const fases = [
     numero: 6,
     titulo: "Launch & Soporte",
     descripcion:
-      "Despliegue en producción, formación del equipo y soporte post-lanzamiento",
+      "Despliegue en producción, explicación de uso y soporte tras el lanzamiento",
     actividades: [
-      "Deploy en producción (blue-green deployment)",
-      "Configuración de analytics completa",
-      "Interpretación de analytics y herramientas",
-      "Training del cliente (presencial BCN o remoto)",
-      "Soporte y mantenimiento continuo"
+      "Despliegue en producción",
+      "Comprobación final de formularios y correo",
+      "Revisión final contigo",
+      "Explicación de uso de tu web",
+      "Soporte tras el lanzamiento"
     ],
     entregables: [
       "Sitio web live y optimizado",
-      "Documentación de gestión",
-      "Credenciales de herramientas",
+      "Explicación de uso",
+      "Web publicada en tu dominio",
       soporteIncluido
     ],
-    participacion: "4-6 horas (training, launch)",
+    participacion: "4-6 horas (explicación de uso y lanzamiento)",
     icono: "Rocket"
   }
 ];
@@ -189,23 +189,23 @@ const fases = [
 const garantias = [
   {
     icono: "CheckCircle",
-    titulo: "Updates semanales",
-    descripcion: "Demos funcionales cada semana"
+    titulo: "Seguimiento del proyecto",
+    descripcion: "Te enseño cómo avanza en cada fase"
   },
   {
     icono: "RefreshCw",
-    titulo: "2 rounds revisiones",
-    descripcion: "Por cada fase del proyecto"
+    titulo: "Revisiones contigo",
+    descripcion: "En cada fase, antes de seguir"
   },
   {
     icono: "FolderOpen",
-    titulo: "Código fuente",
-    descripcion: "Acceso completo al código"
+    titulo: "Sin intermediarios",
+    descripcion: "Hablas conmigo en todo el proyecto"
   },
   {
     icono: "BookOpen",
-    titulo: "Documentación",
-    descripcion: "Técnica y de usuario detallada"
+    titulo: "Explicación de uso",
+    descripcion: "Te enseño a gestionar lo cotidiano"
   },
   {
     icono: "ShieldCheck",
@@ -214,31 +214,21 @@ const garantias = [
   },
   {
     icono: "Lock",
-    titulo: "Backup completo",
-    descripcion: "Versionado del proyecto"
+    titulo: "Versionado del proyecto",
+    descripcion: "Historial de cambios del código"
   }
 ] as const;
 
 const canales = [
   {
     icono: "Mail",
-    titulo: "Email prioritario",
-    descripcion: "Canal principal del proyecto"
+    titulo: "Correo",
+    descripcion: "Canal principal del proyecto: me escribes y te respondo yo"
   },
   {
     icono: "MessageCircle",
-    titulo: "WhatsApp Business",
-    descripcion: "Para consultas rápidas"
-  },
-  {
-    icono: "Video",
-    titulo: "Videollamadas",
-    descripcion: "Reuniones semanales de seguimiento"
-  },
-  {
-    icono: "Link2",
-    titulo: "Slack/Teams",
-    descripcion: "Para proyectos enterprise"
+    titulo: "Trato directo conmigo",
+    descripcion: "Sin intermediarios: hablas con quien hace tu web"
   }
 ] as const;
 
@@ -301,7 +291,7 @@ export default function ProcesoPage() {
               <div className="flex flex-wrap justify-center gap-4 md:gap-6 pt-8">
                 {[
                   { icon: Check, text: "Transparencia total" },
-                  { icon: Check, text: "Updates semanales" },
+                  { icon: Check, text: "Seguimiento en cada fase" },
                   { icon: Check, text: "Compromisos por escrito" }
                 ].map((item) => (
                   <div

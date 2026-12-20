@@ -114,7 +114,7 @@ export default function SeoOffPage() {
             },
             {
               icon: Repeat,
-              title: "Migraciones sin perder páginas",
+              title: "Direcciones antiguas sin perder páginas",
               description:
                 "Al rehacer una web, las direcciones antiguas se redirigen a las nuevas.",
               impact: "No pierdes lo posicionado"
@@ -175,7 +175,7 @@ export default function SeoOffPage() {
                 description:
                   "Que Google indexe las páginas que venden y deje fuera las que no deben salir.",
                 process: [
-                  "Revisión en Search Console",
+                  "Revisión de sitemap e indexación",
                   "Sitemap actualizado",
                   "Etiquetas canonical",
                   "Páginas duplicadas"
@@ -262,7 +262,7 @@ export default function SeoOffPage() {
             {
               num: "04",
               title: "Comprobación",
-              desc: "Vuelvo a rastrear y revisamos en Search Console que Google recoge los cambios.",
+              desc: "Vuelvo a rastrear y compruebo el sitemap y la indexación tras publicar.",
               duration: "Tras publicar"
             }
           ].map((step) => (
@@ -289,11 +289,11 @@ export default function SeoOffPage() {
           "Rastreo de enlaces internos y rotos",
           "Redirecciones y canonical revisados",
           "Páginas huérfanas resueltas",
-          "Sitemap e indexación en Search Console"
+          "Sitemap e indexación revisados"
         ]}
         sube={[
-          "Webs grandes o migraciones",
-          "Varias ubicaciones o idiomas",
+          "Webs grandes o muchas direcciones antiguas",
+          "Varias ubicaciones",
           `Seguimiento mensual opcional, ${precios.seoSeguimiento.etiqueta}`
         ]}
       />

@@ -16,7 +16,7 @@ interface FAQItemProps {
 /**
  * Componente individual de pregunta frecuente
  *
- * Incluye animaciones WAS (WEBCODE Animation System) para expandir/contraer
+ * Animaciones para expandir/contraer
  * con efectos suaves y accesibles.
  */
 export function FAQItem({ question, answer, index, id }: FAQItemProps) {

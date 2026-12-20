@@ -6,16 +6,16 @@ import { precios } from "@/lib/precios";
 import { fasesProceso } from "@/lib/proceso";
 import { soporteIncluido } from "@/lib/garantia";
 import { Button } from "@/components/ui/button";
-import { BarChart3, Check, Euro, FlaskConical, Magnet, Mail, PartyPopper, Rocket, Smartphone, Target } from "@/lib/icons";
+import { Check, Euro, Mail, PartyPopper, Rocket, Search, ShieldCheck, Smartphone, Target } from "@/lib/icons";
 
 export const metadata: Metadata = {
-  title: "Landing Pages de Alta Conversión | WEBCODE",
+  title: "Landing Pages para que te Contacten | WEBCODE",
   description:
-    "Creamos landing pages optimizadas para generar leads y ventas. Diseño enfocado en conversión, A/B testing y analytics integrados.",
+    "Hago landing pages enfocadas a que te contacten: diseño claro, formulario con aviso a tu correo y confirmación automática, velocidad cuidada y SEO técnico básico.",
   openGraph: {
-    title: "Landing Pages de Alta Conversión | WEBCODE",
+    title: "Landing Pages para que te Contacten | WEBCODE",
     description:
-      "Landing pages que convierten visitantes en clientes. Optimizadas para captación y ventas."
+      "Una página pensada para que quien llegue te escriba o te pida presupuesto."
   }
 };
 
@@ -30,14 +30,14 @@ export default function LandingPagesPage() {
               Landing Pages
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground">
-              Landing Pages que{" "}
+              Landing Pages para que{" "}
               <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                Convierten Visitantes en Clientes
+                te Contacten
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Páginas diseñadas para un solo objetivo: generar leads, ventas o
-              suscripciones. Sin distracciones. Solo conversiones.
+              Una página diseñada para un solo objetivo: que quien llegue te
+              escriba, te llame o te pida presupuesto. Sin distracciones.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -63,9 +63,9 @@ export default function LandingPagesPage() {
       {/* Features Grid */}
       <section className="container mx-auto max-w-6xl px-4 py-20">
         <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-          Ingredientes de una{" "}
+          Lo que lleva una{" "}
           <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Landing Perfecta
+            Landing Bien Hecha
           </span>
         </h2>
 
@@ -73,13 +73,13 @@ export default function LandingPagesPage() {
           {[
             {
               icon: Target,
-              title: "Diseño Enfocado en Conversión",
+              title: "Diseño enfocado a contacto",
               description:
-                "Cada elemento está optimizado para guiar al visitante hacia la acción deseada.",
+                "Cada elemento guía a quien llega hacia lo que quieres: que te escriba o te pida presupuesto.",
               features: [
-                "Llamadas a la acción claras (CTA)",
-                "Jerarquía visual optimizada",
-                "Copywriting persuasivo",
+                "Llamadas a la acción claras",
+                "Mensaje claro desde el primer vistazo",
+                "Jerarquía visual ordenada",
                 "Diseño sin distracciones"
               ]
             },
@@ -90,57 +90,57 @@ export default function LandingPagesPage() {
                 "Trabajo la velocidad desde el diseño: imágenes, código y estructura ligeros.",
               features: [
                 "Optimización de imágenes",
-                "Código minificado",
+                "Código ligero",
                 "Hosting incluido el primer año",
                 "Core Web Vitals trabajados"
               ]
             },
             {
               icon: Smartphone,
-              title: "Mobile-First Design",
+              title: "Pensada para el móvil",
               description:
-                "Más del 70% del tráfico es móvil. Tu landing se ve perfecta en cualquier pantalla.",
+                "Mucha gente llegará desde el móvil. Tu landing se ve y se usa bien en cualquier pantalla.",
               features: [
-                "Diseño responsive avanzado",
-                "Touch-friendly",
-                "Formularios optimizados móvil",
-                "Testing en dispositivos reales"
+                "Diseño responsive",
+                "Botones fáciles de tocar",
+                "Formulario cómodo en el móvil",
+                "Probada en dispositivos reales"
               ]
             },
             {
-              icon: Magnet,
-              title: "Lead Magnets Integrados",
+              icon: Mail,
+              title: "Formulario con aviso a tu correo",
               description:
-                "Ofrece valor a cambio del email. PDFs, checklists, mini-cursos o descuentos.",
+                "Quien te escribe desde la landing te llega al correo, y esa persona recibe la confirmación de que su mensaje ha llegado.",
               features: [
-                "Descargables automáticos",
                 "Aviso automático a tu correo",
-                "Registro de contactos",
-                "Respuesta automática de confirmación"
+                "Respuesta automática de confirmación",
+                "Solo los campos que necesitas",
+                "Sin que tengas que revisar nada más"
               ]
             },
             {
-              icon: BarChart3,
-              title: "Analytics & Tracking",
+              icon: Search,
+              title: "SEO técnico básico",
               description:
-                "Mide todo. Conversiones, origen del tráfico, comportamiento de usuarios.",
+                "Dejo la página preparada para que Google la entienda y la pueda indexar.",
               features: [
-                "Google Analytics 4",
-                "Medición de conversiones",
-                "Heatmaps y grabaciones",
-                "Dashboard de métricas"
+                "Títulos y estructura claros",
+                "Descripción para buscadores",
+                "Datos estructurados",
+                "Indexación revisada"
               ]
             },
             {
-              icon: FlaskConical,
-              title: "A/B Testing",
+              icon: ShieldCheck,
+              title: "Hosting y puesta en marcha",
               description:
-                "Prueba diferentes versiones y quédate con la que mejor convierte.",
+                "Te la dejo publicada y funcionando, con trato directo conmigo de principio a fin.",
               features: [
-                "Tests de headlines",
-                "Variantes de CTA",
-                "Diferentes diseños",
-                "Análisis estadístico"
+                "Hosting incluido el primer año",
+                "Certificado SSL incluido",
+                soporteIncluido,
+                "Trato directo conmigo"
               ]
             }
           ].map((feature) => (
@@ -167,51 +167,51 @@ export default function LandingPagesPage() {
       <section className="bg-gradient-to-br from-accent/5 to-primary/5 dark:from-accent/10 dark:to-primary/10 py-20">
         <div className="container mx-auto max-w-6xl px-4">
           <h2 className="text-3xl md:text-5xl font-bold mb-6 text-center">
-            Casos de Uso{" "}
+            Para qué{" "}
             <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Principales
+              Sirve
             </span>
           </h2>
           <p className="text-xl text-muted-foreground text-center mb-12 max-w-3xl mx-auto">
-            Una landing page para cada objetivo de negocio.
+            Una landing para cada cosa que quieras conseguir.
           </p>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                type: "Generación de Leads",
+                type: "Que te pidan presupuesto",
                 icon: Mail,
                 description:
-                  "Captura emails para construir tu lista y nutrir leads hasta la venta.",
+                  "Presentas tu servicio y dejas el formulario a mano para que te escriban.",
                 examples: [
-                  "Descarga de ebook/guía",
-                  "Webinar gratuito",
-                  "Consultoría gratuita",
-                  "Newsletter especializada"
+                  "Servicios de barrio",
+                  "Talleres y cursos",
+                  "Consultas y asesorías",
+                  "Presupuestos a medida"
                 ]
               },
               {
-                type: "Venta Directa",
+                type: "Presentar un producto o servicio",
                 icon: Euro,
                 description:
-                  "Convierte visitantes en compradores con páginas de producto optimizadas.",
+                  "Una página para una sola cosa, explicada sin rodeos.",
                 examples: [
-                  "Cursos online",
-                  "Productos digitales",
-                  "SaaS/Subscripciones",
-                  "Servicios premium"
+                  "Un producto concreto",
+                  "Un servicio nuevo",
+                  "Una oferta de temporada",
+                  "La obra de un artesano"
                 ]
               },
               {
-                type: "Lanzamientos",
+                type: "Anunciar una novedad",
                 icon: PartyPopper,
                 description:
-                  "Genera hype y expectativa para lanzamientos de productos o servicios.",
+                  "Cuentas lo que viene y recoges los mensajes de quien quiera saber más.",
                 examples: [
-                  "Coming soon pages",
-                  "Early access",
-                  "Preventa con descuento",
-                  "Evento/Webinar"
+                  "Apertura de un negocio",
+                  "Nuevo servicio",
+                  "Un evento o taller",
+                  "Una campaña concreta"
                 ]
               }
             ].map((useCase) => (
@@ -240,11 +240,11 @@ export default function LandingPagesPage() {
       {/* Process */}
       <section className="container mx-auto max-w-6xl px-4 py-20">
         <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-          De la idea a las conversiones, en 6 fases
+          De la idea a publicarla, en 6 fases
         </h2>
         <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
           En una landing sigo las mismas 6 fases, con el foco puesto en el
-          mensaje y en medir si convierte.{" "}
+          mensaje y en el formulario de contacto.{" "}
           <Link href="/proceso" className="text-primary underline">
             Ver el proceso completo
           </Link>
@@ -288,7 +288,7 @@ export default function LandingPagesPage() {
                       "Diseño personalizado (no plantillas)",
                       "Responsive en todos los dispositivos",
                       "Animaciones y microinteracciones",
-                      "SEO on-page completo"
+                      "SEO técnico básico"
                     ].map((item) => (
                       <li key={item} className="flex gap-2">
                         <span>•</span>
@@ -299,14 +299,14 @@ export default function LandingPagesPage() {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold mb-4 text-accent">
-                    <Check className="mr-2 inline h-5 w-5" />Integraciones
+                    <Check className="mr-2 inline h-5 w-5" />Formulario y correo
                   </h3>
                   <ul className="space-y-2 text-sm">
                     {[
-                      "Tu herramienta de correo, si ya usas una",
-                      "CRM (HubSpot, Pipedrive, etc)",
-                      "Analytics y pixels",
-                      "Formularios avanzados"
+                      "Formulario de contacto",
+                      "Aviso automático a tu correo",
+                      "Confirmación automática a quien escribe",
+                      "Campos a tu medida"
                     ].map((item) => (
                       <li key={item} className="flex gap-2">
                         <span>•</span>
@@ -324,7 +324,7 @@ export default function LandingPagesPage() {
                       "Core Web Vitals trabajados",
                       "Compresión de imágenes",
                       "Lazy loading",
-                      "Hosting incluido el primer año"
+                      "Velocidad cuidada desde el diseño"
                     ].map((item) => (
                       <li key={item} className="flex gap-2">
                         <span>•</span>
@@ -335,14 +335,14 @@ export default function LandingPagesPage() {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold mb-4 text-primary">
-                    <Check className="mr-2 inline h-5 w-5" />Soporte & Mantenimiento
+                    <Check className="mr-2 inline h-5 w-5" />Soporte y hosting
                   </h3>
                   <ul className="space-y-2 text-sm">
                     {[
                       soporteIncluido,
-                      "Modificaciones de contenido",
-                      "Backups automáticos",
-                      "Actualizaciones de seguridad"
+                      "Hosting incluido el primer año",
+                      "Pequeños ajustes tras el lanzamiento",
+                      "Trato directo conmigo"
                     ].map((item) => (
                       <li key={item} className="flex gap-2">
                         <span>•</span>
@@ -364,16 +364,15 @@ export default function LandingPagesPage() {
         resumen="Pago único, sin mensualidades. Una página pensada para que quien llegue te escriba o te compre, con el hosting del primer año incluido."
         incluye={[
           "Diseño personalizado de una página",
-          "Formulario de contacto",
-          "Medición básica de visitas",
+          "Formulario con aviso a tu correo",
+          "Confirmación automática a quien escribe",
           "SEO técnico básico",
           "Hosting el primer año incluido"
         ]}
         sube={[
-          "Más páginas o un embudo completo",
-          "Integraciones con CRM, pagos o reservas",
-          "Textos escritos por mí",
-          "Varios idiomas"
+          "Más páginas",
+          "Secciones o funcionalidades extra",
+          "Formulario con más campos o pasos"
         ]}
       />
 
@@ -385,11 +384,11 @@ export default function LandingPagesPage() {
 
         <div className="container relative z-10 mx-auto max-w-4xl px-4 text-center">
           <h2 className="neon-cyan-title mb-6 text-3xl font-display font-bold md:text-5xl lg:text-6xl">
-            ¿Listo para Generar Más Leads?
+            ¿Quieres una landing para tu negocio?
           </h2>
           <p className="mb-8 text-lg font-sans md:text-xl lg:text-2xl text-slate-600 dark:text-white/95">
-            Solicita una consultoría gratuita y te mostramos cómo podemos
-            ayudarte a aumentar tus conversiones.
+            Cuéntame qué quieres conseguir y te digo si una landing es lo
+            que necesitas, sin compromiso.
           </p>
           <Button
             asChild
@@ -408,7 +407,7 @@ export default function LandingPagesPage() {
               boxShadow: "var(--shadow-3d-sm)"
             }}
           >
-            <Link href="/contacto">Consultoría Gratis</Link>
+            <Link href="/contacto">Pedir información</Link>
           </Button>
         </div>
       </section>

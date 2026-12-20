@@ -60,19 +60,17 @@ export default function ServicesIndexPage() {
       title: "Mantenimiento",
       subtitle: "Tu web siempre funcionando",
       description:
-        "Me encargo de que tu web siga rápida, segura y actualizada: copias de seguridad, actualizaciones y pequeños cambios sin que tengas que pelearte con la técnica.",
+        "Me encargo de que tu web siga rápida, segura y actualizada, con actualizaciones y pequeños cambios sin que tengas que pelearte con la técnica.",
       highlights: [
-        "Actualizaciones y seguridad",
-        "Copias de seguridad",
+        "Actualizaciones y pequeños cambios",
         "Velocidad y rendimiento",
-        "Pequeños cambios de contenido"
+        "Hosting incluido en el mantenimiento",
+        "Soporte técnico directo conmigo"
       ],
       subservices: [
-        "Actualizaciones de seguridad",
-        "Copias de seguridad",
-        "Monitoreo automático de caídas",
+        "Actualizaciones y pequeños cambios",
         "Optimización de velocidad",
-        "Cambios de contenido",
+        "Hosting incluido en el mantenimiento",
         "Soporte técnico directo conmigo"
       ],
       technologies: ["Next.js", "React", "Astro", "TypeScript"],
@@ -115,14 +113,14 @@ export default function ServicesIndexPage() {
         "Diseño enfocado en conversión",
         "Carga rápida en el móvil",
         "Formulario de contacto",
-        "Medición de resultados"
+        "Aviso a tu correo"
       ],
       subservices: [
         "Página de campaña o producto",
         "Formulario de contacto",
         "Diseño mobile-first",
         "Velocidad de carga",
-        "Analítica integrada",
+        "Aviso a tu correo",
         "SEO técnico básico"
       ],
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
@@ -138,17 +136,17 @@ export default function ServicesIndexPage() {
         "Si tu web se ha quedado vieja, lenta o no se ve bien en el móvil, la rehago con tecnología actual cuidando que Google no pierda lo que ya te conoce.",
       highlights: [
         "Diseño actual y responsive",
-        "Migración sin perder SEO",
+        "Redirecciones y revisión de estructura",
         "Más velocidad",
         "Contenido reorganizado"
       ],
       subservices: [
         "Auditoría de tu web actual",
         "Nuevo diseño responsive",
-        "Migración de contenidos",
+        "Revisión de estructura y contenidos",
         "Redirecciones y SEO técnico",
         "Optimización de rendimiento",
-        "Formación para gestionarla"
+        "Te explico cómo gestionarla"
       ],
       technologies: ["Next.js", "React", "Astro", "TypeScript"],
       color: "primary"
@@ -160,18 +158,18 @@ export default function ServicesIndexPage() {
       title: "Reservas y Citas",
       subtitle: "Tu agenda en la web",
       description:
-        "Para peluquerías, consultas y negocios con cita: tus clientes reservan desde la web en los huecos que tú abras y tú recibes la agenda ordenada, con recordatorios automáticos.",
+        "Para peluquerías, consultas y negocios con cita: tus clientes reservan desde la web en los huecos que tú abras y tú recibes la agenda ordenada.",
       highlights: [
         "Calendario online",
-        "Recordatorios automáticos",
+        "Reservas desde tu web",
         "Gestión de servicios y horarios",
-        "Pagos y depósitos si los necesitas"
+        "Confirmación por correo"
       ],
       subservices: [
         "Reserva online de citas",
-        "Recordatorios automáticos",
+        "Horarios que tú controlas",
         "Servicios, horarios y profesionales",
-        "Pagos y depósitos",
+        "Confirmación por correo",
         "Panel de gestión",
         "Integración con tu web"
       ],
@@ -189,19 +187,19 @@ export default function ServicesIndexPage() {
       highlights: [
         "SEO técnico de tu web",
         "Velocidad y Core Web Vitals",
-        "SEO local y Google Business",
-        "Indexación en Search Console"
+        "SEO local: datos coherentes con tu ficha",
+        "Sitemap e indexación"
       ],
       subservices: [
         "SEO On-Page técnico",
         "Enlaces internos y estructura",
-        "SEO Local (Google Business)",
+        "SEO local: datos coherentes con tu ficha",
         "Velocidad de carga",
         "Datos estructurados",
-        "Search Console e indexación"
+        "Sitemap e indexación"
       ],
       technologies: [
-        "Search Console",
+        "Enlaces internos",
         "Core Web Vitals",
         "Datos estructurados",
         "Sitemap"
@@ -228,9 +226,9 @@ export default function ServicesIndexPage() {
         "Digitalizar tu negocio",
         "Optimización de procesos",
         "Acompañamiento técnico",
-        "Migración de sistemas"
+        "Revisión de tu estructura actual"
       ],
-      technologies: ["Next.js", "React", "Node.js", "Cloud Services"],
+      technologies: ["Next.js", "React", "Node.js"],
       color: "primary"
     }
   ] as const;
@@ -445,7 +443,7 @@ export default function ServicesIndexPage() {
                   </li>
                   <li className="flex items-center gap-2">
                     <Check className="h-5 w-5 shrink-0 text-primary" />
-                    <span>Core Web Vitals & Accesibilidad WCAG</span>
+                    <span>Core Web Vitals y accesibilidad cuidada</span>
                   </li>
                 </ul>
               </div>
@@ -504,28 +502,10 @@ export default function ServicesIndexPage() {
 
                 <p className="text-sm text-muted-foreground">
                   Plantilla de landing corporativa para un estudio de
-                  interiorismo construida con Next.js y TypeScript. Muestra
+                  interiorismo. Muestra
                   portafolio, blog y contacto; diseño responsive y componentes
                   reutilizables para escalabilidad.
                 </p>
-
-                <div>
-                  <h4 className="font-semibold text-sm text-muted-foreground mb-2">
-                    Stack Tecnológico
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {["Next.js 16", "TypeScript", "Bootstrap", "SCSS"].map(
-                      (tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-1 text-xs bg-secondary/10 text-secondary rounded-full border border-secondary/30"
-                        >
-                          {tech}
-                        </span>
-                      )
-                    )}
-                  </div>
-                </div>
 
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-center gap-2">
@@ -687,24 +667,6 @@ export default function ServicesIndexPage() {
                   secciones de testimonios. Diseño responsive y optimizado para
                   mostrar obras de arte.
                 </p>
-
-                <div>
-                  <h4 className="font-semibold text-sm text-muted-foreground mb-2">
-                    Stack Tecnológico
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {["HTML5", "CSS3", "JavaScript", "Bootstrap", "jQuery"].map(
-                      (tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-1 text-xs bg-primary/10 text-primary rounded-full border border-primary/30"
-                        >
-                          {tech}
-                        </span>
-                      )
-                    )}
-                  </div>
-                </div>
 
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-center gap-2">

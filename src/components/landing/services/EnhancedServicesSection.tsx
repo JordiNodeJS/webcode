@@ -41,12 +41,12 @@ export function EnhancedServicesSection() {
       title: "Mantenimiento",
       subtitle: "Tu web siempre funcionando",
       description:
-        "Me encargo de que tu web siga rápida, segura y actualizada: copias de seguridad, actualizaciones y pequeños cambios sin que tengas que pelearte con la técnica.",
+        "Me encargo de que tu web siga rápida, segura y actualizada, con actualizaciones y pequeños cambios sin que tengas que pelearte con la técnica.",
       features: [
-        "Actualizaciones y seguridad",
-        "Copias de seguridad",
+        "Actualizaciones y pequeños cambios",
         "Velocidad y rendimiento",
-        "Pequeños cambios de contenido"
+        "Hosting incluido en el mantenimiento",
+        "Soporte técnico directo conmigo"
       ],
       technologies: ["Next.js", "React", "Astro", "TypeScript"],
       precio: precios.mantenimiento.etiqueta,
@@ -82,7 +82,7 @@ export function EnhancedServicesSection() {
         "Diseño enfocado en conversión",
         "Carga rápida en el móvil",
         "Formulario de contacto",
-        "Medición de resultados"
+        "Aviso a tu correo"
       ],
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       precio: precios.landing.etiqueta,
@@ -98,7 +98,7 @@ export function EnhancedServicesSection() {
         "Si tu web se ha quedado vieja, lenta o no se ve bien en el móvil, la rehago con tecnología actual cuidando que Google no pierda lo que ya te conoce.",
       features: [
         "Diseño actual y responsive",
-        "Migración sin perder SEO",
+        "Redirecciones y revisión de estructura",
         "Más velocidad",
         "Contenido reorganizado"
       ],
@@ -113,12 +113,12 @@ export function EnhancedServicesSection() {
       title: "Reservas y Citas",
       subtitle: "Tu agenda en la web",
       description:
-        "Para peluquerías, consultas y negocios con cita: tus clientes reservan desde la web en los huecos que tú abras y tú recibes la agenda ordenada, con recordatorios automáticos.",
+        "Para peluquerías, consultas y negocios con cita: tus clientes reservan desde la web en los huecos que tú abras y tú recibes la agenda ordenada.",
       features: [
         "Calendario online",
-        "Recordatorios automáticos",
+        "Reservas desde tu web",
         "Gestión de servicios y horarios",
-        "Pagos y depósitos si los necesitas"
+        "Confirmación por correo"
       ],
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       precio: precios.reservas.etiqueta,
@@ -135,11 +135,11 @@ export function EnhancedServicesSection() {
       features: [
         "SEO técnico de tu web",
         "Velocidad y Core Web Vitals",
-        "SEO local y Google Business",
-        "Indexación en Search Console"
+        "SEO local: datos coherentes con tu ficha",
+        "Sitemap e indexación"
       ],
       technologies: [
-        "Search Console",
+        "Enlaces internos",
         "Core Web Vitals",
         "Datos estructurados",
         "Sitemap"
@@ -161,7 +161,7 @@ export function EnhancedServicesSection() {
         "Digitalizar tu forma de trabajar",
         "Acompañamiento técnico"
       ],
-      technologies: ["Next.js", "React", "Node.js", "Cloud Services"],
+      technologies: ["Next.js", "React", "Node.js"],
       precio: precios.consultoria.etiqueta,
       color: "primary",
       href: "/soluciones/consulting"

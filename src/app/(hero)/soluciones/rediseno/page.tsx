@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SolucionCard } from "@/components/soluciones";
 import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
 import { precios } from "@/lib/precios";
+import { soporteIncluido } from "@/lib/garantia";
 import { fasesProceso } from "@/lib/proceso";
 import { Button } from "@/components/ui/button";
 import { Check, Lock, Palette, Rocket, Search, Wrench, Zap } from "@/lib/icons";
@@ -13,22 +14,18 @@ import {
   SiTailwindcss,
   SiNodedotjs,
   SiVercel,
-  SiGoogleanalytics,
-  SiSemrush,
-  SiCloudflare,
-  SiLighthouse,
-  SiPagespeedinsights,
+  SiAstro,
   SiNetlify
 } from "react-icons/si";
 
 export const metadata: Metadata = {
   title: "Rediseño de Páginas Web | WEBCODE",
   description:
-    "Modernizamos tu página web existente con las últimas tecnologías y tendencias de diseño. Migración sin pérdida de SEO y optimización de rendimiento.",
+    "Rediseño tu página web actual con tecnología de hoy: redirecciones y revisión de estructura para cuidar tu posicionamiento, y una web más rápida.",
   openGraph: {
     title: "Rediseño de Páginas Web | WEBCODE",
     description:
-      "Modernizamos tu página web existente con las últimas tecnologías y tendencias de diseño."
+      "Rediseño tu página web actual con tecnología de hoy, hablando directamente conmigo."
   }
 };
 
@@ -50,8 +47,8 @@ export default function RedisenoPage() {
               sin Perder Posicionamiento
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Rediseño tu página web actual con tecnología de hoy: migración
-              cuidada para no perder posicionamiento y una web más rápida.
+              Rediseño tu página web actual con tecnología de hoy:
+              redirecciones cuidadas, estructura revisada y una web más rápida.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -59,7 +56,7 @@ export default function RedisenoPage() {
                 size="lg"
                 className="font-bold text-lg px-8 py-6 bg-gradient-to-r from-secondary to-primary hover:shadow-lg hover:scale-105 transition-all duration-300"
               >
-                <Link href="/contacto">Solicitar Auditoría Gratis</Link>
+                <Link href="/contacto">Cuéntame tu proyecto</Link>
               </Button>
               <Button
                 asChild
@@ -89,17 +86,17 @@ export default function RedisenoPage() {
             <Search className="h-12 w-12  mb-4" />
             <h3 className="text-2xl font-bold mb-3">Preservación SEO</h3>
             <p className="text-muted-foreground mb-4">
-              Mantenemos y mejoramos tu posicionamiento actual durante la
-              migración.
+              Reviso la estructura y las redirecciones para cuidar tu
+              posicionamiento actual.
             </p>
             <ul className="space-y-2 text-sm">
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-secondary" />
-                <span>Migración 301 redirects</span>
+                <span>Redirecciones de direcciones antiguas</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-secondary" />
-                <span>Preservación de URLs</span>
+                <span>Direcciones actuales revisadas</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-secondary" />
@@ -123,7 +120,7 @@ export default function RedisenoPage() {
             <ul className="space-y-2 text-sm">
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-secondary" />
-                <span>Carga 3x más rápida</span>
+                <span>Carga más ligera</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-secondary" />
@@ -145,7 +142,7 @@ export default function RedisenoPage() {
             <Palette className="h-12 w-12  mb-4" />
             <h3 className="text-2xl font-bold mb-3">Diseño Moderno</h3>
             <p className="text-muted-foreground mb-4">
-              Actualizamos el diseño siguiendo las últimas tendencias y mejores
+              Actualizo el diseño siguiendo las últimas tendencias y mejores
               prácticas UX/UI.
             </p>
             <ul className="space-y-2 text-sm">
@@ -173,25 +170,25 @@ export default function RedisenoPage() {
             <Rocket className="h-12 w-12  mb-4" />
             <h3 className="text-2xl font-bold mb-3">Nuevas Funcionalidades</h3>
             <p className="text-muted-foreground mb-4">
-              Añadimos funcionalidades modernas que mejoran la experiencia del
+              Añado lo que necesites para mejorar la experiencia del
               usuario.
             </p>
             <ul className="space-y-2 text-sm">
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-secondary" />
-                <span>CMS moderno</span>
+                <span>Páginas nuevas</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-secondary" />
-                <span>Formularios avanzados</span>
+                <span>Formulario de contacto</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-secondary" />
-                <span>Integración analytics</span>
+                <span>Mapa y cómo llegar</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-secondary" />
-                <span>Chat en vivo</span>
+                <span>Enlaces a tus redes</span>
               </li>
             </ul>
           </SolucionCard>
@@ -201,8 +198,7 @@ export default function RedisenoPage() {
             <Lock className="h-12 w-12  mb-4" />
             <h3 className="text-2xl font-bold mb-3">Seguridad Mejorada</h3>
             <p className="text-muted-foreground mb-4">
-              Implementamos las mejores prácticas de seguridad y compliance
-              legal.
+              Aplico las medidas básicas de seguridad y privacidad.
             </p>
             <ul className="space-y-2 text-sm">
               <li className="flex items-start gap-2">
@@ -211,15 +207,15 @@ export default function RedisenoPage() {
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-secondary" />
-                <span>Protección DDoS</span>
+                <span>Formularios cuidados</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-secondary" />
-                <span>Backups automáticos</span>
+                <span>Actualizaciones de seguridad</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-secondary" />
-                <span>Compliance RGPD</span>
+                <span>Textos legales enlazados</span>
               </li>
             </ul>
           </SolucionCard>
@@ -229,25 +225,25 @@ export default function RedisenoPage() {
             <Wrench className="h-12 w-12  mb-4" />
             <h3 className="text-2xl font-bold mb-3">Soporte Continuo</h3>
             <p className="text-muted-foreground mb-4">
-              Te acompaño durante y después del rediseño con soporte técnico
-              especializado.
+              Te acompaño durante y después del rediseño, con soporte por
+              correo.
             </p>
             <ul className="space-y-2 text-sm">
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-secondary" />
-                <span>Migración asistida</span>
+                <span>Redirecciones revisadas</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-secondary" />
-                <span>Capacitación del equipo</span>
+                <span>Te enseño a gestionarla</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-secondary" />
-                <span>Mantenimiento incluido</span>
+                <span>{soporteIncluido}</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 shrink-0 text-secondary" />
-                <span>Soporte técnico</span>
+                <span>Soporte por correo</span>
               </li>
             </ul>
           </SolucionCard>
@@ -260,12 +256,12 @@ export default function RedisenoPage() {
           <h2 className="text-3xl md:text-5xl font-bold mb-6 text-center">
             Tecnologías{" "}
             <span className="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
-              de Migración
+              que uso
             </span>
           </h2>
           <p className="text-xl text-muted-foreground text-center mb-12 max-w-3xl mx-auto">
-            Utilizamos las tecnologías más modernas para garantizar una
-            migración exitosa y un rendimiento óptimo.
+            Trabajo con tecnología actual y mantenible, la misma con la que
+            hago y mantengo las webs de mis clientes.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -274,11 +270,7 @@ export default function RedisenoPage() {
               { icon: SiReact, name: "React 19" },
               { icon: SiTypescript, name: "TypeScript" },
               { icon: SiTailwindcss, name: "TailwindCSS" },
-              { icon: SiLighthouse, name: "Lighthouse" },
-              { icon: SiPagespeedinsights, name: "PageSpeed" },
-              { icon: SiGoogleanalytics, name: "Analytics" },
-              { icon: SiSemrush, name: "SEO Tools" },
-              { icon: SiCloudflare, name: "Cloudflare" },
+              { icon: SiAstro, name: "Astro" },
               { icon: SiVercel, name: "Vercel" },
               { icon: SiNetlify, name: "Netlify" },
               { icon: SiNodedotjs, name: "Node.js" }
@@ -353,7 +345,7 @@ export default function RedisenoPage() {
         resumen="Rehago tu web actual con tecnología de hoy, cuidando que Google no pierda lo que ya conoce de ti. Hosting del primer año incluido."
         incluye={[
           "Nuevo diseño que se ve bien en el móvil",
-          "Migración de tus contenidos",
+          "Revisión de estructura y direcciones",
           "Redirecciones para no perder posicionamiento",
           "Mejora de velocidad",
           "Hosting el primer año incluido"
@@ -361,8 +353,7 @@ export default function RedisenoPage() {
         sube={[
           "Muchas páginas o secciones nuevas",
           "Tienda o funcionalidades que hoy no tienes",
-          "Varios idiomas",
-          "Integraciones con otros sistemas"
+          "Funcionalidades nuevas a medida"
         ]}
       />
 
@@ -373,8 +364,8 @@ export default function RedisenoPage() {
             ¿Listo para Modernizar tu Web?
           </h2>
           <p className="mb-8 text-lg font-sans md:text-xl lg:text-2xl text-muted-foreground">
-            Solicita una auditoría gratuita y descubre cómo podemos mejorar tu
-            presencia online sin perder el posicionamiento actual.
+            Cuéntame cómo es tu web ahora y te preparo una propuesta de
+            rediseño sin perder el posicionamiento actual.
           </p>
           <Button
             asChild
@@ -393,7 +384,7 @@ export default function RedisenoPage() {
               boxShadow: "var(--shadow-3d-sm)"
             }}
           >
-            <Link href="/contacto">Auditoría Gratuita de Rediseño</Link>
+            <Link href="/contacto">Pedir propuesta de rediseño</Link>
           </Button>
         </div>
       </section>

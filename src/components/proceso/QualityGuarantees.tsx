@@ -130,7 +130,7 @@ export default function QualityGuarantees({
                           </li>
                           <li className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors duration-300">
                             <Check className="h-5 w-5 text-primary " />
-                            <span>Pagos por milestones (40%, 35%, 25%)</span>
+                            <span>Presupuesto cerrado antes de empezar</span>
                           </li>
                           <li className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors duration-300">
                             <Check className="h-5 w-5 text-primary " />
@@ -140,14 +140,14 @@ export default function QualityGuarantees({
                       </div>
                     </div>
 
-                    {/* Soporte y backup */}
+                    {/* Soporte */}
                     <div className="group/card relative">
                       <div className="absolute -inset-1 bg-secondary/20 rounded-2xl blur-xl group-hover/card:blur-2xl transition-all duration-300" />
                       <div className="relative bg-card/50 backdrop-blur-sm border border-secondary/30 rounded-2xl p-6 hover:border-secondary/50 transition-all duration-300">
                         <div className="flex items-center gap-3 mb-4">
                           <ShieldCheck className="h-6 w-6  " />
                           <h4 className="text-xl font-bold text-foreground">
-                            Soporte y backup
+                            Soporte tras el lanzamiento
                           </h4>
                         </div>
                         <ul className="space-y-3">
@@ -157,7 +157,7 @@ export default function QualityGuarantees({
                           </li>
                           <li className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors duration-300">
                             <Check className="h-5 w-5 text-secondary " />
-                            <span>Backup completo y versionado Git</span>
+                            <span>Actualizaciones y pequeños cambios con mantenimiento</span>
                           </li>
                           <li className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors duration-300">
                             <Check className="h-5 w-5 text-secondary " />

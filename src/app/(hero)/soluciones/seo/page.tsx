@@ -36,7 +36,7 @@ export default function SeoPage() {
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
               Hago SEO técnico: dejo tu web rápida, bien estructurada y clara
-              para Google. No vendo anuncios ni publico contenidos por ti.
+              para Google. No vendo anuncios.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -44,7 +44,7 @@ export default function SeoPage() {
                 size="lg"
                 className="font-bold text-lg px-8 py-6 bg-gradient-to-r from-accent to-primary hover:shadow-lg hover:scale-105 transition-all duration-300"
               >
-                <Link href="/contacto">Auditoría SEO Gratis</Link>
+                <Link href="/contacto">Cuéntame tu proyecto</Link>
               </Button>
               <Button
                 asChild
@@ -89,7 +89,7 @@ export default function SeoPage() {
             {
               problem: "No sabes qué está funcionando",
               solution:
-                "Te dejo Search Console configurado y te explico qué mirar"
+                "Reviso el sitemap y la indexación y te explico qué mirar"
             }
           ].map((item) => (
             <SolucionCard key={item.problem} hover={false}>
@@ -121,7 +121,7 @@ export default function SeoPage() {
                 description:
                   "Optimización técnica completa de tu web para motores de búsqueda.",
                 features: [
-                  "Optimización de contenidos",
+                  "Títulos y encabezados",
                   "Meta tags y estructura",
                   "Velocidad de carga",
                   "Core Web Vitals"
@@ -147,9 +147,9 @@ export default function SeoPage() {
                 icon: MapPin,
                 title: "SEO Local",
                 description:
-                  "Posicionamiento en Google Maps y búsquedas locales.",
+                  "Datos locales correctos y coherentes en tu web con tu ficha.",
                 features: [
-                  "Datos de Google Business correctos",
+                  "Datos locales coherentes con tu ficha",
                   "Datos estructurados locales",
                   "Títulos con tu zona",
                   "Horarios y contacto coherentes"
@@ -170,11 +170,11 @@ export default function SeoPage() {
               },
               {
                 icon: BarChart3,
-                title: "Search Console e indexación",
+                title: "Sitemap e indexación",
                 description:
-                  "Configuro la medición y reviso que Google indexe lo que debe indexar.",
+                  "Dejo el sitemap en orden y reviso que Google indexe lo que debe indexar.",
                 features: [
-                  "Search Console",
+                  "Páginas que deben indexarse",
                   "Sitemap",
                   "Errores de rastreo",
                   "Páginas indexadas"
@@ -268,7 +268,7 @@ export default function SeoPage() {
               {
                 num: "04",
                 title: "Revisión",
-                desc: "Comprobamos en Search Console que Google recoge los cambios."
+                desc: "Compruebo el sitemap y la indexación tras publicar los cambios."
               }
             ].map((step) => (
               <SolucionCard key={step.num}>
@@ -287,18 +287,19 @@ export default function SeoPage() {
       <PrecioServicio
         titulo="Precio"
         precio={`${precios.seo.etiqueta} pago único`}
-        resumen="Auditoría y puesta a punto técnica de tu web, en un pago único. Sin permanencia y sin publicar contenidos por ti."
+        resumen="Auditoría y puesta a punto técnica de tu web, en un pago único. Sin permanencia."
         incluye={[
           "Auditoría técnica completa",
           "Velocidad y Core Web Vitals",
           "Enlaces internos y estructura",
           "Datos estructurados y datos locales",
-          "Google Business y Search Console revisados"
+          "Datos locales coherentes con tu ficha",
+          "Sitemap e indexación revisados"
         ]}
         sube={[
           "Catálogo grande o muchas páginas",
-          "Varias ubicaciones o idiomas",
-          "Migración de una web a otra"
+          "Varias ubicaciones",
+          "Muchas direcciones antiguas que redirigir"
         ]}
         nota={`Si después quieres que lo siga revisando, el seguimiento mensual es opcional: ${precios.seoSeguimiento.etiqueta}.`}
       />
@@ -314,8 +315,8 @@ export default function SeoPage() {
             ¿Listo para Aparecer en Google?
           </h2>
           <p className="mb-8 text-lg font-sans md:text-xl lg:text-2xl text-slate-600 dark:text-white/95">
-            Solicita tu auditoría SEO gratuita y descubre cómo mejorar tu
-            posicionamiento.
+            Cuéntame cómo está tu web y te preparo una propuesta de SEO
+            técnico para mejorar cómo te entiende Google.
           </p>
           <Button
             asChild
@@ -334,7 +335,7 @@ export default function SeoPage() {
               boxShadow: "var(--shadow-3d-sm)"
             }}
           >
-            <Link href="/contacto">Solicitar Auditoría Gratis</Link>
+            <Link href="/contacto">Pedir propuesta de SEO</Link>
           </Button>
         </div>
       </section>
@@ -347,7 +348,7 @@ export default function SeoPage() {
           {
             name: "Auditoría y puesta a punto SEO",
             description:
-              "Auditoría técnica, velocidad, enlaces internos, datos estructurados, Google Business y Search Console revisados. Pago único.",
+              "Auditoría técnica, velocidad, enlaces internos, datos estructurados, datos locales coherentes con tu ficha y sitemap e indexación revisados. Pago único.",
             price: String(precios.seo.desde),
             category: "SEO técnico"
           }

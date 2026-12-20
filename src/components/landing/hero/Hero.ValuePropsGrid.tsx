@@ -88,18 +88,19 @@ const valueProps: ValueProp[] = [
     features: [
       "Responsive design",
       "Accesibilidad cuidada",
-      "Progressive Web Apps",
+      "SEO técnico básico",
       "Touch-friendly UX"
     ]
   },
   {
     id: "barcelona",
     icon: <Target className="h-8 w-8 text-secondary-foreground" />,
-    title: "Barcelona Local",
+    title: "Barcelona y comarcas",
     features: [
-      "Experiencia con empresas locales",
-      "Integración con proveedores locales",
-      "Consultas presenciales"
+      "Trato directo conmigo",
+      "Sin intermediarios",
+      "Pequeño comercio de barrio",
+      "Artistas, artesanos y quien vende productos"
     ]
   }
 ];

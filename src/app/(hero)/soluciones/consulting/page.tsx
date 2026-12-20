@@ -9,11 +9,11 @@ import { Briefcase, Building2, Check, Euro, Handshake, Lightbulb, Rocket, Settin
 export const metadata: Metadata = {
   title: "Consultoría Tecnológica | WEBCODE",
   description:
-    "Consultoría técnica en primera persona: arquitectura de tu web o tienda, procesos de pedidos y decisiones tecnológicas sin intermediarios.",
+    "Consultoría técnica en primera persona: diagnóstico, arquitectura y plan para tu web o tienda, sin intermediarios.",
   openGraph: {
     title: "Consultoría Tecnológica | WEBCODE",
     description:
-      "Consultoría técnica directa con quien desarrolla: arquitectura, procesos y decisiones sin humo."
+      "Consultoría técnica directa con quien desarrolla: diagnóstico, arquitectura y plan sin humo."
   }
 };
 
@@ -81,7 +81,7 @@ export default function ConsultingPage() {
                 "Diseño pensado para crecer",
                 "Catálogo, pedidos y envíos",
                 "Alojamiento y despliegue",
-                "APIs e integraciones",
+                "Orden de construcción",
                 "Documentación técnica"
               ]
             },
@@ -89,28 +89,28 @@ export default function ConsultingPage() {
               icon: Rocket,
               title: "Digitalizar tu negocio",
               description:
-                "Paso tu forma de trabajar a la web sin complicarte la vida.",
+                "Te ayudo a decidir cómo pasar tu forma de trabajar a la web, sin complicarte la vida.",
               features: [
                 "Diagnóstico de tu situación",
                 "Plan por pasos, sin parar tu negocio",
                 "Selección de tecnologías",
-                "Formación para que lo uses tú",
+                "Qué dejar fuera",
                 "Qué medir y qué no",
                 "Sin herramientas que no necesites"
               ]
             },
             {
               icon: Zap,
-              title: "Optimización de Procesos",
+              title: "Diagnóstico de procesos",
               description:
-                "Automatizo lo repetitivo: pedidos, avisos y envíos.",
+                "Reviso dónde se pierde tiempo y qué conviene cambiar primero.",
               features: [
-                "Análisis de tu proceso actual",
+                "Revisión de tu proceso actual",
                 "Dónde se pierde tiempo",
-                "Automatización de avisos y pedidos",
-                "Integración de herramientas",
-                "Despliegues sin sustos",
-                "Monitorización y alertas"
+                "Qué cambiar primero",
+                "Qué herramientas sobran",
+                "Riesgos antes de tocar nada",
+                "Plan con costes claros"
               ]
             },
             {
@@ -120,7 +120,7 @@ export default function ConsultingPage() {
                 "Un técnico de cabecera, sin equipo ni intermediarios: hablas conmigo.",
               features: [
                 "Decisiones tecnológicas",
-                "Revisión de presupuestos de terceros",
+                "Qué no contratar",
                 "Plan de producto por pasos",
                 "Revisión de código",
                 "Qué construir y qué no",
@@ -169,13 +169,13 @@ export default function ConsultingPage() {
                 icon: Target,
                 title: "Foco en resultados",
                 description:
-                  "No solo te recomiendo: lo construyo y lo dejo funcionando."
+                  "Te dejo un plan claro, con orden y costes; la ejecución va aparte."
               },
               {
                 icon: Handshake,
                 title: "Sin humo",
                 description:
-                  "Nada de presentaciones vacías: trabajo sobre tu web y tu negocio."
+                  "Nada de presentaciones vacías: diagnóstico sobre tu web y tu negocio."
               },
               {
                 icon: Settings,
@@ -239,12 +239,12 @@ export default function ConsultingPage() {
             {
               num: "03",
               title: "Roadmap",
-              desc: "Plan de acción priorizado, con plazos y costes."
+              desc: "Plan de acción priorizado, con orden y costes."
             },
             {
               num: "04",
-              title: "Ejecución",
-              desc: "Lo implemento yo, hablando directamente contigo. Sin intermediarios."
+              title: "Plan",
+              desc: "Te entrego el diagnóstico, la arquitectura y el plan por pasos."
             }
           ].map((step) => (
             <SolucionCard key={step.num}>
@@ -277,14 +277,14 @@ export default function ConsultingPage() {
                 scenario: "Cooperativa o productor local",
                 challenge: "Vendes desde tu comarca y los pedidos te desbordan",
                 solution:
-                  "Diseño la tienda y el proceso de pedidos y envíos a tu medida, sin parar tu negocio."
+                  "Te ayudo a decidir la tienda y el proceso de pedidos y envíos a tu medida, sin parar tu negocio."
               },
               {
                 scenario: "Artista o artesano",
                 challenge:
                   "Tu obra merece una web a su altura, no una plantilla",
                 solution:
-                  "Una web rápida y cuidada para mostrar tu trabajo y venderlo si quieres."
+                  "Decidimos qué web necesitas para mostrar tu trabajo y venderlo si quieres."
               },
               {
                 scenario: "Web que se ha quedado vieja",

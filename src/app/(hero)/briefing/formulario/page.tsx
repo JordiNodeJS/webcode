@@ -32,7 +32,7 @@ const BriefingForm = dynamic(
 export const metadata: Metadata = generateSEOMetadata({
   title: "Formulario de Briefing | WEBCODE Barcelona",
   description:
-    "Completa nuestro formulario de briefing para definir los requisitos de tu proyecto web. Proceso guiado paso a paso para recopilar toda la información necesaria.",
+    "Completa mi formulario de briefing para definir los requisitos de tu proyecto web. Proceso guiado paso a paso para recopilar toda la información necesaria.",
   keywords: [
     "formulario briefing web",
     "requisitos proyecto web",
@@ -62,7 +62,7 @@ export default function BriefingFormularioPage() {
 
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto px-4">
             Completa este formulario paso a paso para ayudarnos a entender tu
-            proyecto. La información que proporciones nos permitirá crear una
+            proyecto. La información que proporciones me permitirá preparar una
             propuesta precisa y ajustada a tus necesidades.
           </p>
 

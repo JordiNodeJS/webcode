@@ -113,7 +113,7 @@ export default function ContactoPage() {
 
           <div className="p-6 bg-muted/30 rounded-lg border">
             <h3 className="text-lg font-semibold mb-2 text-foreground">
-              Privacidad garantizada
+              Privacidad cuidada
             </h3>
             <p className="text-sm text-muted-foreground">
               Solo uso tu email para responder a tu consulta. No

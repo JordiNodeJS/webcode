@@ -20,13 +20,7 @@ interface RequestMetadata {
 const contactFormServerSchema = z.object({
   email: z.string().email("Email inválido"),
   subject: z.string().min(1, "El asunto es obligatorio"),
-  serviceType: z.enum([
-    "web-development",
-    "e-commerce",
-    "seo",
-    "consulting",
-    "other"
-  ]),
+  serviceType: z.enum(["web-development", "mantenimiento", "e-commerce", "landing-pages", "rediseno", "reservas", "seo", "consulting", "other"]),
   message: z.string().min(10).max(1000),
   gdprConsent: z
     .boolean()
@@ -180,10 +174,14 @@ function _generateEmailTemplate(data: unknown): string {
   // Obtener una versión segura del objeto
   const safe = toSafeContact(data);
   const serviceTypeLabels: Record<string, string> = {
-    "web-development": "Desarrollo Web",
-    "e-commerce": "Tienda Online (E-commerce)",
-    seo: "SEO y Posicionamiento",
-    consulting: "Consultoría Digital",
+    "web-development": "Desarrollo web",
+    mantenimiento: "Mantenimiento",
+    "e-commerce": "Tienda online (e-commerce)",
+    "landing-pages": "Landing page",
+    rediseno: "Rediseño",
+    reservas: "Reservas",
+    seo: "SEO técnico",
+    consulting: "Consultoría",
     other: "Otro"
   };
 
@@ -265,10 +263,14 @@ function _generateEmailTemplate(data: unknown): string {
 function generatePlainTextEmail(data: unknown): string {
   const safe = toSafeContact(data);
   const serviceTypeLabels: Record<string, string> = {
-    "web-development": "Desarrollo Web",
-    "e-commerce": "Tienda Online (E-commerce)",
-    seo: "SEO y Posicionamiento",
-    consulting: "Consultoría Digital",
+    "web-development": "Desarrollo web",
+    mantenimiento: "Mantenimiento",
+    "e-commerce": "Tienda online (e-commerce)",
+    "landing-pages": "Landing page",
+    rediseno: "Rediseño",
+    reservas: "Reservas",
+    seo: "SEO técnico",
+    consulting: "Consultoría",
     other: "Otro"
   };
 

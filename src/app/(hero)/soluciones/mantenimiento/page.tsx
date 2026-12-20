@@ -35,15 +35,14 @@ export default function MantenimientoPage() {
               Mantenimiento Web
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground">
-              Tu Web Siempre{" "}
+              Tu web,{" "}
               <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-                Funcionando Perfectamente
+                cuidada y actualizada
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Mantenimiento continuo, actualizaciones de seguridad y soporte
-              técnico especializado. Tu página web siempre actualizada, segura y
-              optimizada.
+              Actualizaciones, pequeños cambios y soporte por correo. Tras el
+              primer año, el hosting va dentro del mantenimiento.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -73,10 +72,9 @@ export default function MantenimientoPage() {
         resumen="Me encargo de que tu web siga rápida, segura y actualizada, sin que tengas que pelearte con la técnica. Si la web la hice yo, el hosting del primer año ya va incluido en el proyecto; después va dentro de este mantenimiento."
         incluye={[
           "Actualizaciones de seguridad",
-          "Copias de seguridad automáticas",
-          "Monitoreo automático de caídas",
-          "Soporte técnico directo conmigo por correo",
-          "Pequeños cambios de contenido"
+          "Pequeños cambios de textos e imágenes",
+          "Soporte directo conmigo por correo",
+          "Hosting tras el primer año"
         ]}
         sube={[
           "Tienda o catálogo que cambia a menudo",
@@ -90,7 +88,7 @@ export default function MantenimientoPage() {
         <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
           Tecnologías que{" "}
           <span className="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
-            Mantenemos
+            mantengo
           </span>
         </h2>
 
@@ -121,9 +119,9 @@ export default function MantenimientoPage() {
       {/* What We Maintain Section */}
       <section className="container mx-auto max-w-6xl px-4 py-20">
         <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-          ¿Qué Incluye Nuestro{" "}
+          ¿Qué incluye el{" "}
           <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-            Mantenimiento?
+            mantenimiento?
           </span>
         </h2>
 
@@ -141,8 +139,7 @@ export default function MantenimientoPage() {
               <div>
                 <h3 className="text-xl font-bold mb-2">Seguridad Web</h3>
                 <p className="text-muted-foreground">
-                  Actualizaciones de seguridad, protección contra malware,
-                  certificados SSL y monitoreo de vulnerabilidades.
+                  Actualizaciones de seguridad y certificados SSL al día.
                 </p>
               </div>
             </div>
@@ -153,14 +150,14 @@ export default function MantenimientoPage() {
                   icon={Database}
                   size="lg"
                   className="text-white"
-                  aria-label="Backups Automáticos"
+                  aria-label="Pequeños cambios"
                 />
               </div>
               <div>
-                <h3 className="text-xl font-bold mb-2">Backups Automáticos</h3>
+                <h3 className="text-xl font-bold mb-2">Pequeños cambios</h3>
                 <p className="text-muted-foreground">
-                  Copias de seguridad automáticas diarias con almacenamiento
-                  seguro y recuperación rápida en caso de problemas.
+                  Textos, imágenes y ajustes pequeños, sin que tengas que
+                  tocar código.
                 </p>
               </div>
             </div>
@@ -177,8 +174,8 @@ export default function MantenimientoPage() {
               <div>
                 <h3 className="text-xl font-bold mb-2">Optimización</h3>
                 <p className="text-muted-foreground">
-                  Mejora continua del rendimiento, optimización de imágenes,
-                  cache y velocidad de carga.
+                  Si algo carga mal, lo miro: imágenes, código que sobra y
+                  velocidad de carga.
                 </p>
               </div>
             </div>
@@ -191,16 +188,16 @@ export default function MantenimientoPage() {
                   icon={Monitor}
                   size="lg"
                   className="text-white"
-                  aria-label="Monitoreo automático de caídas"
+                  aria-label="Hosting tras el primer año"
                 />
               </div>
               <div>
                 <h3 className="text-xl font-bold mb-2">
-                  Monitoreo automático de caídas
+                  Hosting tras el primer año
                 </h3>
                 <p className="text-muted-foreground">
-                  Alertas automáticas si tu web deja de responder, para
-                  enterarme antes de que te lo diga un cliente.
+                  El primer año de hosting va incluido en el proyecto; después
+                  va dentro del mantenimiento.
                 </p>
               </div>
             </div>
@@ -215,10 +212,10 @@ export default function MantenimientoPage() {
                 />
               </div>
               <div>
-                <h3 className="text-xl font-bold mb-2">Soporte Técnico</h3>
+                <h3 className="text-xl font-bold mb-2">Soporte por correo</h3>
                 <p className="text-muted-foreground">
-                  Asistencia técnica especializada, resolución de problemas y
-                  consultas sobre funcionalidades.
+                  Me escribes por correo y lo miro: dudas de uso e
+                  incidencias de la web.
                 </p>
               </div>
             </div>
@@ -229,14 +226,13 @@ export default function MantenimientoPage() {
                   icon={TrendingUp}
                   size="lg"
                   className="text-white"
-                  aria-label="Reportes Mensuales"
+                  aria-label="Actualizaciones"
                 />
               </div>
               <div>
-                <h3 className="text-xl font-bold mb-2">Reportes Mensuales</h3>
+                <h3 className="text-xl font-bold mb-2">Actualizaciones</h3>
                 <p className="text-muted-foreground">
-                  Informes detallados del estado de tu web, estadísticas de
-                  rendimiento y recomendaciones de mejora.
+                  Mantengo al día el sistema y las dependencias de tu web.
                 </p>
               </div>
             </div>
@@ -260,13 +256,13 @@ export default function MantenimientoPage() {
                 icon={Target}
                 size="3xl"
                 variant="primary"
-                aria-label="Especialistas en Web"
+                aria-label="Experiencia"
               />
             </div>
-            <h3 className="text-2xl font-bold mb-3">Especialistas en Web</h3>
+            <h3 className="text-2xl font-bold mb-3">Experiencia</h3>
             <p className="text-muted-foreground">
-              Más de 5 años de experiencia manteniendo y optimizando páginas web
-              de todo tipo. Conocemos las mejores prácticas.
+              Más de 5 años de experiencia manteniendo páginas web. Te atiendo
+              yo, sin intermediarios.
             </p>
           </SolucionCard>
 

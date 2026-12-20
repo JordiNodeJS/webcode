@@ -4,16 +4,16 @@ import { SolucionCard } from "@/components/soluciones";
 import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
 import { precios } from "@/lib/precios";
 import { Button } from "@/components/ui/button";
-import { BarChart3, Bell, Calendar, Check, CreditCard, Settings, Users } from "@/lib/icons";
+import { Calendar, Check, Mail, Settings, Users } from "@/lib/icons";
 
 export const metadata: Metadata = {
   title: "Sistema de Reservas y Citas | WEBCODE",
   description:
-    "Agenda online para tu negocio: reservas, recordatorios automáticos y gestión de citas sin complicaciones.",
+    "Agenda online para tu negocio: tus clientes reservan en los horarios que abras, reciben la confirmación por correo y tú gestionas las citas desde tu panel.",
   openGraph: {
     title: "Sistema de Reservas y Citas | WEBCODE",
     description:
-      "Agenda online para negocios por citas, con recordatorios automáticos y gestión simplificada."
+      "Agenda online para negocios por citas, con confirmación por correo y gestión de citas desde tu panel."
   }
 };
 
@@ -34,8 +34,9 @@ export default function ReservasPage() {
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Tus clientes reservan online en los huecos que tú abras. Tu agenda
-              se actualiza sola y envía recordatorios automáticos.
+              Tus clientes reservan online en los huecos que tú abras y
+              reciben la confirmación por correo. Tú ves cada cita en tu
+              panel.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -76,70 +77,46 @@ export default function ReservasPage() {
               description:
                 "Tus clientes reservan online en los horarios que tú defines, desde cualquier dispositivo. Sin llamadas ni mensajes.",
               features: [
-                "Disponibilidad en tiempo real",
-                "Sincronización con Google Calendar",
-                "Múltiples tipos de servicios",
-                "Gestión de bloques horarios"
+                "Huecos que tú abres y cierras",
+                "Servicios con su duración",
+                "Días y horas que bloqueas cuando lo necesitas",
+                "Reserva desde el móvil o el ordenador"
               ]
             },
             {
-              icon: Bell,
-              title: "Recordatorios Automáticos",
+              icon: Mail,
+              title: "Confirmación por correo",
               description:
-                "SMS y emails se envían automáticamente. Reduce no-shows hasta un 80%.",
+                "Cuando alguien reserva, recibe la confirmación de su cita por correo y a ti te llega el aviso de la nueva reserva.",
               features: [
-                "Email de confirmación inmediato",
-                "Recordatorio 24h antes",
-                "Opción de cancelar/reprogramar",
-                "Confirmación de asistencia"
+                "Confirmación por correo a tu cliente",
+                "Aviso de cada nueva cita en tu correo",
+                "Datos de la cita en el mensaje",
+                "Sin que tengas que enviarlo a mano"
               ]
             },
             {
               icon: Settings,
-              title: "Gestión de Servicios",
+              title: "Panel de horarios y servicios",
               description:
-                "Define cada servicio con su duración, precio y disponibilidad específica.",
+                "Define cada servicio con su duración, precio y disponibilidad específica, y ajusta tus horarios cuando cambien.",
               features: [
-                "Múltiples servicios simultáneos",
-                "Duración personalizable",
-                "Precios diferenciados",
-                "Recursos asignables (salas, profesionales)"
-              ]
-            },
-            {
-              icon: CreditCard,
-              title: "Pagos y Depósitos",
-              description:
-                "Cobra anticipos o pagos completos al reservar. Reduce cancelaciones de última hora.",
-              features: [
-                "Pago online seguro",
-                "Depósitos opcionales",
-                "Reembolsos automatizados",
-                "Facturación integrada"
+                "Duración de cada servicio",
+                "Precio de cada servicio",
+                "Horarios por día de la semana",
+                "Bloques de horas no disponibles"
               ]
             },
             {
               icon: Users,
-              title: "Gestión de Clientes",
+              title: "Gestión de citas",
               description:
-                "Base de datos automática con historial completo de cada cliente.",
+                "Todas tus citas ordenadas en tu panel, para ver tu día de un vistazo y cambiar lo que haga falta.",
               features: [
-                "Ficha de cliente automática",
-                "Historial de citas",
-                "Notas y observaciones",
-                "Clientes VIP y listas de espera"
-              ]
-            },
-            {
-              icon: BarChart3,
-              title: "Reportes y Estadísticas",
-              description:
-                "Analiza ocupación, ingresos y tendencias para optimizar tu negocio.",
-              features: [
-                "Dashboard en tiempo real",
-                "Estadísticas de ocupación",
-                "Análisis de ingresos",
-                "Exportación de reportes"
+                "Citas ordenadas por día",
+                "Cambiar o cancelar una cita",
+                "Notas en cada cita",
+                "Tu agenda siempre a mano"
               ]
             }
           ].map((feature) => (
@@ -245,17 +222,17 @@ export default function ReservasPage() {
             {
               num: "01",
               title: "Setup Inicial",
-              desc: "Configuramos servicios, horarios, disponibilidad y precios según tu negocio."
+              desc: "Configuro servicios, horarios, disponibilidad y precios según tu negocio."
             },
             {
               num: "02",
               title: "Personalización",
-              desc: "Adaptamos diseño, textos y flujo de reserva a tu marca y necesidades."
+              desc: "Adapto diseño, textos y flujo de reserva a tu marca y necesidades."
             },
             {
               num: "03",
-              title: "Integraciones",
-              desc: "Conectamos con tu calendario, sistema de pagos y herramientas existentes."
+              title: "Puesta en marcha",
+              desc: "Dejo la agenda en tu web y el correo de confirmación funcionando."
             },
             {
               num: "04",
@@ -282,14 +259,13 @@ export default function ReservasPage() {
         incluye={[
           "Puesta en marcha inicial incluida en el primer mes",
           "Calendario de reservas online",
-          "Recordatorios automáticos por correo",
-          "Panel para gestionar servicios y horarios"
+          "Confirmación de la cita por correo",
+          "Panel para gestionar servicios, horarios y citas"
         ]}
         sube={[
           "Varios profesionales o locales",
-          "Pagos o depósitos al reservar",
-          "Recordatorios por SMS",
-          "Integraciones con tu web o tu gestión"
+          "Más servicios o tipos de cita",
+          "Integrarla en una web que ya tienes"
         ]}
       />
 
@@ -301,7 +277,7 @@ export default function ReservasPage() {
 
         <div className="container relative z-10 mx-auto max-w-4xl px-4 text-center">
           <h2 className="neon-cyan-title mb-6 text-3xl font-display font-bold md:text-5xl lg:text-6xl">
-            ¿Listo para Automatizar tu Agenda?
+            ¿Quieres tu agenda online?
           </h2>
           <p className="mb-8 text-lg font-sans md:text-xl lg:text-2xl text-slate-600 dark:text-white/95">
             Cuéntame cómo funciona tu agenda y te digo qué necesitas, sin

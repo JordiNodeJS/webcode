@@ -43,7 +43,7 @@ const contactFormSchema = z.object({
     .email("Por favor, introduce un email válido"),
   subject: z.string().min(1, "El asunto es obligatorio"),
   serviceType: z
-    .enum(["web-development", "e-commerce", "seo", "consulting", "other"])
+    .enum(["web-development", "mantenimiento", "e-commerce", "landing-pages", "rediseno", "reservas", "seo", "consulting", "other"])
     .optional()
     .refine((val) => val !== undefined, {
       message: "Por favor, selecciona un tipo de servicio"
@@ -67,10 +67,14 @@ const contactFormSchema = z.object({
 type ContactFormData = z.infer<typeof contactFormSchema>;
 
 const serviceOptions = [
-  { value: "web-development", label: "Desarrollo Web" },
-  { value: "e-commerce", label: "Tienda Online (E-commerce)" },
-  { value: "seo", label: "SEO y Posicionamiento" },
-  { value: "consulting", label: "Consultoría Digital" },
+  { value: "web-development", label: "Desarrollo web" },
+  { value: "mantenimiento", label: "Mantenimiento" },
+  { value: "e-commerce", label: "Tienda online (e-commerce)" },
+  { value: "landing-pages", label: "Landing page" },
+  { value: "rediseno", label: "Rediseño" },
+  { value: "reservas", label: "Reservas" },
+  { value: "seo", label: "SEO técnico" },
+  { value: "consulting", label: "Consultoría" },
   { value: "other", label: "Otro (especificar en mensaje)" }
 ];
 
@@ -328,7 +332,7 @@ export function ContactForm() {
                       </FormLabel>
                       <FormDescription className="text-xs">
                         Al marcar esta casilla, consientes el tratamiento de tu
-                        email para responder a tu consulta según nuestra{" "}
+                        email para responder a tu consulta según la{" "}
                         <Link
                           href="/politica-privacidad"
                           className="underline text-primary"

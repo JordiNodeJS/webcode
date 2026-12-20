@@ -9,7 +9,7 @@ import { Check, Euro, FileText, Link2, Search, Smartphone, Tag, Target, Zap } fr
 export const metadata: Metadata = {
   title: "SEO On-Page & Optimización Técnica | WEBCODE",
   description:
-    "Optimización SEO On-Page completa: contenido, estructura técnica, Core Web Vitals y experiencia de usuario para mejorar tu posicionamiento.",
+    "SEO on-page técnico: títulos, estructura, velocidad y Core Web Vitals para que Google entienda tu web.",
   openGraph: {
     title: "SEO On-Page & Optimización Técnica | WEBCODE",
     description:
@@ -35,8 +35,8 @@ export default function SeoOnPage() {
               para Google
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Optimización técnica completa de contenido, estructura y
-              experiencia de usuario que mejora tu posicionamiento en Google.
+              Optimización técnica de títulos, estructura y velocidad para que
+              Google entienda tu web.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button
@@ -44,7 +44,7 @@ export default function SeoOnPage() {
                 size="lg"
                 className="font-bold text-lg px-8 py-6 bg-gradient-to-r from-accent to-primary hover:shadow-lg hover:scale-105 transition-all duration-300"
               >
-                <Link href="/contacto">Auditoría On-Page Gratis</Link>
+                <Link href="/contacto">Cuéntame tu proyecto</Link>
               </Button>
               <Button
                 asChild
@@ -70,27 +70,27 @@ export default function SeoOnPage() {
         <p className="text-center text-muted-foreground mb-12 text-lg max-w-3xl mx-auto">
           El SEO On-Page es la optimización de todos los elementos dentro de tu
           web que Google puede &ldquo;ver&rdquo; y analizar para determinar la
-          relevancia y calidad de tu contenido.
+          relevancia de cada página.
         </p>
 
         <div className="grid md:grid-cols-2 gap-8">
           <SolucionCard>
             <h3 className="text-xl font-bold mb-4">
-              Elementos que Optimizamos
+              Elementos que optimizo
             </h3>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-3">
                 <FileText className="h-5 w-5 text-accent mt-1" />
                 <div>
-                  <span className="font-semibold">Contenido de calidad:</span>{" "}
-                  Artículos, páginas de servicio y descripciones optimizadas
+                  <span className="font-semibold">Títulos y encabezados:</span>{" "}
+                  Que cada página diga qué ofreces y dónde
                 </div>
               </li>
               <li className="flex items-start gap-3">
                 <Tag className="h-5 w-5 text-accent mt-1" />
                 <div>
                   <span className="font-semibold">Meta tags:</span> Títulos,
-                  descripciones y keywords estratégicas
+                  descripciones claros
                 </div>
               </li>
               <li className="flex items-start gap-3">
@@ -139,11 +139,10 @@ export default function SeoOnPage() {
               </div>
               <div className="p-4 bg-gradient-to-r from-secondary/10 to-accent/10 rounded-lg">
                 <h4 className="font-bold text-secondary mb-2">
-                  <Euro className="mr-2 inline h-5 w-5" />ROI Inmediato
+                  <Euro className="mr-2 inline h-5 w-5" />Clara para tus clientes
                 </h4>
                 <p className="text-sm text-muted-foreground">
-                  Mejoras la experiencia de usuario y conversiones desde el
-                  primer día.
+                  Una web clara y rápida se entiende mejor y da más confianza.
                 </p>
               </div>
             </div>
@@ -165,17 +164,17 @@ export default function SeoOnPage() {
             {[
               {
                 icon: FileText,
-                title: "Optimización de Contenido",
+                title: "Títulos y encabezados",
                 description:
-                  "Creación y optimización de contenido relevante y de calidad.",
+                  "Que cada página diga qué ofreces, sin títulos duplicados.",
                 elements: [
-                  "Keyword research y densidad óptima",
-                  "Estructura H1, H2, H3 jerárquica",
-                  "Contenido original y de valor",
-                  "Long-tail keywords estratégicas",
-                  "Actualización regular de contenido"
+                  "Encabezados H1, H2, H3 con orden",
+                  "Título único por página",
+                  "Servicio y zona cuando aplica",
+                  "Enlaces internos claros",
+                  "Sin títulos duplicados"
                 ],
-                impact: "Mejora del 60-80% en relevancia"
+                impact: "Cada página, clara para Google"
               },
               {
                 icon: Tag,
@@ -183,13 +182,13 @@ export default function SeoOnPage() {
                 description:
                   "Optimización de metadatos para motores de búsqueda.",
                 elements: [
-                  "Títulos únicos y atractivos (50-60 chars)",
+                  "Títulos únicos y claros",
                   "Meta descripciones optimizadas",
                   "Schema markup estructurado",
                   "Open Graph para redes sociales",
                   "Canonical URLs correctas"
                 ],
-                impact: "Mejora del CTR del 25-40%"
+                impact: "Títulos que se entienden"
               },
               {
                 icon: Link2,
@@ -216,7 +215,7 @@ export default function SeoOnPage() {
                   "Optimización de imágenes",
                   "Minificación de código"
                 ],
-                impact: "Factor de ranking desde 2021"
+                impact: "Velocidad que se nota"
               },
               {
                 icon: Smartphone,
@@ -227,9 +226,9 @@ export default function SeoOnPage() {
                   "Touch targets de 44px mínimo",
                   "Texto legible sin zoom",
                   "Velocidad móvil optimizada",
-                  "AMP cuando sea necesario"
+                  "Texto y botones legibles"
                 ],
-                impact: "70% del tráfico es móvil"
+                impact: "Que se vea bien en el móvil"
               },
               {
                 icon: Search,
@@ -240,7 +239,7 @@ export default function SeoOnPage() {
                   "Robots.txt optimizado",
                   "URLs limpias y descriptivas",
                   "404 errors corregidos",
-                  "Duplicate content eliminado"
+                  "Páginas duplicadas revisadas"
                 ],
                 impact: "Base sólida para rankings"
               }
@@ -278,52 +277,52 @@ export default function SeoOnPage() {
       {/* Tools & Technology */}
       <section className="container mx-auto max-w-6xl px-4 py-20">
         <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
-          Herramientas{" "}
+          Cómo{" "}
           <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-            Profesionales
+            lo reviso
           </span>
         </h2>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             {
-              tool: "Google Search Console",
-              purpose: "Monitoreo y optimización de presencia en Google",
+              tool: "Auditoría técnica de tu web",
+              purpose: "Reviso tu web página a página",
               features: [
-                "Indexación",
-                "Core Web Vitals",
-                "Search Performance",
-                "Mobile Usability"
+                "Títulos y descripciones",
+                "Encabezados con orden",
+                "Enlaces internos y rotos",
+                "Datos estructurados"
               ]
             },
             {
-              tool: "PageSpeed Insights",
-              purpose: "Análisis de rendimiento y Core Web Vitals",
+              tool: "Velocidad y Core Web Vitals",
+              purpose: "Que cargue bien también en el móvil",
               features: [
-                "LCP, FID, CLS",
-                "Lab Data",
-                "Field Data",
-                "Optimización recomendada"
+                "Carga del contenido principal",
+                "Respuesta a la interacción",
+                "Estabilidad visual",
+                "Imágenes y fuentes"
               ]
             },
             {
-              tool: "Screaming Frog",
-              purpose: "Auditoría técnica completa del sitio",
+              tool: "Sitemap e indexación",
+              purpose: "Que Google indexe lo que debe indexar",
               features: [
-                "Crawl Analysis",
-                "Technical SEO",
-                "Broken Links",
-                "Meta Tags Audit"
+                "Sitemap actualizado",
+                "Páginas que deben indexarse",
+                "Errores de rastreo",
+                "Páginas duplicadas"
               ]
             },
             {
-              tool: "Ahrefs Site Audit",
-              purpose: "Auditoría SEO integral y monitoreo",
+              tool: "Estructura y enlaces",
+              purpose: "Que se llegue a todo en pocos clics",
               features: [
-                "On-Page SEO",
-                "Technical Issues",
-                "Content Analysis",
-                "Competitor Analysis"
+                "Menús claros",
+                "Páginas huérfanas",
+                "Redirecciones limpias",
+                "Textos de enlace claros"
               ]
             }
           ].map((tool) => (
@@ -366,22 +365,22 @@ export default function SeoOnPage() {
             {
               num: "01",
               title: "Auditoría Técnica",
-              desc: "Análisis completo de tu web: velocidad, estructura, contenido y aspectos técnicos.",
+              desc: "Reviso tu web: velocidad, estructura, títulos y datos.",
             },
             {
               num: "02",
               title: "Plan de Optimización",
-              desc: "Estrategia personalizada con prioridades, timeline y objetivos medibles.",
+              desc: "Te digo qué corregir primero y qué puede esperar.",
             },
             {
               num: "03",
               title: "Implementación",
-              desc: "Optimización de contenido, estructura técnica y elementos SEO On-Page.",
+              desc: "Aplico las correcciones de títulos, estructura y velocidad en tu web.",
             },
             {
               num: "04",
-              title: "Monitoreo & Ajustes",
-              desc: "Seguimiento de resultados, ajustes continuos y reportes de progreso.",
+              title: "Comprobación",
+              desc: "Reviso el sitemap y la indexación tras publicar los cambios.",
             }
           ].map((step) => (
             <SolucionCard key={step.num}>
@@ -408,7 +407,6 @@ export default function SeoOnPage() {
         ]}
         sube={[
           "Webs con muchas páginas o catálogo grande",
-          "Varios idiomas",
           `Seguimiento mensual opcional, ${precios.seoSeguimiento.etiqueta}`
         ]}
       />
@@ -424,8 +422,8 @@ export default function SeoOnPage() {
             ¿Listo para Optimizar tu Web?
           </h2>
           <p className="mb-8 text-lg font-sans md:text-xl lg:text-2xl text-slate-600 dark:text-white/95">
-            Auditoría gratuita de SEO On-Page y propuesta de optimización
-            personalizada sin compromiso.
+            Cuéntame cómo está tu web y te preparo una propuesta de
+            optimización on-page a medida.
           </p>
           <Button
             asChild

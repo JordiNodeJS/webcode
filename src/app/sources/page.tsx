@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Fuentes y Estadísticas | WebCode - Datos Verificables",
   description:
-    "Fuentes verificables y estadísticas utilizadas en WebCode para respaldar nuestras afirmaciones sobre desarrollo web."
+    "Fuentes verificables y estadísticas utilizadas en WebCode para respaldar las afirmaciones sobre desarrollo web."
 };
 
 export default function SourcesPage() {
@@ -16,7 +16,7 @@ export default function SourcesPage() {
           </h1>
 
           <p className="text-lg text-muted-foreground mb-12 text-center">
-            Datos verificables que respaldan nuestras afirmaciones
+            Datos verificables que respaldan las afirmaciones de esta web
           </p>
 
           <div className="grid gap-8 md:gap-12">
