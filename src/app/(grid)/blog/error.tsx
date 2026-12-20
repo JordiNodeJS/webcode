@@ -1,5 +1,6 @@
 "use client";
 
+import { BookOpen, Wrench } from "@/lib/icons";
 /**
  * Página de Error del Blog
  * Muestra errores de configuración de Notion de manera amigable
@@ -187,7 +188,7 @@ export default function BlogError({ error, reset }: BlogErrorPageProps) {
           <h3 className="mb-3 font-semibold">¿Necesitas más ayuda?</h3>
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li>
-              📚{" "}
+              <BookOpen className="mr-2 inline h-5 w-5" />
               <Link
                 href="/docs/NOTION-INTEGRATION-SETUP-GUIDE.md"
                 className="text-primary underline"
@@ -196,14 +197,14 @@ export default function BlogError({ error, reset }: BlogErrorPageProps) {
               </Link>
             </li>
             <li>
-              🔧 Ejecuta{" "}
+              <Wrench className="mr-2 inline h-5 w-5" />Ejecuta{" "}
               <code className="rounded bg-muted px-1.5 py-0.5">
                 pnpm notion:verify
               </code>{" "}
               para diagnosticar el problema
             </li>
             <li>
-              📖{" "}
+              <BookOpen className="mr-2 inline h-5 w-5" />
               <a
                 href="https://developers.notion.com/"
                 target="_blank"

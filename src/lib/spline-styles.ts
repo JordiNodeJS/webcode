@@ -1,5 +1,5 @@
 /**
- * 🎨 Spline Styles Presets System
+ * Spline Styles Presets System
  * 
  * Sistema unificado de estilos para componentes Spline con presets predefinidos
  * y opciones de personalización.

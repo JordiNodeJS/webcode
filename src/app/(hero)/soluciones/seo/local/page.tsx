@@ -4,6 +4,7 @@ import { SolucionCard } from "@/components/soluciones";
 import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
 import { precios } from "@/lib/precios";
 import { Button } from "@/components/ui/button";
+import { BarChart3, Check, ClipboardList, Map, MapPin, Search, Smartphone, Star, Store, Target, CheckCircle} from "@/lib/icons";
 
 export const metadata: Metadata = {
   title: "SEO Local - Google Business Profile | WEBCODE",
@@ -23,7 +24,7 @@ export default function SeoLocalPage() {
       <section className="relative overflow-hidden bg-[image:linear-gradient(to_right,rgb(var(--secondary-rgb)_/_0.03),rgb(var(--primary-rgb)_/_0.03),rgb(var(--accent-rgb)_/_0.03)),linear-gradient(to_bottom_right,rgb(var(--secondary-rgb)_/_0.05),rgb(var(--primary-rgb)_/_0.05),rgb(var(--accent-rgb)_/_0.05))] dark:bg-[image:linear-gradient(to_right,rgb(var(--secondary-rgb)_/_0.05),rgb(var(--primary-rgb)_/_0.05),rgb(var(--accent-rgb)_/_0.05)),linear-gradient(to_bottom_right,rgb(var(--secondary-rgb)_/_0.10),rgb(var(--primary-rgb)_/_0.10),rgb(var(--accent-rgb)_/_0.10))] pt-24 pb-20 md:pb-32">
         <div className="container mx-auto max-w-6xl px-4 relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-secondary/20 to-primary/20 dark:from-secondary/30 dark:to-primary/30 text-secondary dark:text-secondary font-bold uppercase text-sm tracking-wider rounded-full border border-secondary/30">
+            <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-secondary/20 to-primary/20 dark:from-secondary/30 dark:to-primary/30 text-secondary dark:text-secondary font-bold text-sm tracking-wider rounded-full border border-secondary/30">
               SEO Local
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground">
@@ -75,21 +76,21 @@ export default function SeoLocalPage() {
         <div className="grid md:grid-cols-3 gap-8">
           {[
             {
-              icon: "📱",
+              icon: Smartphone,
               title: "Búsquedas Móviles",
               description:
                 "El 78% de búsquedas locales en móvil resultan en compra",
               stat: "78%"
             },
             {
-              icon: "📍",
+              icon: MapPin,
               title: "Google Maps",
               description:
                 "Más de 1.000 millones de personas usan Google Maps cada mes",
               stat: "+1.000 M"
             },
             {
-              icon: "🎯",
+              icon: Target,
               title: "Conversión Local",
               description:
                 "Los clientes locales tienen 5x más probabilidad de comprar",
@@ -97,7 +98,7 @@ export default function SeoLocalPage() {
             }
           ].map((item) => (
             <SolucionCard key={item.title}>
-              <div className="text-5xl mb-4">{item.icon}</div>
+              <item.icon className="mb-4 h-12 w-12 text-primary" />
               <div className="text-4xl font-bold mb-2 bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
                 {item.stat}
               </div>
@@ -121,38 +122,39 @@ export default function SeoLocalPage() {
           <div className="grid md:grid-cols-2 gap-6">
             {[
               {
-                problem: "❌ No apareces en Google Maps",
-                solution: "✅ Datos de Google Business correctos y completos"
+                problem: "No apareces en Google Maps",
+                solution: "Datos de Google Business correctos y completos"
               },
               {
-                problem: "❌ Tus competidores aparecen primero",
+                problem: "Tus competidores aparecen primero",
                 solution:
-                  "✅ Reviso tu web y tus datos locales y corrijo lo que falla"
+                  "Reviso tu web y tus datos locales y corrijo lo que falla"
               },
               {
-                problem: "❌ Tu ficha dice una cosa y tu web otra",
+                problem: "Tu ficha dice una cosa y tu web otra",
                 solution:
-                  "✅ Nombre, dirección y teléfono coherentes en todas partes"
+                  "Nombre, dirección y teléfono coherentes en todas partes"
               },
               {
-                problem: "❌ Información inconsistente online",
-                solution: "✅ Datos coherentes en tu web y en tu ficha"
+                problem: "Información inconsistente online",
+                solution: "Datos coherentes en tu web y en tu ficha"
               },
               {
-                problem: "❌ No sabes qué buscan tus clientes",
-                solution: "✅ Títulos con tu servicio y tu zona"
+                problem: "No sabes qué buscan tus clientes",
+                solution: "Títulos con tu servicio y tu zona"
               },
               {
-                problem: "❌ No apareces en búsquedas de voz",
-                solution: '✅ Optimización para búsquedas por voz y "near me"'
+                problem: "No apareces en búsquedas de voz",
+                solution: 'Optimización para búsquedas por voz y "near me"'
               }
             ].map((item) => (
               <SolucionCard key={item.problem} hover={false}>
                 <div className="text-lg font-bold mb-2 text-muted-foreground">
                   {item.problem}
                 </div>
-                <div className="text-lg font-bold bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
-                  {item.solution}
+                <div className="text-lg font-bold flex items-start gap-2">
+                  <CheckCircle className="mt-1 h-5 w-5 shrink-0 text-primary" />
+                  <span className="bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">{item.solution}</span>
                 </div>
               </SolucionCard>
             ))}
@@ -169,7 +171,7 @@ export default function SeoLocalPage() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {[
             {
-              icon: "🏪",
+              icon: Store,
               title: "Google Business Profile",
               description:
                 "Optimización completa de tu perfil de Google Business.",
@@ -182,7 +184,7 @@ export default function SeoLocalPage() {
               ]
             },
             {
-              icon: "⭐",
+              icon: Star,
               title: "Datos locales en tu web",
               description:
                 "Que tu web diga lo mismo que tu ficha, en un formato que Google entiende.",
@@ -195,7 +197,7 @@ export default function SeoLocalPage() {
               ]
             },
             {
-              icon: "🔍",
+              icon: Search,
               title: "Keywords Locales",
               description:
                 "Investigación y optimización para términos de búsqueda local.",
@@ -208,7 +210,7 @@ export default function SeoLocalPage() {
               ]
             },
             {
-              icon: "📋",
+              icon: ClipboardList,
               title: "Optimización NAP",
               description:
                 "Consistencia de Name, Address, Phone en toda la web.",
@@ -221,7 +223,7 @@ export default function SeoLocalPage() {
               ]
             },
             {
-              icon: "🗺️",
+              icon: Map,
               title: "SEO de Direcciones",
               description:
                 "Optimización para búsquedas específicas de ubicación.",
@@ -234,7 +236,7 @@ export default function SeoLocalPage() {
               ]
             },
             {
-              icon: "📊",
+              icon: BarChart3,
               title: "Medición local",
               description:
                 "Configuro la medición y te explico qué mirar, sin informes de humo.",
@@ -248,7 +250,7 @@ export default function SeoLocalPage() {
             }
           ].map((service) => (
             <SolucionCard key={service.title}>
-              <div className="text-5xl mb-4">{service.icon}</div>
+              <service.icon className="mb-4 h-12 w-12 text-primary" />
               <h3 className="text-2xl font-bold mb-3">{service.title}</h3>
               <p className="text-muted-foreground mb-4">
                 {service.description}
@@ -256,7 +258,7 @@ export default function SeoLocalPage() {
               <ul className="space-y-2 text-sm">
                 {service.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2">
-                    <span className="text-secondary font-bold">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-secondary" />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -291,15 +293,15 @@ export default function SeoLocalPage() {
               <div className="space-y-4 mb-6">
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-center gap-2">
-                    <span className="text-secondary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-secondary" />
                     <span>Negocio de mudanzas en Barcelona</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-secondary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-secondary" />
                     <span>Web rápida hecha con Astro y TypeScript</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-secondary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-secondary" />
                     <span>Datos de contacto claros y coherentes</span>
                   </li>
                 </ul>
@@ -399,7 +401,7 @@ export default function SeoLocalPage() {
                 "Atributos de negocio"
               ].map((item) => (
                 <li key={item} className="flex items-center gap-3">
-                  <span className="text-secondary font-bold">✓</span>
+                  <Check className="h-5 w-5 shrink-0 text-secondary" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -422,7 +424,7 @@ export default function SeoLocalPage() {
                 'Keywords "near me"'
               ].map((item) => (
                 <li key={item} className="flex items-center gap-3">
-                  <span className="text-primary font-bold">✓</span>
+                  <Check className="h-5 w-5 shrink-0 text-primary" />
                   <span>{item}</span>
                 </li>
               ))}

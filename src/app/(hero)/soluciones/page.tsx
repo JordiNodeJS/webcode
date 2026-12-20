@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { Check, Euro, Handshake, Mail, MessageCircle, Target, Zap } from "@/lib/icons";
 import {
   EyeFollowButton,
   SolucionCard,
@@ -30,7 +31,7 @@ export default function ServicesIndexPage() {
     {
       slug: "web-development",
       precio: precios.desarrollo.etiqueta,
-      icon: "🚀",
+      icon: "Rocket",
       title: "Desarrollo Web",
       subtitle: "Sitios web profesionales",
       description:
@@ -55,7 +56,7 @@ export default function ServicesIndexPage() {
     {
       slug: "mantenimiento",
       precio: precios.mantenimiento.etiqueta,
-      icon: "🛠️",
+      icon: "Wrench",
       title: "Mantenimiento",
       subtitle: "Tu web siempre funcionando",
       description:
@@ -80,7 +81,7 @@ export default function ServicesIndexPage() {
     {
       slug: "e-commerce",
       precio: precios.ecommerce.etiqueta,
-      icon: "🛒",
+      icon: "ShoppingCart",
       title: "E-commerce",
       subtitle: "Tiendas online que venden",
       description:
@@ -105,7 +106,7 @@ export default function ServicesIndexPage() {
     {
       slug: "landing-pages",
       precio: precios.landing.etiqueta,
-      icon: "🎯",
+      icon: "Target",
       title: "Landing Pages",
       subtitle: "Una página, un objetivo",
       description:
@@ -130,7 +131,7 @@ export default function ServicesIndexPage() {
     {
       slug: "rediseno",
       precio: precios.rediseno.etiqueta,
-      icon: "✨",
+      icon: "Sparkles",
       title: "Rediseño Web",
       subtitle: "Tu web vieja, como nueva",
       description:
@@ -155,7 +156,7 @@ export default function ServicesIndexPage() {
     {
       slug: "reservas",
       precio: precios.reservas.etiqueta,
-      icon: "📅",
+      icon: "Calendar",
       title: "Reservas y Citas",
       subtitle: "Tu agenda en la web",
       description:
@@ -180,7 +181,7 @@ export default function ServicesIndexPage() {
     {
       slug: "seo",
       precio: `${precios.seo.etiqueta} pago único`,
-      icon: "🔍",
+      icon: "Search",
       title: "SEO",
       subtitle: "Más visibilidad, más clientes",
       description:
@@ -210,7 +211,7 @@ export default function ServicesIndexPage() {
     {
       slug: "consulting",
       precio: precios.consultoria.etiqueta,
-      icon: "💡",
+      icon: "Lightbulb",
       title: "Consultoría",
       subtitle: "Antes de construir, lo pensamos",
       description:
@@ -232,7 +233,7 @@ export default function ServicesIndexPage() {
       technologies: ["Next.js", "React", "Node.js", "Cloud Services"],
       color: "primary"
     }
-  ];
+  ] as const;
 
   return (
     <div className="min-h-screen">
@@ -252,7 +253,7 @@ export default function ServicesIndexPage() {
         <div className="container mx-auto max-w-6xl px-4 relative z-10 pointer-events-none">
           <div className="max-w-4xl pointer-events-auto">
             {/* Badge - Adaptativo a tema */}
-            <div className="inline-block mb-6 px-6 py-2 bg-linear-to-r from-primary/50 to-secondary/50 text-white font-bold uppercase text-sm tracking-wider rounded-full border-2 border-primary/60 shadow-lg dark:from-primary/30 dark:to-secondary/30 dark:border-primary/40 dark:shadow-primary/20">
+            <div className="inline-block mb-6 px-6 py-2 bg-linear-to-r from-primary/50 to-secondary/50 text-white font-bold text-sm tracking-wider rounded-full border-2 border-primary/60 shadow-lg dark:from-primary/30 dark:to-secondary/30 dark:border-primary/40 dark:shadow-primary/20">
               Soluciones Digitales
             </div>
 
@@ -284,7 +285,7 @@ export default function ServicesIndexPage() {
                 <div className="flex-1">
                   <h2 className="text-3xl font-black mb-1">{solution.title}</h2>
                   <p
-                    className={`text-sm font-bold uppercase tracking-wider text-${solution.color}`}
+                    className={`text-sm font-bold tracking-wider text-${solution.color}`}
                   >
                     {solution.subtitle}
                   </p>
@@ -300,7 +301,7 @@ export default function ServicesIndexPage() {
 
               {/* Technologies */}
               <div className="mb-6">
-                <h4 className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-3">
+                <h4 className="text-sm font-bold text-muted-foreground tracking-wider mb-3">
                   Tecnologías
                 </h4>
                 <div className="flex flex-wrap gap-2">
@@ -317,17 +318,15 @@ export default function ServicesIndexPage() {
 
               {/* Subservices */}
               <div className="mb-8">
-                <h4 className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-3">
+                <h4 className="text-sm font-bold text-muted-foreground tracking-wider mb-3">
                   Servicios Incluidos
                 </h4>
                 <ul className="space-y-2">
                   {solution.subservices.slice(0, 4).map((service) => (
                     <li key={service} className="flex items-start gap-2">
-                      <span
-                        className={`text-${solution.color} font-bold text-sm mt-0.5`}
-                      >
-                        ✓
-                      </span>
+                      <Check
+                        className={`text-${solution.color} mt-0.5 h-4 w-4 shrink-0`}
+                      />
                       <span className="text-sm font-medium text-foreground">
                         {service}
                       </span>
@@ -433,19 +432,19 @@ export default function ServicesIndexPage() {
 
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-center gap-2">
-                    <span className="text-primary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-primary" />
                     <span>SEO Local optimizado</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-primary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-primary" />
                     <span>Formulario de contacto inteligente</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-primary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-primary" />
                     <span>Diseño responsive perfecto</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-primary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-primary" />
                     <span>Core Web Vitals & Accesibilidad WCAG</span>
                   </li>
                 </ul>
@@ -530,19 +529,19 @@ export default function ServicesIndexPage() {
 
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-center gap-2">
-                    <span className="text-secondary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-secondary" />
                     <span>Portafolio de proyectos</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-secondary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-secondary" />
                     <span>Blog integrado</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-secondary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-secondary" />
                     <span>Formulario de contacto</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-secondary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-secondary" />
                     <span>Diseño Responsive & Componentes Reutilizables</span>
                   </li>
                 </ul>
@@ -622,19 +621,19 @@ export default function ServicesIndexPage() {
 
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-center gap-2">
-                    <span className="text-accent">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-accent" />
                     <span>Diseño responsive</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-accent">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-accent" />
                     <span>Formulario de reservas con validación</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-accent">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-accent" />
                     <span>Carruseles interactivos</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-accent">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-accent" />
                     <span>Efectos glassmorphism</span>
                   </li>
                 </ul>
@@ -709,19 +708,19 @@ export default function ServicesIndexPage() {
 
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-center gap-2">
-                    <span className="text-primary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-primary" />
                     <span>Múltiples layouts de galería</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-primary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-primary" />
                     <span>Gestión de eventos y exposiciones</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-primary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-primary" />
                     <span>Blog integrado</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-primary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-primary" />
                     <span>Diseño responsive y optimizado</span>
                   </li>
                 </ul>
@@ -800,19 +799,19 @@ export default function ServicesIndexPage() {
 
                 <ul className="space-y-2 text-sm">
                   <li className="flex items-center gap-2">
-                    <span className="text-secondary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-secondary" />
                     <span>Arquitectura Offline-First con IndexedDB</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-secondary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-secondary" />
                     <span>Scraping híbrido con Mozilla Readability</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-secondary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-secondary" />
                     <span>+45 temas personalizables</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-secondary">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-secondary" />
                     <span>Optimización automática de imágenes (WebP)</span>
                   </li>
                 </ul>
@@ -845,30 +844,30 @@ export default function ServicesIndexPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
-                icon: "⚡",
+                icon: Zap,
                 title: "Tecnología Moderna",
                 description:
                   "Next.js 16 + React 19, la base con la que programo tu web."
               },
               {
-                icon: "🎯",
+                icon: Target,
                 title: "Resultados Medibles",
                 description:
-                  "Core Web Vitals en verde, SEO optimizado desde día 1."
+                  "Velocidad y estructura cuidadas, SEO técnico desde el primer día."
               },
               {
-                icon: "💰",
+                icon: Euro,
                 title: "Precio Transparente",
                 description: "Sin sorpresas. Presupuestos claros y detallados."
               },
               {
-                icon: "🤝",
+                icon: Handshake,
                 title: "Soporte incluido",
                 description: soporteIncluido + "."
               }
             ].map((benefit) => (
               <SolucionCard key={benefit.title} className="text-center">
-                <div className="text-5xl mb-3">{benefit.icon}</div>
+                <benefit.icon className="mb-3 h-12 w-12 text-primary" />
                 <h3 className="text-xl font-bold mb-2">{benefit.title}</h3>
                 <p className="text-sm text-muted-foreground">
                   {benefit.description}
@@ -925,7 +924,7 @@ export default function ServicesIndexPage() {
             <div className="relative z-10 p-8 md:p-12 lg:p-16 text-center">
               {/* Badge */}
               <div className="inline-flex items-center px-4 py-2 mb-6 bg-primary/20 dark:bg-primary/30 text-primary dark:text-primary-foreground rounded-full text-sm font-semibold shadow-3d-sm ring-1 ring-primary/30">
-                💬 Hablemos
+                <MessageCircle className="mr-2 inline h-5 w-5" />Hablemos
               </div>
 
               {/* Title with gradient */}
@@ -949,7 +948,7 @@ export default function ServicesIndexPage() {
                   className="group relative bg-linear-to-r from-primary/70 via-secondary/60 to-primary/50 text-white font-semibold text-lg hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 hover:-translate-y-1"
                 >
                   <Link href="/contacto">
-                    ✉️ Solicitar Presupuesto
+                    <Mail className="mr-2 inline h-5 w-5" />Solicitar Presupuesto
                     <span className="ml-2 inline-block transition-transform group-hover:translate-x-1">
                       →
                     </span>

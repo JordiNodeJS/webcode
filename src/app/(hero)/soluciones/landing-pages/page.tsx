@@ -6,6 +6,7 @@ import { precios } from "@/lib/precios";
 import { fasesProceso } from "@/lib/proceso";
 import { soporteIncluido } from "@/lib/garantia";
 import { Button } from "@/components/ui/button";
+import { BarChart3, Check, Euro, FlaskConical, Magnet, Mail, PartyPopper, Rocket, Smartphone, Target } from "@/lib/icons";
 
 export const metadata: Metadata = {
   title: "Landing Pages de Alta Conversión | WEBCODE",
@@ -25,7 +26,7 @@ export default function LandingPagesPage() {
       <section className="relative overflow-hidden bg-[image:linear-gradient(to_right,rgb(var(--primary-rgb)_/_0.03),rgb(var(--accent-rgb)_/_0.03),rgb(var(--secondary-rgb)_/_0.03)),linear-gradient(to_bottom_right,rgb(var(--primary-rgb)_/_0.05),rgb(var(--accent-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05))] dark:bg-[image:linear-gradient(to_right,rgb(var(--primary-rgb)_/_0.05),rgb(var(--accent-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05)),linear-gradient(to_bottom_right,rgb(var(--primary-rgb)_/_0.10),rgb(var(--accent-rgb)_/_0.10),rgb(var(--secondary-rgb)_/_0.10))] pt-24 pb-20 md:pb-32">
         <div className="container mx-auto max-w-6xl px-4 relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-primary/20 to-accent/20 dark:from-primary/30 dark:to-accent/30 text-primary dark:text-primary font-bold uppercase text-sm tracking-wider rounded-full border border-primary/30">
+            <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-primary/20 to-accent/20 dark:from-primary/30 dark:to-accent/30 text-primary dark:text-primary font-bold text-sm tracking-wider rounded-full border border-primary/30">
               Landing Pages
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground">
@@ -71,7 +72,7 @@ export default function LandingPagesPage() {
         <div className="grid md:grid-cols-2 gap-8">
           {[
             {
-              icon: "🎯",
+              icon: Target,
               title: "Diseño Enfocado en Conversión",
               description:
                 "Cada elemento está optimizado para guiar al visitante hacia la acción deseada.",
@@ -83,19 +84,19 @@ export default function LandingPagesPage() {
               ]
             },
             {
-              icon: "🚀",
-              title: "Velocidad Extrema",
+              icon: Rocket,
+              title: "Velocidad cuidada",
               description:
-                "Carga en menos de 2 segundos. Cada milisegundo cuenta para la conversión.",
+                "Trabajo la velocidad desde el diseño: imágenes, código y estructura ligeros.",
               features: [
                 "Optimización de imágenes",
                 "Código minificado",
-                "CDN global",
-                "Core Web Vitals perfectos"
+                "Hosting incluido el primer año",
+                "Core Web Vitals trabajados"
               ]
             },
             {
-              icon: "📱",
+              icon: Smartphone,
               title: "Mobile-First Design",
               description:
                 "Más del 70% del tráfico es móvil. Tu landing se ve perfecta en cualquier pantalla.",
@@ -107,7 +108,7 @@ export default function LandingPagesPage() {
               ]
             },
             {
-              icon: "🧲",
+              icon: Magnet,
               title: "Lead Magnets Integrados",
               description:
                 "Ofrece valor a cambio del email. PDFs, checklists, mini-cursos o descuentos.",
@@ -119,7 +120,7 @@ export default function LandingPagesPage() {
               ]
             },
             {
-              icon: "📊",
+              icon: BarChart3,
               title: "Analytics & Tracking",
               description:
                 "Mide todo. Conversiones, origen del tráfico, comportamiento de usuarios.",
@@ -131,7 +132,7 @@ export default function LandingPagesPage() {
               ]
             },
             {
-              icon: "🧪",
+              icon: FlaskConical,
               title: "A/B Testing",
               description:
                 "Prueba diferentes versiones y quédate con la que mejor convierte.",
@@ -144,7 +145,7 @@ export default function LandingPagesPage() {
             }
           ].map((feature) => (
             <SolucionCard key={feature.title}>
-              <div className="text-5xl mb-4">{feature.icon}</div>
+              <feature.icon className="mb-4 h-12 w-12 text-primary" />
               <h3 className="text-2xl font-bold mb-3">{feature.title}</h3>
               <p className="text-muted-foreground mb-4">
                 {feature.description}
@@ -152,7 +153,7 @@ export default function LandingPagesPage() {
               <ul className="space-y-2 text-sm">
                 {feature.features.map((item) => (
                   <li key={item} className="flex items-start gap-2">
-                    <span className="text-primary font-bold">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-primary" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -179,7 +180,7 @@ export default function LandingPagesPage() {
             {[
               {
                 type: "Generación de Leads",
-                icon: "📧",
+                icon: Mail,
                 description:
                   "Captura emails para construir tu lista y nutrir leads hasta la venta.",
                 examples: [
@@ -191,7 +192,7 @@ export default function LandingPagesPage() {
               },
               {
                 type: "Venta Directa",
-                icon: "💰",
+                icon: Euro,
                 description:
                   "Convierte visitantes en compradores con páginas de producto optimizadas.",
                 examples: [
@@ -203,7 +204,7 @@ export default function LandingPagesPage() {
               },
               {
                 type: "Lanzamientos",
-                icon: "🎉",
+                icon: PartyPopper,
                 description:
                   "Genera hype y expectativa para lanzamientos de productos o servicios.",
                 examples: [
@@ -215,7 +216,7 @@ export default function LandingPagesPage() {
               }
             ].map((useCase) => (
               <SolucionCard key={useCase.type}>
-                <div className="text-5xl mb-4">{useCase.icon}</div>
+                <useCase.icon className="mb-4 h-12 w-12 text-primary" />
                 <h3 className="text-2xl font-bold mb-3 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                   {useCase.type}
                 </h3>
@@ -280,7 +281,7 @@ export default function LandingPagesPage() {
               <div className="grid md:grid-cols-2 gap-8">
                 <div>
                   <h3 className="text-xl font-bold mb-4 text-primary">
-                    ✓ Diseño & Desarrollo
+                    <Check className="mr-2 inline h-5 w-5" />Diseño & Desarrollo
                   </h3>
                   <ul className="space-y-2 text-sm">
                     {[
@@ -298,7 +299,7 @@ export default function LandingPagesPage() {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold mb-4 text-accent">
-                    ✓ Integraciones
+                    <Check className="mr-2 inline h-5 w-5" />Integraciones
                   </h3>
                   <ul className="space-y-2 text-sm">
                     {[
@@ -316,14 +317,14 @@ export default function LandingPagesPage() {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold mb-4 text-secondary">
-                    ✓ Optimización
+                    <Check className="mr-2 inline h-5 w-5" />Optimización
                   </h3>
                   <ul className="space-y-2 text-sm">
                     {[
-                      "Core Web Vitals optimizados",
+                      "Core Web Vitals trabajados",
                       "Compresión de imágenes",
                       "Lazy loading",
-                      "CDN global incluido"
+                      "Hosting incluido el primer año"
                     ].map((item) => (
                       <li key={item} className="flex gap-2">
                         <span>•</span>
@@ -334,7 +335,7 @@ export default function LandingPagesPage() {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold mb-4 text-primary">
-                    ✓ Soporte & Mantenimiento
+                    <Check className="mr-2 inline h-5 w-5" />Soporte & Mantenimiento
                   </h3>
                   <ul className="space-y-2 text-sm">
                     {[

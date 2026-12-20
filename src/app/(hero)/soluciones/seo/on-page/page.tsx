@@ -4,6 +4,7 @@ import { SolucionCard } from "@/components/soluciones";
 import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
 import { precios } from "@/lib/precios";
 import { Button } from "@/components/ui/button";
+import { Check, Euro, FileText, Link2, Search, Smartphone, Tag, Target, Zap } from "@/lib/icons";
 
 export const metadata: Metadata = {
   title: "SEO On-Page & Optimización Técnica | WEBCODE",
@@ -23,7 +24,7 @@ export default function SeoOnPage() {
       <section className="relative overflow-hidden bg-[image:linear-gradient(to_right,rgb(var(--accent-rgb)_/_0.03),rgb(var(--primary-rgb)_/_0.03),rgb(var(--secondary-rgb)_/_0.03)),linear-gradient(to_bottom_right,rgb(var(--accent-rgb)_/_0.05),rgb(var(--primary-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05))] dark:bg-[image:linear-gradient(to_right,rgb(var(--accent-rgb)_/_0.05),rgb(var(--primary-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05)),linear-gradient(to_bottom_right,rgb(var(--accent-rgb)_/_0.10),rgb(var(--primary-rgb)_/_0.10),rgb(var(--secondary-rgb)_/_0.10))] pt-24 pb-20 md:pb-32">
         <div className="container mx-auto max-w-6xl px-4 relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-accent/20 to-primary/20 dark:from-accent/30 dark:to-primary/30 text-accent dark:text-accent font-bold uppercase text-sm tracking-wider rounded-full border border-accent/30">
+            <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-accent/20 to-primary/20 dark:from-accent/30 dark:to-primary/30 text-accent dark:text-accent font-bold text-sm tracking-wider rounded-full border border-accent/30">
               SEO On-Page
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground">
@@ -79,35 +80,35 @@ export default function SeoOnPage() {
             </h3>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-3">
-                <span className="text-accent font-bold mt-1">📝</span>
+                <FileText className="h-5 w-5 text-accent mt-1" />
                 <div>
                   <span className="font-semibold">Contenido de calidad:</span>{" "}
                   Artículos, páginas de servicio y descripciones optimizadas
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-accent font-bold mt-1">🏷️</span>
+                <Tag className="h-5 w-5 text-accent mt-1" />
                 <div>
                   <span className="font-semibold">Meta tags:</span> Títulos,
                   descripciones y keywords estratégicas
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-accent font-bold mt-1">🔗</span>
+                <Link2 className="h-5 w-5 text-accent mt-1" />
                 <div>
                   <span className="font-semibold">Estructura interna:</span>{" "}
                   Enlaces internos, navegación y arquitectura de información
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-accent font-bold mt-1">⚡</span>
+                <Zap className="h-5 w-5 text-accent mt-1" />
                 <div>
                   <span className="font-semibold">Velocidad:</span> Core Web
                   Vitals y optimización de rendimiento
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-accent font-bold mt-1">📱</span>
+                <Smartphone className="h-5 w-5 text-accent mt-1" />
                 <div>
                   <span className="font-semibold">Experiencia móvil:</span>{" "}
                   Diseño responsive y usabilidad
@@ -120,7 +121,7 @@ export default function SeoOnPage() {
             <h3 className="text-xl font-bold mb-4">Por Qué es Fundamental</h3>
             <div className="space-y-4">
               <div className="p-4 bg-gradient-to-r from-accent/10 to-primary/10 rounded-lg">
-                <h4 className="font-bold text-accent mb-2">🎯 Control Total</h4>
+                <h4 className="font-bold text-accent mb-2"><Target className="mr-2 inline h-5 w-5" />Control Total</h4>
                 <p className="text-sm text-muted-foreground">
                   Tienes control completo sobre todos los elementos de tu web, a
                   diferencia de depender de enlaces de terceros.
@@ -128,7 +129,7 @@ export default function SeoOnPage() {
               </div>
               <div className="p-4 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg">
                 <h4 className="font-bold text-primary mb-2">
-                  ⚡ Resultados con su tiempo
+                  <Zap className="mr-2 inline h-5 w-5" />Resultados con su tiempo
                 </h4>
                 <p className="text-sm text-muted-foreground">
                   Los primeros resultados se ven en 2-4 semanas, pero los
@@ -138,7 +139,7 @@ export default function SeoOnPage() {
               </div>
               <div className="p-4 bg-gradient-to-r from-secondary/10 to-accent/10 rounded-lg">
                 <h4 className="font-bold text-secondary mb-2">
-                  💰 ROI Inmediato
+                  <Euro className="mr-2 inline h-5 w-5" />ROI Inmediato
                 </h4>
                 <p className="text-sm text-muted-foreground">
                   Mejoras la experiencia de usuario y conversiones desde el
@@ -163,7 +164,7 @@ export default function SeoOnPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                icon: "📝",
+                icon: FileText,
                 title: "Optimización de Contenido",
                 description:
                   "Creación y optimización de contenido relevante y de calidad.",
@@ -177,7 +178,7 @@ export default function SeoOnPage() {
                 impact: "Mejora del 60-80% en relevancia"
               },
               {
-                icon: "🏷️",
+                icon: Tag,
                 title: "Meta Tags & Schema",
                 description:
                   "Optimización de metadatos para motores de búsqueda.",
@@ -191,7 +192,7 @@ export default function SeoOnPage() {
                 impact: "Mejora del CTR del 25-40%"
               },
               {
-                icon: "🔗",
+                icon: Link2,
                 title: "Estructura de Enlaces",
                 description: "Arquitectura de enlaces internos y navegación.",
                 elements: [
@@ -204,21 +205,21 @@ export default function SeoOnPage() {
                 impact: "Distribución de autoridad interna"
               },
               {
-                icon: "⚡",
+                icon: Zap,
                 title: "Core Web Vitals",
                 description:
                   "Optimización de velocidad y experiencia de usuario.",
                 elements: [
-                  "LCP (Largest Contentful Paint) < 2.5s",
-                  "FID (First Input Delay) < 100ms",
-                  "CLS (Cumulative Layout Shift) < 0.1",
+                  "LCP: carga del contenido principal",
+                  "INP: respuesta a la interacción",
+                  "CLS: estabilidad visual",
                   "Optimización de imágenes",
                   "Minificación de código"
                 ],
                 impact: "Factor de ranking desde 2021"
               },
               {
-                icon: "📱",
+                icon: Smartphone,
                 title: "Mobile-First Design",
                 description: "Optimización completa para dispositivos móviles.",
                 elements: [
@@ -231,7 +232,7 @@ export default function SeoOnPage() {
                 impact: "70% del tráfico es móvil"
               },
               {
-                icon: "🔍",
+                icon: Search,
                 title: "SEO Técnico",
                 description: "Aspectos técnicos fundamentales para SEO.",
                 elements: [
@@ -245,7 +246,7 @@ export default function SeoOnPage() {
               }
             ].map((element) => (
               <SolucionCard key={element.title}>
-                <div className="text-5xl mb-4">{element.icon}</div>
+                <element.icon className="mb-4 h-12 w-12 text-primary" />
                 <h3 className="text-xl font-bold mb-3 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
                   {element.title}
                 </h3>
@@ -334,7 +335,7 @@ export default function SeoOnPage() {
               <ul className="space-y-1 text-xs">
                 {tool.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2">
-                    <span className="text-accent font-bold">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-accent" />
                     <span>{feature}</span>
                   </li>
                 ))}

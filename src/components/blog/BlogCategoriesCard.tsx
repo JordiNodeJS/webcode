@@ -6,6 +6,7 @@
  */
 
 import Link from "next/link";
+import { Tag } from "@/lib/icons";
 import {
   Card,
   CardContent,
@@ -46,9 +47,7 @@ export function BlogCategoriesCard({
 
       <CardHeader className="relative z-10 pb-2 px-6 pt-6">
         <div className="flex items-center gap-3 mb-3">
-          <div className="blog-card-icon text-sm font-bold p-1.5 bg-primary/20 dark:bg-primary/20 rounded-lg border border-primary/30 dark:border-primary/40">
-            🏷️
-          </div>
+          <Tag className="h-5 w-5  " />
           <div className="flex-1">
             <CardTitle
               className="neon-cyan-card-title text-lg text-foreground dark:text-foreground group-hover:text-primary transition-colors duration-300"
@@ -56,8 +55,8 @@ export function BlogCategoriesCard({
             >
               {title}
             </CardTitle>
-            <CardDescription className="text-xs font-semibold text-primary dark:text-primary/95 uppercase tracking-wider mt-0.5">
-              FILTROS DEL BLOG
+            <CardDescription className="text-xs font-semibold text-primary dark:text-primary/95 tracking-wider mt-0.5">
+              Filtros del blog
             </CardDescription>
           </div>
         </div>

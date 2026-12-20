@@ -1,16 +1,18 @@
 "use client";
 
+import { ICONOS_POR_NOMBRE, type NombreIcono } from "@/lib/icons";
+
+
 import { WSFadeIn } from "@/components/animations/ws-fade-in";
-import { SingleEmojiToSvg } from "@/components/ui/emoji-to-svg";
 
 interface Canal {
-  icono: string;
+  icono: NombreIcono;
   titulo: string;
   descripcion: string;
 }
 
 interface CommunicationChannelsProps {
-  canales: Canal[];
+  canales: readonly Canal[];
 }
 
 export default function CommunicationChannels({
@@ -56,12 +58,7 @@ export default function CommunicationChannels({
                     {/* Icono con efecto */}
                     <div className="relative flex-shrink-0">
                       <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center border border-primary/30 group-hover:border-primary/50 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6">
-                        <SingleEmojiToSvg
-                          emoji={canal.icono}
-                          size="xl"
-                          variant="primary"
-                          className="transform group-hover:scale-110 transition-transform duration-300"
-                        />
+                        {(() => { const Icono = ICONOS_POR_NOMBRE[canal.icono]; return <Icono className="h-12 w-12 text-primary" />; })()}
                       </div>
                       <div className="absolute inset-0 rounded-2xl bg-primary/30 blur-lg opacity-0 group-hover:opacity-50 transition-all duration-500" />
                     </div>

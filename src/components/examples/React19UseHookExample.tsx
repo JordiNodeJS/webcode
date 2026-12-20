@@ -16,6 +16,7 @@
 "use client";
 
 import { use, Suspense } from "react";
+import { CheckCircle, Lightbulb } from "@/lib/icons";
 
 // ============================================================================
 // EJEMPLO 1: use() con params de Next.js en Client Component
@@ -34,7 +35,7 @@ export function ClientPageWithParams({
   params,
   searchParams
 }: ClientPageProps) {
-  // ✅ Usar 'use()' hook para unwrap las Promises
+  // Usar 'use()' hook para unwrap las Promises
   const { id } = use(params);
   const { filter } = use(searchParams);
 
@@ -81,7 +82,7 @@ interface UserDataProps {
  * Client Component que usa 'use()' para resolver Promise de datos
  */
 function UserData({ userPromise }: UserDataProps) {
-  // ✅ use() suspende el componente hasta que la Promise se resuelve
+  // use() suspende el componente hasta que la Promise se resuelve
   const user = use(userPromise);
 
   return (
@@ -133,7 +134,7 @@ export function ThemeConsumer() {
     );
   }
 
-  // ✅ use() también puede unwrap Promises de Context
+  // use() también puede unwrap Promises de Context
   const theme = use(themePromise);
 
   return (
@@ -151,16 +152,16 @@ export function ThemeConsumer() {
 // ============================================================================
 
 /**
- * ❌ PATRÓN ANTIGUO (No funciona en Next.js 16)
+ * PATRÓN ANTIGUO (No funciona en Next.js 16)
  *
  * export function OldClientComponent({ params }: { params: { id: string } }) {
- *   const { id } = params; // ❌ params es Promise, esto falla
+ *   const { id } = params; // params es Promise, esto falla
  *   return <div>{id}</div>;
  * }
  */
 
 /**
- * ✅ PATRÓN NUEVO (Next.js 16 + React 19)
+ * PATRÓN NUEVO (Next.js 16 + React 19)
  *
  * Opción A: Server Component (Recomendado)
  * export default async function Page({ params }: { params: Promise<{ id: string }> }) {
@@ -222,11 +223,11 @@ export function React19UseHookDemo() {
           Ventajas del &apos;use()&apos; Hook
         </h2>
         <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-          <li>✅ Unwrap de Promises directamente en componentes</li>
-          <li>✅ Integración perfecta con Suspense</li>
-          <li>✅ Código más limpio y directo</li>
-          <li>✅ Soporte nativo de TypeScript</li>
-          <li>✅ Compatible con Context y otras APIs de React</li>
+          <li><CheckCircle className="mr-2 inline h-5 w-5" />Unwrap de Promises directamente en componentes</li>
+          <li><CheckCircle className="mr-2 inline h-5 w-5" />Integración perfecta con Suspense</li>
+          <li><CheckCircle className="mr-2 inline h-5 w-5" />Código más limpio y directo</li>
+          <li><CheckCircle className="mr-2 inline h-5 w-5" />Soporte nativo de TypeScript</li>
+          <li><CheckCircle className="mr-2 inline h-5 w-5" />Compatible con Context y otras APIs de React</li>
         </ul>
       </section>
 
@@ -237,7 +238,7 @@ export function React19UseHookDemo() {
         <div className="rounded-lg border p-6 space-y-4">
           <div>
             <h3 className="font-bold text-green-600">
-              ✅ Usar &apos;use()&apos; cuando:
+              <CheckCircle className="mr-2 inline h-5 w-5" />Usar &apos;use()&apos; cuando:
             </h3>
             <ul className="list-disc list-inside text-sm space-y-1 mt-2">
               <li>Necesitas params/searchParams en un Client Component</li>
@@ -248,7 +249,7 @@ export function React19UseHookDemo() {
           </div>
           <div>
             <h3 className="font-bold text-blue-600">
-              💡 Alternativa (Preferida):
+              <Lightbulb className="mr-2 inline h-5 w-5" />Alternativa (Preferida):
             </h3>
             <ul className="list-disc list-inside text-sm space-y-1 mt-2">
               <li>Usa Server Components con async/await cuando sea posible</li>

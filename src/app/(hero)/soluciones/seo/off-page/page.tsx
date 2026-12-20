@@ -4,6 +4,7 @@ import { SolucionCard } from "@/components/soluciones";
 import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
 import { precios } from "@/lib/precios";
 import { Button } from "@/components/ui/button";
+import { Ban, Compass, Map, Repeat, Shuffle, Tag } from "@/lib/icons";
 
 export const metadata: Metadata = {
   title: "Enlaces internos y estructura | WEBCODE",
@@ -23,7 +24,7 @@ export default function SeoOffPage() {
       <section className="relative overflow-hidden bg-[image:linear-gradient(to_right,rgb(var(--accent-rgb)_/_0.03),rgb(var(--primary-rgb)_/_0.03),rgb(var(--secondary-rgb)_/_0.03)),linear-gradient(to_bottom_right,rgb(var(--accent-rgb)_/_0.05),rgb(var(--primary-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05))] dark:bg-[image:linear-gradient(to_right,rgb(var(--accent-rgb)_/_0.05),rgb(var(--primary-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05)),linear-gradient(to_bottom_right,rgb(var(--accent-rgb)_/_0.10),rgb(var(--primary-rgb)_/_0.10),rgb(var(--secondary-rgb)_/_0.10))] pt-24 pb-20 md:pb-32">
         <div className="container mx-auto max-w-6xl px-4 relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-accent/20 to-primary/20 dark:from-accent/30 dark:to-primary/30 text-accent dark:text-accent font-bold uppercase text-sm tracking-wider rounded-full border border-accent/30">
+            <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-accent/20 to-primary/20 dark:from-accent/30 dark:to-primary/30 text-accent dark:text-accent font-bold text-sm tracking-wider rounded-full border border-accent/30">
               SEO técnico
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground">
@@ -77,42 +78,42 @@ export default function SeoOffPage() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {[
             {
-              icon: "🧭",
+              icon: Compass,
               title: "Páginas que se encuentran",
               description:
                 "Cada servicio y cada producto enlazados desde donde tiene sentido llegar a ellos.",
               impact: "Nada importante escondido"
             },
             {
-              icon: "🚫",
+              icon: Ban,
               title: "Sin páginas huérfanas",
               description:
                 "Detecto las páginas que existen pero no reciben ningún enlace interno.",
               impact: "Todo tu catálogo visible"
             },
             {
-              icon: "🔀",
+              icon: Shuffle,
               title: "Redirecciones limpias",
               description:
                 "Si una dirección cambió, la antigua lleva a la nueva sin cadenas ni errores.",
               impact: "Sin callejones sin salida"
             },
             {
-              icon: "🗺️",
+              icon: Map,
               title: "Sitemap coherente",
               description:
                 "El sitemap lista las páginas que quieres en Google, y solo esas.",
               impact: "Indexación ordenada"
             },
             {
-              icon: "🏷️",
+              icon: Tag,
               title: "Textos de enlace claros",
               description:
                 "El texto de cada enlace dice a dónde lleva, para tus clientes y para Google.",
               impact: "Se entiende sin adivinar"
             },
             {
-              icon: "🔁",
+              icon: Repeat,
               title: "Migraciones sin perder páginas",
               description:
                 "Al rehacer una web, las direcciones antiguas se redirigen a las nuevas.",
@@ -120,7 +121,7 @@ export default function SeoOffPage() {
             }
           ].map((benefit) => (
             <SolucionCard key={benefit.title}>
-              <div className="text-5xl mb-4">{benefit.icon}</div>
+              <benefit.icon className="mb-4 h-12 w-12 text-primary" />
               <h3 className="text-xl font-bold mb-3">{benefit.title}</h3>
               <p className="text-muted-foreground mb-4 text-sm">
                 {benefit.description}

@@ -518,37 +518,20 @@ const faqs = [
     )
   },
   {
-    question: "¿Cómo medís el éxito de un proyecto web?",
+    question: "¿Cómo mides el éxito de un proyecto web?",
     answer: (
       <>
         <p>
-          Utilizamos <strong>métricas objetivas y medibles</strong> para
-          demostrar el éxito de cada proyecto:
+          Miro lo que se puede medir sin inventar cifras: que la web cargue
+          bien, que Google la entienda y que te lleguen contactos o ventas.
+          Como digo en otra respuesta, no prometo puntuaciones ni
+          porcentajes.
         </p>
-
-        <div className="mt-4 grid md:grid-cols-2 gap-4">
-          <div className="p-4 bg-primary/10 rounded-lg">
-            <h4 className="font-semibold text-primary mb-2">Performance</h4>
-            <ul className="text-sm space-y-1">
-              <li>• Core Web Vitals 90+</li>
-              <li>• Tiempo de carga &lt;2s</li>
-              <li>• Puntuación SEO 95+</li>
-            </ul>
-          </div>
-          <div className="p-4 bg-secondary/10 rounded-lg">
-            <h4 className="font-semibold text-secondary mb-2">Negocio</h4>
-            <ul className="text-sm space-y-1">
-              <li>• Incremento tráfico orgánico</li>
-              <li>• Mejora tasa conversión</li>
-              <li>• Reducción tasa rebote</li>
-            </ul>
-          </div>
-        </div>
-
-        <p className="mt-3">
-          Proporcionamos <strong>reportes mensuales</strong> con estas métricas
-          y recomendaciones de mejora continua.
-        </p>
+        <ul className="mt-3 ml-5 list-disc space-y-2">
+          <li>Velocidad y Core Web Vitals revisados</li>
+          <li>Indexación y visibilidad en Google</li>
+          <li>Contactos, reservas o ventas que llegan por la web</li>
+        </ul>
       </>
     )
   },

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { Suspense } from "react";
 import { generateSEOMetadata } from "@/lib/seo-metadata";
+import { ClipboardList, Mail, Save } from "@/lib/icons";
 
 // Stable keys for skeleton placeholders (module scope to be available in loader)
 const SKELETON_KEYS = ["a", "b", "c", "d", "e", "f"] as const;
@@ -49,7 +50,7 @@ export default function BriefingFormularioPage() {
         {/* Header */}
         <div className="text-center max-w-5xl mx-auto mb-12 space-y-8">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border-3 border-primary/30 backdrop-blur-sm shadow-brutal-sm">
-            <span className="text-2xl">📋</span>
+            <ClipboardList className="h-6 w-6  " />
             <span className="text-sm font-bold text-primary">
               Formulario Guiado
             </span>
@@ -74,13 +75,13 @@ export default function BriefingFormularioPage() {
               </span>
             </div>
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-card/80 backdrop-blur-sm border-2 border-border">
-              <span className="text-primary">💾</span>
+              <Save className="h-5 w-5 text-primary " />
               <span className="text-xs font-bold text-muted-foreground">
                 Guardado automático
               </span>
             </div>
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-card/80 backdrop-blur-sm border-2 border-border">
-              <span className="text-primary">📧</span>
+              <Mail className="h-5 w-5 text-primary " />
               <span className="text-xs font-bold text-muted-foreground">
                 Propuesta personalizada
               </span>

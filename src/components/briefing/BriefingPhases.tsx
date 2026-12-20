@@ -1,5 +1,6 @@
 "use client";
 
+import { CheckCircle, Lightbulb, Package, type NombreIcono, ICONOS_POR_NOMBRE} from "@/lib/icons";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { WSFadeIn } from "@/components/animations/ws-fade-in";
@@ -8,14 +9,14 @@ interface Fase {
   numero: number;
   titulo: string;
   subtitulo: string;
-  emoji: string;
+  emoji: NombreIcono;
   descripcion: string;
-  actividades: string[];
-  entregables: string[];
+  actividades: readonly string[];
+  entregables: readonly string[];
 }
 
 interface BriefingPhasesProps {
-  fases: Fase[];
+  fases: readonly Fase[];
 }
 
 export default function BriefingPhases({ fases }: BriefingPhasesProps) {
@@ -47,7 +48,7 @@ export default function BriefingPhases({ fases }: BriefingPhasesProps) {
                     : "bg-card border-border hover:border-primary/50"
                 }`}
               >
-                {fase.emoji}
+                {(() => { const Icono = ICONOS_POR_NOMBRE[fase.emoji]; return <Icono className="h-7 w-7" />; })()}
               </div>
               <div className="text-center">
                 <p
@@ -84,7 +85,7 @@ export default function BriefingPhases({ fases }: BriefingPhasesProps) {
 
               {/* Header */}
               <div className="space-y-2 mb-4">
-                <div className="text-4xl">{fase.emoji}</div>
+                {(() => { const Icono = ICONOS_POR_NOMBRE[fase.emoji]; return <Icono className="h-10 w-10 text-primary" />; })()}
                 <h3 className="text-xl font-black text-foreground">
                   {fase.titulo}
                 </h3>
@@ -112,7 +113,7 @@ export default function BriefingPhases({ fases }: BriefingPhasesProps) {
                   {/* Actividades */}
                   <div>
                     <h4 className="text-sm font-black text-foreground mb-2">
-                      ✅ Actividades
+                      <CheckCircle className="mr-2 inline h-5 w-5" />Actividades
                     </h4>
                     <ul className="space-y-1">
                       {fase.actividades.map((actividad) => (
@@ -130,7 +131,7 @@ export default function BriefingPhases({ fases }: BriefingPhasesProps) {
                   {/* Entregables */}
                   <div>
                     <h4 className="text-sm font-black text-foreground mb-2">
-                      📦 Entregables
+                      <Package className="mr-2 inline h-5 w-5" />Entregables
                     </h4>
                     <ul className="space-y-1">
                       {fase.entregables.map((entregable) => (
@@ -179,7 +180,7 @@ export default function BriefingPhases({ fases }: BriefingPhasesProps) {
       <WSFadeIn delay={0.6}>
         <div className="mt-12 p-6 rounded-2xl bg-gradient-to-br from-primary/10 to-accent/10 border-4 border-primary/20 shadow-brutal">
           <div className="flex items-start gap-4">
-            <div className="text-3xl">💡</div>
+            <Lightbulb className="h-8 w-8  " />
             <div className="flex-1">
               <h4 className="text-lg font-black text-foreground mb-2">
                 El briefing marca la diferencia

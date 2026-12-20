@@ -1,5 +1,5 @@
 /**
- * 📦 Custom Components Index
+ * Custom Components Index
  * 
  * Exportaciones centralizadas de componentes personalizados
  */

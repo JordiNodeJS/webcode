@@ -1,8 +1,8 @@
-# 📚 Módulo de Integración con Notion
+# Módulo de Integración con Notion
 
 Este módulo proporciona una capa de abstracción completa para interactuar con la API de Notion como CMS del blog.
 
-## 🏗️ Arquitectura
+## Arquitectura
 
 ```
 src/lib/notion/
@@ -42,10 +42,10 @@ const posts = await queryDatabase({
 
 **Características implementadas**:
 
-- ✅ **Caching con `unstable_cache`**: Reduce llamadas a la API (1 hora)
-- ✅ **Paginación completa**: Helper `getAllPagesFromDatabase()` itera automáticamente
-- ✅ **Manejo de errores**: Errores específicos de Notion mapeados a mensajes útiles
-- ✅ **Conversión a Markdown**: Integración con `notion-to-md`
+- **Caching con `unstable_cache`**: Reduce llamadas a la API (1 hora)
+- **Paginación completa**: Helper `getAllPagesFromDatabase()` itera automáticamente
+- **Manejo de errores**: Errores específicos de Notion mapeados a mensajes útiles
+- **Conversión a Markdown**: Integración con `notion-to-md`
 
 **Funciones principales**:
 
@@ -79,10 +79,10 @@ const results = await searchBlogPosts('notion');
 
 **Características**:
 
-- ✅ **Validaciones estrictas**: Función `validateProperty()` verifica tipos
-- ✅ **Fallbacks seguros**: Valores por defecto si faltan propiedades
-- ✅ **Logging detallado**: Warnings/errors en consola para debugging
-- ✅ **Manejo de errores**: Try-catch global con fallback completo
+- **Validaciones estrictas**: Función `validateProperty()` verifica tipos
+- **Fallbacks seguros**: Valores por defecto si faltan propiedades
+- **Logging detallado**: Warnings/errors en consola para debugging
+- **Manejo de errores**: Try-catch global con fallback completo
 
 **Ejemplo de validación robusta**:
 
@@ -155,7 +155,7 @@ Si una página tiene propiedades faltantes o mal formadas, el transformer **no c
 └─────────────────┘
 ```
 
-## ⚠️ Manejo de Errores
+## Manejo de Errores
 
 El módulo maneja explícitamente estos errores de Notion:
 
@@ -166,7 +166,7 @@ El módulo maneja explícitamente estos errores de Notion:
 | `validation_error` | Filtro o query mal formado  | Revisar tipos y estructura   |
 | `rate_limited`     | Demasiadas peticiones       | Cache automático mitiga esto |
 
-## 🚀 Optimizaciones Implementadas
+## Optimizaciones Implementadas
 
 ### 1. Paginación Completa Automática
 
@@ -207,7 +207,7 @@ return {
 };
 ```
 
-## 📝 Ejemplos de Uso
+## Ejemplos de Uso
 
 ### Listado de posts en App Router
 
@@ -264,7 +264,7 @@ export default async function BlogPostPage({
 }
 ```
 
-## 🧪 Testing y Verificación
+## Testing y Verificación
 
 ### Comandos disponibles
 
@@ -299,13 +299,13 @@ pnpm notion:publish <page_id>
    - Hacer 2 requests seguidos → Segundo debe ser instantáneo
    - Esperar 1 hora → Debe revalidar automáticamente
 
-## 🔒 Seguridad
+## Seguridad
 
 - **API Key**: Nunca commitear `.env.local`
 - **Server-side only**: Todas las llamadas son Server Components
 - **Validación**: Siempre validar tipos antes de usar datos
 
-## 📖 Referencias
+## Referencias
 
 - [Notion API Docs](https://developers.notion.com/)
 - [Next.js unstable_cache](https://nextjs.org/docs/app/api-reference/functions/unstable_cache)

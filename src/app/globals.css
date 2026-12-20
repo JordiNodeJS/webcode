@@ -632,7 +632,7 @@
   animation: wave-fast 10s linear infinite;
 }
 
-/* 🎯 ESTRATEGIA DE SUSPENSIÓN DE ANIMACIONES PARA RENDIMIENTO */
+/* ESTRATEGIA DE SUSPENSIÓN DE ANIMACIONES PARA RENDIMIENTO */
 
 /* Suspender animaciones costosas cuando llegamos a Services */
 .animation-suspended {

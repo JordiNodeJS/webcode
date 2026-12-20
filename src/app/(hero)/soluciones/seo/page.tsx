@@ -5,6 +5,7 @@ import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
 import { precios } from "@/lib/precios";
 import { Button } from "@/components/ui/button";
 import { MultipleOffersSchema } from "@/components/seo/MultipleOffersSchema";
+import { BarChart3, Check, Link2, MapPin, PenLine, Search, Target, CheckCircle, XCircle} from "@/lib/icons";
 
 export const metadata: Metadata = {
   title: "SEO técnico | WEBCODE",
@@ -24,7 +25,7 @@ export default function SeoPage() {
       <section className="relative overflow-hidden bg-[image:linear-gradient(to_right,rgb(var(--accent-rgb)_/_0.03),rgb(var(--primary-rgb)_/_0.03),rgb(var(--secondary-rgb)_/_0.03)),linear-gradient(to_bottom_right,rgb(var(--accent-rgb)_/_0.05),rgb(var(--primary-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05))] dark:bg-[image:linear-gradient(to_right,rgb(var(--accent-rgb)_/_0.05),rgb(var(--primary-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05)),linear-gradient(to_bottom_right,rgb(var(--accent-rgb)_/_0.10),rgb(var(--primary-rgb)_/_0.10),rgb(var(--secondary-rgb)_/_0.10))] pt-24 pb-20 md:pb-32">
         <div className="container mx-auto max-w-6xl px-4 relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-accent/20 to-primary/20 dark:from-accent/30 dark:to-primary/30 text-accent dark:text-accent font-bold uppercase text-sm tracking-wider rounded-full border border-accent/30">
+            <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-accent/20 to-primary/20 dark:from-accent/30 dark:to-primary/30 text-accent dark:text-accent font-bold text-sm tracking-wider rounded-full border border-accent/30">
               SEO
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground">
@@ -73,30 +74,32 @@ export default function SeoPage() {
         <div className="grid md:grid-cols-2 gap-6">
           {[
             {
-              problem: "❌ No apareces en Google",
+              problem: "No apareces en Google",
               solution:
-                "✅ Te dejo la web lista para que Google la entienda y la posicione"
+                "Te dejo la web lista para que Google la entienda y la posicione"
             },
             {
-              problem: "❌ Tus competidores te superan",
-              solution: "✅ Reviso qué falla en tu web y lo corrijo"
+              problem: "Tus competidores te superan",
+              solution: "Reviso qué falla en tu web y lo corrijo"
             },
             {
-              problem: "❌ Tu web tarda en cargar",
-              solution: "✅ Trabajo la velocidad y los Core Web Vitals"
+              problem: "Tu web tarda en cargar",
+              solution: "Trabajo la velocidad y los Core Web Vitals"
             },
             {
-              problem: "❌ No sabes qué está funcionando",
+              problem: "No sabes qué está funcionando",
               solution:
-                "✅ Te dejo Search Console configurado y te explico qué mirar"
+                "Te dejo Search Console configurado y te explico qué mirar"
             }
           ].map((item) => (
             <SolucionCard key={item.problem} hover={false}>
-              <div className="text-lg font-bold mb-2 text-muted-foreground">
+              <div className="text-lg font-bold mb-2 text-muted-foreground flex items-start gap-2">
+                <XCircle className="mt-1 h-5 w-5 shrink-0" />
                 {item.problem}
               </div>
-              <div className="text-lg font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-                {item.solution}
+              <div className="text-lg font-bold flex items-start gap-2">
+                <CheckCircle className="mt-1 h-5 w-5 shrink-0 text-primary" />
+                <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">{item.solution}</span>
               </div>
             </SolucionCard>
           ))}
@@ -113,7 +116,7 @@ export default function SeoPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                icon: "🎯",
+                icon: Target,
                 title: "SEO On-Page",
                 description:
                   "Optimización técnica completa de tu web para motores de búsqueda.",
@@ -127,7 +130,7 @@ export default function SeoPage() {
                 tag: "optimización técnica"
               },
               {
-                icon: "🔗",
+                icon: Link2,
                 title: "Enlaces y estructura",
                 description:
                   "Enlaces internos, redirecciones y arquitectura para que Google recorra tu web sin perderse. No compro enlaces.",
@@ -141,7 +144,7 @@ export default function SeoPage() {
                 tag: "seo técnico"
               },
               {
-                icon: "📍",
+                icon: MapPin,
                 title: "SEO Local",
                 description:
                   "Posicionamiento en Google Maps y búsquedas locales.",
@@ -154,7 +157,7 @@ export default function SeoPage() {
                 link: "/soluciones/seo/local"
               },
               {
-                icon: "✍️",
+                icon: PenLine,
                 title: "Velocidad y Core Web Vitals",
                 description:
                   "Que tu web cargue rápido también en el móvil de tus clientes.",
@@ -166,7 +169,7 @@ export default function SeoPage() {
                 ]
               },
               {
-                icon: "📊",
+                icon: BarChart3,
                 title: "Search Console e indexación",
                 description:
                   "Configuro la medición y reviso que Google indexe lo que debe indexar.",
@@ -178,7 +181,7 @@ export default function SeoPage() {
                 ]
               },
               {
-                icon: "🔍",
+                icon: Search,
                 title: "Títulos y datos estructurados",
                 description:
                   "Títulos, descripciones y datos que Google entiende sin adivinar.",
@@ -194,7 +197,7 @@ export default function SeoPage() {
               // las demás quedan como texto, sin enlace a "#".
               const cardContent = (
                 <>
-                  <div className="text-5xl mb-4">{service.icon}</div>
+                  <service.icon className="mb-4 h-12 w-12 text-primary" />
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="text-2xl font-bold">{service.title}</h3>
                     {service.tag && (
@@ -209,7 +212,7 @@ export default function SeoPage() {
                   <ul className="space-y-2 text-sm">
                     {service.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-2">
-                        <span className="text-accent font-bold">✓</span>
+                        <Check className="h-5 w-5 shrink-0 text-accent" />
                         <span>{feature}</span>
                       </li>
                     ))}

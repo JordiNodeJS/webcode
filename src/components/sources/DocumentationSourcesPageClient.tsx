@@ -12,7 +12,8 @@ import {
   CheckCircle,
   ExternalLink,
   FileText,
-  TrendingUp
+  TrendingUp,
+  Calendar
 } from "@/lib/icons";
 
 export default function DocumentationSourcesPageClient() {
@@ -258,7 +259,7 @@ export default function DocumentationSourcesPageClient() {
 
                 <div className="bg-accent/10 p-6 rounded-2xl border-2 border-accent/20">
                   <h4 className="font-bold text-lg mb-3">
-                    📅 Relevance of PMI 2014 Study
+                    <Calendar className="mr-2 inline h-5 w-5" />Relevance of PMI 2014 Study
                   </h4>
                   <p className="text-sm text-muted-foreground mb-3">
                     Although this study is from 2014, it remains the most recent

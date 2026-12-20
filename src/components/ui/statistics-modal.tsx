@@ -1,7 +1,9 @@
 "use client";
 
 import { useId } from "react";
-import { ExternalLink, X } from "@/lib/icons";
+import { ExternalLink, X,
+  BarChart3, ClipboardList, Globe, Lightbulb
+} from "@/lib/icons";
 import { Button } from "./button";
 
 interface StatisticsModalProps {
@@ -92,7 +94,7 @@ export function StatisticsModal({
           {/* Source */}
           <div className="bg-primary/10 p-4 rounded-xl border-2 border-primary/20">
             <h3 className="font-bold text-lg mb-2 flex items-center gap-2">
-              📊 Fuente Oficial
+              <BarChart3 className="mr-2 inline h-5 w-5" />Fuente Oficial
             </h3>
             <p className="font-semibold mb-2">{source}</p>
             {sourceUrl && (
@@ -111,7 +113,7 @@ export function StatisticsModal({
           {/* Detailed Explanation */}
           <div className="bg-muted/50 p-4 rounded-xl">
             <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
-              📋 Explicación Detallada
+              <ClipboardList className="mr-2 inline h-5 w-5" />Explicación Detallada
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               {detailedExplanation}
@@ -122,7 +124,7 @@ export function StatisticsModal({
           {context && (
             <div className="bg-accent/10 p-4 rounded-xl border-2 border-accent/20">
               <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
-                🌍 Contexto
+                <Globe className="mr-2 inline h-5 w-5" />Contexto
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 {context}
@@ -134,7 +136,7 @@ export function StatisticsModal({
           {impact && (
             <div className="bg-secondary/10 p-4 rounded-xl border-2 border-secondary/20">
               <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
-                💡 Impacto
+                <Lightbulb className="mr-2 inline h-5 w-5" />Impacto
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 {impact}

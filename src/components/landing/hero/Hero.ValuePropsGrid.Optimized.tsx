@@ -82,10 +82,10 @@ const valueProps: ValueProp[] = [
     title: "Rendimiento cuidado",
     staticGradient: "teal",
     features: [
-      "<2.5s tiempo de carga",
+      "Velocidad cuidada desde el diseño",
       "Hosting incluido el primer año",
-      "Core Web Vitals en verde",
-      "CDN global optimizado"
+      "Core Web Vitals trabajados",
+      "Imágenes optimizadas"
     ]
   },
   {

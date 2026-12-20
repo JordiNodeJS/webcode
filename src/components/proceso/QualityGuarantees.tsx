@@ -1,17 +1,17 @@
 "use client";
 
+import { Check, Lock, ShieldCheck, Star, type NombreIcono, ICONOS_POR_NOMBRE} from "@/lib/icons";
 import { WSFadeIn } from "@/components/animations/ws-fade-in";
-import { SingleEmojiToSvg } from "@/components/ui/emoji-to-svg";
 import { soporteIncluido } from "@/lib/garantia";
 
 interface Garantia {
-  icono: string;
+  icono: NombreIcono;
   titulo: string;
   descripcion: string;
 }
 
 interface QualityGuaranteesProps {
-  garantias: Garantia[];
+  garantias: readonly Garantia[];
 }
 
 export default function QualityGuarantees({
@@ -58,20 +58,10 @@ export default function QualityGuarantees({
                     {/* Icono con efecto */}
                     <div className="relative mb-4 inline-block">
                       <div className="transform group-hover:scale-110 group-hover:rotate-12 transition-transform duration-500">
-                        <SingleEmojiToSvg
-                          emoji={garantia.icono}
-                          size="xl"
-                          variant="primary"
-                          className="text-5xl md:text-6xl"
-                        />
+                        {(() => { const Icono = ICONOS_POR_NOMBRE[garantia.icono]; return <Icono className="h-12 w-12 text-primary" />; })()}
                       </div>
                       <div className="absolute inset-0 blur-xl opacity-0 group-hover:opacity-50 transition-opacity duration-500">
-                        <SingleEmojiToSvg
-                          emoji={garantia.icono}
-                          size="xl"
-                          variant="primary"
-                          className="text-5xl md:text-6xl"
-                        />
+                        {(() => { const Icono = ICONOS_POR_NOMBRE[garantia.icono]; return <Icono className="h-12 w-12 text-primary" />; })()}
                       </div>
                     </div>
 
@@ -111,11 +101,11 @@ export default function QualityGuarantees({
                   {/* Título principal con icono */}
                   <div className="text-center mb-8">
                     <div className="inline-flex items-center gap-3 mb-4">
-                      <div className="text-5xl">🛡️</div>
+                      <ShieldCheck className="h-12 w-12  " />
                       <h3 className="text-3xl md:text-4xl font-bold text-gradient-webcode">
                         Protección del Cliente
                       </h3>
-                      <div className="text-5xl">🔐</div>
+                      <Lock className="h-12 w-12  " />
                     </div>
                     <p className="text-muted-foreground">
                       Tu inversión está protegida en cada paso del camino
@@ -128,30 +118,22 @@ export default function QualityGuarantees({
                       <div className="absolute -inset-1 bg-primary/20 rounded-2xl blur-xl group-hover/card:blur-2xl transition-all duration-300" />
                       <div className="relative bg-card/50 backdrop-blur-sm border border-primary/30 rounded-2xl p-6 hover:border-primary/50 transition-all duration-300">
                         <div className="flex items-center gap-3 mb-4">
-                          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center text-2xl shadow-lg">
-                            🔐
-                          </div>
+                          <Lock className="h-6 w-6  " />
                           <h4 className="text-xl font-bold text-foreground">
                             Seguridad contractual
                           </h4>
                         </div>
                         <ul className="space-y-3">
                           <li className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors duration-300">
-                            <span className="text-primary font-bold text-lg flex-shrink-0 flex items-center justify-center w-5 h-5">
-                              ✓
-                            </span>
+                            <Check className="h-5 w-5 text-primary " />
                             <span>Contrato con entregables definidos</span>
                           </li>
                           <li className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors duration-300">
-                            <span className="text-primary font-bold text-lg flex-shrink-0 flex items-center justify-center w-5 h-5">
-                              ✓
-                            </span>
+                            <Check className="h-5 w-5 text-primary " />
                             <span>Pagos por milestones (40%, 35%, 25%)</span>
                           </li>
                           <li className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors duration-300">
-                            <span className="text-primary font-bold text-lg flex-shrink-0 flex items-center justify-center w-5 h-5">
-                              ✓
-                            </span>
+                            <Check className="h-5 w-5 text-primary " />
                             <span>Hosting incluido el primer año</span>
                           </li>
                         </ul>
@@ -163,30 +145,22 @@ export default function QualityGuarantees({
                       <div className="absolute -inset-1 bg-secondary/20 rounded-2xl blur-xl group-hover/card:blur-2xl transition-all duration-300" />
                       <div className="relative bg-card/50 backdrop-blur-sm border border-secondary/30 rounded-2xl p-6 hover:border-secondary/50 transition-all duration-300">
                         <div className="flex items-center gap-3 mb-4">
-                          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-secondary to-secondary/70 flex items-center justify-center text-2xl shadow-lg">
-                            🛡️
-                          </div>
+                          <ShieldCheck className="h-6 w-6  " />
                           <h4 className="text-xl font-bold text-foreground">
                             Soporte y backup
                           </h4>
                         </div>
                         <ul className="space-y-3">
                           <li className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors duration-300">
-                            <span className="text-secondary font-bold text-lg flex-shrink-0 flex items-center justify-center w-5 h-5">
-                              ✓
-                            </span>
+                            <Check className="h-5 w-5 text-secondary " />
                             <span>Revisión directa conmigo</span>
                           </li>
                           <li className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors duration-300">
-                            <span className="text-secondary font-bold text-lg flex-shrink-0 flex items-center justify-center w-5 h-5">
-                              ✓
-                            </span>
+                            <Check className="h-5 w-5 text-secondary " />
                             <span>Backup completo y versionado Git</span>
                           </li>
                           <li className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors duration-300">
-                            <span className="text-secondary font-bold text-lg flex-shrink-0 flex items-center justify-center w-5 h-5">
-                              ✓
-                            </span>
+                            <Check className="h-5 w-5 text-secondary " />
                             <span>{soporteIncluido}</span>
                           </li>
                         </ul>
@@ -197,11 +171,11 @@ export default function QualityGuarantees({
                   {/* Badge de confianza */}
                   <div className="mt-8 text-center">
                     <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-primary/20 via-secondary/20 to-primary/20 border border-primary/30">
-                      <span className="text-2xl">⭐</span>
+                      <Star className="h-6 w-6  " />
                       <span className="text-sm font-semibold text-foreground">
                         Hablas directamente conmigo, sin intermediarios
                       </span>
-                      <span className="text-2xl">⭐</span>
+                      <Star className="h-6 w-6  " />
                     </div>
                   </div>
                 </div>

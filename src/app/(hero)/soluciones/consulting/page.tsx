@@ -4,6 +4,7 @@ import { SolucionCard } from "@/components/soluciones";
 import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
 import { precios } from "@/lib/precios";
 import { Button } from "@/components/ui/button";
+import { Briefcase, Building2, Check, Euro, Handshake, Lightbulb, Rocket, Settings, Target, TrendingUp, Zap } from "@/lib/icons";
 
 export const metadata: Metadata = {
   title: "Consultoría Tecnológica | WEBCODE",
@@ -23,7 +24,7 @@ export default function ConsultingPage() {
       <section className="relative overflow-hidden bg-[image:linear-gradient(to_right,rgb(var(--primary-rgb)_/_0.03),rgb(var(--accent-rgb)_/_0.03),rgb(var(--secondary-rgb)_/_0.03)),linear-gradient(to_bottom_right,rgb(var(--primary-rgb)_/_0.05),rgb(var(--accent-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05))] dark:bg-[image:linear-gradient(to_right,rgb(var(--primary-rgb)_/_0.05),rgb(var(--accent-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05)),linear-gradient(to_bottom_right,rgb(var(--primary-rgb)_/_0.10),rgb(var(--accent-rgb)_/_0.10),rgb(var(--secondary-rgb)_/_0.10))] pt-24 pb-20 md:pb-32">
         <div className="container mx-auto max-w-6xl px-4 relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-primary/20 to-accent/20 dark:from-primary/30 dark:to-accent/30 text-primary dark:text-primary font-bold uppercase text-sm tracking-wider rounded-full border border-primary/30">
+            <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-primary/20 to-accent/20 dark:from-primary/30 dark:to-accent/30 text-primary dark:text-primary font-bold text-sm tracking-wider rounded-full border border-primary/30">
               Consultoría Tech
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground">
@@ -71,7 +72,7 @@ export default function ConsultingPage() {
         <div className="grid md:grid-cols-2 gap-8">
           {[
             {
-              icon: "🏗️",
+              icon: Building2,
               title: "Arquitectura de Software",
               description:
                 "Diseño la arquitectura técnica de tu web, tu tienda o tu aplicación de pedidos.",
@@ -85,7 +86,7 @@ export default function ConsultingPage() {
               ]
             },
             {
-              icon: "🚀",
+              icon: Rocket,
               title: "Digitalizar tu negocio",
               description:
                 "Paso tu forma de trabajar a la web sin complicarte la vida.",
@@ -99,7 +100,7 @@ export default function ConsultingPage() {
               ]
             },
             {
-              icon: "⚡",
+              icon: Zap,
               title: "Optimización de Procesos",
               description:
                 "Automatizo lo repetitivo: pedidos, avisos y envíos.",
@@ -113,7 +114,7 @@ export default function ConsultingPage() {
               ]
             },
             {
-              icon: "👨‍💼",
+              icon: Briefcase,
               title: "Acompañamiento técnico",
               description:
                 "Un técnico de cabecera, sin equipo ni intermediarios: hablas conmigo.",
@@ -128,7 +129,7 @@ export default function ConsultingPage() {
             }
           ].map((service) => (
             <SolucionCard key={service.title}>
-              <div className="text-5xl mb-4">{service.icon}</div>
+              <service.icon className="mb-4 h-12 w-12 text-primary" />
               <h3 className="text-2xl font-bold mb-3">{service.title}</h3>
               <p className="text-muted-foreground mb-4">
                 {service.description}
@@ -136,7 +137,7 @@ export default function ConsultingPage() {
               <ul className="space-y-2 text-sm">
                 {service.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2">
-                    <span className="text-primary font-bold">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-primary" />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -159,44 +160,44 @@ export default function ConsultingPage() {
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                icon: "💡",
+                icon: Lightbulb,
                 title: "Experiencia Real",
                 description:
                   "Más de 5 años construyendo webs y tiendas para negocios reales."
               },
               {
-                icon: "🎯",
+                icon: Target,
                 title: "Foco en resultados",
                 description:
                   "No solo te recomiendo: lo construyo y lo dejo funcionando."
               },
               {
-                icon: "🤝",
+                icon: Handshake,
                 title: "Sin humo",
                 description:
                   "Nada de presentaciones vacías: trabajo sobre tu web y tu negocio."
               },
               {
-                icon: "⚙️",
+                icon: Settings,
                 title: "Tecnología actual",
                 description:
                   "Trabajo con tecnología actual y mantenible, sin atarte a mí."
               },
               {
-                icon: "📈",
+                icon: TrendingUp,
                 title: "Pensado para crecer",
                 description:
                   "Diseño soluciones que crecen contigo, sin rehacerlo todo."
               },
               {
-                icon: "💰",
+                icon: Euro,
                 title: "Cuentas claras",
                 description:
                   "Te digo qué cuesta cada paso y qué obtienes a cambio, antes de empezar."
               }
             ].map((reason) => (
               <SolucionCard key={reason.title} hover={false}>
-                <div className="text-4xl mb-3 text-center">{reason.icon}</div>
+                <reason.icon className="mb-3 h-10 w-10 text-primary" />
                 <h3 className="text-xl font-bold mb-2 text-center">
                   {reason.title}
                 </h3>

@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
     const emailResult = await sendBriefingEmailWithResend(briefingData);
 
     if (!emailResult.success) {
-      console.error("❌ Error enviando email de briefing:", emailResult.error);
+      console.error("Error enviando email de briefing:", emailResult.error);
       throw new Error(emailResult.error || "Error enviando email");
     }
 
@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
       timestamp: new Date().toISOString()
     });
   } catch (error) {
-    console.error("❌ Error en formulario de briefing:", error);
+    console.error("Error en formulario de briefing:", error);
 
     if (error instanceof z.ZodError) {
       return NextResponse.json(
@@ -124,7 +124,7 @@ async function sendBriefingEmailWithResend(
 
     return { success: true, id: result.data?.id };
   } catch (error) {
-    console.error("❌ Error en sendBriefingEmailWithResend:", error);
+    console.error("Error en sendBriefingEmailWithResend:", error);
     return {
       success: false,
       error: error instanceof Error ? error.message : "Error desconocido"
@@ -163,14 +163,14 @@ function generateBriefingEmailTemplate(
     <body>
       <div class="container">
         <div class="header">
-          <h1>📋 Nuevo Briefing de Proyecto</h1>
+          <h1>Nuevo Briefing de Proyecto</h1>
           <p>Recibido el ${new Date(data.timestamp).toLocaleString("es-ES")}</p>
         </div>
         
         <div class="content">
           <!-- Información de Contacto -->
           <div class="section">
-            <div class="section-title">👤 Información de Contacto</div>
+            <div class="section-title">Información de Contacto</div>
             <div class="field">
               <div class="label">Nombre:</div>
               <div class="value">${data.nombre}</div>
@@ -207,7 +207,7 @@ function generateBriefingEmailTemplate(
 
           <!-- Objetivos del Proyecto -->
           <div class="section">
-            <div class="section-title">🎯 Objetivos del Proyecto</div>
+            <div class="section-title">Objetivos del Proyecto</div>
             <div class="field">
               <div class="label">Objetivo Principal:</div>
               <div class="value">${data.objetivoPrincipal}</div>
@@ -238,7 +238,7 @@ function generateBriefingEmailTemplate(
 
           <!-- Público Objetivo -->
           <div class="section">
-            <div class="section-title">👥 Público Objetivo</div>
+            <div class="section-title">Público Objetivo</div>
             <div class="field">
               <div class="label">Descripción del Público:</div>
               <div class="value">${data.publicoObjetivo}</div>
@@ -279,7 +279,7 @@ function generateBriefingEmailTemplate(
 
           <!-- Funcionalidades -->
           <div class="section">
-            <div class="section-title">⚙️ Funcionalidades Requeridas</div>
+            <div class="section-title">Funcionalidades Requeridas</div>
             <div class="field">
               <div class="label">Tipo de Proyecto:</div>
               <div class="checkbox-list">
@@ -316,7 +316,7 @@ function generateBriefingEmailTemplate(
 
           <!-- Estilo Visual -->
           <div class="section">
-            <div class="section-title">🎨 Estilo Visual y Marca</div>
+            <div class="section-title">Estilo Visual y Marca</div>
             <div class="field">
               <div class="label">Identidad Corporativa:</div>
               <div class="value">${formatIdentidad(data.tieneIdentidadCorporativa)}</div>
@@ -353,7 +353,7 @@ function generateBriefingEmailTemplate(
 
           <!-- Contenidos -->
           <div class="section">
-            <div class="section-title">📝 Contenidos</div>
+            <div class="section-title">Contenidos</div>
             <div class="field">
               <div class="label">Contenidos Disponibles:</div>
               <div class="value">${data.contenidosDisponibles ? "Sí" : "No"}</div>
@@ -374,7 +374,7 @@ function generateBriefingEmailTemplate(
 
           <!-- Requisitos Técnicos -->
           <div class="section">
-            <div class="section-title">🔧 Requisitos Técnicos</div>
+            <div class="section-title">Requisitos Técnicos</div>
             <div class="field">
               <div class="label">Tiene Hosting Actual:</div>
               <div class="value">${data.tieneHostingActual ? "Sí" : "No"}</div>
@@ -420,7 +420,7 @@ function generateBriefingEmailTemplate(
             data.comoConociste
               ? `
           <div class="section">
-            <div class="section-title">🔍 Cómo nos conoció</div>
+            <div class="section-title">Cómo nos conoció</div>
             <div class="field">
               <div class="value">${data.comoConociste}</div>
             </div>
@@ -431,7 +431,7 @@ function generateBriefingEmailTemplate(
 
           <!-- Consentimiento RGPD -->
           <div class="consent">
-            <div class="label">✅ Consentimiento RGPD:</div>
+            <div class="label">Consentimiento RGPD:</div>
             <div>El usuario ha aceptado la política de privacidad el ${new Date(data.timestamp).toLocaleString("es-ES")}</div>
           </div>
           
@@ -461,7 +461,7 @@ function generateBriefingPlainTextEmail(
   }
 ): string {
   return `
-📋 NUEVO BRIEFING DE PROYECTO - WEBCODE
+NUEVO BRIEFING DE PROYECTO - WEBCODE
 
 Recibido el ${new Date(data.timestamp).toLocaleString("es-ES")}
 
@@ -522,7 +522,7 @@ ${data.informacionAdicional ? `=== INFORMACIÓN ADICIONAL ===\n${data.informacio
 
 ${data.comoConociste ? `=== CÓMO NOS CONOCIÓ ===\n${data.comoConociste}\n` : ""}
 
-✅ CONSENTIMIENTO RGPD:
+CONSENTIMIENTO RGPD:
 El usuario ha aceptado la política de privacidad el ${new Date(data.timestamp).toLocaleString("es-ES")}
 
 === INFORMACIÓN TÉCNICA ===

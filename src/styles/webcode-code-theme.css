@@ -81,7 +81,7 @@
 }
 
 .webcode-code-header-left::before {
-  content: "⚡";
+  content: "";
   font-size: 1rem;
   color: oklch(var(--primary));
 }

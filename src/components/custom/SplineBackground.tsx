@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * 🎬 SplineBackground Component
+ * SplineBackground Component
  * 
  * Componente reutilizable para integrar escenas 3D de Spline en Next.js 16.
  * Sigue las mejores prácticas del tutorial oficial de Spline.
@@ -171,7 +171,7 @@ export function SplineBackground({
 
   // Validación: Si el preset no existe, usar fallback
   if (!presetConfig) {
-    console.error(`❌ Preset "${preset}" no encontrado en SPLINE_PRESETS.`, {
+    console.error(` Preset "${preset}" no encontrado en SPLINE_PRESETS.`, {
       preset,
       availablePresets: Object.keys(SPLINE_PRESETS)
     });
@@ -224,7 +224,7 @@ export function SplineBackground({
   if (hasError && retryCount >= maxRetries) {
     if (showError) {
       // Opcional: mostrar mensaje discreto en consola
-      console.warn("⚠️ Spline scene failed to load after retries, falling back to gradient background");
+      console.warn("Spline scene failed to load after retries, falling back to gradient background");
     }
     // No renderizar nada - degradación elegante
     return null;

@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Eye } from "@/lib/icons";
+import { Eye,
+  MessageCircle, Rocket
+} from "@/lib/icons";
 import styles from "./Hero.CallToAction.module.css";
 
 /**
@@ -48,7 +50,7 @@ export function CallToAction() {
       >
         <span className="relative z-10 flex items-center">
           ¿Hablamos?
-          <span className="ml-2 text-lg">💬</span>
+          <MessageCircle className="h-5 w-5  ml-2" />
         </span>
       </Link>
 
@@ -72,7 +74,7 @@ export function CallToAction() {
         className="inline-flex items-center gap-2 px-6 py-3 bg-background/80 backdrop-blur-sm border border-border text-foreground font-semibold rounded-xl shadow-3d-sm hover:shadow-3d-md transition-all duration-300 hover:scale-105"
       >
         <span>Portfolio</span>
-        <span className="text-lg">🚀</span>
+        <Rocket className="h-5 w-5  " />
       </a>
     </div>
   );

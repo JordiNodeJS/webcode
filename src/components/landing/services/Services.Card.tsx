@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, type LucideIcon} from "@/lib/icons";
 import Link from "next/link";
 import { useLayoutEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -16,7 +17,7 @@ import { serviceCardVariants, serviceCardGlowVariants } from "@/lib/variants";
 
 interface ServiceCardProps {
   id: number;
-  icon: string;
+  icon: LucideIcon;
   title: string;
   subtitle: string;
   features: string[];
@@ -78,7 +79,7 @@ export function ServiceCard({
 
       <CardHeader className="relative z-10 pb-4 pt-8">
         <div className="flex items-start gap-4 mb-6">
-          <div className="text-5xl">{icon}</div>
+          {(() => { const Icono = icon; return <Icono className="h-12 w-12 text-primary" />; })()}
           <div className="flex-1">
             <CardTitle
               className="text-3xl font-black text-foreground dark:text-white mb-1"
@@ -86,7 +87,7 @@ export function ServiceCard({
             >
               {title}
             </CardTitle>
-            <CardDescription className="text-sm font-bold uppercase tracking-wider text-primary">
+            <CardDescription className="text-sm font-bold tracking-wider text-primary">
               {subtitle}
             </CardDescription>
           </div>
@@ -109,9 +110,7 @@ export function ServiceCard({
                   key={`${title}-${index}`}
                   className="flex items-start gap-2"
                 >
-                  <span className="text-primary font-bold text-lg mt-0.5">
-                    ✓
-                  </span>
+                  <Check className="h-5 w-5 text-primary " />
                   <div className="flex-1">
                     <p className="font-bold text-foreground dark:text-white leading-relaxed">
                       {title}

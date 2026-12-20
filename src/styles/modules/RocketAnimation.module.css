@@ -8,7 +8,7 @@
 
 .rocketIcon::after {
   /* Trail effect that follows the rocket */
-  content: "✨";
+  content: "";
   position: absolute;
   top: 0;
   left: 0;

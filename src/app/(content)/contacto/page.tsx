@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/features/contact/ContactForm";
+import { Check } from "@/lib/icons";
 
 export const metadata: Metadata = {
   title: "Contacto - WEBCODE | ¿Hablamos?",
@@ -47,19 +48,19 @@ export default function ContactoPage() {
             </h2>
             <ul className="space-y-3 text-muted-foreground">
               <li className="flex items-start gap-3">
-                <span className="text-primary font-bold">✓</span>
+                <Check className="h-5 w-5 shrink-0 text-primary" />
                 <span>Páginas web únicas con diseños originales</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-primary font-bold">✓</span>
+                <Check className="h-5 w-5 shrink-0 text-primary" />
                 <span>Presupuesto cerrado antes de empezar, sin sorpresas</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-primary font-bold">✓</span>
+                <Check className="h-5 w-5 shrink-0 text-primary" />
                 <span>Sistema de gestión propio de alto rendimiento</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-primary font-bold">✓</span>
+                <Check className="h-5 w-5 shrink-0 text-primary" />
                 <span>Específicamente preparado para optimización SEO</span>
               </li>
             </ul>

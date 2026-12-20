@@ -1,5 +1,6 @@
 "use client";
 
+import { CheckCircle, MessageCircle, Palette, Rocket, Search, Target, Zap } from "@/lib/icons";
 import { useRef } from "react";
 import { useAnimationContext } from "@/contexts/AnimationContext";
 import { fasesProceso } from "@/lib/proceso";
@@ -10,7 +11,7 @@ export function WorkflowSection() {
   const { disableAnimationsForSection: _disableAnimationsForSection } =
     useAnimationContext();
 
-  const workflowIcons = ["🔍", "🎯", "🎨", "⚡", "✅", "🚀"];
+  const workflowIcons = [Search, Target, Palette, Zap, CheckCircle, Rocket];
   const workflowSteps = fasesProceso.map((fase, index) => ({
     number: fase.numero,
     title: fase.titulo,
@@ -65,7 +66,7 @@ export function WorkflowSection() {
                     {step.number}
                   </div>
                   <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-accent flex items-center justify-center text-white text-lg shadow-3d-sm">
-                    {step.icon}
+                    <step.icon className="h-4 w-4" />
                   </div>
                 </div>
 
@@ -115,14 +116,14 @@ export function WorkflowSection() {
                 className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-xl shadow-3d-md hover:shadow-3d-lg transition-all duration-300 hover:scale-105"
               >
                 <span>¿Hablamos?</span>
-                <span className="text-lg">💬</span>
+                <MessageCircle className="h-5 w-5  " />
               </a>
               <a
                 href="/soluciones"
                 className="inline-flex items-center gap-2 px-8 py-4 bg-background/80 backdrop-blur-sm border border-border text-foreground font-semibold rounded-xl shadow-3d-sm hover:shadow-3d-md transition-all duration-300 hover:scale-105"
               >
                 <span>Ver Servicios</span>
-                <span className="text-lg">🚀</span>
+                <Rocket className="h-5 w-5  " />
               </a>
             </div>
           </div>

@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Suspense } from "react";
 import { NetworkBackground } from "@/components/proceso/NetworkBackground";
+import { Building2, Check, CheckCircle, ClipboardList, Handshake, MapPin, Palette, Rocket, Zap } from "@/lib/icons";
 
 const WSFadeIn = dynamic(() =>
   import("@/components/animations/ws-fade-in").then((m) => m.WSFadeIn)
@@ -76,7 +77,7 @@ const fases = [
       "Cronograma detallado del proyecto"
     ],
     participacion: "8-10 horas (discovery, content review)",
-    icono: "📋"
+    icono: "ClipboardList"
   },
   {
     numero: 2,
@@ -97,7 +98,7 @@ const fases = [
       "Brief técnico completo"
     ],
     participacion: "4-6 horas (revisiones técnicas)",
-    icono: "🏗️"
+    icono: "Building2"
   },
   {
     numero: 3,
@@ -118,7 +119,7 @@ const fases = [
       "Prototipo navegable"
     ],
     participacion: "2-3 horas/semana (design feedback)",
-    icono: "🎨"
+    icono: "Palette"
   },
   {
     numero: 4,
@@ -139,7 +140,7 @@ const fases = [
       "Documentación técnica completa"
     ],
     participacion: "1-2 horas/semana (testing, reviews)",
-    icono: "⚡"
+    icono: "Zap"
   },
   {
     numero: 5,
@@ -160,7 +161,7 @@ const fases = [
       "Aprobación final del cliente"
     ],
     participacion: "3-4 horas (testing, validación)",
-    icono: "✅"
+    icono: "CheckCircle"
   },
   {
     numero: 6,
@@ -181,65 +182,65 @@ const fases = [
       soporteIncluido
     ],
     participacion: "4-6 horas (training, launch)",
-    icono: "🚀"
+    icono: "Rocket"
   }
 ];
 
 const garantias = [
   {
-    icono: "✅",
+    icono: "CheckCircle",
     titulo: "Updates semanales",
     descripcion: "Demos funcionales cada semana"
   },
   {
-    icono: "🔄",
+    icono: "RefreshCw",
     titulo: "2 rounds revisiones",
     descripcion: "Por cada fase del proyecto"
   },
   {
-    icono: "📂",
+    icono: "FolderOpen",
     titulo: "Código fuente",
     descripcion: "Acceso completo al código"
   },
   {
-    icono: "📚",
+    icono: "BookOpen",
     titulo: "Documentación",
     descripcion: "Técnica y de usuario detallada"
   },
   {
-    icono: "🛡️",
+    icono: "ShieldCheck",
     titulo: "30 días de soporte incluido",
     descripcion: "Tras el lanzamiento"
   },
   {
-    icono: "🔒",
+    icono: "Lock",
     titulo: "Backup completo",
     descripcion: "Versionado del proyecto"
   }
-];
+] as const;
 
 const canales = [
   {
-    icono: "📧",
+    icono: "Mail",
     titulo: "Email prioritario",
     descripcion: "Canal principal del proyecto"
   },
   {
-    icono: "💬",
+    icono: "MessageCircle",
     titulo: "WhatsApp Business",
     descripcion: "Para consultas rápidas"
   },
   {
-    icono: "📹",
+    icono: "Video",
     titulo: "Videollamadas",
     descripcion: "Reuniones semanales de seguimiento"
   },
   {
-    icono: "🔗",
+    icono: "Link2",
     titulo: "Slack/Teams",
     descripcion: "Para proyectos enterprise"
   }
-];
+] as const;
 
 export default function ProcesoPage() {
   return (
@@ -279,7 +280,7 @@ export default function ProcesoPage() {
             <div className="text-center max-w-5xl mx-auto space-y-8">
               {/* Badge superior */}
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 backdrop-blur-sm">
-                <span className="text-2xl">🚀</span>
+                <Rocket className="h-6 w-6  " />
                 <span className="text-sm font-semibold text-primary">
                   Metodología Profesional
                 </span>
@@ -299,16 +300,16 @@ export default function ProcesoPage() {
               {/* Trust Indicators Mejorados */}
               <div className="flex flex-wrap justify-center gap-4 md:gap-6 pt-8">
                 {[
-                  { icon: "✓", text: "Transparencia total" },
-                  { icon: "✓", text: "Updates semanales" },
-                  { icon: "✓", text: "Compromisos por escrito" }
+                  { icon: Check, text: "Transparencia total" },
+                  { icon: Check, text: "Updates semanales" },
+                  { icon: Check, text: "Compromisos por escrito" }
                 ].map((item) => (
                   <div
                     key={item.text}
                     className="group flex items-center gap-2 px-4 py-2 rounded-full bg-card/80 backdrop-blur-sm border border-primary/20 hover:border-primary/50 transition-all duration-300 hover:scale-105"
                   >
                     <span className="text-primary font-bold text-xl group-hover:scale-125 transition-transform duration-300">
-                      {item.icon}
+                      <item.icon className="h-5 w-5" />
                     </span>
                     <span className="text-sm md:text-base font-medium text-foreground">
                       {item.text}
@@ -343,7 +344,7 @@ export default function ProcesoPage() {
                   href="/briefing"
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-card/80 backdrop-blur-sm border-2 border-primary/30 text-foreground font-semibold shadow-lg hover:shadow-xl hover:border-primary/60 transition-all duration-300 hover:scale-105"
                 >
-                  <span>📋</span>
+                  <ClipboardList className="inline h-5 w-5" />
                   <span>¿Qué es el Briefing?</span>
                 </Link>
               </div>
@@ -396,7 +397,7 @@ export default function ProcesoPage() {
           <WSFadeIn delay={0.2}>
             <div className="text-center max-w-4xl mx-auto space-y-8">
               {/* Icono decorativo estático (optimizado) */}
-              <div className="inline-block text-6xl md:text-7xl">🚀</div>
+              <Rocket className="h-12 w-12  " />
 
               {/* Título */}
               <h2 className="text-3xl md:text-4xl lg:text-6xl font-bold text-gradient-webcode leading-tight">
@@ -458,16 +459,16 @@ export default function ProcesoPage() {
               <div className="pt-8">
                 <div className="flex flex-wrap justify-center gap-4 md:gap-6">
                   {[
-                    { icon: "⚡", text: "Trato directo conmigo" },
-                    { icon: "🤝", text: "Sin compromiso" },
-                    { icon: "📍", text: "Barcelona local" }
+                    { icon: Zap, text: "Trato directo conmigo" },
+                    { icon: Handshake, text: "Sin compromiso" },
+                    { icon: MapPin, text: "Barcelona local" }
                   ].map((item) => (
                     <div
                       key={item.text}
                       className="group flex items-center gap-2 px-4 py-2 rounded-full bg-card/80 backdrop-blur-sm border border-primary/20 hover:border-primary/50 transition-all duration-300 hover:scale-105"
                     >
                       <span className="text-xl group-hover:scale-125 transition-transform duration-300">
-                        {item.icon}
+                        <item.icon className="h-5 w-5" />
                       </span>
                       <span className="text-sm md:text-base font-medium text-foreground">
                         {item.text}

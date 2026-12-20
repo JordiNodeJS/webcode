@@ -1,5 +1,6 @@
 "use client";
 
+import { Calendar, Lightbulb, MessageCircle, Rocket, Search, ShoppingCart, Sparkles, Target, Wrench } from "@/lib/icons";
 import { useRef } from "react";
 import { useAnimationContext } from "@/contexts/AnimationContext";
 import { cn } from "@/lib/utils";
@@ -18,9 +19,9 @@ export function EnhancedServicesSection() {
   const services = [
     {
       id: 1,
-      icon: "🚀",
+      icon: Rocket,
       title: "Desarrollo Web",
-      subtitle: "SITIOS WEB PROFESIONALES",
+      subtitle: "Sitios web profesionales",
       description:
         "Te hago la web de tu negocio a medida: para tu comercio de barrio, para vender tus productos o para mostrar tu obra si eres artista o artesano.",
       features: [
@@ -36,9 +37,9 @@ export function EnhancedServicesSection() {
     },
     {
       id: 2,
-      icon: "🛠️",
+      icon: Wrench,
       title: "Mantenimiento",
-      subtitle: "TU WEB SIEMPRE FUNCIONANDO",
+      subtitle: "Tu web siempre funcionando",
       description:
         "Me encargo de que tu web siga rápida, segura y actualizada: copias de seguridad, actualizaciones y pequeños cambios sin que tengas que pelearte con la técnica.",
       features: [
@@ -54,9 +55,9 @@ export function EnhancedServicesSection() {
     },
     {
       id: 3,
-      icon: "🛒",
+      icon: ShoppingCart,
       title: "E-commerce",
-      subtitle: "TIENDAS ONLINE QUE VENDEN",
+      subtitle: "Tiendas online que venden",
       description:
         "Te monto tu tienda online a medida para vender tus productos: catálogo, pagos, pedidos y envíos, desde tu barrio hasta donde vendas.",
       features: [
@@ -72,9 +73,9 @@ export function EnhancedServicesSection() {
     },
     {
       id: 4,
-      icon: "🎯",
+      icon: Target,
       title: "Landing Pages",
-      subtitle: "UNA PÁGINA, UN OBJETIVO",
+      subtitle: "Una página, un objetivo",
       description:
         "Una página directa para presentar un producto, un servicio o una campaña y que quien llegue te escriba o te compre, sin rodeos.",
       features: [
@@ -90,9 +91,9 @@ export function EnhancedServicesSection() {
     },
     {
       id: 5,
-      icon: "✨",
+      icon: Sparkles,
       title: "Rediseño Web",
-      subtitle: "TU WEB VIEJA, COMO NUEVA",
+      subtitle: "Tu web vieja, como nueva",
       description:
         "Si tu web se ha quedado vieja, lenta o no se ve bien en el móvil, la rehago con tecnología actual cuidando que Google no pierda lo que ya te conoce.",
       features: [
@@ -108,9 +109,9 @@ export function EnhancedServicesSection() {
     },
     {
       id: 6,
-      icon: "📅",
+      icon: Calendar,
       title: "Reservas y Citas",
-      subtitle: "TU AGENDA EN LA WEB",
+      subtitle: "Tu agenda en la web",
       description:
         "Para peluquerías, consultas y negocios con cita: tus clientes reservan desde la web en los huecos que tú abras y tú recibes la agenda ordenada, con recordatorios automáticos.",
       features: [
@@ -126,9 +127,9 @@ export function EnhancedServicesSection() {
     },
     {
       id: 7,
-      icon: "🔍",
+      icon: Search,
       title: "SEO",
-      subtitle: "MÁS VISIBILIDAD, MÁS CLIENTES",
+      subtitle: "Más visibilidad, más clientes",
       description:
         "SEO técnico: velocidad, estructura y datos claros para que Google entienda tu web y la posicione. Sin anuncios ni publicación de contenidos.",
       features: [
@@ -149,9 +150,9 @@ export function EnhancedServicesSection() {
     },
     {
       id: 8,
-      icon: "💡",
+      icon: Lightbulb,
       title: "Consultoría",
-      subtitle: "ANTES DE CONSTRUIR, LO PENSAMOS",
+      subtitle: "Antes de construir, lo pensamos",
       description:
         "Si no sabes qué necesita tu negocio o tu web se ha quedado vieja, lo revisamos juntos y te digo qué haría yo, sin venderte humo.",
       features: [
@@ -247,14 +248,14 @@ export function EnhancedServicesSection() {
                     colors.icon
                   )}
                 >
-                  {service.icon}
+                  <service.icon className="h-8 w-8" />
                 </div>
 
                 {/* Content */}
                 <div className="mb-6">
                   <div
                     className={cn(
-                      "text-sm font-semibold uppercase tracking-wide mb-2",
+                      "text-sm font-semibold tracking-wide mb-2",
                       colors.accent
                     )}
                   >
@@ -337,7 +338,7 @@ export function EnhancedServicesSection() {
               className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-xl shadow-3d-md hover:shadow-3d-lg transition-all duration-300 hover:scale-105"
             >
               <span>¿Hablamos?</span>
-              <span className="text-lg">💬</span>
+              <MessageCircle className="h-5 w-5  " />
             </a>
           </div>
         </div>

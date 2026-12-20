@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
       }
     });
   } catch (error) {
-    console.error("❌ Error generando PDF de briefing:", error);
+    console.error("Error generando PDF de briefing:", error);
 
     if (error instanceof z.ZodError) {
       return NextResponse.json(
@@ -138,7 +138,7 @@ async function generateBriefingPDF(
   doc.setFontSize(20);
   doc.setFont("helvetica", "bold");
   doc.setTextColor(255, 255, 255);
-  doc.text("📋 BRIEFING DE PROYECTO", margin, 20);
+  doc.text("BRIEFING DE PROYECTO", margin, 20);
 
   doc.setFontSize(10);
   doc.setFont("helvetica", "normal");
@@ -151,7 +151,7 @@ async function generateBriefingPDF(
   yPosition = 45;
 
   // 1. Información de Contacto
-  addSectionTitle("Información de Contacto", "👤");
+  addSectionTitle("Información de Contacto", "");
   addField("Nombre completo", data.nombre, true);
   addField("Email", data.email, true);
   addField("Teléfono", data.telefono);
@@ -159,7 +159,7 @@ async function generateBriefingPDF(
   addField("Sitio Web Actual", data.sitioWeb);
 
   // 2. Objetivos del Proyecto
-  addSectionTitle("Objetivos del Proyecto", "🎯");
+  addSectionTitle("Objetivos del Proyecto", "");
   addField("Objetivo Principal", data.objetivoPrincipal, true);
   addField("Problemas a Resolver", data.problemasResolver, true);
   addField("Objetivos Específicos", data.objetivosEspecificos);
@@ -174,21 +174,21 @@ async function generateBriefingPDF(
   addField("Plazo Preferido", formatPlazo(data.plazoPreferido), true);
 
   // 3. Público Objetivo Detallado
-  addSectionTitle("Público Objetivo Detallado", "👥");
+  addSectionTitle("Público Objetivo Detallado", "");
   addField("Rango de Edad", data.edadRango);
   addField("Ubicación Geográfica", data.ubicacionGeografica);
   addField("Dispositivos Principales", data.dispositivosPrincipales, true);
   addField("Idiomas Necesarios", data.idiomasNecesarios, true);
 
   // 4. Funcionalidades
-  addSectionTitle("Funcionalidades Requeridas", "⚙️");
+  addSectionTitle("Funcionalidades Requeridas", "");
   addField("Tipo de Proyecto", data.tipoProyecto, true);
   addField("Funcionalidades Esenciales", data.funcionalidadesEsenciales, true);
   addField("Otras Funcionalidades", data.funcionalidadesDeseadas);
   addField("Integraciones Necesarias", data.integracionesNecesarias);
 
   // 5. Estilo Visual
-  addSectionTitle("Estilo Visual y Marca", "🎨");
+  addSectionTitle("Estilo Visual y Marca", "");
   addField(
     "Identidad Corporativa",
     formatIdentidad(data.tieneIdentidadCorporativa),
@@ -201,7 +201,7 @@ async function generateBriefingPDF(
   addField("Tono de Comunicación", data.tonoComunicacion, true);
 
   // 6. Contenidos
-  addSectionTitle("Contenidos", "📝");
+  addSectionTitle("Contenidos", "");
   addField("Contenidos Disponibles", data.contenidosDisponibles);
   addField(
     "Número de Páginas Estimadas",
@@ -213,7 +213,7 @@ async function generateBriefingPDF(
   addField("Necesita Videos", data.necesitaVideos);
 
   // 7. Requisitos Técnicos
-  addSectionTitle("Requisitos Técnicos", "🔧");
+  addSectionTitle("Requisitos Técnicos", "");
   addField("Tiene Hosting Actual", data.tieneHostingActual);
   addField("Necesita Registrar Dominio", data.necesitaDominio);
   addField("Necesita Migración", data.necesitaMigracion);

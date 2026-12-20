@@ -72,7 +72,7 @@ export async function POST(request: NextRequest) {
     const emailResult = await sendEmailWithResend(contactData);
 
     if (!emailResult.success) {
-      console.error("❌ Error enviando email:", emailResult.error);
+      console.error("Error enviando email:", emailResult.error);
       throw new Error(emailResult.error || "Error enviando email");
     }
 
@@ -83,7 +83,7 @@ export async function POST(request: NextRequest) {
       timestamp: new Date().toISOString()
     });
   } catch (error) {
-    console.error("❌ Error en formulario de contacto:", error);
+    console.error("Error en formulario de contacto:", error);
 
     if (error instanceof z.ZodError) {
       return NextResponse.json(
@@ -139,7 +139,7 @@ async function sendEmailWithResend(
 
     return { success: true, id: result.data?.id };
   } catch (error) {
-    console.error("❌ Error en sendEmailWithResend:", error);
+    console.error("Error en sendEmailWithResend:", error);
     return {
       success: false,
       error: error instanceof Error ? error.message : "Error desconocido"
@@ -207,7 +207,7 @@ function _generateEmailTemplate(data: unknown): string {
     <body>
       <div class="container">
         <div class="header">
-          <h1>🚀 Nueva consulta de WEBCODE</h1>
+          <h1>Nueva consulta de WEBCODE</h1>
           <p>Recibida el ${new Date(safe.timestamp).toLocaleString("es-ES")}</p>
         </div>
         
@@ -237,7 +237,7 @@ function _generateEmailTemplate(data: unknown): string {
           </div>
           
           <div class="consent">
-            <div class="label">✅ Consentimiento RGPD:</div>
+            <div class="label">Consentimiento RGPD:</div>
             <div>El usuario ha aceptado la política de privacidad el ${new Date(
               safe.consentTimestamp
             ).toLocaleString("es-ES")}</div>
@@ -273,7 +273,7 @@ function generatePlainTextEmail(data: unknown): string {
   };
 
   return `
-🚀 NUEVA CONSULTA DE WEBCODE
+NUEVA CONSULTA DE WEBCODE
 
 Recibida el ${new Date(safe.timestamp).toLocaleString("es-ES")}
 
@@ -284,7 +284,7 @@ TIPO DE SERVICIO: ${serviceTypeLabels[safe.serviceType] || safe.serviceType}
 MENSAJE:
 ${safe.message}
 
-✅ CONSENTIMIENTO RGPD:
+CONSENTIMIENTO RGPD:
 El usuario ha aceptado la política de privacidad el ${new Date(
     safe.consentTimestamp
   ).toLocaleString("es-ES")}

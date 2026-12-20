@@ -98,7 +98,7 @@ export function usePerformanceMonitor(options: PerformanceMonitorOptions = {}) {
       setPerformanceData(newData);
 
       if (logToConsole) {
-        console.log(`🔍 Performance Monitor:`, {
+        console.log(`Performance Monitor:`, {
           state: isIdle ? "REPOSO" : "ACTIVO",
           fps: `${fps} FPS`,
           memory: `${memory} MB`,
@@ -202,7 +202,7 @@ export function useComponentPerformanceMonitor(componentName: string) {
     setRenderCount(renderCountRef.current);
 
     if (process.env.NODE_ENV === "development") {
-      console.log(`🎯 ${componentName} render #${renderCountRef.current}`);
+      console.log(`${componentName} render #${renderCountRef.current}`);
     }
   }, [componentName]);
 
@@ -210,7 +210,7 @@ export function useComponentPerformanceMonitor(componentName: string) {
     renderCount,
     uptime,
     logRender: (reason?: string) => {
-      console.log(`🔄 ${componentName} re-render:`, {
+      console.log(`${componentName} re-render:`, {
         count: renderCountRef.current,
         reason: reason || "unknown",
         uptime: `${Math.round(uptime / 1000)}s`

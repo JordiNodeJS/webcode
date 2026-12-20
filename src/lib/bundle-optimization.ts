@@ -32,7 +32,7 @@ export const preloadCriticalComponents = () => {
 // Bundle size analysis helper
 export const logBundleMetrics = () => {
   if (process.env.NODE_ENV === "development") {
-    console.group("🎯 Bundle Optimization Metrics");
+    console.group("Bundle Optimization Metrics");
     console.log("First Load JS Target: < 200kB");
     console.log("Route Size Target: < 50kB");
     console.log("Middleware Target: < 20kB");

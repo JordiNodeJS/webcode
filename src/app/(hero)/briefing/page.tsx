@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Check, ClipboardList, Handshake, MapPin, RefreshCw, Rocket, Zap } from "@/lib/icons";
 
 const WSFadeIn = dynamic(() =>
   import("@/components/animations/ws-fade-in").then((m) => m.WSFadeIn)
@@ -54,7 +55,7 @@ const cicloFases = [
     numero: 1,
     titulo: "Discovery & Briefing",
     subtitulo: "Briefing inicial",
-    emoji: "📋",
+    emoji: "ClipboardList",
     descripcion:
       "Recopilación completa de información del cliente: objetivos, público, funcionalidades, estilo visual y restricciones técnicas.",
     actividades: [
@@ -75,7 +76,7 @@ const cicloFases = [
     numero: 2,
     titulo: "Estrategia & Arquitectura",
     subtitulo: "Especificaciones",
-    emoji: "🔍",
+    emoji: "Search",
     descripcion:
       "Traducción de requisitos en especificaciones técnicas y funcionales concretas. Definición de arquitectura y stack tecnológico.",
     actividades: [
@@ -96,7 +97,7 @@ const cicloFases = [
     numero: 3,
     titulo: "Diseño UX/UI",
     subtitulo: "Prototipado visual",
-    emoji: "🎨",
+    emoji: "Palette",
     descripcion:
       "Creación de wireframes, mockups y prototipos interactivos. Definición del sistema de diseño y experiencia de usuario.",
     actividades: [
@@ -117,7 +118,7 @@ const cicloFases = [
     numero: 4,
     titulo: "Desarrollo & Integración",
     subtitulo: "Implementación",
-    emoji: "⚡",
+    emoji: "Zap",
     descripcion:
       "Implementación del diseño con código limpio y tecnologías modernas. Desarrollo de funcionalidades e integraciones.",
     actividades: [
@@ -138,7 +139,7 @@ const cicloFases = [
     numero: 5,
     titulo: "Testing & Optimización",
     subtitulo: "Control de calidad",
-    emoji: "✅",
+    emoji: "CheckCircle",
     descripcion:
       "Pruebas exhaustivas de funcionalidad, rendimiento, compatibilidad y accesibilidad. Validación con el cliente.",
     actividades: [
@@ -159,7 +160,7 @@ const cicloFases = [
     numero: 6,
     titulo: "Launch & Soporte",
     subtitulo: "Publicación y acompañamiento",
-    emoji: "🚀",
+    emoji: "Rocket",
     descripcion:
       "Publico la web, te enseño a gestionarla y sigo cerca con soporte y mantenimiento después del lanzamiento.",
     actividades: [
@@ -176,12 +177,12 @@ const cicloFases = [
       "Plan de mantenimiento"
     ]
   }
-];
+] as const;
 
 // Categorías de información a recopilar en el briefing
 const categoriasInfo = [
   {
-    icono: "🎯",
+    icono: "Target",
     titulo: "Objetivos del Proyecto",
     descripcion: "¿Qué quieres lograr con esta web?",
     items: [
@@ -193,7 +194,7 @@ const categoriasInfo = [
     ]
   },
   {
-    icono: "👥",
+    icono: "Users",
     titulo: "Público Objetivo",
     descripcion: "¿A quién va dirigido tu proyecto?",
     items: [
@@ -205,7 +206,7 @@ const categoriasInfo = [
     ]
   },
   {
-    icono: "⚙️",
+    icono: "Settings",
     titulo: "Funcionalidades Requeridas",
     descripcion: "¿Qué debe hacer tu web?",
     items: [
@@ -217,7 +218,7 @@ const categoriasInfo = [
     ]
   },
   {
-    icono: "🎨",
+    icono: "Palette",
     titulo: "Estilo Visual y Marca",
     descripcion: "¿Cómo debe verse y sentirse?",
     items: [
@@ -229,7 +230,7 @@ const categoriasInfo = [
     ]
   },
   {
-    icono: "📝",
+    icono: "FileText",
     titulo: "Contenidos",
     descripcion: "¿Qué información mostrar?",
     items: [
@@ -241,7 +242,7 @@ const categoriasInfo = [
     ]
   },
   {
-    icono: "🔧",
+    icono: "Wrench",
     titulo: "Restricciones Técnicas",
     descripcion: "¿Hay limitaciones o requisitos técnicos?",
     items: [
@@ -252,41 +253,41 @@ const categoriasInfo = [
       "Cumplimiento legal (RGPD, cookies)"
     ]
   }
-];
+] as const;
 
 // Beneficios del briefing profesional
 const beneficios = [
   {
-    icono: "🎯",
+    icono: "Target",
     titulo: "Claridad total",
     descripcion: "Todos entienden qué se va a construir y por qué"
   },
   {
-    icono: "💰",
+    icono: "Euro",
     titulo: "Ahorro de costes",
     descripcion: "Evita cambios costosos durante el desarrollo"
   },
   {
-    icono: "⏱️",
+    icono: "Clock",
     titulo: "Entregas a tiempo",
     descripcion: "Planning realista basado en requisitos claros"
   },
   {
-    icono: "✅",
+    icono: "CheckCircle",
     titulo: "Expectativas alineadas",
     descripcion: "Cliente y equipo en la misma página desde el día 1"
   },
   {
-    icono: "📊",
+    icono: "BarChart3",
     titulo: "Decisiones basadas en datos",
     descripcion: "Análisis de mercado y competencia informan el diseño"
   },
   {
-    icono: "🔄",
+    icono: "RefreshCw",
     titulo: "Proceso optimizado",
     descripcion: "Flujo de trabajo eficiente y sin sorpresas"
   }
-];
+] as const;
 
 export default function BriefingPage() {
   return (
@@ -301,7 +302,7 @@ export default function BriefingPage() {
             <div className="text-center max-w-5xl mx-auto space-y-8">
               {/* Badge superior */}
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border-4 border-primary/30 backdrop-blur-sm shadow-brutal">
-                <span className="text-2xl">📋</span>
+                <ClipboardList className="h-6 w-6  " />
                 <span className="text-sm font-bold text-primary">
                   Fase Fundamental
                 </span>
@@ -321,16 +322,16 @@ export default function BriefingPage() {
               {/* Trust Indicators Mejorados */}
               <div className="flex flex-wrap justify-center gap-4 md:gap-6 pt-8">
                 {[
-                  { icon: "✓", text: "Sin sorpresas" },
-                  { icon: "✓", text: "Expectativas claras" },
-                  { icon: "✓", text: "Planning realista" }
+                  { icon: Check, text: "Sin sorpresas" },
+                  { icon: Check, text: "Expectativas claras" },
+                  { icon: Check, text: "Planning realista" }
                 ].map((item) => (
                   <div
                     key={item.text}
                     className="group flex items-center gap-2 px-4 py-2 rounded-xl bg-card/80 backdrop-blur-sm border-3 border-primary/20 hover:border-primary/50 transition-all duration-300 hover:scale-105 shadow-brutal-sm hover:shadow-brutal"
                   >
                     <span className="text-primary font-bold text-xl group-hover:scale-125 transition-transform duration-300">
-                      {item.icon}
+                      <item.icon className="h-5 w-5" />
                     </span>
                     <span className="text-sm md:text-base font-bold text-foreground">
                       {item.text}
@@ -395,7 +396,7 @@ export default function BriefingPage() {
           <WSFadeIn delay={0.2}>
             <div className="text-center max-w-4xl mx-auto mb-16 space-y-4">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border-3 border-primary/30 backdrop-blur-sm shadow-brutal-sm mb-6">
-                <span className="text-xl">🔄</span>
+                <RefreshCw className="h-5 w-5  " />
                 <span className="text-sm font-bold text-primary">
                   Proceso Completo
                 </span>
@@ -461,7 +462,7 @@ export default function BriefingPage() {
           <WSFadeIn delay={0.2}>
             <div className="text-center max-w-4xl mx-auto space-y-8">
               {/* Icono decorativo estático (optimizado) */}
-              <div className="inline-block text-6xl md:text-7xl">🚀</div>
+              <Rocket className="h-12 w-12  " />
 
               {/* Título */}
               <h2 className="text-3xl md:text-4xl lg:text-6xl font-black text-gradient-webcode leading-tight">
@@ -523,16 +524,16 @@ export default function BriefingPage() {
               <div className="pt-8">
                 <div className="flex flex-wrap justify-center gap-4 md:gap-6">
                   {[
-                    { icon: "⚡", text: "Consulta gratuita 30 min" },
-                    { icon: "🤝", text: "Sin compromiso" },
-                    { icon: "📍", text: "Barcelona & Online" }
+                    { icon: Zap, text: "Consulta gratuita 30 min" },
+                    { icon: Handshake, text: "Sin compromiso" },
+                    { icon: MapPin, text: "Barcelona & Online" }
                   ].map((item) => (
                     <div
                       key={item.text}
                       className="group flex items-center gap-2 px-4 py-2 rounded-xl bg-card/80 backdrop-blur-sm border-3 border-primary/20 hover:border-primary/50 transition-all duration-300 hover:scale-105 shadow-brutal-sm"
                     >
                       <span className="text-xl group-hover:scale-125 transition-transform duration-300">
-                        {item.icon}
+                        <item.icon className="h-5 w-5" />
                       </span>
                       <span className="text-sm md:text-base font-bold text-foreground">
                         {item.text}

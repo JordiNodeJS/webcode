@@ -11,25 +11,24 @@ const trustIndicators: TrustIndicator[] = [
   {
     id: "rgpd",
     icon: <Shield className="h-4 w-4 text-primary" />,
-    text: "Cumplimiento RGPD"
+    text: "Privacidad y formularios cuidados"
   },
   {
     id: "spain",
     icon: <MapPin className="h-4 w-4 text-secondary-foreground" />,
-    text: "Normativas España"
+    text: "Barcelona y comarcas"
   },
   {
     id: "barcelona",
     icon: <Users className="h-4 w-4 text-primary" />,
-    text: "Barcelona Local"
+    text: "Trato directo conmigo"
   }
 ];
 
 /**
  * Indicadores de confianza
  *
- * Server Component que muestra los badges de confianza y cumplimiento
- * legal para generar credibilidad en el mercado español.
+ * Datos honestos, sin sellos ni certificaciones inventadas.
  */
 export function TrustIndicators() {
   return (
@@ -38,7 +37,7 @@ export function TrustIndicators() {
         <WSFadeIn key={indicator.id} delay={0.2 + index * 0.1}>
           <div className="flex items-center gap-2 text-sm text-muted-foreground bg-background/50 backdrop-blur-sm px-4 py-2 rounded-lg shadow-3d-sm">
             {indicator.icon}
-            <span className="font-medium">✓ {indicator.text}</span>
+            <span className="font-medium">{indicator.text}</span>
           </div>
         </WSFadeIn>
       ))}

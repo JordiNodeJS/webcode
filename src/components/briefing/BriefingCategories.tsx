@@ -1,17 +1,20 @@
 "use client";
 
+import { ICONOS_POR_NOMBRE, type NombreIcono } from "@/lib/icons";
+
+
 import { motion } from "framer-motion";
 import { WSFadeIn } from "@/components/animations/ws-fade-in";
 
 interface Categoria {
-  icono: string;
+  icono: NombreIcono;
   titulo: string;
   descripcion: string;
-  items: string[];
+  items: readonly string[];
 }
 
 interface BriefingCategoriesProps {
-  categorias: Categoria[];
+  categorias: readonly Categoria[];
 }
 
 export default function BriefingCategories({
@@ -28,9 +31,7 @@ export default function BriefingCategories({
           >
             {/* Icono y título */}
             <div className="space-y-3 mb-4">
-              <div className="text-5xl group-hover:scale-110 transition-transform duration-300">
-                {categoria.icono}
-              </div>
+              {(() => { const Icono = ICONOS_POR_NOMBRE[categoria.icono]; return <Icono className="h-12 w-12 text-primary group-hover:scale-110 transition-transform duration-300" />; })()}
               <h3 className="text-xl font-black text-foreground">
                 {categoria.titulo}
               </h3>

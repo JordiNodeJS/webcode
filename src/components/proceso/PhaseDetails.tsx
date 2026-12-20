@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "@/lib/icons";
 import { useId, useEffect, useState } from "react";
 import { WSFadeIn } from "@/components/animations/ws-fade-in";
 import {
@@ -183,7 +184,7 @@ export default function PhaseDetails({ fases }: PhaseDetailsProps) {
                           />
                         </svg>
                       </div>
-                      <h4 className="text-sm font-bold text-foreground uppercase tracking-wide">
+                      <h4 className="text-sm font-bold text-foreground tracking-wide">
                         Actividades
                       </h4>
                     </div>
@@ -256,7 +257,7 @@ export default function PhaseDetails({ fases }: PhaseDetailsProps) {
                           />
                         </svg>
                       </div>
-                      <h4 className="text-sm font-bold text-foreground uppercase tracking-wide">
+                      <h4 className="text-sm font-bold text-foreground tracking-wide">
                         Entregables
                       </h4>
                     </div>
@@ -266,9 +267,7 @@ export default function PhaseDetails({ fases }: PhaseDetailsProps) {
                           key={`${baseId}-${fase.numero}-entregable-${idx}`}
                           className="flex items-center gap-3 text-sm text-muted-foreground bg-gradient-to-r from-secondary/5 to-transparent p-3 rounded-lg hover:from-secondary/10 transition-all duration-300"
                         >
-                          <span className="text-secondary font-bold text-lg flex-shrink-0 flex items-center justify-center w-5 h-5">
-                            ✓
-                          </span>
+                          <Check className="h-5 w-5 text-secondary " />
                           <span className="hover:text-foreground transition-colors duration-300 leading-relaxed">
                             {entregable}
                           </span>
@@ -297,7 +296,7 @@ export default function PhaseDetails({ fases }: PhaseDetailsProps) {
                         </svg>
                       </div>
                       <div>
-                        <p className="text-xs font-semibold text-primary uppercase tracking-wide mb-1">
+                        <p className="text-xs font-semibold text-primary tracking-wide mb-1">
                           Tu participación
                         </p>
                         <p className="text-sm font-semibold text-foreground">

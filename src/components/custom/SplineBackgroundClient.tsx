@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * 🎬 SplineBackground Client Wrapper
+ * SplineBackground Client Wrapper
  * 
  * Wrapper de Client Component para usar SplineBackground con dynamic import
  * Compatible con Next.js 16 Server Components
@@ -39,7 +39,7 @@ export function SplineBackgroundClient(props: SplineBackgroundProps) {
           setComponent(() => mod.SplineBackground);
         })
         .catch((error) => {
-          console.warn("⚠️ Spline no disponible, usando fondo de respaldo:", error.message || error);
+          console.warn("Spline no disponible, usando fondo de respaldo:", error.message || error);
           loadFailed = true;
           setHasError(true);
         });

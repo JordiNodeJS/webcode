@@ -3,19 +3,19 @@
  *
  * Estrategia multi-familia para originalidad y coherencia:
  *
- * 🎯 Lucide (lucide-react) - Iconos primarios de UI
+ * Lucide (lucide-react) - Iconos primarios de UI
  *    → Navegación, acciones, estados básicos
  *
- * 🚀 Heroicons (hi2) - Características y secciones
+ * Heroicons (hi2) - Características y secciones
  *    → Features, servicios, highlights
  *
- * 💎 Phosphor (pi) - Creatividad y sectores
+ * Phosphor (pi) - Creatividad y sectores
  *    → Floristería, peluquería, diseño, arte
  *
- * 🔧 Font Awesome (fa6) - Tecnologías y marcas
+ * Font Awesome (fa6) - Tecnologías y marcas
  *    → React, Node.js, GitHub, LinkedIn
  *
- * ✨ Feather (fi) - Estados y feedback
+ * Feather (fi) - Estados y feedback
  *    → Success, error, warnings, info
  *
  * TARGET: Optimizar bundle size con tree-shaking
@@ -24,6 +24,45 @@
 // ===== IMPORTS PARA USO INTERNO =====
 import {
   Activity,
+  XCircle,
+  Wrench,
+  Video,
+  Truck,
+  Tag,
+  Store,
+  Sparkles,
+  Shuffle,
+  ShoppingBag,
+  ShieldCheck,
+  Save,
+  Repeat,
+  RefreshCw,
+  PenLine,
+  PartyPopper,
+  Palette,
+  Package,
+  MessageCircle,
+  Map,
+  Mail,
+  Magnet,
+  Lock,
+  Link2,
+  Lightbulb,
+  Handshake,
+  Globe,
+  FolderOpen,
+  FlaskConical,
+  Flame,
+  Euro,
+  CreditCard,
+  Compass,
+  ClipboardList,
+  Calendar,
+  Building2,
+  Briefcase,
+  BookOpen,
+  Bell,
+  Ban,
   AlertCircle,
   AlertTriangle,
   ArrowDown,
@@ -74,7 +113,8 @@ import {
   User,
   Users,
   XIcon as X,
-  Zap
+  Zap,
+  type LucideIcon
 } from "lucide-react";
 
 import {
@@ -152,6 +192,45 @@ import {
 // Lucide
 export {
   Activity,
+  XCircle,
+  Wrench,
+  Video,
+  Truck,
+  Tag,
+  Store,
+  Sparkles,
+  Shuffle,
+  ShoppingBag,
+  ShieldCheck,
+  Save,
+  Repeat,
+  RefreshCw,
+  PenLine,
+  PartyPopper,
+  Palette,
+  Package,
+  MessageCircle,
+  Map,
+  Mail,
+  Magnet,
+  Lock,
+  Link2,
+  Lightbulb,
+  Handshake,
+  Globe,
+  FolderOpen,
+  FlaskConical,
+  Flame,
+  Euro,
+  CreditCard,
+  Compass,
+  ClipboardList,
+  Calendar,
+  Building2,
+  Briefcase,
+  BookOpen,
+  Bell,
+  Ban,
   AlertCircle,
   AlertTriangle,
   ArrowDown,
@@ -388,3 +467,43 @@ export const ICON_COMPATIBILITY_MAP = {
 } as const;
 
 export type IconName = keyof typeof ICON_COMPATIBILITY_MAP;
+
+export type { LucideIcon };
+
+// Mapa nombre -> icono para datos que cruzan de servidor a cliente
+// (un componente no se puede serializar como prop).
+export const ICONOS_POR_NOMBRE = {
+  Rocket,
+  Wrench,
+  ShoppingCart,
+  Target,
+  Sparkles,
+  Calendar,
+  Search,
+  Lightbulb,
+  Zap,
+  CheckCircle,
+  Palette,
+  ClipboardList,
+  Euro,
+  Handshake,
+  MapPin,
+  Users,
+  Settings,
+  FileText,
+  BarChart3,
+  RefreshCw,
+  Building2,
+  FolderOpen,
+  BookOpen,
+  ShieldCheck,
+  Lock,
+  Mail,
+  MessageCircle,
+  Video,
+  Link2,
+  Clock,
+  Check,
+} as const;
+
+export type NombreIcono = keyof typeof ICONOS_POR_NOMBRE;

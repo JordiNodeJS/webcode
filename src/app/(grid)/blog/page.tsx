@@ -8,6 +8,7 @@ import Link from "next/link";
 import { BlogCategoriesCard } from "@/components/blog/BlogCategoriesCard";
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { getAllTags, getBlogPosts } from "@/lib/notion";
+import { BookOpen, Palette } from "@/lib/icons";
 
 export const metadata: Metadata = {
   title: "Blog | WebCode - Desarrollo Web y Soluciones Digitales",
@@ -66,7 +67,7 @@ export default async function BlogPage() {
 
       {/* Tutoriales Section */}
       <div className="mb-16 rounded-lg border bg-linear-to-r from-primary/5 to-secondary/5 p-8 dark:from-primary/10 dark:to-secondary/10">
-        <h2 className="mb-4 text-2xl font-bold">📚 Tutoriales Destacados</h2>
+        <h2 className="mb-4 text-2xl font-bold"><BookOpen className="mr-2 inline h-5 w-5" />Tutoriales Destacados</h2>
         <p className="mb-4 text-muted-foreground">
           Guías prácticas para integrar tecnologías modernas en tus proyectos.
         </p>
@@ -77,7 +78,7 @@ export default async function BlogPage() {
             rel="noopener noreferrer"
             className="group flex items-center gap-3 rounded-lg border bg-card p-4 transition-all hover:border-primary hover:shadow-md"
           >
-            <span className="text-2xl">🎨</span>
+            <Palette className="h-6 w-6  " />
             <div>
               <h3 className="font-semibold group-hover:text-primary transition-colors">
                 Guía Spline: Integra Experiencias 3D en Next.js

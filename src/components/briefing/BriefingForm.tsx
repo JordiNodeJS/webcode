@@ -13,7 +13,6 @@ import {
   CardTitle
 } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
-import { SingleEmojiToSvg } from "@/components/ui/emoji-to-svg";
 import {
   Form,
   FormControl,
@@ -40,7 +39,7 @@ import {
   CheckCircle,
   Loader2,
   Send
-} from "@/lib/icons";
+, Lightbulb } from "@/lib/icons";
 import { type BriefingFormData, briefingFormSchema } from "@/types/briefing";
 
 const TOTAL_STEPS = 7;
@@ -484,12 +483,7 @@ export function BriefingForm() {
       {/* Tips */}
       <div className="mt-6 p-4 rounded-lg bg-muted/50 border-2 border-border">
         <p className="text-sm text-muted-foreground text-center">
-          <SingleEmojiToSvg
-            emoji="💡"
-            size="sm"
-            variant="primary"
-            className="inline mr-2"
-          />
+          <Lightbulb className="mr-2 inline h-5 w-5 text-primary" />
           <strong>Tip:</strong> Tu progreso se guarda automáticamente. Puedes
           cerrar esta página y continuar más tarde desde donde lo dejaste.
         </p>

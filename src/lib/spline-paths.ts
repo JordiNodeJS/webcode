@@ -1,5 +1,5 @@
 /**
- * 🎬 Spline Scenes Registry
+ * Spline Scenes Registry
  * 
  * Rutas centralizadas de las escenas 3D de Spline (.splinecode)
  * 

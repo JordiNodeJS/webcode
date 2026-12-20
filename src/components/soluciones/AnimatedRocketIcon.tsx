@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from "react";
 import RocketAnimation from "../../styles/modules/RocketAnimation.module.css";
+import { Flame, ICONOS_POR_NOMBRE, type NombreIcono } from "@/lib/icons";
 
 interface AnimatedRocketIconProps {
-  icon: string;
+  icon: NombreIcono;
   slug: string;
 }
 
@@ -50,7 +51,7 @@ export function AnimatedRocketIcon({ icon, slug }: AnimatedRocketIconProps) {
                 : RocketAnimation.fireHidden
           }`}
         >
-          🔥
+          <Flame className="h-10 w-10 text-secondary" />
         </div>
       )}
 
@@ -72,7 +73,7 @@ export function AnimatedRocketIcon({ icon, slug }: AnimatedRocketIconProps) {
           slug === "web-development" ? handleRocketLeave : undefined
         }
       >
-        {icon}
+        {(() => { const Icono = ICONOS_POR_NOMBRE[icon]; return <Icono className="h-12 w-12 text-primary" />; })()}
       </div>
     </div>
   );

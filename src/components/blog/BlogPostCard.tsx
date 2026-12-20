@@ -60,8 +60,8 @@ export function BlogPostCard({ post, priority = false }: BlogPostCardProps) {
             >
               {post.title}
             </CardTitle>
-            <CardDescription className="text-sm font-semibold text-primary dark:text-primary/95 uppercase tracking-wider mt-1">
-              ARTÍCULO DEL BLOG
+            <CardDescription className="text-sm font-semibold text-primary dark:text-primary/95 tracking-wider mt-1">
+              Artículo del blog
             </CardDescription>
           </div>
         </div>

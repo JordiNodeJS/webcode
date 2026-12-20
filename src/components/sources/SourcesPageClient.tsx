@@ -5,7 +5,9 @@ import { WSFadeIn } from "@/components/animations/ws-fade-in";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatisticsModal } from "@/components/ui/statistics-modal";
-import { AlertTriangle, ExternalLink, FileText, TrendingUp } from "@/lib/icons";
+import { AlertTriangle, ExternalLink, FileText, TrendingUp,
+  Calendar
+} from "@/lib/icons";
 
 export default function SourcesPageClient() {
   const [modalOpen, setModalOpen] = useState<string | null>(null);
@@ -240,7 +242,7 @@ export default function SourcesPageClient() {
 
                 <div className="bg-accent/10 p-6 rounded-2xl border-2 border-accent/20">
                   <h4 className="font-bold text-lg mb-3">
-                    📅 Relevancia del Estudio PMI 2014
+                    <Calendar className="mr-2 inline h-5 w-5" />Relevancia del Estudio PMI 2014
                   </h4>
                   <p className="text-sm text-muted-foreground mb-3">
                     Aunque este estudio es de 2014, sigue siendo la referencia

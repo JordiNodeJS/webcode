@@ -20,7 +20,9 @@ import {
   Target,
   TrendingDown,
   TrendingUp,
-  Zap
+  Zap,
+  Check,
+  X
 } from "@/lib/icons";
 
 // Componentes UI simplificados para evitar dependencias
@@ -368,10 +370,10 @@ const IdleOptimizedCard = React.memo(() => {
                 React 19 - Server Components
               </li>
               <li className="flex items-center justify-center text-center text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-teal-500 group-hover:[transform:translateZ(15px)_scale(1.05)] font-medium transition-all duration-300">
-                🎯 Idle Performance Optimized
+                <Target className="mr-2 inline h-5 w-5" />Idle Performance Optimized
               </li>
               <li className="flex items-center justify-center text-center text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-teal-500 group-hover:[transform:translateZ(15px)_scale(1.05)] font-medium transition-all duration-300">
-                ⚡ GPU Layers Condicionales
+                <Zap className="mr-2 inline h-5 w-5" />GPU Layers Condicionales
               </li>
             </ul>
           </CardContent>
@@ -404,7 +406,7 @@ const testScenarios: TestScenario[] = [
   },
   {
     id: "idle-optimized",
-    name: "🎯 Idle Performance Optimized",
+    name: "Idle Performance Optimized",
     description:
       "GPU layers solo cuando necesario, throttled events, gradientes estáticos",
     component: IdleOptimizedCard
@@ -675,7 +677,7 @@ export function PerformanceTestLab() {
                       className="text-xs text-muted-foreground"
                       data-testid="state-indicator"
                     >
-                      {isIdle ? "🟢 REPOSO" : "🟡 ACTIVO"}
+                      {isIdle ? "REPOSO" : "ACTIVO"}
                     </span>
                   </div>
                 </div>
@@ -791,7 +793,7 @@ export function PerformanceTestLab() {
                       isIdle ? "text-green-600" : "text-orange-600"
                     }`}
                   >
-                    {isIdle ? "✓" : "✗"}
+                    {isIdle ? <Check className="inline h-4 w-4" /> : <X className="inline h-4 w-4" />}
                   </span>
                 </div>
               </div>
@@ -971,7 +973,7 @@ export function PerformanceTestLab() {
               <div className="space-y-4 text-sm">
                 <div className="p-3 bg-green-50 rounded-lg border border-green-200">
                   <h4 className="font-semibold text-green-800 mb-2">
-                    ✅ Indicadores Positivos
+                    <CheckCircle className="mr-2 inline h-5 w-5" />Indicadores Positivos
                   </h4>
                   <ul className="text-green-700 space-y-1 text-xs">
                     <li>• FPS estables en 60 durante reposo</li>
@@ -982,7 +984,7 @@ export function PerformanceTestLab() {
 
                 <div className="p-3 bg-red-50 rounded-lg border border-red-200">
                   <h4 className="font-semibold text-red-800 mb-2">
-                    🚨 Señales de Alerta
+                    <AlertTriangle className="mr-2 inline h-5 w-5" />Señales de Alerta
                   </h4>
                   <ul className="text-red-700 space-y-1 text-xs">
                     <li>• FPS &lt; 58 sin interacción del usuario</li>
@@ -993,7 +995,7 @@ export function PerformanceTestLab() {
 
                 <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
                   <h4 className="font-semibold text-blue-800 mb-2">
-                    📊 Cómo Interpretar
+                    <BarChart3 className="mr-2 inline h-5 w-5" />Cómo Interpretar
                   </h4>
                   <ul className="text-blue-700 space-y-1 text-xs">
                     <li>

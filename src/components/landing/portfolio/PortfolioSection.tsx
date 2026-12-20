@@ -1,5 +1,6 @@
 "use client";
 
+import { BarChart3, Rocket } from "@/lib/icons";
 import { useRef } from "react";
 import Image from "next/image";
 import { useAnimationContext } from "@/contexts/AnimationContext";
@@ -271,14 +272,14 @@ export function PortfolioSection() {
                 className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-xl shadow-3d-md hover:shadow-3d-lg transition-all duration-300 hover:scale-105"
               >
                 <span>Empezar Proyecto</span>
-                <span className="text-lg">🚀</span>
+                <Rocket className="h-5 w-5  " />
               </a>
               <a
                 href="/portfolio"
                 className="inline-flex items-center gap-2 px-8 py-4 bg-background/80 backdrop-blur-sm border border-border text-foreground font-semibold rounded-xl shadow-3d-sm hover:shadow-3d-md transition-all duration-300 hover:scale-105"
               >
                 <span>Ver el caso real</span>
-                <span className="text-lg">📊</span>
+                <BarChart3 className="h-5 w-5  " />
               </a>
             </div>
           </div>

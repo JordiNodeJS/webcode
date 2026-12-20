@@ -1,17 +1,19 @@
 "use client";
 
+import { ICONOS_POR_NOMBRE, type NombreIcono } from "@/lib/icons";
+
+
 import { motion } from "framer-motion";
 import { WSFadeIn } from "@/components/animations/ws-fade-in";
-import { SingleEmojiToSvg } from "@/components/ui/emoji-to-svg";
 
 interface Beneficio {
-  icono: string;
+  icono: NombreIcono;
   titulo: string;
   descripcion: string;
 }
 
 interface BriefingBenefitsProps {
-  beneficios: Beneficio[];
+  beneficios: readonly Beneficio[];
 }
 
 export default function BriefingBenefits({
@@ -33,12 +35,7 @@ export default function BriefingBenefits({
 
             {/* Icono */}
             <div className="mb-4 group-hover:scale-110 transition-transform duration-300">
-              <SingleEmojiToSvg
-                emoji={beneficio.icono}
-                size="xl"
-                variant="primary"
-                className="text-5xl"
-              />
+              {(() => { const Icono = ICONOS_POR_NOMBRE[beneficio.icono]; return <Icono className="h-12 w-12 text-primary" />; })()}
             </div>
 
             {/* Título */}

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * 🎬 SplineBackgroundThemed - Theme-Aware Spline Scene Loader
+ * SplineBackgroundThemed - Theme-Aware Spline Scene Loader
  * 
  * Componente que carga automáticamente la escena Spline apropiada
  * según el tema actual (light/dark mode).
@@ -68,7 +68,7 @@ export function SplineBackgroundThemed({
         setComponent(() => mod.SplineBackground);
       })
       .catch((error) => {
-        console.warn("⚠️ Spline no disponible:", error);
+        console.warn("Spline no disponible:", error);
       });
   }, []);
 

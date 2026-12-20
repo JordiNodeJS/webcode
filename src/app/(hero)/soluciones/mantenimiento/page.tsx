@@ -20,7 +20,8 @@ import {
   Database,
   Monitor,
   Zap,
-  Target
+  Target,
+  Euro
 } from "@/lib/icons";
 
 export default function MantenimientoPage() {
@@ -30,7 +31,7 @@ export default function MantenimientoPage() {
       <section className="relative overflow-hidden bg-[image:linear-gradient(to_right,rgb(var(--primary-rgb)_/_0.03),rgb(var(--secondary-rgb)_/_0.03),rgb(var(--accent-rgb)_/_0.03)),linear-gradient(to_bottom_right,rgb(var(--primary-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05),rgb(var(--accent-rgb)_/_0.05))] dark:bg-[image:linear-gradient(to_right,rgb(var(--primary-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05),rgb(var(--accent-rgb)_/_0.05)),linear-gradient(to_bottom_right,rgb(var(--primary-rgb)_/_0.10),rgb(var(--secondary-rgb)_/_0.10),rgb(var(--accent-rgb)_/_0.10))] pt-24 pb-20 md:pb-32">
         <div className="container mx-auto max-w-6xl px-4 relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-accent/20 to-primary/20 dark:from-accent/30 dark:to-primary/30 text-accent dark:text-accent font-bold uppercase text-sm tracking-wider rounded-full border border-accent/30">
+            <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-accent/20 to-primary/20 dark:from-accent/30 dark:to-primary/30 text-accent dark:text-accent font-bold text-sm tracking-wider rounded-full border border-accent/30">
               Mantenimiento Web
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground">
@@ -270,7 +271,7 @@ export default function MantenimientoPage() {
           </SolucionCard>
 
           <SolucionCard>
-            <div className="text-5xl mb-4">⚡</div>
+            <Zap className="h-12 w-12  mb-4" />
             <h3 className="text-2xl font-bold mb-3">Trato directo</h3>
             <p className="text-muted-foreground">
               Hablas directamente conmigo, la persona que mantiene tu web.
@@ -279,7 +280,7 @@ export default function MantenimientoPage() {
           </SolucionCard>
 
           <SolucionCard>
-            <div className="text-5xl mb-4">💰</div>
+            <Euro className="h-12 w-12  mb-4" />
             <h3 className="text-2xl font-bold mb-3">Precios Justos</h3>
             <p className="text-muted-foreground">
               Un precio base claro, sin costes ocultos. Solo pagas por lo que

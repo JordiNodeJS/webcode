@@ -4,6 +4,7 @@ import { SolucionCard } from "@/components/soluciones";
 import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
 import { precios } from "@/lib/precios";
 import { Button } from "@/components/ui/button";
+import { BarChart3, Bell, Calendar, Check, CreditCard, Settings, Users } from "@/lib/icons";
 
 export const metadata: Metadata = {
   title: "Sistema de Reservas y Citas | WEBCODE",
@@ -23,7 +24,7 @@ export default function ReservasPage() {
       <section className="relative overflow-hidden bg-[image:linear-gradient(to_right,rgb(var(--accent-rgb)_/_0.03),rgb(var(--primary-rgb)_/_0.03),rgb(var(--secondary-rgb)_/_0.03)),linear-gradient(to_bottom_right,rgb(var(--accent-rgb)_/_0.05),rgb(var(--primary-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05))] dark:bg-[image:linear-gradient(to_right,rgb(var(--accent-rgb)_/_0.05),rgb(var(--primary-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05)),linear-gradient(to_bottom_right,rgb(var(--accent-rgb)_/_0.10),rgb(var(--primary-rgb)_/_0.10),rgb(var(--secondary-rgb)_/_0.10))] pt-24 pb-20 md:pb-32">
         <div className="container mx-auto max-w-6xl px-4 relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-accent/20 to-primary/20 dark:from-accent/30 dark:to-primary/30 text-accent dark:text-accent font-bold uppercase text-sm tracking-wider rounded-full border border-accent/30">
+            <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-accent/20 to-primary/20 dark:from-accent/30 dark:to-primary/30 text-accent dark:text-accent font-bold text-sm tracking-wider rounded-full border border-accent/30">
               Reservas y Citas
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground">
@@ -70,7 +71,7 @@ export default function ReservasPage() {
         <div className="grid md:grid-cols-2 gap-8">
           {[
             {
-              icon: "📅",
+              icon: Calendar,
               title: "Calendario online",
               description:
                 "Tus clientes reservan online en los horarios que tú defines, desde cualquier dispositivo. Sin llamadas ni mensajes.",
@@ -82,7 +83,7 @@ export default function ReservasPage() {
               ]
             },
             {
-              icon: "🔔",
+              icon: Bell,
               title: "Recordatorios Automáticos",
               description:
                 "SMS y emails se envían automáticamente. Reduce no-shows hasta un 80%.",
@@ -94,7 +95,7 @@ export default function ReservasPage() {
               ]
             },
             {
-              icon: "⚙️",
+              icon: Settings,
               title: "Gestión de Servicios",
               description:
                 "Define cada servicio con su duración, precio y disponibilidad específica.",
@@ -106,7 +107,7 @@ export default function ReservasPage() {
               ]
             },
             {
-              icon: "💳",
+              icon: CreditCard,
               title: "Pagos y Depósitos",
               description:
                 "Cobra anticipos o pagos completos al reservar. Reduce cancelaciones de última hora.",
@@ -118,7 +119,7 @@ export default function ReservasPage() {
               ]
             },
             {
-              icon: "👥",
+              icon: Users,
               title: "Gestión de Clientes",
               description:
                 "Base de datos automática con historial completo de cada cliente.",
@@ -130,7 +131,7 @@ export default function ReservasPage() {
               ]
             },
             {
-              icon: "📊",
+              icon: BarChart3,
               title: "Reportes y Estadísticas",
               description:
                 "Analiza ocupación, ingresos y tendencias para optimizar tu negocio.",
@@ -143,7 +144,7 @@ export default function ReservasPage() {
             }
           ].map((feature) => (
             <SolucionCard key={feature.title}>
-              <div className="text-5xl mb-4">{feature.icon}</div>
+              <feature.icon className="mb-4 h-12 w-12 text-primary" />
               <h3 className="text-2xl font-bold mb-3">{feature.title}</h3>
               <p className="text-muted-foreground mb-4">
                 {feature.description}
@@ -151,7 +152,7 @@ export default function ReservasPage() {
               <ul className="space-y-2 text-sm">
                 {feature.features.map((item) => (
                   <li key={item} className="flex items-start gap-2">
-                    <span className="text-accent font-bold">✓</span>
+                    <Check className="h-5 w-5 shrink-0 text-accent" />
                     <span>{item}</span>
                   </li>
                 ))}
