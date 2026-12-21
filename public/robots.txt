@@ -15,11 +15,9 @@ Disallow: /amp/
 Allow: /servicios/
 Allow: /sobre-nosotros/
 Allow: /contacto/
-Allow: /casos-de-exito/
 
 # Sitemap location
 Sitemap: https://webcode.es/sitemap.xml
-Sitemap: https://webcode.es/sitemap-0.xml
 
 # Crawl-delay for better server performance
 Crawl-delay: 1

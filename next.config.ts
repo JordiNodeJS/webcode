@@ -254,6 +254,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/casos-de-exito",
+        destination: "/blog",
+        permanent: true
+      },
+      {
         source: "/home",
         destination: "/",
         permanent: true
