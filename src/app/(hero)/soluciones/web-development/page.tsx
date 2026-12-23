@@ -18,6 +18,9 @@ import {
 } from "react-icons/si";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es/soluciones/web-development"
+  },
   title: "Desarrollo Web Profesional | WEBCODE",
   description:
     "Hago webs a medida para tu negocio: webs corporativas, landing pages, tiendas online y aplicaciones de pedidos y gestión, con Next.js, React y TypeScript.",

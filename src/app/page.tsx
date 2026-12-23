@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { HeroSection } from "@/components/landing/hero";
 import { CloudBgClient } from "@/components/landing/hero/CloudBgClient";
 import { EnhancedServicesSection } from "@/components/landing/services";
@@ -17,3 +18,9 @@ export default function Home() {
     </main>
   );
 }
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es"
+  }
+};

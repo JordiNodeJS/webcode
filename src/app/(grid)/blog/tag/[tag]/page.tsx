@@ -22,7 +22,10 @@ export async function generateMetadata({
 
   return {
     title: `${decodedTag} | Blog WebCode`,
-    description: `Artículos sobre ${decodedTag} en el blog de WebCode`
+    description: `Artículos sobre ${decodedTag} en el blog de WebCode`,
+    alternates: {
+      canonical: `https://webcode.es/blog/tag/${encodeURIComponent(decodedTag.toLowerCase())}`
+    }
   };
 }
 

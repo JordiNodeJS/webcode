@@ -30,11 +30,11 @@ export function generateSEOMetadata({
     "SEO Barcelona",
     "desarrollo web moderno"
   ],
-  canonical = "https://webcode.es",
-  ogImage = "https://webcode.es/og-image.jpg",
+  canonical,
+  ogImage = "https://webcode.es/opengraph-image",
   ogType = "website",
   locale = "es_ES",
-  alternateLocales = ["ca_ES", "en_ES"],
+  alternateLocales = [],
   publishedTime,
   modifiedTime,
   author = "WEBCODE",
@@ -65,15 +65,10 @@ export function generateSEOMetadata({
       }
     },
 
-    // Canonical URL
-    alternates: {
-      canonical,
-      languages: {
-        "es-ES": canonical,
-        "ca-ES": `${canonical}?lang=ca`,
-        "en-ES": `${canonical}?lang=en`
-      }
-    },
+    // Canonical URL: solo si la página declara el suyo. Sin canonical por
+    // defecto, ninguna página hereda el de la portada por accidente. Sin
+    // hreflang: no existen versiones ?lang=ca/en reales.
+    ...(canonical && { alternates: { canonical } }),
 
     // Open Graph
     openGraph: {
@@ -82,7 +77,7 @@ export function generateSEOMetadata({
       alternateLocale: alternateLocales,
       title,
       description,
-      url: canonical,
+      url: canonical ?? _baseUrl,
       siteName: "WEBCODE",
       images: [
         {
@@ -90,14 +85,7 @@ export function generateSEOMetadata({
           width: 1200,
           height: 630,
           alt: title,
-          type: "image/jpeg"
-        },
-        {
-          url: "https://webcode.es/og-image-square.jpg",
-          width: 600,
-          height: 600,
-          alt: title,
-          type: "image/jpeg"
+          type: "image/png"
         }
       ],
       ...(publishedTime && { publishedTime }),

@@ -1,5 +1,9 @@
 import Link from "next/link";
 
+export const metadata = {
+  title: "Política de Cookies - WEBCODE"
+};
+
 export default function CookiesPage() {
   return (
     <div className="container mx-auto max-w-4xl px-4 py-12">

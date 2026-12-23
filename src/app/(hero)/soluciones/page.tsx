@@ -16,6 +16,9 @@ import { soporteIncluido } from "@/lib/garantia";
 import { SPLINE_SCENES } from "@/lib/spline-paths";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es/soluciones"
+  },
   title: "Soluciones Digitales | WEBCODE",
   description:
     "Desarrollo web, mantenimiento, tiendas online, landing pages, rediseño, reservas, SEO técnico y consultoría. Hago webs para tu negocio, desde tu barrio hasta donde vendas.",

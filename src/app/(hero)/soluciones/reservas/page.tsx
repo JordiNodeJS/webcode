@@ -7,6 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Calendar, Check, Mail, Settings, Users } from "@/lib/icons";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es/soluciones/reservas"
+  },
   title: "Sistema de Reservas y Citas | WEBCODE",
   description:
     "Agenda online para tu negocio: tus clientes reservan en los horarios que abras, reciben la confirmación por correo y tú gestionas las citas desde tu panel.",

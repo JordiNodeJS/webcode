@@ -7,6 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Check, Euro, FileText, Link2, Search, Smartphone, Tag, Target, Zap } from "@/lib/icons";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es/soluciones/seo/on-page"
+  },
   title: "SEO On-Page & Optimización Técnica | WEBCODE",
   description:
     "SEO on-page técnico: títulos, estructura, velocidad y Core Web Vitals para que Google entienda tu web.",

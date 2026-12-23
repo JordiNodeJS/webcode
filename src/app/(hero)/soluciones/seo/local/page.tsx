@@ -7,6 +7,9 @@ import { Button } from "@/components/ui/button";
 import { BarChart3, Check, ClipboardList, Map, MapPin, Search, Smartphone, Star, Store, Target, CheckCircle} from "@/lib/icons";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es/soluciones/seo/local"
+  },
   title: "SEO local técnico | WEBCODE",
   description:
     "SEO local técnico: datos locales correctos y coherentes en tu web con tu ficha, para que te encuentren cerca de ti.",

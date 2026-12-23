@@ -7,6 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Ban, Compass, Map, Repeat, Shuffle, Tag } from "@/lib/icons";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es/soluciones/seo/off-page"
+  },
   title: "Enlaces internos y estructura | WEBCODE",
   description:
     "SEO técnico de enlaces: enlaces internos, redirecciones, páginas huérfanas y sitemap para que Google recorra tu web sin perderse. No compro enlaces.",

@@ -9,6 +9,9 @@ import { Button } from "@/components/ui/button";
 import { Check, Euro, Mail, PartyPopper, Rocket, Search, ShieldCheck, Smartphone, Target } from "@/lib/icons";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es/soluciones/landing-pages"
+  },
   title: "Landing Pages para que te Contacten | WEBCODE",
   description:
     "Hago landing pages enfocadas a que te contacten: diseño claro, formulario con aviso a tu correo y confirmación automática, velocidad cuidada y SEO técnico básico.",

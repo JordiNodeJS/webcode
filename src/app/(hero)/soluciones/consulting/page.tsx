@@ -7,6 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Briefcase, Building2, Check, Euro, Handshake, Lightbulb, Rocket, Settings, Target, TrendingUp, Zap } from "@/lib/icons";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es/soluciones/consulting"
+  },
   title: "Consultoría Tecnológica | WEBCODE",
   description:
     "Consultoría técnica en primera persona: diagnóstico, arquitectura y plan para tu web o tienda, sin intermediarios.",

@@ -19,6 +19,9 @@ import {
 } from "react-icons/si";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es/soluciones/rediseno"
+  },
   title: "Rediseño de Páginas Web | WEBCODE",
   description:
     "Rediseño tu página web actual con tecnología de hoy: redirecciones y revisión de estructura para cuidar tu posicionamiento, y una web más rápida.",

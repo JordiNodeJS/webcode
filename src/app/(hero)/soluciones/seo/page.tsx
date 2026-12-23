@@ -8,6 +8,9 @@ import { MultipleOffersSchema } from "@/components/seo/MultipleOffersSchema";
 import { BarChart3, Check, Link2, MapPin, PenLine, Search, Target, CheckCircle, XCircle} from "@/lib/icons";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es/soluciones/seo"
+  },
   title: "SEO técnico | WEBCODE",
   description:
     "SEO técnico para tu web: velocidad, estructura, enlaces internos y datos claros para que Google la entienda y la posicione.",
