@@ -16,7 +16,7 @@
     
     # pnpm como package manager
     NPM_FLAGS = "--version"
-    PNPM_VERSION = "9"
+    PNPM_VERSION = "12.30.1"
     
     # Deshabilitar telemetría de Next.js
     NEXT_TELEMETRY_DISABLED = "1"
