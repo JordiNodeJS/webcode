@@ -7,13 +7,25 @@ import { Button } from "@/components/ui/button";
 import { Briefcase, Building2, Check, Euro, Handshake, Lightbulb, Rocket, Settings, Target, TrendingUp, Zap } from "@/lib/icons";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es/soluciones/consulting"
+  },
   title: "Consultoría Tecnológica | WEBCODE",
   description:
     "Consultoría técnica en primera persona: diagnóstico, arquitectura y plan para tu web o tienda, sin intermediarios.",
   openGraph: {
     title: "Consultoría Tecnológica | WEBCODE",
     description:
-      "Consultoría técnica directa con quien desarrolla: diagnóstico, arquitectura y plan sin humo."
+      "Consultoría técnica directa con quien desarrolla: diagnóstico, arquitectura y plan sin humo.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Consultoría Tecnológica | WEBCODE",
+        type: "image/png"
+      }
+    ]
   }
 };
 

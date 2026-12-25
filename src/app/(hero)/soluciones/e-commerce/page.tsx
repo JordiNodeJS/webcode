@@ -9,12 +9,24 @@ import { Button } from "@/components/ui/button";
 import { Check, Lock, Package, Palette, ShoppingCart, Store, Truck } from "@/lib/icons";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es/soluciones/e-commerce"
+  },
   title: "E-commerce & Tiendas Online | WEBCODE",
   description:
     "Hago tiendas online a medida para vender tus productos: catálogo, gestión de pedidos y preparación de envíos, con la complejidad que necesite tu negocio.",
   openGraph: {
     title: "E-commerce & Tiendas Online | WEBCODE",
-    description: "Tiendas online a medida: catálogo, pedidos y envíos."
+    description: "Tiendas online a medida: catálogo, pedidos y envíos.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "E-commerce & Tiendas Online | WEBCODE",
+        type: "image/png"
+      }
+    ]
   }
 };
 

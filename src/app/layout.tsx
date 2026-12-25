@@ -43,8 +43,9 @@ export const metadata: Metadata = {
       "Next.js desarrollo",
       "React Barcelona",
       "TypeScript web development"
-    ],
-    canonical: "https://webcode.es"
+    ]
+    // Sin canonical en el layout raíz: cada página declara el suyo (la
+    // portada en src/app/page.tsx); si no, todas heredan el de la home.
   }),
   metadataBase: new URL("https://webcode.es")
 };

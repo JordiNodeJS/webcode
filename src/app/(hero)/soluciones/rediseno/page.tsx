@@ -19,13 +19,25 @@ import {
 } from "react-icons/si";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es/soluciones/rediseno"
+  },
   title: "Rediseño de Páginas Web | WEBCODE",
   description:
     "Rediseño tu página web actual con tecnología de hoy: redirecciones y revisión de estructura para cuidar tu posicionamiento, y una web más rápida.",
   openGraph: {
     title: "Rediseño de Páginas Web | WEBCODE",
     description:
-      "Rediseño tu página web actual con tecnología de hoy, hablando directamente conmigo."
+      "Rediseño tu página web actual con tecnología de hoy, hablando directamente conmigo.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Rediseño de Páginas Web | WEBCODE",
+        type: "image/png"
+      }
+    ]
   }
 };
 

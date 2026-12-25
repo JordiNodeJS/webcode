@@ -1,6 +1,11 @@
 export const metadata = {
   title: "Sobre Nosotros - WEBCODE",
-  description: "Conoce al equipo y la misión de WEBCODE."
+  description: "Conoce al equipo y la misión de WEBCODE.",
+  // Placeholder: fuera del índice hasta que tenga contenido real.
+  robots: {
+    index: false,
+    follow: false
+  }
 };
 
 export default function AboutPage() {

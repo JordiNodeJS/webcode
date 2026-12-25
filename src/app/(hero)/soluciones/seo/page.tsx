@@ -8,13 +8,25 @@ import { MultipleOffersSchema } from "@/components/seo/MultipleOffersSchema";
 import { BarChart3, Check, Link2, MapPin, PenLine, Search, Target, CheckCircle, XCircle} from "@/lib/icons";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es/soluciones/seo"
+  },
   title: "SEO técnico | WEBCODE",
   description:
     "SEO técnico para tu web: velocidad, estructura, enlaces internos y datos claros para que Google la entienda y la posicione.",
   openGraph: {
     title: "SEO técnico | WEBCODE",
     description:
-      "SEO técnico: velocidad, estructura y que Google entienda tu web."
+      "SEO técnico: velocidad, estructura y que Google entienda tu web.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "SEO técnico | WEBCODE",
+        type: "image/png"
+      }
+    ]
   }
 };
 

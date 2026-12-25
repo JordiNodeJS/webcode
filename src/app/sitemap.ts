@@ -120,21 +120,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9
     },
     {
-      url: `${baseUrl}/politica-privacidad`,
+      url: `${baseUrl}/portfolio`,
       lastModified: currentDate,
-      changeFrequency: "yearly",
-      priority: 0.3
-    },
-    {
-      url: `${baseUrl}/cookies`,
-      lastModified: currentDate,
-      changeFrequency: "yearly",
-      priority: 0.3
+      changeFrequency: "monthly",
+      priority: 0.8
     }
   ];
 
   // Blog: índice, artículos y etiquetas (desde Notion, igual que /blog/sitemap.xml).
-  // /terms y /sobre-nosotros quedan fuera a propósito: contenido placeholder.
+  // /terms, /sobre-nosotros, /politica-privacidad y /cookies quedan fuera:
+  // placeholder o noindex (meterlas daría «Submitted URL marked noindex»).
   const blogUrls: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/blog`,

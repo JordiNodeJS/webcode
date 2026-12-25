@@ -35,6 +35,15 @@ export const metadata: Metadata = {
     title: "Blog | WebCode",
     description:
       "Artículos sobre desarrollo web y soluciones digitales en Barcelona",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Blog | WebCode",
+        type: "image/png"
+      }
+    ],
     type: "website",
     url: "https://webcode.es/blog",
     siteName: "WEBCODE"

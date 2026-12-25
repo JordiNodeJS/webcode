@@ -16,13 +16,25 @@ import { soporteIncluido } from "@/lib/garantia";
 import { SPLINE_SCENES } from "@/lib/spline-paths";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es/soluciones"
+  },
   title: "Soluciones Digitales | WEBCODE",
   description:
     "Desarrollo web, mantenimiento, tiendas online, landing pages, rediseño, reservas, SEO técnico y consultoría. Hago webs para tu negocio, desde tu barrio hasta donde vendas.",
   openGraph: {
     title: "Soluciones Digitales | WEBCODE",
     description:
-      "Desarrollo web, mantenimiento, e-commerce, landing pages, rediseño, reservas, SEO técnico y consultoría para tu negocio."
+      "Desarrollo web, mantenimiento, e-commerce, landing pages, rediseño, reservas, SEO técnico y consultoría para tu negocio.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Soluciones Digitales | WEBCODE",
+        type: "image/png"
+      }
+    ]
   }
 };
 

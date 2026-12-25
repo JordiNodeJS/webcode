@@ -3,6 +3,9 @@ import { ContactForm } from "@/components/features/contact/ContactForm";
 import { Check } from "@/lib/icons";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es/contacto"
+  },
   title: "Contacto - WEBCODE | ¿Hablamos?",
   description:
     "¿Hablamos? Ponte en contacto con WEBCODE para solicitar presupuesto o consultar sobre mis servicios de diseño web profesional en Barcelona.",

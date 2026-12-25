@@ -13,7 +13,6 @@ Disallow: /amp/
 
 # SEO-friendly paths - explicitly allow important pages
 Allow: /servicios/
-Allow: /sobre-nosotros/
 Allow: /contacto/
 
 # Sitemap location

@@ -9,13 +9,25 @@ import { Button } from "@/components/ui/button";
 import { Check, Euro, Mail, PartyPopper, Rocket, Search, ShieldCheck, Smartphone, Target } from "@/lib/icons";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://webcode.es/soluciones/landing-pages"
+  },
   title: "Landing Pages para que te Contacten | WEBCODE",
   description:
     "Hago landing pages enfocadas a que te contacten: diseño claro, formulario con aviso a tu correo y confirmación automática, velocidad cuidada y SEO técnico básico.",
   openGraph: {
     title: "Landing Pages para que te Contacten | WEBCODE",
     description:
-      "Una página pensada para que quien llegue te escriba o te pida presupuesto."
+      "Una página pensada para que quien llegue te escriba o te pida presupuesto.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Landing Pages para que te Contacten | WEBCODE",
+        type: "image/png"
+      }
+    ]
   }
 };
 
