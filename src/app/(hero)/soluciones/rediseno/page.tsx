@@ -28,7 +28,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rediseño de Páginas Web | WEBCODE",
     description:
-      "Rediseño tu página web actual con tecnología de hoy, hablando directamente conmigo."
+      "Rediseño tu página web actual con tecnología de hoy, hablando directamente conmigo.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Rediseño de Páginas Web | WEBCODE",
+        type: "image/png"
+      }
+    ]
   }
 };
 

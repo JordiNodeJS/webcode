@@ -27,7 +27,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Desarrollo Web Profesional | WEBCODE",
     description:
-      "Hago webs a medida para tu negocio, desde tu barrio hasta donde vendas."
+      "Hago webs a medida para tu negocio, desde tu barrio hasta donde vendas.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Desarrollo Web Profesional | WEBCODE",
+        type: "image/png"
+      }
+    ]
   }
 };
 

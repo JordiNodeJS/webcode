@@ -17,7 +17,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SEO técnico | WEBCODE",
     description:
-      "SEO técnico: velocidad, estructura y que Google entienda tu web."
+      "SEO técnico: velocidad, estructura y que Google entienda tu web.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "SEO técnico | WEBCODE",
+        type: "image/png"
+      }
+    ]
   }
 };
 

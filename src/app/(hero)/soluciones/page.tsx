@@ -25,7 +25,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Soluciones Digitales | WEBCODE",
     description:
-      "Desarrollo web, mantenimiento, e-commerce, landing pages, rediseño, reservas, SEO técnico y consultoría para tu negocio."
+      "Desarrollo web, mantenimiento, e-commerce, landing pages, rediseño, reservas, SEO técnico y consultoría para tu negocio.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Soluciones Digitales | WEBCODE",
+        type: "image/png"
+      }
+    ]
   }
 };
 

@@ -18,7 +18,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Landing Pages para que te Contacten | WEBCODE",
     description:
-      "Una página pensada para que quien llegue te escriba o te pida presupuesto."
+      "Una página pensada para que quien llegue te escriba o te pida presupuesto.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Landing Pages para que te Contacten | WEBCODE",
+        type: "image/png"
+      }
+    ]
   }
 };
 

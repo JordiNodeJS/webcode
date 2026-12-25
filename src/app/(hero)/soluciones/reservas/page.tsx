@@ -16,7 +16,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Sistema de Reservas y Citas | WEBCODE",
     description:
-      "Agenda online para negocios por citas, con confirmación por correo y gestión de citas desde tu panel."
+      "Agenda online para negocios por citas, con confirmación por correo y gestión de citas desde tu panel.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Sistema de Reservas y Citas | WEBCODE",
+        type: "image/png"
+      }
+    ]
   }
 };
 

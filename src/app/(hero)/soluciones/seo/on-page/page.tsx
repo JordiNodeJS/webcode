@@ -16,7 +16,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SEO On-Page & Optimización Técnica | WEBCODE",
     description:
-      "Optimización técnica completa de tu web para motores de búsqueda y usuarios."
+      "Optimización técnica completa de tu web para motores de búsqueda y usuarios.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "SEO On-Page & Optimización Técnica | WEBCODE",
+        type: "image/png"
+      }
+    ]
   }
 };
 

@@ -16,7 +16,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SEO local técnico | WEBCODE",
     description:
-      "Datos locales correctos y coherentes en tu web con tu ficha."
+      "Datos locales correctos y coherentes en tu web con tu ficha.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "SEO local técnico | WEBCODE",
+        type: "image/png"
+      }
+    ]
   }
 };
 

@@ -16,7 +16,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Enlaces internos y estructura | WEBCODE",
     description:
-      "Enlaces internos, redirecciones y estructura clara para que Google entienda tu web."
+      "Enlaces internos, redirecciones y estructura clara para que Google entienda tu web.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Enlaces internos y estructura | WEBCODE",
+        type: "image/png"
+      }
+    ]
   }
 };
 

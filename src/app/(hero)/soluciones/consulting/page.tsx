@@ -16,7 +16,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Consultoría Tecnológica | WEBCODE",
     description:
-      "Consultoría técnica directa con quien desarrolla: diagnóstico, arquitectura y plan sin humo."
+      "Consultoría técnica directa con quien desarrolla: diagnóstico, arquitectura y plan sin humo.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Consultoría Tecnológica | WEBCODE",
+        type: "image/png"
+      }
+    ]
   }
 };
 

@@ -17,7 +17,16 @@ export const metadata: Metadata = {
     "Hago tiendas online a medida para vender tus productos: catálogo, gestión de pedidos y preparación de envíos, con la complejidad que necesite tu negocio.",
   openGraph: {
     title: "E-commerce & Tiendas Online | WEBCODE",
-    description: "Tiendas online a medida: catálogo, pedidos y envíos."
+    description: "Tiendas online a medida: catálogo, pedidos y envíos.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "E-commerce & Tiendas Online | WEBCODE",
+        type: "image/png"
+      }
+    ]
   }
 };
 
