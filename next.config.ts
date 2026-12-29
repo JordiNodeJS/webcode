@@ -274,6 +274,21 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true
       },
+      {
+        source: "/servicios",
+        destination: "/soluciones",
+        permanent: true
+      },
+      {
+        source: "/soluciones/seo/on-page",
+        destination: "/soluciones/seo",
+        permanent: true
+      },
+      {
+        source: "/soluciones/seo/off-page",
+        destination: "/soluciones/seo",
+        permanent: true
+      },
       // Redirects de /services a /soluciones
       {
         source: "/services",
