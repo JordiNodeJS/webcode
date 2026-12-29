@@ -289,6 +289,11 @@ const nextConfig: NextConfig = {
         destination: "/soluciones/seo",
         permanent: true
       },
+      {
+        source: "/briefing/formulario",
+        destination: "/briefing",
+        permanent: true
+      },
       // Redirects de /services a /soluciones
       {
         source: "/services",
