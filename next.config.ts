@@ -9,6 +9,10 @@ interface WebpackConfig {
   [key: string]: unknown;
 }
 
+// La rama revamp se despliega en revamp.webcode.es: fuera de buscadores
+// mientras dure el rediseño, sin afectar a main ni a webcode.es.
+const isRevampBranch = process.env.VERCEL_GIT_COMMIT_REF === "revamp";
+
 const nextConfig: NextConfig = {
   // Configuración compatible con Netlify
   output: process.env.NETLIFY ? "standalone" : undefined,
@@ -163,6 +167,9 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: [
+          ...(isRevampBranch
+            ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+            : []),
           // Security Headers
           {
             key: "X-Frame-Options",
