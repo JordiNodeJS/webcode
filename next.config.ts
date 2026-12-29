@@ -247,14 +247,6 @@ const nextConfig: NextConfig = {
   },
 
   // Rewrites para SEO-friendly URLs
-  async rewrites() {
-    return [
-      {
-        source: "/sobre-nosotros",
-        destination: "/about"
-      }
-    ];
-  },
 
   // Redirects para URLs obsoletas o mejoradas
   async redirects() {
@@ -292,6 +284,26 @@ const nextConfig: NextConfig = {
       {
         source: "/briefing/formulario",
         destination: "/briefing",
+        permanent: true
+      },
+      {
+        source: "/about",
+        destination: "/quien-soy",
+        permanent: true
+      },
+      {
+        source: "/portfolio",
+        destination: "/quien-soy",
+        permanent: true
+      },
+      {
+        source: "/privacy",
+        destination: "/politica-privacidad",
+        permanent: true
+      },
+      {
+        source: "/sobre-nosotros",
+        destination: "/quien-soy",
         permanent: true
       },
       // Redirects de /services a /soluciones

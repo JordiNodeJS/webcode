@@ -1,138 +1,69 @@
-/**
- * Página principal del Blog
- * Lista todos los artículos publicados obtenidos desde Notion
- */
-
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BlogCategoriesCard } from "@/components/blog/BlogCategoriesCard";
-import { BlogPostCard } from "@/components/blog/BlogPostCard";
-import { getAllTags, getBlogPosts } from "@/lib/notion";
-import { BookOpen, Palette } from "@/lib/icons";
+import { getBlogPosts } from "@/lib/notion";
 
 export const metadata: Metadata = {
-  title: "Blog | WebCode - Desarrollo Web y Soluciones Digitales",
+  title: "Guías para que tu negocio venda online | webcode",
   description:
-    "Artículos y tutoriales sobre desarrollo web, Next.js, React, TypeScript y las últimas tendencias en tecnología.",
-  keywords: [
-    "blog desarrollo web",
-    "tutoriales programación",
-    "Next.js tutoriales",
-    "React Barcelona",
-    "TypeScript desarrollo",
-    "desarrollo web Barcelona",
-    "tecnología web",
-    "programación web"
-  ],
-  authors: [{ name: "WEBCODE" }],
-  creator: "WEBCODE",
-  publisher: "WEBCODE",
-  category: "Technology",
-  alternates: {
-    canonical: "https://webcode.es/blog"
-  },
-  openGraph: {
-    title: "Blog | WebCode",
-    description:
-      "Artículos sobre desarrollo web y soluciones digitales en Barcelona",
-    images: [
-      {
-        url: "https://webcode.es/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Blog | WebCode",
-        type: "image/png"
-      }
-    ],
-    type: "website",
-    url: "https://webcode.es/blog",
-    siteName: "WEBCODE"
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Blog | WebCode",
-    description:
-      "Artículos sobre desarrollo web y soluciones digitales en Barcelona"
-  }
+    "Guías en llano para pequeños negocios: cuánto cuesta una web, cómo salir en Google Maps, reservas online y vender tus productos desde tu barrio.",
+  alternates: { canonical: "https://webcode.es/blog" }
 };
 
-// Revalidar cada 1 hora
 export const revalidate = 3600;
 
-export default async function BlogPage() {
-  const { posts } = await getBlogPosts(20);
-  const tags = await getAllTags();
+export default async function GuiasPage() {
+  let posts: Awaited<ReturnType<typeof getBlogPosts>>["posts"] = [];
+  try {
+    posts = (await getBlogPosts(20)).posts;
+  } catch {
+    posts = [];
+  }
 
   return (
-    <>
-      {/* Hero Section */}
-      <div className="mb-16 text-center">
-        <h1 className="mb-4 text-5xl font-bold">Blog de WebCode</h1>
-        <p className="mx-auto max-w-2xl text-xl text-muted-foreground">
-          Artículos, tutoriales y recursos sobre desarrollo web, tecnología y
-          soluciones digitales
+    <section>
+      <div className="mx-auto max-w-6xl px-5 pb-16 pt-14 md:px-8 md:pt-20">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">Guías</p>
+        <h1 className="mt-3 font-display text-4xl font-medium leading-tight text-verde md:text-6xl">
+          Guías para tu <em className="text-terracota">negocio</em>
+        </h1>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-texto-suave">
+          Explicaciones en llano para vender online desde tu barrio: precios,
+          Google, reservas y tienda, sin jerga de programador.
         </p>
+        {posts.length > 0 ? (
+          <ul className="mt-10 grid gap-5 md:grid-cols-2">
+            {posts.map((post) => (
+              <li key={post.id}>
+                <article className="h-full rounded-[1.75rem] border border-borde bg-papel p-7">
+                  <h2 className="font-display text-2xl leading-snug text-verde">
+                    <Link href={`/blog/${post.slug}`} className="underline-offset-4 hover:text-terracota-oscuro hover:underline">
+                      {post.title}
+                    </Link>
+                  </h2>
+                  {post.excerpt && (
+                    <p className="mt-2 leading-relaxed text-texto-suave">{post.excerpt}</p>
+                  )}
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="mt-4 inline-block font-semibold text-terracota-oscuro underline-offset-4 hover:underline"
+                  >
+                    Leer la guía
+                  </Link>
+                </article>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-10 rounded-[1.75rem] border border-borde bg-papel p-7 text-texto-suave">
+            Estoy preparando las primeras guías. Mientras tanto, si tienes una
+            duda concreta sobre tu negocio,{" "}
+            <Link href="/contacto" className="font-semibold text-terracota-oscuro underline-offset-4 hover:underline">
+              pregúntame directamente
+            </Link>
+            .
+          </p>
+        )}
       </div>
-
-      {/* Tutoriales Section */}
-      <div className="mb-16 rounded-lg border bg-linear-to-r from-primary/5 to-secondary/5 p-8 dark:from-primary/10 dark:to-secondary/10">
-        <h2 className="mb-4 text-2xl font-bold"><BookOpen className="mr-2 inline h-5 w-5" />Tutoriales Destacados</h2>
-        <p className="mb-4 text-muted-foreground">
-          Guías prácticas para integrar tecnologías modernas en tus proyectos.
-        </p>
-        <div className="space-y-3">
-          <Link
-            href="https://spline.webcode.es"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-3 rounded-lg border bg-card p-4 transition-all hover:border-primary hover:shadow-md"
-          >
-            <Palette className="h-6 w-6  " />
-            <div>
-              <h3 className="font-semibold group-hover:text-primary transition-colors">
-                Guía Spline: Integra Experiencias 3D en Next.js
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                Aprende a integrar escenas interactivas 3D con Spline en tus
-                proyectos Next.js
-              </p>
-            </div>
-            <span className="ml-auto text-primary opacity-0 group-hover:opacity-100 transition-opacity">
-              →
-            </span>
-          </Link>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-4">
-        {/* Sidebar con Tags */}
-        <aside className="lg:col-span-1">
-          <div className="sticky top-24">
-            <BlogCategoriesCard tags={tags} />
-          </div>
-        </aside>
-
-        {/* Lista de Posts */}
-        <div className="lg:col-span-3">
-          {posts.length === 0 ? (
-            <div className="rounded-lg border bg-card p-12 text-center">
-              <p className="text-lg text-muted-foreground">
-                No hay artículos publicados aún. ¡Vuelve pronto!
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-8">
-              {posts.map((post, index) => (
-                <BlogPostCard
-                  key={post.id}
-                  post={post}
-                  priority={index === 0}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-    </>
+    </section>
   );
 }
