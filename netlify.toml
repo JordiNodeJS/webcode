@@ -11,8 +11,8 @@
   
   # Variables de entorno para el build
   [build.environment]
-    # Node.js version (recomendado: 20.x para Next.js 16)
-    NODE_VERSION = "20"
+    # Node.js 24, igual que en local y Vercel
+    NODE_VERSION = "24"
     
     # pnpm como package manager
     NPM_FLAGS = "--version"

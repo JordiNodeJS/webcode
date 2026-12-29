@@ -21,7 +21,6 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
 
   experimental: {
-    viewTransition: true,
     // Optimizaciones experimentales para bundle
     optimizePackageImports: ["lucide-react", "framer-motion"],
     // HMR cache para Server Components - Mejor performance en desarrollo
