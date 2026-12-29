@@ -5,7 +5,7 @@
 export const fasesProceso = [
   {
     numero: "01",
-    titulo: "Discovery & Briefing",
+    titulo: "Hablamos",
     descripcion:
       "Hablamos de tu negocio, de qué quieres conseguir con la web y de quién te va a visitar. De ahí sale el briefing que guía todo lo demás.",
     detalles: [
@@ -17,19 +17,19 @@ export const fasesProceso = [
   },
   {
     numero: "02",
-    titulo: "Estrategia & Arquitectura",
+    titulo: "Decido la estructura",
     descripcion:
       "Decido la estructura de la web y la parte técnica antes de diseñar nada: secciones, funcionalidades y herramientas que hacen falta.",
     detalles: [
       "Arquitectura de información",
       "Especificación de funcionalidades",
-      "Stack tecnológico",
+      "La parte técnica, decidida",
       "Funcionalidades que necesitas"
     ]
   },
   {
     numero: "03",
-    titulo: "Diseño UX/UI",
+    titulo: "Diseño",
     descripcion:
       "Diseño cómo se ve y cómo se usa tu web, y lo revisamos juntos antes de programar.",
     detalles: [
@@ -41,11 +41,11 @@ export const fasesProceso = [
   },
   {
     numero: "04",
-    titulo: "Desarrollo & Integración",
+    titulo: "Programo",
     descripcion:
-      "Programo la web con Next.js 16 y conecto lo que necesites: formularios, catálogo, reservas o lo que pida tu negocio.",
+      "Programo la web a medida y conecto lo que necesites: formularios, catálogo, reservas o lo que pida tu negocio.",
     detalles: [
-      "Desarrollo con Next.js 16",
+      "Programación a medida",
       "Formularios y correo",
       "Funcionalidades principales",
       "Optimización de rendimiento"
@@ -53,7 +53,7 @@ export const fasesProceso = [
   },
   {
     numero: "05",
-    titulo: "Testing & Optimización",
+    titulo: "Pruebo y revisamos",
     descripcion:
       "Pruebo la web en distintos dispositivos y navegadores, corrijo lo que falle y la dejo rápida antes de publicarla.",
     detalles: [
@@ -65,7 +65,7 @@ export const fasesProceso = [
   },
   {
     numero: "06",
-    titulo: "Launch & Soporte",
+    titulo: "Publico y te enseño",
     descripcion:
       "Publico la web, te enseño a gestionarla y me quedo cerca por si necesitas ajustes después del lanzamiento.",
     detalles: [

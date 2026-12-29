@@ -1,51 +1,38 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "next-themes";
-import { ViewTransitions } from "next-view-transitions";
 import { FooterSection } from "@/components/landing/Footer.Section";
 import { HeaderNavigation } from "@/components/landing/hero/Hero.HeaderNavigation";
 import { StructuredData } from "@/components/seo/StructuredData";
-import { DefaultBackground } from "@/components/ui/DefaultBackground";
-import { AnimationProvider } from "@/contexts/AnimationContext";
 import { generateSEOMetadata } from "@/lib/seo-metadata";
-import { initWebVitals } from "@/lib/web-vitals";
-import { criticalCss } from "./critical-css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  display: "swap"
+  display: "swap",
+  style: ["normal", "italic"]
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap"
 });
 
 export const metadata: Metadata = {
   ...generateSEOMetadata({
-    title:
-      "WEBCODE - Desarrollo Web Profesional en Barcelona | Soluciones Digitales",
+    title: "Diseño web en Barcelona para pequeños negocios | webcode",
     description:
-      "Desarrollo web a medida en Barcelona para pequeños comercios de barrio, negocios que quieren vender sus productos online y artistas y artesanos que quieren mostrar su obra. Webs rápidas, optimizadas para Google y hechas a medida.",
+      "Hago webs para tu negocio, desde tu barrio hasta donde vendas. Una sola persona en Barcelona, trato directo y precios a la vista: web desde 1.500 €, mantenimiento desde 49 €/mes.",
     keywords: [
-      "desarrollo web Barcelona",
-      "freelancer desarrollo web",
-      "sitios web profesionales España",
-      "e-commerce Barcelona",
-      "aplicaciones web Catalunya",
-      "soluciones digitales Barcelona",
-      "diseño web responsive",
-      "SEO Barcelona",
-      "desarrollo web moderno",
-      "Next.js desarrollo",
-      "React Barcelona",
-      "TypeScript web development"
+      "diseño web Barcelona",
+      "páginas web para negocios",
+      "tienda online pequeños negocios",
+      "mantenimiento web Barcelona",
+      "SEO local Barcelona",
+      "reservas online peluquerías"
     ]
-    // Sin canonical en el layout raíz: cada página declara el suyo (la
-    // portada en src/app/page.tsx); si no, todas heredan el de la home.
+    // Sin canonical en el layout raíz: cada página declara el suyo.
   }),
   metadataBase: new URL("https://webcode.es")
 };
@@ -55,147 +42,21 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Inicializar monitoreo de Web Vitals
-  initWebVitals();
-
   return (
-    <ViewTransitions>
-      <html lang="es" suppressHydrationWarning data-scroll-behavior="smooth">
-        <head>
-          {/* Inline Critical CSS (small) for above-the-fold, guarded by flag */}
-          {process.env.NEXT_PUBLIC_ENABLE_CRITICAL_CSS === "1" && (
-            <style
-              // biome-ignore lint/security/noDangerouslySetInnerHtml: controlled inline CSS for critical-path
-              dangerouslySetInnerHTML={{ __html: criticalCss }}
-            />
-          )}
-          {/* CSS managed by Next.js by default (no manual preload/swap) */}
-          {/* Hint the browser to fetch CSS with lower priority by marking as non-render blocking when possible */}
-          {/* DNS Prefetch and Preconnect for better performance */}
-          <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-          <link
-            rel="preconnect"
-            href="https://fonts.googleapis.com"
-            crossOrigin="anonymous"
-          />
-          <link
-            rel="preconnect"
-            href="https://fonts.gstatic.com"
-            crossOrigin="anonymous"
-          />
-
-          {/* Favicons and App Icons */}
-          <link
-            rel="apple-touch-icon"
-            sizes="57x57"
-            href="/apple-icon-57x57.png"
-          />
-          <link
-            rel="apple-touch-icon"
-            sizes="60x60"
-            href="/apple-icon-60x60.png"
-          />
-          <link
-            rel="apple-touch-icon"
-            sizes="72x72"
-            href="/apple-icon-72x72.png"
-          />
-          <link
-            rel="apple-touch-icon"
-            sizes="76x76"
-            href="/apple-icon-76x76.png"
-          />
-          <link
-            rel="apple-touch-icon"
-            sizes="114x114"
-            href="/apple-icon-114x114.png"
-          />
-          <link
-            rel="apple-touch-icon"
-            sizes="120x120"
-            href="/apple-icon-120x120.png"
-          />
-          <link
-            rel="apple-touch-icon"
-            sizes="144x144"
-            href="/apple-icon-144x144.png"
-          />
-          <link
-            rel="apple-touch-icon"
-            sizes="152x152"
-            href="/apple-icon-152x152.png"
-          />
-          <link
-            rel="apple-touch-icon"
-            sizes="180x180"
-            href="/apple-icon-180x180.png"
-          />
-          <link
-            rel="icon"
-            type="image/png"
-            sizes="192x192"
-            href="/android-icon-192x192.png"
-          />
-          <link
-            rel="icon"
-            type="image/png"
-            sizes="32x32"
-            href="/favicon-32x32.png"
-          />
-          <link
-            rel="icon"
-            type="image/png"
-            sizes="96x96"
-            href="/favicon-96x96.png"
-          />
-          <link
-            rel="icon"
-            type="image/png"
-            sizes="16x16"
-            href="/favicon-16x16.png"
-          />
-          <link rel="manifest" href="/manifest.json" />
-          <meta name="msapplication-TileColor" content="#ffffff" />
-          <meta name="msapplication-TileImage" content="/ms-icon-144x144.png" />
-          <meta name="theme-color" content="#ffffff" />
-          <meta name="color-scheme" content="light dark" />
-
-          {/* Structured Data */}
-          <StructuredData type="Organization" />
-          <StructuredData type="WebSite" />
-          <StructuredData type="LocalBusiness" />
-
-          {/* Inline, non-blocking theme init to avoid FOUC without network fetch */}
-          <script>{`(function(){try{var s=localStorage.getItem('theme');var t=(s==='dark'||s==='light')?s:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');var d=document.documentElement;d.classList.add(t);d.style.colorScheme=t;if(t==='dark'){d.style.backgroundColor='rgb(17, 24, 39)';}else{d.style.backgroundColor='rgb(255, 255, 255)';}}catch(e){}})();`}</script>
-
-          {/* Critical CSS para prevenir FOUC en backgrounds */}
-          <style>{`html{background-color:#fff;}html.dark{background-color:rgb(17,24,39);}`}</style>
-
-          {/* No manifest-based CSS injection */}
-        </head>
-        <body
-          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-          suppressHydrationWarning
-        >
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="dark"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <AnimationProvider>
-              <DefaultBackground />
-              <div className="min-h-screen flex flex-col">
-                <HeaderNavigation />
-                <main className="flex-1">{children}</main>
-                <FooterSection />
-              </div>
-              {/* TODO: se descomentará en caso de añadir analíticas */}
-              {/* <CookieBanner /> */}
-            </AnimationProvider>
-          </ThemeProvider>
-        </body>
-      </html>
-    </ViewTransitions>
+    <html lang="es" data-scroll-behavior="smooth">
+      <head>
+        <meta name="theme-color" content="#FAF3E7" />
+        <meta name="color-scheme" content="light" />
+        <StructuredData type="LocalBusiness" />
+        <StructuredData type="WebSite" />
+      </head>
+      <body className={`${fraunces.variable} ${inter.variable} bg-crema font-sans text-verde antialiased`}>
+        <div className="flex min-h-screen flex-col">
+          <HeaderNavigation />
+          <main className="flex-1">{children}</main>
+          <FooterSection />
+        </div>
+      </body>
+    </html>
   );
 }

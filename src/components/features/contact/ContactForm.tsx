@@ -1,421 +1,138 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
-import { useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
-import { z } from "zod";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle
-} from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Form,
-  FormControl,
-  FormDescription,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue
-} from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
-import { useBotProtection, useRateLimit } from "@/hooks/useBotProtection";
-import { AlertCircle, CheckCircle, Loader2, Send } from "@/lib/icons";
+import { useState, type FormEvent } from "react";
+import { contactoSchema } from "@/lib/contacto";
 
-// Esquema de validación Zod
-const contactFormSchema = z.object({
-  email: z
-    .string()
-    .min(1, "El email es obligatorio")
-    .email("Por favor, introduce un email válido"),
-  subject: z.string().min(1, "El asunto es obligatorio"),
-  serviceType: z
-    .enum(["web-development", "mantenimiento", "e-commerce", "landing-pages", "rediseno", "reservas", "seo", "consulting", "other"])
-    .optional()
-    .refine((val) => val !== undefined, {
-      message: "Por favor, selecciona un tipo de servicio"
-    }),
-  message: z
-    .string()
-    .min(10, "El mensaje debe tener al menos 10 caracteres")
-    .max(1000, "El mensaje no puede exceder los 1000 caracteres"),
-  gdprConsent: z
-    .boolean()
-    .refine((val) => val === true, "Debes aceptar la política de privacidad"),
-  // Campo honeypot para detectar bots
-  website: z
-    .string()
-    .optional()
-    .refine((val) => !val || val.trim() === "", {
-      message: "Este campo debe estar vacío"
-    })
-});
+type Estado = "idle" | "enviando" | "ok" | "error";
 
-type ContactFormData = z.infer<typeof contactFormSchema>;
-
-const serviceOptions = [
-  { value: "web-development", label: "Desarrollo web" },
-  { value: "mantenimiento", label: "Mantenimiento" },
-  { value: "e-commerce", label: "Tienda online (e-commerce)" },
-  { value: "landing-pages", label: "Landing page" },
-  { value: "rediseno", label: "Rediseño" },
-  { value: "reservas", label: "Reservas" },
-  { value: "seo", label: "SEO técnico" },
-  { value: "consulting", label: "Consultoría" },
-  { value: "other", label: "Otro (especificar en mensaje)" }
-];
-
-type FormStatus = "idle" | "submitting" | "success" | "error";
+const campo =
+  "w-full rounded-xl border border-borde bg-papel px-4 py-3 text-verde placeholder:text-texto-suave/70 focus:outline-none focus:ring-[3px] focus:ring-verde/40";
+const etiqueta = "mb-1.5 block text-sm font-semibold text-verde";
 
 export function ContactForm() {
-  const [formStatus, setFormStatus] = useState<FormStatus>("idle");
-  const [errorMessage, setErrorMessage] = useState<string>("");
+  const [estado, setEstado] = useState<Estado>("idle");
+  const [errores, setErrores] = useState<Record<string, string>>({});
+  const [errorGeneral, setErrorGeneral] = useState("");
 
-  // Protección anti-bot
-  const botProtection = useBotProtection({
-    honeypotFieldName: "website",
-    timeThreshold: 3000,
-    maxSubmissions: 3,
-    cooldownPeriod: 60000
-  });
-
-  const rateLimit = useRateLimit(5, 300000); // 5 envíos por 5 minutos
-
-  const form = useForm<ContactFormData>({
-    resolver: zodResolver(contactFormSchema),
-    defaultValues: {
-      email: "",
-      subject: "",
-      serviceType: undefined,
-      message: "",
-      gdprConsent: false,
-      website: "" // Campo honeypot
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const datos = Object.fromEntries(new FormData(event.currentTarget).entries());
+    const parsed = contactoSchema.safeParse({
+      ...datos,
+      gdprConsent: datos.gdprConsent === "on"
+    });
+    if (!parsed.success) {
+      const mapa: Record<string, string> = {};
+      for (const issue of parsed.error.issues) {
+        const clave = String(issue.path[0] ?? "general");
+        if (!mapa[clave]) mapa[clave] = issue.message;
+      }
+      setErrores(mapa);
+      return;
     }
-  });
-
-  // Watch message field for character counter
-  const messageValue = useWatch({
-    control: form.control,
-    name: "message",
-    defaultValue: ""
-  });
-
-  const onSubmit = async (data: ContactFormData) => {
-    setFormStatus("submitting");
-    setErrorMessage("");
-
+    setErrores({});
+    setEstado("enviando");
+    setErrorGeneral("");
     try {
-      // Verificar rate limiting
-      if (!rateLimit.isAllowed()) {
-        setFormStatus("error");
-        setErrorMessage(
-          "Has enviado demasiados mensajes. Por favor, espera antes de intentar de nuevo."
-        );
-        return;
-      }
-
-      // Verificar protección anti-bot
-      const botDetection = botProtection.detectBot();
-      if (botDetection.isBot) {
-        setFormStatus("error");
-        setErrorMessage(
-          "Actividad sospechosa detectada. Por favor, verifica que eres humano."
-        );
-        console.warn("Bot detected:", botDetection.reasons);
-        return;
-      }
-
-      // Verificar si está bloqueado
-      if (botProtection.isBlocked) {
-        setFormStatus("error");
-        setErrorMessage(
-          `Demasiados envíos. Inténtalo de nuevo en ${Math.ceil(botProtection.remainingCooldown / 1000)} segundos.`
-        );
-        return;
-      }
-
-      // Preparar datos para envío (incluir timestamp del consentimiento)
-      const formData = {
-        ...data,
-        consentTimestamp: new Date().toISOString(),
-        userAgent: navigator.userAgent,
-        timestamp: new Date().toISOString()
-      };
-
-      const response = await fetch("/api/contact", {
+      const respuesta = await fetch("/api/contact", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(formData)
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...parsed.data,
+          consentTimestamp: new Date().toISOString(),
+          timestamp: new Date().toISOString(),
+          userAgent: navigator.userAgent
+        })
       });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || "Error al enviar el formulario");
-      }
-
-      setFormStatus("success");
-      form.reset();
-      // Registrar envío exitoso para protección anti-bot
-      botProtection.recordSubmission();
-    } catch (error) {
-      console.error("Error al enviar formulario:", error);
-      setFormStatus("error");
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "Ha ocurrido un error inesperado. Por favor, inténtalo de nuevo."
+      if (!respuesta.ok) throw new Error("envio");
+      setEstado("ok");
+    } catch {
+      setEstado("error");
+      setErrorGeneral(
+        "No se ha podido enviar. Inténtalo de nuevo en un rato; si sigue fallando, escríbeme desde la página de contacto."
       );
     }
-  };
+  }
 
-  // Estado de éxito
-  if (formStatus === "success") {
+  if (estado === "ok") {
     return (
-      <Card className="bg-gradient-to-br from-gradient-primary via-background to-gradient-secondary border-border/40 shadow-xl">
-        <CardContent className="text-center py-8 space-y-4">
-          <CheckCircle className="w-16 h-16 text-primary mx-auto" />
-          <h3 className="text-2xl font-semibold text-foreground">
-            ¡Mensaje enviado!
-          </h3>
-          <p className="text-muted-foreground max-w-md mx-auto">
-            Gracias por escribirme. He recibido tu mensaje y te respondo a
-            la dirección de email proporcionada.
-          </p>
-          <Button
-            onClick={() => {
-              setFormStatus("idle");
-              form.reset();
-            }}
-            variant="outline"
-          >
-            Enviar otro mensaje
-          </Button>
-        </CardContent>
-      </Card>
+      <div role="status" className="rounded-3xl border border-borde bg-papel p-8">
+        <p className="font-display text-2xl text-verde">Mensaje enviado. Gracias.</p>
+        <p className="mt-2 text-texto-suave">
+          Lo leo yo y te respondo al email que me has dejado. Sin compromiso.
+        </p>
+      </div>
     );
   }
 
   return (
-    <Card className="relative rounded-2xl p-0 overflow-hidden bg-gradient-to-br from-gradient-primary/40 via-background/80 to-gradient-secondary/40 border-border/30 shadow-xl backdrop-blur-sm dark:from-slate-800/40 dark:via-slate-900/60 dark:to-slate-800/40 light:shadow-primary/20 light:border-primary/20">
-      <CardHeader className="pt-6">
-        <CardTitle className="text-2xl font-semibold mb-2 text-card-foreground">
-          Solicitar información
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="p-6">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            {/* Email */}
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email *</FormLabel>
-                  <FormControl>
-                    <Input
-                      type="email"
-                      placeholder="tu@email.com"
-                      {...field}
-                      disabled={formStatus === "submitting"}
-                    />
-                  </FormControl>
-                  <FormDescription>
-                    Solo utilizaremos tu email para responder a tu consulta
-                  </FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            {/* Asunto */}
-            <FormField
-              control={form.control}
-              name="subject"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Asunto *</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="Ej: Solicitud de presupuesto para web corporativa"
-                      {...field}
-                      disabled={formStatus === "submitting"}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            {/* Tipo de servicio */}
-            <FormField
-              control={form.control}
-              name="serviceType"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Tipo de servicio *</FormLabel>
-                  <Select
-                    onValueChange={field.onChange}
-                    defaultValue={field.value}
-                    disabled={formStatus === "submitting"}
-                  >
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Selecciona un servicio" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {serviceOptions.map((option) => (
-                        <SelectItem key={option.value} value={option.value}>
-                          {option.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            {/* Mensaje */}
-            <FormField
-              control={form.control}
-              name="message"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Mensaje *</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder="Describe tu proyecto, necesidades, presupuesto estimado, plazos, etc."
-                      className="min-h-32"
-                      {...field}
-                      disabled={formStatus === "submitting"}
-                    />
-                  </FormControl>
-                  <FormDescription>
-                    {messageValue?.length || 0}/1000 caracteres
-                  </FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            {/* Consentimiento RGPD */}
-            <FormField
-              control={form.control}
-              name="gdprConsent"
-              render={({ field }) => (
-                <FormItem>
-                  <div className="flex items-start space-x-3 space-y-0">
-                    <FormControl>
-                      <Checkbox
-                        checked={field.value}
-                        onCheckedChange={field.onChange}
-                        disabled={formStatus === "submitting"}
-                      />
-                    </FormControl>
-                    <div className="grid gap-1.5 leading-none">
-                      <FormLabel className="text-sm font-normal cursor-pointer">
-                        Acepto la política de privacidad y el tratamiento de mis
-                        datos para responder a esta consulta *
-                      </FormLabel>
-                      <FormDescription className="text-xs">
-                        Al marcar esta casilla, consientes el tratamiento de tu
-                        email para responder a tu consulta según la{" "}
-                        <Link
-                          href="/politica-privacidad"
-                          className="underline text-primary"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="Ir a la política de privacidad (se abre en una nueva pestaña)"
-                        >
-                          política de privacidad
-                        </Link>
-                        .
-                      </FormDescription>
-                    </div>
-                  </div>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            {/* Campo honeypot - Oculto para usuarios humanos */}
-            <FormField
-              control={form.control}
-              name="website"
-              render={({ field }) => (
-                <FormItem className="hidden">
-                  <FormLabel>Website (no rellenar)</FormLabel>
-                  <FormControl>
-                    <Input
-                      type="text"
-                      placeholder=""
-                      {...field}
-                      tabIndex={-1}
-                      autoComplete="off"
-                      style={{ display: "none" }}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            {/* Mensaje de error */}
-            {formStatus === "error" && (
-              <div className="flex items-center gap-2 p-3 text-sm text-destructive bg-destructive/10 border border-destructive/20 rounded-md">
-                <AlertCircle className="w-4 h-4 flex-shrink-0" />
-                <span>{errorMessage}</span>
-              </div>
-            )}
-            {/* Botón de envío */}
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={formStatus === "submitting"}
-            >
-              {formStatus === "submitting" ? (
-                <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Enviando...
-                </>
-              ) : (
-                <>
-                  <Send className="w-4 h-4 mr-2" />
-                  Enviar mensaje
-                </>
-              )}
-            </Button>
-          </form>
-        </Form>
-      </CardContent>
-      <CardFooter className="p-4 md:p-6 bg-gradient-to-r from-gradient-muted via-background/70 to-gradient-muted rounded-b-2xl border-t border-border/30">
-        <div className="w-full">
-          <h4 className="text-sm font-medium text-foreground mb-2">
-            Compromiso de privacidad
-          </h4>
-          <p className="text-xs text-muted-foreground/80">
-            WEBCODE se compromete a proteger tu privacidad. Solo recopilamos tu
-            dirección de email para responder a tu consulta. No utilizamos
-            cookies de seguimiento ni compartimos tus datos con terceros. Puedes
-            ejercer tus derechos de acceso, rectificación o supresión en
-            cualquier momento.
-          </p>
+    <form onSubmit={onSubmit} noValidate className="rounded-3xl border border-borde bg-papel p-6 shadow-[0_8px_24px_rgb(30_70_52/0.08)] md:p-8">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="nombre" className={etiqueta}>Tu nombre</label>
+          <input id="nombre" name="nombre" autoComplete="name" className={campo} placeholder="Cómo te llamas" />
+          {errores.nombre && <p className="mt-1 text-sm text-[#B3261E]">{errores.nombre}</p>}
         </div>
-      </CardFooter>
-    </Card>
+        <div>
+          <label htmlFor="negocio" className={etiqueta}>Tu negocio</label>
+          <input id="negocio" name="negocio" autoComplete="organization" className={campo} placeholder="Peluquería, tienda, taller…" />
+          {errores.negocio && <p className="mt-1 text-sm text-[#B3261E]">{errores.negocio}</p>}
+        </div>
+        <div>
+          <label htmlFor="email" className={etiqueta}>Email</label>
+          <input id="email" name="email" type="email" autoComplete="email" className={campo} placeholder="tu@email.es" />
+          {errores.email && <p className="mt-1 text-sm text-[#B3261E]">{errores.email}</p>}
+        </div>
+        <div>
+          <label htmlFor="telefono" className={etiqueta}>
+            Teléfono <span className="font-normal text-texto-suave">(opcional)</span>
+          </label>
+          <input id="telefono" name="telefono" type="tel" autoComplete="tel" className={campo} placeholder="Solo si prefieres que te llame" />
+        </div>
+      </div>
+      <div className="mt-5">
+        <label htmlFor="mensaje" className={etiqueta}>Qué necesitas</label>
+        <textarea
+          id="mensaje"
+          name="mensaje"
+          rows={5}
+          className={campo}
+          placeholder="Cuéntame qué negocio tienes y qué quieres conseguir con la web."
+        />
+        {errores.mensaje && <p className="mt-1 text-sm text-[#B3261E]">{errores.mensaje}</p>}
+      </div>
+      {/* Honeypot anti-spam */}
+      <div className="hidden" aria-hidden="true">
+        <label>
+          No rellenar
+          <input name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+      <label className="mt-5 flex items-start gap-3 text-sm text-texto-suave">
+        <input type="checkbox" name="gdprConsent" className="mt-0.5 h-5 w-5 accent-[#1E4634]" />
+        <span>
+          Acepto que uses estos datos para responder a mi consulta, según la{" "}
+          <Link href="/politica-privacidad" className="font-medium text-terracota-oscuro underline underline-offset-2">
+            política de privacidad
+          </Link>
+          .
+        </span>
+      </label>
+      {errores.gdprConsent && <p className="mt-1 text-sm text-[#B3261E]">{errores.gdprConsent}</p>}
+      {errorGeneral && (
+        <p role="alert" className="mt-4 rounded-xl bg-[#B3261E]/10 px-4 py-3 text-sm text-[#B3261E]">
+          {errorGeneral}
+        </p>
+      )}
+      <button
+        type="submit"
+        disabled={estado === "enviando"}
+        className="mt-6 flex min-h-12 w-full items-center justify-center rounded-full bg-terracota-oscuro px-6 font-semibold text-crema transition hover:bg-[#8F3718] disabled:opacity-60 sm:w-auto"
+      >
+        {estado === "enviando" ? "Enviando…" : "Enviar mensaje"}
+      </button>
+    </form>
   );
 }
 
