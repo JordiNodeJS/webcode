@@ -306,6 +306,16 @@ const nextConfig: NextConfig = {
         destination: "/quien-soy",
         permanent: true
       },
+      {
+        source: "/sources",
+        destination: "/faqs",
+        permanent: true
+      },
+      {
+        source: "/documentation/sources",
+        destination: "/faqs",
+        permanent: true
+      },
       // Redirects de /services a /soluciones
       {
         source: "/services",
