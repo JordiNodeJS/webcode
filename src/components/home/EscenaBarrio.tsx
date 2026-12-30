@@ -30,6 +30,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
       const abierto = q("abierto");
       const vespa = q("vespa");
       const gato = q("gato");
+      const gatoGiro = q("gato-giro");
       const recorteGato = q("recorte-gato");
       const puertaDer = q("puerta-der");
       const puertaIzq = q("puerta-izq");
@@ -93,10 +94,35 @@ export function EscenaBarrio({ className }: { className?: string }) {
         .fromTo(luzIzq, { opacity: 0 }, { opacity: 0.35, duration: 0.8 }, 10.3)
         .to(puertaIzq, { scaleX: 1, skewY: 0, duration: 0.8 }, 12.5)
         .to(luzIzq, { opacity: 0, duration: 0.8 }, 12.5)
+        // En cuanto la cola cruza el umbral, el gato se apaga:
+        // nada de verlo un ratito detrás de la puerta mientras
+        // esta termina de cerrarse, ni su sombra
+        .to(gato, { opacity: 0, duration: 0.25 }, 12.3)
         .fromTo(furgoneta, { x: -340 }, { x: 1540, duration: 9, ease: "none" }, 7.4)
-        .to([abierto], { opacity: 0, duration: 0.8 }, 15.6)
-        .to(persiana, { yPercent: 0, duration: 1.6 }, 16)
-        .to(sol, { y: 26, duration: 2 }, 16);
+        // Vuelta: sale de la casa de la izquierda girado, camina
+        // en sentido contrario con el mismo ciclo y entra en la
+        // de la derecha, su origen. Las puertas se abren solas
+        // en cada salida y llegada
+        .set(gatoGiro, { scaleX: -1, svgOrigin: "1120 376" }, 14.2)
+        .set(recorteGato, { attr: { x: 317, width: 883 } }, 14.2)
+        .fromTo(puertaIzq, { scaleX: 1, skewY: 0, transformOrigin: "100% 50%" }, { scaleX: 0.14, skewY: 5, duration: 0.8 }, 14.2)
+        .fromTo(luzIzq, { opacity: 0 }, { opacity: 0.35, duration: 0.8 }, 14.2)
+        .set(gato, { opacity: 1 }, 14.55)
+        .fromTo(gato, { x: -843 }, { x: -59, duration: 8.71, ease: "none" }, 14.6)
+        .set(recorteGato, { attr: { x: 0, width: 1200 } }, 15.7)
+        .set(recorteGato, { attr: { x: 0, width: 1021 } }, 22.3)
+        .to(puertaIzq, { scaleX: 1, skewY: 0, duration: 0.8 }, 16.1)
+        .to(luzIzq, { opacity: 0, duration: 0.8 }, 16.1)
+        .fromTo(puertaDer, { scaleX: 1, skewY: 0, transformOrigin: "0% 50%" }, { scaleX: 0.14, skewY: -5, duration: 0.8 }, 21.6)
+        .fromTo(luzDer, { opacity: 0 }, { opacity: 0.35, duration: 0.8 }, 21.6)
+        .to(gato, { opacity: 0, duration: 0.25 }, 22.75)
+        .to(puertaDer, { scaleX: 1, skewY: 0, duration: 0.8 }, 23.35)
+        .to(luzDer, { opacity: 0, duration: 0.8 }, 23.35)
+        .set(gatoGiro, { scaleX: 1, svgOrigin: "1120 376" }, 24.4)
+        .set(gato, { opacity: 1 }, 24.4)
+        .to([abierto], { opacity: 0, duration: 0.8 }, 25.2)
+        .to(persiana, { yPercent: 0, duration: 1.6 }, 25.6)
+        .to(sol, { y: 26, duration: 2 }, 25.6);
 
       // Piezas articuladas: motor de la Vespa, patas y cola del gato,
       // pájaros y hojas. Cada una con su ritmo; pausa fuera de pantalla.
@@ -304,6 +330,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
             la parte que ya cruzó la puerta */}
         <g clipPath="url(#umbral-gato)">
         <g data-escena="gato" transform="translate(-59 0)">
+          <g data-escena="gato-giro">
           <g transform="translate(1120 376) scale(0.72)">
             <ellipse cx="0" cy="1" rx="34" ry="4" fill="#122E21" opacity="0.16" />
             {/* Gato 4 elegido por el usuario (gris atigrado con
@@ -322,31 +349,39 @@ export function EscenaBarrio({ className }: { className?: string }) {
               <ellipse cx="16" cy="0.5" rx="3.6" ry="2.2" fill="#F3E8D2" />
             </g>
             <g data-cuerpo-gato>
-              {/* Cola levantada a rayas, como la del diseño */}
+              {/* Cola gruesa levantada en curva, a rayas anchas,
+                  como la de la foto */}
               <g data-cola-gato>
-                <path d="M27 -30 q26 -6 22 -34 q-2 -12 -13 -13" fill="none" stroke="#8A939B" strokeWidth="7" strokeLinecap="round" />
-                <path d="M27 -30 q26 -6 22 -34 q-2 -12 -13 -13" fill="none" stroke="#4A5560" strokeWidth="7" strokeLinecap="round" strokeDasharray="5 8" />
+                <path d="M30 -32 q30 -8 28 -40 q-1 -16 -15 -19" fill="none" stroke="#8A939B" strokeWidth="10" strokeLinecap="round" />
+                <path d="M30 -32 q30 -8 28 -40 q-1 -16 -15 -19" fill="none" stroke="#4A5560" strokeWidth="10" strokeLinecap="round" strokeDasharray="7 9" />
               </g>
-              {/* Cuerpo gris atigrado con barriga clara */}
-              <ellipse cx="0" cy="-26" rx="31" ry="14" fill="#8A939B" />
-              <path d="M-24 -17 q24 8 48 0 q-6 7 -24 7 q-18 0 -24 -7" fill="#D8DDE1" />
-              <path d="M-12 -39 q5 9 1 17 M0 -40 q5 10 1 19 M12 -39 q5 9 1 17 M22 -35 q4 7 0 13" fill="none" stroke="#4A5560" strokeWidth="4" strokeLinecap="round" />
+              {/* Cuerpo largo gris atigrado, pecho y barriga claros,
+                  rayas curvas anchas como las de la foto */}
+              <ellipse cx="2" cy="-27" rx="36" ry="15" fill="#8A939B" />
+              <path d="M-30 -20 q10 10 26 10 q22 0 38 -6 q-8 9 -30 9 q-24 0 -34 -13" fill="#E4E8EA" />
+              <path d="M-14 -41 q7 11 2 22 M-2 -42 q7 12 2 24 M10 -42 q7 12 2 23 M22 -40 q6 10 1 20 M32 -36 q5 8 0 16" fill="none" stroke="#4A5560" strokeWidth="5" strokeLinecap="round" />
               {/* Cabeza de perfil: oreja lejana, oreja cercana con
                   interior rosado, ojo ámbar, hocico claro y bigotes */}
-              <path d="M-44 -44 l-2 -13 l11 8 Z" fill="#6E7880" />
-              <circle cx="-34" cy="-36" r="13" fill="#8A939B" />
-              <path d="M-28 -47 l5 -12 l7 11 Z" fill="#8A939B" />
-              <path d="M-27 -46 l3.4 -7.5 l4.2 6.8 Z" fill="#D9A08A" />
-              <path d="M-40 -48 q3 4 2 8 M-34 -49 q3 4 2 8" fill="none" stroke="#4A5560" strokeWidth="2.4" strokeLinecap="round" />
-              <ellipse cx="-43" cy="-30" rx="6.5" ry="5" fill="#D8DDE1" />
-              <path d="M-49.5 -33 l3.4 1.6 l-3 2.4 Z" fill="#C8552E" />
-              <ellipse cx="-39" cy="-38" rx="3" ry="3.8" fill="#E3A72F" />
-              <ellipse cx="-39.6" cy="-38" rx="1.1" ry="2.6" fill="#122E21" />
-              <path d="M-47 -29 h-8 M-46 -25.5 l-7 3" stroke="#FAF3E7" strokeWidth="1.6" strokeLinecap="round" opacity="0.9" />
-              {/* Pañuelo terracota al cuello, con la punta colgando */}
-              <path d="M-27 -44 q-4 12 3 20 l9 -3 q-6 -8 -4 -19 Z" fill="#C8552E" />
-              <path d="M-18 -27 l10 13 l7 -4 l-9 -13 Z" fill="#C8552E" />
-              <path d="M-14 -22 l6 8" stroke="#A8431F" strokeWidth="2" strokeLinecap="round" />
+              <path d="M-46 -46 l-3 -15 l12 9 Z" fill="#6E7880" />
+              <ellipse cx="-35" cy="-37" rx="14" ry="13" fill="#8A939B" />
+              <path d="M-29 -49 l6 -14 l8 12 Z" fill="#8A939B" />
+              <path d="M-28 -48 l4 -9 l5 8 Z" fill="#D9A08A" />
+              <path d="M-42 -50 q3 5 2 9 M-35 -51 q3 5 2 9 M-28 -38 q8 -2 13 1" fill="none" stroke="#4A5560" strokeWidth="2.6" strokeLinecap="round" />
+              {/* Hocico claro puntiagudo, como el de la foto */}
+              <path d="M-48 -36 q-7 3 -6 8 q1 6 9 7 q8 1 12 -5 q-6 -8 -15 -10" fill="#EDF0F1" />
+              <path d="M-54 -33 l4 1.8 l-3.4 2.8 Z" fill="#B96A4A" />
+              <path d="M-50 -26 q4 3 9 2" fill="none" stroke="#4A5560" strokeWidth="1.8" strokeLinecap="round" />
+              {/* Ojo ámbar grande con brillo */}
+              <ellipse cx="-40" cy="-40" rx="3.8" ry="4.8" fill="#E3A72F" />
+              <ellipse cx="-40.8" cy="-40" rx="1.4" ry="3.4" fill="#122E21" />
+              <circle cx="-38.8" cy="-42.5" r="1.1" fill="#FFFDF8" />
+              <path d="M-48 -31 h-9 M-47 -27 l-8 3.4" stroke="#FAF3E7" strokeWidth="1.6" strokeLinecap="round" opacity="0.9" />
+              {/* Bufanda terracota con vuelta al cuello y punta
+                  colgando sobre el pecho, como la de la foto */}
+              <path d="M-30 -48 q-7 14 0 26 q10 6 20 0 q-8 -12 -6 -28 Z" fill="#C8552E" />
+              <path d="M-31 -38 q10 7 20 1" fill="none" stroke="#A8431F" strokeWidth="3" strokeLinecap="round" />
+              <path d="M-16 -28 l14 17 l9 -5 l-12 -17 Z" fill="#C8552E" />
+              <path d="M-11 -22 l8 10" stroke="#A8431F" strokeWidth="2.4" strokeLinecap="round" />
             </g>
             {/* Patas cercanas, con raya y pata blanca */}
             <g data-pata-gato data-fase="0">
@@ -359,6 +394,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
               <path d="M20.5 -8 h5" stroke="#4A5560" strokeWidth="2.4" strokeLinecap="round" />
               <ellipse cx="22" cy="0.5" rx="3.8" ry="2.3" fill="#FAF3E7" />
             </g>
+          </g>
           </g>
         </g>
         </g>
