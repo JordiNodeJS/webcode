@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/animations/Reveal";
+import { VinetaProceso } from "@/components/home/VinetasProceso";
 import { soporteIncluido } from "@/lib/garantia";
 import { fasesProceso } from "@/lib/proceso";
 
@@ -24,11 +25,14 @@ export default function ProcesoPage() {
           estamos y qué viene después, sin jerga ni sorpresas.
         </p>
         <ol className="mt-12 space-y-5">
-          {fasesProceso.map((fase) => (
+          {fasesProceso.map((fase, i) => (
             <li key={fase.numero}>
               <Reveal>
-                <article className="grid gap-4 rounded-[1.75rem] border border-borde bg-papel p-7 md:grid-cols-[auto_1fr_1fr] md:gap-8">
+                <article className="grid gap-4 rounded-[1.75rem] border border-borde bg-papel p-7 md:grid-cols-[auto_auto_1fr_1fr] md:gap-8">
                   <p className="font-display text-4xl text-terracota">{fase.numero}</p>
+                  <div className="overflow-hidden rounded-3xl border border-borde md:w-52 md:self-start lg:w-60">
+                    <VinetaProceso fase={i} className="block aspect-[8/5] h-auto w-full" />
+                  </div>
                   <div>
                     <h2 className="font-display text-3xl text-verde">{fase.titulo}</h2>
                     <p className="mt-2 leading-relaxed text-texto-suave">{fase.descripcion}</p>
