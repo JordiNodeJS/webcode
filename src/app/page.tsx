@@ -5,9 +5,16 @@ import { ArrowRight, CalendarCheck, Heart, MapPin, Scissors, ShoppingBag, Store 
 import { Reveal } from "@/components/animations/Reveal";
 import { ContactForm } from "@/components/features/contact/ContactForm";
 import { HeroHome } from "@/components/home/HeroHome";
-import { EscenaTienda, Flotante } from "@/components/home/AnimacionesScroll";
+import { Balanceo, CruceFurgoneta, EscenaTienda, Flotante } from "@/components/home/AnimacionesScroll";
 import { TiendaProceso } from "@/components/home/TiendaProceso";
-import { CajaTomates, PerchaCamisa, SillaPeluqueria } from "@/components/home/ObjetosBarrio";
+import {
+  CajaTomates,
+  CartelAbierto,
+  FurgonetaMudanzas,
+  PegatinaPrecio,
+  PerchaCamisa,
+  SillaPeluqueria
+} from "@/components/home/ObjetosBarrio";
 import { soporteIncluido } from "@/lib/garantia";
 import { notaPrecios, precios } from "@/lib/precios";
 import { fasesProceso } from "@/lib/proceso";
@@ -122,7 +129,10 @@ export default function Home() {
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {destacados.map((s) => (
               <Reveal key={s.titulo}>
-                <article className="h-full rounded-[1.75rem] bg-verde p-8 text-crema">
+                <article className="relative h-full rounded-[1.75rem] bg-verde p-8 text-crema">
+                  <span className="pegatina-precio pointer-events-none absolute -right-3 -top-6 block w-16 md:w-20" aria-hidden>
+                    <PegatinaPrecio className="h-auto w-full drop-shadow-[0_8px_12px_rgb(30_70_52/0.25)]" />
+                  </span>
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="font-display text-3xl">{s.titulo}</h3>
                     <p className="font-display text-2xl text-mostaza">{s.precio}</p>
@@ -159,7 +169,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="caso-real" className="bg-crema-2/60">
+      <section aria-labelledby="caso-real" className="relative overflow-hidden bg-crema-2/60">
+        <CruceFurgoneta className="pointer-events-none absolute bottom-3 left-0 w-44 opacity-90 md:w-60">
+          <FurgonetaMudanzas className="h-auto w-full" />
+        </CruceFurgoneta>
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:px-8 md:py-24">
           <Reveal>
             <div className="overflow-hidden rounded-[2rem] border border-borde shadow-[0_12px_32px_rgb(30_70_52/0.12)]">
@@ -274,6 +287,9 @@ export default function Home() {
               <li className="flex gap-2.5"><ShoppingBag aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-terracota-oscuro" /> ¿Vendes productos? Cuéntame qué y cómo los envías.</li>
               <li className="flex gap-2.5"><CalendarCheck aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-terracota-oscuro" /> ¿Trabajas con citas? Dime cómo te las piden ahora.</li>
             </ul>
+            <Balanceo className="mt-8 w-36 md:w-44">
+              <CartelAbierto className="h-auto w-full drop-shadow-[0_10px_16px_rgb(30_70_52/0.18)]" />
+            </Balanceo>
           </Reveal>
           <Reveal>
             <ContactForm />

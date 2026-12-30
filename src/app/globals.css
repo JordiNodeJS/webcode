@@ -1107,3 +1107,44 @@ body { background: #FAF3E7; color: #1E4634; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ===== Animaciones al hacer scroll (revamp) =====
+   CSS nativo ligado al scroll para lo decorativo y repetido.
+   Solo transform/opacity; con reduced-motion no se aplica nada. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    /* Barra de progreso: cuerda terracota que se llena al bajar. */
+    .cuerda-progreso {
+      transform-origin: 0 50%;
+      animation: cuerda-progreso linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes cuerda-progreso {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+  @supports (animation-timeline: view()) {
+    /* Pegatina de precio: cae girando y se pega al entrar en pantalla. */
+    .pegatina-precio {
+      animation: pegatina-precio linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes pegatina-precio {
+      from { transform: rotate(-38deg) scale(1.5); opacity: 0; }
+      70% { transform: rotate(9deg) scale(0.94); opacity: 1; }
+      to { transform: rotate(6deg) scale(1); opacity: 1; }
+    }
+    /* Revelado suave repetido sin JavaScript. */
+    .revela-scroll {
+      animation: revela-scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @keyframes revela-scroll {
+      from { transform: translateY(18px); opacity: 0.25; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  }
+}

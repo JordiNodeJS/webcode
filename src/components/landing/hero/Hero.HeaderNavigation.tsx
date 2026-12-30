@@ -21,6 +21,7 @@ export function HeaderNavigation() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-borde bg-crema/90 backdrop-blur">
+      <div className="cuerda-progreso pointer-events-none absolute inset-x-0 top-0 h-1 bg-terracota" aria-hidden />
       <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between px-5 pt-3 md:px-8">
         <Link href="/" aria-label="webcode, inicio" className="shrink-0">
           <Logo />
