@@ -10,8 +10,9 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 /**
  * Escena cotidiana de un barrio de Barcelona que se cuenta sola en
  * bucle tranquilo: amanece, sube la persiana de la tienda, se enciende
- * el cartel «ABIERTO», pasa una bici, riegan las macetas del balcón,
- * cruza un gato y la furgoneta pasa al fondo. Solo transform/opacity;
+ * el cartel «ABIERTO», pasa una Vespa, riegan las macetas del balcón,
+ * un gato pequeño se cuela por detrás de los edificios y la
+ * furgoneta pasa por la calle. Solo transform/opacity;
  * se pausa fuera de pantalla y con reduced-motion queda el estado
  * final (tienda abierta, sin movimiento).
  */
@@ -26,7 +27,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
       const sol = q("sol");
       const persiana = q("persiana");
       const abierto = q("abierto");
-      const bici = q("bici");
+      const vespa = q("vespa");
       const gato = q("gato");
       const furgoneta = q("furgoneta");
       const gotas = q("gotas");
@@ -35,8 +36,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
         gsap.set(sol, { y: -46 });
         gsap.set(persiana, { yPercent: -92 });
         gsap.set(abierto, { opacity: 1 });
-        gsap.set(bici, { x: 430 });
-        gsap.set(gato, { x: -430 });
+        gsap.set(vespa, { x: 430 });
+        gsap.set(gato, { x: -260 });
         gsap.set(furgoneta, { x: 520 });
         gsap.set(gotas, { opacity: 0 });
         return;
@@ -56,15 +57,15 @@ export function EscenaBarrio({ className }: { className?: string }) {
       tl.fromTo(sol, { y: 26 }, { y: -46, duration: 3.2 }, 0)
         .fromTo(persiana, { yPercent: 0 }, { yPercent: -92, duration: 2.2 }, 1.1)
         .fromTo(abierto, { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.7 }, 3)
-        .fromTo(bici, { x: -170 }, { x: 1330, duration: 6.5, ease: "none" }, 3.4)
+        .fromTo(vespa, { x: -190 }, { x: 1330, duration: 5.8, ease: "none" }, 3.4)
         .fromTo(gotas, { opacity: 0, y: -8 }, { opacity: 1, y: 16, duration: 1.1, repeat: 3, yoyo: true }, 5)
-        .fromTo(gato, { x: 150 }, { x: -1280, duration: 13, ease: "none" }, 5)
+        .fromTo(gato, { x: 110 }, { x: -1180, duration: 14.3, ease: "none" }, 3.8)
         .fromTo(furgoneta, { x: -340 }, { x: 1540, duration: 9, ease: "none" }, 7.4)
         .to([abierto], { opacity: 0, duration: 0.8 }, 15.6)
         .to(persiana, { yPercent: 0, duration: 1.6 }, 16)
         .to(sol, { y: 26, duration: 2 }, 16);
 
-      // Piezas articuladas: pedaleo, ruedas, patas y cola del gato,
+      // Piezas articuladas: ruedas y motor de la Vespa, patas y cola del gato,
       // pájaros y hojas. Cada una con su ritmo; pausa fuera de pantalla.
       const articulada = (selector: string, vars: gsap.TweenVars) => {
         raiz.querySelectorAll(selector).forEach((pieza, i) => {
@@ -80,14 +81,14 @@ export function EscenaBarrio({ className }: { className?: string }) {
           });
         });
       };
-      // Ruedas de la bici: avanza 1500 unidades en 6,5 s (231/s) y
-      // la rueda mide 2π·17 ≈ 107, así que da una vuelta cada
-      // 0,46 s. El pedaleo va a la mitad (desarrollo 2:1).
-      raiz.querySelectorAll("[data-rueda]").forEach((rueda) => {
+      // Ruedas de la Vespa: avanza 1520 unidades en 5,8 s (262/s)
+      // y la rueda mide 2π·15 ≈ 94, así que da una vuelta cada
+      // 0,36 s, a la velocidad real de avance.
+      raiz.querySelectorAll("[data-rueda-vespa]").forEach((rueda) => {
         gsap.to(rueda, {
           rotation: 360,
           transformOrigin: "50% 50%",
-          duration: 0.46,
+          duration: 0.36,
           ease: "none",
           repeat: -1,
           scrollTrigger: {
@@ -98,92 +99,35 @@ export function EscenaBarrio({ className }: { className?: string }) {
           }
         });
       });
-      // Pedaleo con cinemática inversa: cadera fija en el sillín
-      // (56,276), pie clavado al pedal que gira alrededor del eje
-      // (61,308) con radio 13, muslo de 25 y pantorrilla de 27 con
-      // longitudes constantes y rodilla hacia delante.
-      const cadera = { x: 56, y: 276 };
-      const eje = { x: 61, y: 308 };
-      const radioPedal = 13;
-      const muslo = 25;
-      const pantorrilla = 27;
-      const piernas = Array.from(raiz.querySelectorAll("[data-pierna]"));
-      const bielas = Array.from(raiz.querySelectorAll("[data-biela]"));
-      const pedaleo = { angulo: 0 };
-      const colocarPiernas = () => {
-        piernas.forEach((pierna, i) => {
-          const a = pedaleo.angulo + i * Math.PI;
-          const pie = {
-            x: eje.x + radioPedal * Math.cos(a),
-            y: eje.y + radioPedal * Math.sin(a)
-          };
-          const dx = pie.x - cadera.x;
-          const dy = pie.y - cadera.y;
-          const dist = Math.min(Math.hypot(dx, dy), muslo + pantorrilla - 0.01);
-          const cosRodilla =
-            (muslo * muslo + dist * dist - pantorrilla * pantorrilla) /
-            (2 * muslo * dist);
-          const alfa =
-            Math.atan2(dy, dx) - Math.acos(Math.max(-1, Math.min(1, cosRodilla)));
-          const rodilla = {
-            x: cadera.x + muslo * Math.cos(alfa),
-            y: cadera.y + muslo * Math.sin(alfa)
-          };
-          const beta = Math.atan2(pie.y - rodilla.y, pie.x - rodilla.x);
-          const grados = (rad: number) => (rad * 180) / Math.PI;
-          gsap.set(pierna, { rotation: grados(alfa), svgOrigin: "56 276" });
-          const shin = pierna.querySelector("[data-pantorrilla]");
-          if (shin) gsap.set(shin, { rotation: grados(beta - alfa), transformOrigin: "0px 0px" });
-          const pieEl = pierna.querySelector("[data-pie]");
-          if (pieEl) gsap.set(pieEl, { rotation: -grados(beta), transformOrigin: "6px -2px" });
-        });
-        bielas.forEach((biela, i) => {
-          gsap.set(biela, {
-            rotation: ((pedaleo.angulo + i * Math.PI) * 180) / Math.PI,
-            svgOrigin: "61 308"
-          });
-        });
-      };
-      colocarPiernas();
-      gsap.to(pedaleo, {
-        angulo: Math.PI * 2,
-        duration: 0.92,
-        ease: "none",
-        repeat: -1,
-        onUpdate: colocarPiernas,
-        scrollTrigger: {
-          trigger: raiz,
-          start: "top 100%",
-          end: "bottom 0%",
-          toggleActions: "play pause resume pause"
-        }
-      });
-      articulada("[data-cuerpo-bici]", {
-        y: -2,
-        rotation: 1.2,
-        svgOrigin: "56 276",
-        duration: 0.46,
+      // Vibración leve del motor y balanceo mínimo de la Vespa.
+      articulada("[data-cuerpo-vespa]", {
+        y: -0.9,
+        rotation: 0.35,
+        svgOrigin: "76 313",
+        duration: 0.12,
         ease: "sine.inOut",
         repeat: -1,
         yoyo: true
       });
-      // Gato: patas en diagonal (delantera cercana con trasera
-      // lejana y viceversa). Avanza 1430 unidades en 13 s (110/s);
-      // cada pata barre 2·18,4·sin30° ≈ 18,4 en 0,17 s, la misma
-      // velocidad, así que no patina.
+      // Gato pequeño tras los edificios: patas en diagonal
+      // (delantera cercana con trasera lejana y viceversa). A
+      // escala 0,72 avanza 1290 unidades en 14,3 s (90/s, más
+      // lento por la perspectiva); cada pata barre
+      // 2·16·0,72·sin36° ≈ 13,5 en 0,15 s, la misma velocidad,
+      // así que no patina.
       raiz.querySelectorAll("[data-pata-gato]").forEach((pata) => {
         const fase = Number(pata.getAttribute("data-fase") ?? 0);
         gsap.fromTo(
           pata,
-          { rotation: -30 },
+          { rotation: -36 },
           {
-            rotation: 30,
+            rotation: 36,
             transformOrigin: "50% 0%",
-            duration: 0.17,
+            duration: 0.15,
             ease: "sine.inOut",
             repeat: -1,
             yoyo: true,
-            delay: fase * 0.17,
+            delay: fase * 0.15,
             scrollTrigger: {
               trigger: raiz,
               start: "top 100%",
@@ -194,8 +138,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
         );
       });
       articulada("[data-cuerpo-gato]", {
-        y: -1.6,
-        duration: 0.17,
+        y: -1.2,
+        duration: 0.15,
         ease: "sine.inOut",
         repeat: -1,
         yoyo: true
@@ -258,6 +202,29 @@ export function EscenaBarrio({ className }: { className?: string }) {
         </g>
         {/* Montaña al fondo */}
         <path d="M0 300 V196 C160 168 300 138 470 134 C640 130 760 162 920 168 C1040 172 1120 186 1200 194 V300 Z" fill="#7FA08C" />
+        {/* Gato pequeño que se cuela por detrás de los edificios:
+            capa trasera, se le ve en los huecos entre fachadas y
+            queda oculto cuando lo tapa un edificio */}
+        <g data-escena="gato" transform="translate(110 0)">
+          <g transform="translate(1120 296) scale(0.72)">
+            <ellipse cx="0" cy="1" rx="34" ry="4" fill="#122E21" opacity="0.16" />
+            {/* Patas lejanas, en tono más claro */}
+            <path data-pata-gato data-fase="1" d="M-19 -15 V1" stroke="#2A5A43" strokeWidth="5.5" strokeLinecap="round" />
+            <path data-pata-gato data-fase="0" d="M17 -15 V1" stroke="#2A5A43" strokeWidth="5.5" strokeLinecap="round" />
+            <g data-cuerpo-gato>
+              <path data-cola-gato d="M27 -30 q24 -4 20 -30" fill="none" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
+              <ellipse cx="0" cy="-26" rx="31" ry="14" fill="#122E21" />
+              <path d="M-14 -38 q6 8 2 16 M2 -40 q6 9 2 18" fill="none" stroke="#2A5A43" strokeWidth="4" strokeLinecap="round" />
+              <circle cx="-34" cy="-36" r="13" fill="#122E21" />
+              <path d="M-43 -45 l-3 -12 l11 7 M-27 -47 l4 -11 l8 10" fill="#122E21" />
+              <circle cx="-39" cy="-37" r="2.2" fill="#E3A72F" />
+              <path d="M-47 -31 h-8 M-46 -27 l-7 3" stroke="#FAF3E7" strokeWidth="1.8" strokeLinecap="round" opacity="0.8" />
+            </g>
+            {/* Patas cercanas */}
+            <path data-pata-gato data-fase="0" d="M-25 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
+            <path data-pata-gato data-fase="1" d="M23 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
+          </g>
+        </g>
         {/* Edificios del barrio con balcones y macetas */}
         <g>
           <rect x="40" y="120" width="210" height="180" fill="#F3E7D3" stroke="#1E4634" strokeWidth="4" />
@@ -559,70 +526,69 @@ export function EscenaBarrio({ className }: { className?: string }) {
             </g>
           </g>
         </g>
-        {/* Bici que cruza */}
-        <g data-escena="bici" transform="translate(-170 0)">
-          <g data-rueda>
-            <circle cx="30" cy="308" r="17" fill="none" stroke="#122E21" strokeWidth="5" />
-            <path d="M30 291 v34 M13 308 h34 M18 296 l24 24 M42 296 l-24 24" stroke="#122E21" strokeWidth="2.5" />
+        {/* Vespa clásica con conductor que cruza la calle: escudo
+            frontal curvo, faro redondo, asiento corrido, caja de
+            naranjas en la parrilla y ruedas en el asfalto */}
+        <g data-escena="vespa" transform="translate(-190 0)">
+          <ellipse cx="76" cy="330" rx="62" ry="4.5" fill="#122E21" opacity="0.22" />
+          <g data-cuerpo-vespa>
+            {/* Pierna lejana del conductor, tras la carrocería */}
+            <path d="M74 262 L92 276 L94 300" fill="none" stroke="#2A5A43" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+            {/* Carrocería trasera curva y tapa lateral crema */}
+            <path d="M20 310 C12 284 26 262 54 260 L74 260 C88 260 92 274 90 292 L88 310 Z" fill="#C8552E" />
+            <path d="M30 302 C26 284 36 270 54 269 L68 269 C78 269 81 279 80 292 L79 302 Z" fill="#FAF3E7" opacity="0.9" />
+            <path d="M38 288 q16 -8 34 -2" fill="none" stroke="#A8431F" strokeWidth="3.5" strokeLinecap="round" />
+            {/* Guardabarros trasero y escape */}
+            <path d="M23 313 A17 17 0 0 1 57 313" fill="none" stroke="#A8431F" strokeWidth="7" strokeLinecap="round" />
+            <path d="M30 318 H66" stroke="#143327" strokeWidth="6" strokeLinecap="round" />
+            <rect x="22" y="313" width="16" height="9" rx="4.5" fill="#2A5A43" />
+            {/* Suelo plano y escudo frontal curvo */}
+            <path d="M82 300 H108 L112 310 H84 Z" fill="#143327" />
+            <path d="M100 310 C98 282 102 254 114 236 L130 242 C120 262 118 288 124 310 Z" fill="#C8552E" />
+            <path d="M108 302 C107 280 110 258 118 244" fill="none" stroke="#FAF3E7" strokeWidth="4" strokeLinecap="round" opacity="0.75" />
+            {/* Guardabarros delantero con cresta */}
+            <path d="M95 313 A17 17 0 0 1 129 313" fill="none" stroke="#C8552E" strokeWidth="8" strokeLinecap="round" />
+            <path d="M112 288 q3 -7 8 -8" fill="none" stroke="#A8431F" strokeWidth="4" strokeLinecap="round" />
+            {/* Asiento corrido y parrilla con caja de naranjas */}
+            <rect x="44" y="250" width="48" height="11" rx="5.5" fill="#1E4634" />
+            <path d="M52 261 v7 M84 261 v7" stroke="#143327" strokeWidth="4" strokeLinecap="round" />
+            <path d="M16 252 H44 M20 252 v8 M40 252 v8" stroke="#143327" strokeWidth="4" strokeLinecap="round" />
+            <path d="M12 228 H44 L41 252 H15 Z" fill="#B99B6B" />
+            <path d="M13 236 H43 M14 244 H42" stroke="#8A6D3B" strokeWidth="3" />
+            <circle cx="20" cy="226" r="7" fill="#E3A72F" />
+            <circle cx="33" cy="223" r="7.5" fill="#E88A63" />
+            <circle cx="27" cy="215" r="7" fill="#E3A72F" />
+            <path d="M27 208 q4 -6 10 -6" fill="none" stroke="#2E6B4F" strokeWidth="3.5" strokeLinecap="round" />
+            {/* Manillar, espejo y faro redondo */}
+            <path d="M122 242 L112 226 M112 226 q-9 -4 -15 1" fill="none" stroke="#143327" strokeWidth="5" strokeLinecap="round" />
+            <path d="M114 224 L106 206" stroke="#143327" strokeWidth="3.5" strokeLinecap="round" />
+            <ellipse cx="104" cy="202" rx="6" ry="8" fill="#1E4634" transform="rotate(-14 104 202)" />
+            <ellipse cx="104" cy="202" rx="3.5" ry="5.5" fill="#F3E8D2" transform="rotate(-14 104 202)" />
+            <circle cx="128" cy="236" r="8" fill="#143327" />
+            <circle cx="129" cy="236" r="5.5" fill="#E3A72F" />
+            <circle cx="127" cy="234" r="2" fill="#FFFDF8" />
+            {/* Conductor con casco, manos en el manillar y pies en el suelo */}
+            <path d="M76 224 L70 254" stroke="#1E4634" strokeWidth="13" strokeLinecap="round" />
+            <path d="M74 232 L98 228" stroke="#1E4634" strokeWidth="8" strokeLinecap="round" />
+            <circle cx="100" cy="228" r="4.5" fill="#F3E8D2" />
+            <path d="M72 254 L94 270 L97 300" fill="none" stroke="#143327" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M90 303 h16" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
+            <circle cx="78" cy="210" r="11" fill="#F3E8D2" />
+            <path d="M66 210 a12 12 0 0 1 24 0 l0 3 h-24 Z" fill="#E3A72F" />
+            <path d="M66 213 h24" stroke="#A8431F" strokeWidth="3.5" strokeLinecap="round" />
+            <circle cx="84" cy="211" r="1.8" fill="#122E21" />
           </g>
-          <g data-rueda>
-            <circle cx="92" cy="308" r="17" fill="none" stroke="#122E21" strokeWidth="5" />
-            <path d="M92 291 v34 M75 308 h34 M80 296 l24 24 M104 296 l-24 24" stroke="#122E21" strokeWidth="2.5" />
+          <g data-rueda-vespa>
+            <circle cx="40" cy="313" r="15" fill="#122E21" />
+            <circle cx="40" cy="313" r="7.5" fill="#F3E8D2" />
+            <path d="M40 306 v14 M33 313 h14 M35 308 l10 10 M45 308 l-10 10" stroke="#1E4634" strokeWidth="3" />
+            <circle cx="40" cy="313" r="3" fill="#E3A72F" />
           </g>
-          <path d="M30 308 L58 276 H84 L92 308 L61 308 L44 282 M84 276 l8 -12 M38 270 h18" fill="none" stroke="#C8552E" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-          {/* Pierna lejana, tras el cuadro */}
-          <g data-pierna>
-            <path d="M56 276 L81 276" stroke="#2A5A43" strokeWidth="7" strokeLinecap="round" />
-            <g data-pantorrilla transform="translate(81 276)">
-              <path d="M0 0 L27 0" stroke="#2A5A43" strokeWidth="6" strokeLinecap="round" />
-              <g data-pie transform="translate(27 0)">
-                <path d="M-6 2 h15" stroke="#122E21" strokeWidth="5" strokeLinecap="round" />
-              </g>
-            </g>
-          </g>
-          <g data-biela>
-            <path d="M61 308 L74 308" stroke="#122E21" strokeWidth="4" strokeLinecap="round" />
-            <path d="M66 311 h16" stroke="#122E21" strokeWidth="5" strokeLinecap="round" />
-          </g>
-          <g data-cuerpo-bici>
-            <circle cx="62" cy="240" r="11" fill="#1E4634" />
-            <path d="M51 234 a11 11 0 0 1 22 0 Z" fill="#E3A72F" />
-            <path d="M62 251 L56 276 M62 258 L84 268" fill="none" stroke="#1E4634" strokeWidth="7" strokeLinecap="round" />
-          </g>
-          {/* Pierna cercana, delante del cuadro */}
-          <g data-pierna>
-            <path d="M56 276 L81 276" stroke="#1E4634" strokeWidth="7" strokeLinecap="round" />
-            <g data-pantorrilla transform="translate(81 276)">
-              <path d="M0 0 L27 0" stroke="#1E4634" strokeWidth="6" strokeLinecap="round" />
-              <g data-pie transform="translate(27 0)">
-                <path d="M-6 2 h15" stroke="#122E21" strokeWidth="5" strokeLinecap="round" />
-              </g>
-            </g>
-          </g>
-          <g data-biela>
-            <path d="M61 308 L74 308" stroke="#122E21" strokeWidth="4" strokeLinecap="round" />
-            <path d="M66 311 h16" stroke="#122E21" strokeWidth="5" strokeLinecap="round" />
-          </g>
-        </g>
-        {/* Gato que cruza en sentido contrario, patas en diagonal */}
-        <g data-escena="gato" transform="translate(150 0)">
-          <g transform="translate(1120 328) scale(1.15)">
-            <ellipse cx="0" cy="2" rx="34" ry="4.5" fill="#122E21" opacity="0.25" />
-            {/* Patas lejanas, en tono más claro */}
-            <path data-pata-gato data-fase="1" d="M-19 -15 V1" stroke="#2A5A43" strokeWidth="5.5" strokeLinecap="round" />
-            <path data-pata-gato data-fase="0" d="M17 -15 V1" stroke="#2A5A43" strokeWidth="5.5" strokeLinecap="round" />
-            <g data-cuerpo-gato>
-              <path data-cola-gato d="M27 -30 q24 -4 20 -30" fill="none" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
-              <ellipse cx="0" cy="-26" rx="31" ry="14" fill="#122E21" />
-              <path d="M-14 -38 q6 8 2 16 M2 -40 q6 9 2 18" fill="none" stroke="#2A5A43" strokeWidth="4" strokeLinecap="round" />
-              <circle cx="-34" cy="-36" r="13" fill="#122E21" />
-              <path d="M-43 -45 l-3 -12 l11 7 M-27 -47 l4 -11 l8 10" fill="#122E21" />
-              <circle cx="-39" cy="-37" r="2.2" fill="#E3A72F" />
-              <path d="M-47 -31 h-8 M-46 -27 l-7 3" stroke="#FAF3E7" strokeWidth="1.8" strokeLinecap="round" opacity="0.8" />
-            </g>
-            {/* Patas cercanas */}
-            <path data-pata-gato data-fase="0" d="M-25 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
-            <path data-pata-gato data-fase="1" d="M23 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
+          <g data-rueda-vespa>
+            <circle cx="112" cy="313" r="15" fill="#122E21" />
+            <circle cx="112" cy="313" r="7.5" fill="#F3E8D2" />
+            <path d="M112 306 v14 M105 313 h14 M107 308 l10 10 M117 308 l-10 10" stroke="#1E4634" strokeWidth="3" />
+            <circle cx="112" cy="313" r="3" fill="#E3A72F" />
           </g>
         </g>
       </svg>
