@@ -161,6 +161,40 @@ export function EscaparatesHorizontal({ children, className }: { children: React
 }
 
 /**
+ * Pie al atardecer: el sol baja tras los tejados y las farolas se
+ * encienden scrubbed al llegar al final. Reduced-motion: estado final,
+ * sol puesto y farolas encendidas.
+ */
+export function EscenaAtardecer({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const sol = ref.current?.querySelector('[data-atardecer="sol"]');
+      const luces = ref.current?.querySelector('[data-atardecer="luces"]');
+      if (!sol) return;
+      if (sinMovimiento()) {
+        gsap.set(sol, { y: 74 });
+        if (luces) gsap.set(luces, { opacity: 1 });
+        return;
+      }
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: ref.current, start: "top 98%", end: "top 35%", scrub: 0.7 }
+      });
+      tl.fromTo(sol, { y: 0 }, { y: 74, ease: "none" }, 0);
+      if (luces) tl.fromTo(luces, { opacity: 0.15 }, { opacity: 1, ease: "none" }, 0.35);
+    },
+    { scope: ref }
+  );
+
+  return (
+    <div ref={ref} className={className} aria-hidden>
+      {children}
+    </div>
+  );
+}
+
+/**
  * Escena de la tienda del proceso: la persiana sube scrubbed mientras se
  * leen las fases y el toldo se despliega. Sin JS la persiana se ve bajada
  * (decorativa); con reduced-motion queda subida, estado final.

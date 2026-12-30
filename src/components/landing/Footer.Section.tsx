@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
+import { EscenaAtardecer } from "@/components/home/AnimacionesScroll";
+import { CalleAtardecer } from "@/components/home/CalleAtardecer";
 import { precios } from "@/lib/precios";
 
 const servicios = [
@@ -16,7 +18,10 @@ const servicios = [
 export function FooterSection() {
   return (
     <footer className="bg-verde text-crema">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 pt-16 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
+      <EscenaAtardecer className="overflow-hidden">
+        <CalleAtardecer className="block aspect-[1440/240] w-full" />
+      </EscenaAtardecer>
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 pt-10 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
         <div>
           <Logo inverse descriptor />
           <p className="mt-5 max-w-sm text-crema/85">
