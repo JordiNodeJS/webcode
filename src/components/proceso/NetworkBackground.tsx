@@ -1,6 +1,6 @@
 "use client";
 
-import { useTheme } from "@/hooks/use-theme";
+import { useTheme } from "next-themes";
 import { useId, useEffect, useState } from "react";
 import { Particles } from "@/components/magicui/particles";
 

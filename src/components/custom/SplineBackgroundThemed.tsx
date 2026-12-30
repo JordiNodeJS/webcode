@@ -20,7 +20,7 @@
  * ```
  */
 
-import { useTheme } from "@/hooks/use-theme";
+import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import type { ComponentProps, ComponentType } from "react";
 import type { SplineScenePath } from "@/lib/spline-paths";

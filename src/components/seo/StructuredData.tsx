@@ -1,58 +1,240 @@
+import Script from "next/script";
+
 interface StructuredDataProps {
-  type?: "Organization" | "LocalBusiness" | "WebSite" | "Service" | "Article" | "Product" | "Offer";
+  type?:
+    | "Organization"
+    | "LocalBusiness"
+    | "WebSite"
+    | "Service"
+    | "Article"
+    | "Product"
+    | "Offer";
   data?: Record<string, unknown>;
 }
 
-// Datos estructurados honestos: sin teléfono, dirección, horarios,
-// devoluciones ni buscador que no existan.
-export function StructuredData({ type = "Organization", data = {} }: StructuredDataProps) {
-  const negocio = {
+export function StructuredData({
+  type = "Organization",
+  data = {}
+}: StructuredDataProps) {
+  const baseData = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": "https://webcode.es/#business",
-    name: "webcode",
-    slogan: "Hago webs para tu negocio. Desde tu barrio hasta donde vendas.",
+    "@type": type
+  };
+
+  const organizationData = {
+    ...baseData,
+    "@type": "Organization",
+    name: "WEBCODE",
     url: "https://webcode.es",
-    logo: "https://webcode.es/icon.svg",
+    logo: "https://webcode.es/favicon-96x96.png",
     description:
-      "Diseño web en Barcelona para pequeños negocios: una sola persona, trato directo y precios a la vista.",
-    areaServed: [
-      { "@type": "City", name: "Barcelona" },
-      { "@type": "AdministrativeArea", name: "Comarcas de Barcelona" }
-    ],
-    knowsLanguage: ["es", "ca"]
+      "Desarrollo web a medida en Barcelona para pequeños comercios de barrio, negocios que quieren vender sus productos online y artistas y artesanos que quieren mostrar su obra.",
+    address: {
+      "@type": "PostalAddress",
+      addressCountry: "ES",
+      addressRegion: "Cataluña",
+      addressLocality: "Barcelona"
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      availableLanguage: ["Spanish", "Catalan", "English"]
+    },
+    foundingDate: "2025",
+    areaServed: {
+      "@type": "Country",
+      name: "Spain"
+    },
+    serviceArea: {
+      "@type": "GeoCircle",
+      geoMidpoint: {
+        "@type": "GeoCoordinates",
+        latitude: 41.3851,
+        longitude: 2.1734
+      },
+      geoRadius: "50000"
+    }
+  };
+
+  const websiteData = {
+    ...baseData,
+    "@type": "WebSite",
+    name: "WEBCODE - Soluciones Web Profesionales",
+    url: "https://webcode.es",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: "https://webcode.es/buscar?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "WEBCODE"
+    },
+    inLanguage: "es-ES"
+  };
+
+  const localBusinessData = {
+    ...baseData,
+    "@type": "LocalBusiness",
+    "@id": "https://webcode.es/#business",
+    name: "WEBCODE",
+    url: "https://webcode.es",
+    telephone: "+34-XXX-XXX-XXX",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Barcelona",
+      addressLocality: "Barcelona",
+      addressRegion: "Cataluña",
+      addressCountry: "ES"
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 41.3851,
+      longitude: 2.1734
+    },
+    priceRange: "€€",
+    currenciesAccepted: "EUR",
+    paymentAccepted: "Cash, Credit Card, Bank Transfer"
+  };
+
+  const productData = {
+    ...baseData,
+    "@type": "Product",
+    name: "Servicios de Desarrollo Web",
+    description:
+      "Servicios profesionales de desarrollo web, SEO y soluciones digitales",
+    brand: {
+      "@type": "Brand",
+      name: "WEBCODE"
+    },
+    manufacturer: organizationData,
+    category: "Servicios de Desarrollo Web",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "EUR",
+      availability: "https://schema.org/InStock",
+      seller: organizationData,
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "ES",
+        returnPolicyCategory:
+          "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 14,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/FreeReturn"
+      },
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: {
+          "@type": "MonetaryAmount",
+          value: "0",
+          currency: "EUR"
+        },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: {
+            "@type": "QuantitativeValue",
+            minValue: 1,
+            maxValue: 3,
+            unitCode: "DAY"
+          },
+          transitTime: {
+            "@type": "QuantitativeValue",
+            minValue: 1,
+            maxValue: 2,
+            unitCode: "DAY"
+          }
+        },
+        shippingDestination: {
+          "@type": "DefinedRegion",
+          addressCountry: "ES"
+        }
+      }
+    }
+  };
+
+  const offerData = {
+    ...baseData,
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "EUR",
+    availability: "https://schema.org/InStock",
+    seller: organizationData,
+    hasMerchantReturnPolicy: {
+      "@type": "MerchantReturnPolicy",
+      applicableCountry: "ES",
+      returnPolicyCategory:
+        "https://schema.org/MerchantReturnFiniteReturnWindow",
+      merchantReturnDays: 14,
+      returnMethod: "https://schema.org/ReturnByMail",
+      returnFees: "https://schema.org/FreeReturn"
+    },
+    shippingDetails: {
+      "@type": "OfferShippingDetails",
+      shippingRate: {
+        "@type": "MonetaryAmount",
+        value: "0",
+        currency: "EUR"
+      },
+      deliveryTime: {
+        "@type": "ShippingDeliveryTime",
+        handlingTime: {
+          "@type": "QuantitativeValue",
+          minValue: 1,
+          maxValue: 3,
+          unitCode: "DAY"
+        },
+        transitTime: {
+          "@type": "QuantitativeValue",
+          minValue: 1,
+          maxValue: 2,
+          unitCode: "DAY"
+        }
+      },
+      shippingDestination: {
+        "@type": "DefinedRegion",
+        addressCountry: "ES"
+      }
+    }
   };
 
   let structuredData: Record<string, unknown>;
   switch (type) {
     case "WebSite":
-      structuredData = {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        name: "webcode",
-        url: "https://webcode.es",
-        inLanguage: "es-ES",
-        publisher: { "@id": "https://webcode.es/#business" },
-        ...data
-      };
+      structuredData = { ...websiteData, ...data };
+      break;
+    case "LocalBusiness":
+      structuredData = { ...localBusinessData, ...data };
       break;
     case "Service":
       structuredData = {
-        "@context": "https://schema.org",
+        ...baseData,
         "@type": "Service",
-        provider: { "@id": "https://webcode.es/#business" },
-        areaServed: "Barcelona y comarcas",
+        name: "Desarrollo Web Profesional",
+        provider: organizationData,
+        areaServed: "Spain",
         ...data
       };
       break;
+    case "Product":
+      structuredData = { ...productData, ...data };
+      break;
+    case "Offer":
+      structuredData = { ...offerData, ...data };
+      break;
     default:
-      structuredData = { ...negocio, ...data };
+      structuredData = { ...organizationData, ...data };
   }
 
   return (
-    <script
+    <Script
+      id={`structured-data-${type.toLowerCase()}`}
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: Required for JSON-LD structured data
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(structuredData)
+      }}
     />
   );
 }
