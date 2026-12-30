@@ -30,6 +30,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
       const abierto = q("abierto");
       const vespa = q("vespa");
       const gato = q("gato");
+      const recorteGato = q("recorte-gato");
       const puertaDer = q("puerta-der");
       const puertaIzq = q("puerta-izq");
       const luzDer = q("luz-der");
@@ -43,6 +44,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
         gsap.set(abierto, { opacity: 1 });
         gsap.set(vespa, { x: 180 });
         gsap.set(gato, { x: -260 });
+        gsap.set(recorteGato, { attr: { x: 0, width: 1200 } });
         gsap.set([puertaDer, puertaIzq], { scaleX: 1, skewY: 0 });
         gsap.set([luzDer, luzIzq], { opacity: 0 });
         gsap.set(furgoneta, { x: 820 });
@@ -69,16 +71,26 @@ export function EscenaBarrio({ className }: { className?: string }) {
         // El gato sale de la casa de la derecha y entra en la de la
         // izquierda: las puertas se abren solas, con luz cálida
         // interior, y se cierran tras él. Cruza por delante de
-        // las fachadas, visible entero, a 90 u/s.
+        // las fachadas, visible entero, a 90 u/s. El recorte de
+        // umbral oculta la parte del gato que ya está dentro de
+        // casa (a la derecha de x=1073 al salir, a la izquierda
+        // de x=127 al entrar), para que ni la cabeza ni la cola
+        // asomen por los bordes de la puerta al cerrarse; durante
+        // el paseo el recorte se abre del todo. Los cambios de
+        // recorte se hacen cuando el gato está lejos del umbral,
+        // así que no se nota ningún corte.
         .fromTo(puertaDer, { scaleX: 1, skewY: 0, transformOrigin: "0% 50%" }, { scaleX: 0.14, skewY: -5, duration: 0.8 }, 3.6)
         .fromTo(luzDer, { opacity: 0 }, { opacity: 0.95, duration: 0.8 }, 3.6)
-        .fromTo(gato, { x: -65 }, { x: -975, duration: 10.1, ease: "none" }, 4.2)
+        .set(recorteGato, { attr: { x: 0, width: 1073 } }, 0)
+        .fromTo(gato, { x: -45 }, { x: -1010, duration: 10.7, ease: "none" }, 4.2)
+        .set(recorteGato, { attr: { x: 0, width: 1200 } }, 5.1)
+        .set(recorteGato, { attr: { x: 127, width: 1073 } }, 12.5)
         .to(puertaDer, { scaleX: 1, skewY: 0, duration: 0.8 }, 5.2)
         .to(luzDer, { opacity: 0, duration: 0.8 }, 5.2)
         .fromTo(puertaIzq, { scaleX: 1, skewY: 0, transformOrigin: "100% 50%" }, { scaleX: 0.14, skewY: 5, duration: 0.8 }, 13.4)
         .fromTo(luzIzq, { opacity: 0 }, { opacity: 0.95, duration: 0.8 }, 13.4)
-        .to(puertaIzq, { scaleX: 1, skewY: 0, duration: 0.8 }, 14.7)
-        .to(luzIzq, { opacity: 0, duration: 0.8 }, 14.7)
+        .to(puertaIzq, { scaleX: 1, skewY: 0, duration: 0.8 }, 14.9)
+        .to(luzIzq, { opacity: 0, duration: 0.8 }, 14.9)
         .fromTo(furgoneta, { x: -340 }, { x: 1540, duration: 9, ease: "none" }, 7.4)
         .to([abierto], { opacity: 0, duration: 0.8 }, 15.6)
         .to(persiana, { yPercent: 0, duration: 1.6 }, 16)
@@ -115,7 +127,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
       });
       // Gato pequeño por delante de las fachadas: patas en diagonal
       // (delantera cercana con trasera lejana y viceversa). A
-      // escala 0,72 avanza 910 unidades en 10,1 s (90/s, más
+      // escala 0,72 avanza 965 unidades en 10,7 s (90/s, más
       // lento por la perspectiva); cada pata barre
       // 2·16·0,72·sin36° ≈ 13,5 en 0,15 s, la misma velocidad,
       // así que no patina.
@@ -433,6 +445,14 @@ export function EscenaBarrio({ className }: { className?: string }) {
             </text>
           </g>
         </g>
+        {/* Recorte de umbral del gato: su rectángulo se mueve por
+            fases (salida, paseo, entrada) para ocultar la parte
+            del gato que ya está dentro de casa y que nada asome
+            por los bordes de la puerta. Va en un grupo estático
+            envolvente, no en el grupo que GSAP desplaza */}
+        <clipPath id="umbral-gato">
+          <rect data-escena="recorte-gato" x="0" y="0" width="1073" height="340" />
+        </clipPath>
         {/* Luz cálida interior de los portales, tras el gato */}
         <path data-escena="luz-izq" d="M127 300 v-46 a18 18 0 0 1 36 0 v46 Z" fill="#E3A72F" opacity="0" />
         <path data-escena="luz-der" d="M1037 300 v-46 a18 18 0 0 1 36 0 v46 Z" fill="#E3A72F" opacity="0" />
@@ -443,8 +463,11 @@ export function EscenaBarrio({ className }: { className?: string }) {
             casa con la puerta cerrada, sale cuando esta se abre
             con su luz interior y queda tapado al entrar y
             cerrarse, sin atravesar paredes. La farola y las
-            macetas, dibujadas después, le dan profundidad */}
-        <g data-escena="gato" transform="translate(-65 0)">
+            macetas, dibujadas después, le dan profundidad. El
+            recorte de umbral (grupo estático envolvente) oculta
+            la parte que ya cruzó la puerta */}
+        <g clipPath="url(#umbral-gato)">
+        <g data-escena="gato" transform="translate(-45 0)">
           <g transform="translate(1120 296) scale(0.72)">
             <ellipse cx="0" cy="1" rx="34" ry="4" fill="#122E21" opacity="0.16" />
             {/* Patas lejanas, en tono más claro */}
@@ -463,6 +486,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
             <path data-pata-gato data-fase="0" d="M-25 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
             <path data-pata-gato data-fase="1" d="M23 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
           </g>
+        </g>
         </g>
         {/* Puertas de los portales, sobre el gato: se abren solas
             al salir y al entrar, con marco, cuarterones y pomo */}
