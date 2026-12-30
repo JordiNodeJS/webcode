@@ -2,11 +2,13 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { useRef } from "react";
 import { AwningSymbol } from "@/components/brand/Logo";
+import { CalleBarrio } from "@/components/home/CalleBarrio";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export function HeroHome() {
   const ref = useRef<HTMLElement>(null);
@@ -17,8 +19,36 @@ export function HeroHome() {
       const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
       tl.from("[data-hero-toldo]", { scaleY: 0, transformOrigin: "top", duration: 0.45 })
         .from("[data-hero-linea]", { opacity: 0, y: 22, stagger: 0.12, duration: 0.55 }, "-=0.15")
-        .from("[data-hero-subrayado]", { scaleX: 0, transformOrigin: "left", duration: 0.5 }, "-=0.2")
         .from("[data-hero-tarjeta]", { opacity: 0, y: 18, stagger: 0.1, duration: 0.45 }, "-=0.25");
+
+      // La calle del barrio en capas: parallax scrubbed estilo Firewatch.
+      // Cada capa se desplaza a su velocidad al salir el hero; en móvil
+      // el recorrido se reduce. Solo transform.
+      const movil = window.matchMedia("(max-width: 767px)").matches;
+      const factor = movil ? 0.45 : 1;
+      const capas: Array<[string, number]> = [
+        ["cielo", 26],
+        ["tejados", 48],
+        ["fachadas", 78],
+        ["acera", 118]
+      ];
+      for (const [nombre, recorrido] of capas) {
+        gsap.to(`[data-capa="${nombre}"]`, {
+          y: recorrido * factor,
+          ease: "none",
+          scrollTrigger: { trigger: ref.current, start: "top top", end: "bottom top", scrub: 0.6 }
+        });
+      }
+      // El subrayado a mano se dibuja siguiendo el scroll, no de golpe.
+      gsap.fromTo(
+        "[data-hero-subrayado]",
+        { scaleX: 0.25, transformOrigin: "left" },
+        {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: { trigger: ref.current, start: "top top", end: "45% top", scrub: 0.4 }
+        }
+      );
     },
     { scope: ref }
   );
@@ -27,7 +57,7 @@ export function HeroHome() {
     <section ref={ref} className="relative overflow-hidden">
       <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-mostaza/25" aria-hidden />
       <div className="pointer-events-none absolute -left-32 top-64 h-72 w-72 rounded-full bg-terracota/10" aria-hidden />
-      <div className="relative mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-14 md:grid-cols-[1.15fr_0.85fr] md:px-8 md:pb-24 md:pt-20">
+      <div className="relative mx-auto grid max-w-6xl gap-12 px-5 pb-6 pt-14 md:grid-cols-[1.15fr_0.85fr] md:px-8 md:pb-10 md:pt-20">
         <div>
           <p data-hero-linea className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">
             Diseño web en Barcelona · Una sola persona
@@ -93,6 +123,11 @@ export function HeroHome() {
             Hecho en Barcelona · barrio a barrio
           </p>
         </div>
+      </div>
+      {/* La calle del barrio: capas con parallax al hacer scroll.
+          Altura reservada, sin CLS; decorativa. */}
+      <div className="relative h-44 overflow-hidden sm:h-56 md:h-72" aria-hidden>
+        <CalleBarrio className="absolute inset-x-0 bottom-0 h-full w-full" />
       </div>
     </section>
   );
