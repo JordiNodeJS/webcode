@@ -97,6 +97,7 @@ export default function QuienSoyPage() {
                   alt="Captura de la web de Mudanzas Andy, empresa de mudanzas de Barcelona"
                   width={1200}
                   height={750}
+                  sizes="(max-width: 768px) calc(100vw - 96px), 660px"
                   className="h-auto w-full"
                 />
               </div>

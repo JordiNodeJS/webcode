@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
-import { EscenaAtardecer } from "@/components/home/AnimacionesScroll";
+import dynamic from "next/dynamic";
+
+// La animación del pie carga GSAP: diferida para que las páginas
+// sin animaciones propias no paguen ese JS de entrada. El HTML
+// servido no cambia (SSR) y el atardecer se ve igual
+const EscenaAtardecer = dynamic(() =>
+  import("@/components/home/AnimacionesScroll").then((m) => m.EscenaAtardecer)
+);
 import { CalleAtardecer } from "@/components/home/CalleAtardecer";
 import { precios } from "@/lib/precios";
 

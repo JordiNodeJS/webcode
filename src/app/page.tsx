@@ -3,7 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarCheck, Heart, MapPin, Scissors, ShoppingBag, Store } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
-import { ContactForm } from "@/components/features/contact/ContactForm";
+import dynamic from "next/dynamic";
+
+// El formulario va al final de la home: su JS se carga diferido
+// sin perder el HTML servido (SSR) ni cambiar el aspecto
+const ContactForm = dynamic(() =>
+  import("@/components/features/contact/ContactForm").then((m) => m.ContactForm)
+);
 import { HeroHome } from "@/components/home/HeroHome";
 import { Balanceo, CaidaRebote, CruceFurgoneta, NoriaServicios, EscenaTienda, Flotante } from "@/components/home/AnimacionesScroll";
 import { FlorSuelta, GuirnaldaBanderines, MacetaFlores } from "@/components/home/AdornosBarrio";
@@ -217,6 +223,7 @@ export default function Home() {
                 alt="Captura de la web de Mudanzas Andy, empresa de mudanzas de Barcelona"
                 width={1200}
                 height={750}
+                sizes="(max-width: 768px) calc(100vw - 40px), 540px"
                 className="h-auto w-full"
               />
             </div>
