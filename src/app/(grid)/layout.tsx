@@ -11,7 +11,6 @@ import { GridLayout } from "@/components/layouts";
  *
  * Aplica automáticamente:
  * - <section> semántico
- * - pt-24 (spacing para navbar)
  * - max-w-6xl (más ancho para grids)
  */
 export default function GridGroupLayout({ children }: { children: ReactNode }) {
