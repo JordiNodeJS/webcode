@@ -102,7 +102,8 @@ function DibujoHoja({ hoja }: { hoja: Hoja }) {
  * Prueba de acumulación: hojas que caen por el lateral y se posan
  * unas sobre otras formando una pequeña montañita en la base, como
  * granos de arena en un cúmulo desordenado. Física simulada ligera,
- * sin motor: cada hoja cae balanceándose, aterriza a la altura que
+ * sin motor: cada hoja cae en zigzag suavecito,
+ * planeando de lado a lado, aterriza a la altura que
  * le toca según el perfil de la pila —más alto en el centro, más
  * bajo en los bordes—, se asienta con un pequeño rebote y rodadura
  * según su forma y se queda en la pila hasta que el ciclo se
@@ -190,6 +191,7 @@ function Tira({ lado }: { lado: "izquierda" | "derecha" }) {
                 "--giro-base": `${hoja.giro}deg`,
                 "--aterrizaje": `${hoja.aterrizaje}vh`,
                 "--opacidad-hoja": hoja.opacidad,
+                "--amplitud-zigzag": `${36 + (i % 3) * 9}px`,
                 animationDuration: `${hoja.ciclo}s`,
                 animationDelay: `${hoja.retraso}s`,
               } as React.CSSProperties

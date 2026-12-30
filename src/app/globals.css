@@ -1194,14 +1194,22 @@ body { background: #FAF3E7; color: #1E4634; }
     animation-iteration-count: infinite;
     will-change: transform, opacity;
   }
+  /* Caída en zigzag suavecito: la hoja planea de lado a lado con
+     vaivén lateral amplio, como una hoja de verdad; en cada extremo
+     del zigzag desciende más despacio y gira en el sentido del
+     planeo, y al llegar a la pila se asienta con rebote y rodadura. */
   @keyframes hoja-cae-acumula {
-    0% { transform: translate3d(0, -12vh, 0) rotate(calc(var(--giro-base, 0deg) - 24deg)); opacity: 0; }
+    0% { transform: translate3d(0, -12vh, 0) rotate(calc(var(--giro-base, 0deg) - 26deg)); opacity: 0; }
     3% { opacity: var(--opacidad-hoja, 0.92); }
-    9% { transform: translate3d(-14px, calc(var(--aterrizaje, 88vh) * 0.45), 0) rotate(calc(var(--giro-base, 0deg) + 18deg)); }
-    15% { transform: translate3d(10px, calc(var(--aterrizaje, 88vh) * 0.82), 0) rotate(calc(var(--giro-base, 0deg) - 10deg)); }
-    18% { transform: translate3d(0, var(--aterrizaje, 88vh), 0) rotate(var(--giro-base, 0deg)); }
-    20% { transform: translate3d(3px, calc(var(--aterrizaje, 88vh) - 5px), 0) rotate(calc(var(--giro-base, 0deg) + 7deg)); }
-    23% { transform: translate3d(6px, var(--aterrizaje, 88vh), 0) rotate(calc(var(--giro-base, 0deg) + 4deg)); opacity: var(--opacidad-hoja, 0.92); }
+    6% { transform: translate3d(calc(var(--amplitud-zigzag, 42px) * -1), calc(var(--aterrizaje, 88vh) * 0.1), 0) rotate(calc(var(--giro-base, 0deg) + 28deg)); }
+    9% { transform: translate3d(var(--amplitud-zigzag, 42px), calc(var(--aterrizaje, 88vh) * 0.24), 0) rotate(calc(var(--giro-base, 0deg) - 28deg)); }
+    12% { transform: translate3d(calc(var(--amplitud-zigzag, 42px) * -0.92), calc(var(--aterrizaje, 88vh) * 0.4), 0) rotate(calc(var(--giro-base, 0deg) + 24deg)); }
+    15% { transform: translate3d(calc(var(--amplitud-zigzag, 42px) * 0.85), calc(var(--aterrizaje, 88vh) * 0.56), 0) rotate(calc(var(--giro-base, 0deg) - 22deg)); }
+    18% { transform: translate3d(calc(var(--amplitud-zigzag, 42px) * -0.62), calc(var(--aterrizaje, 88vh) * 0.72), 0) rotate(calc(var(--giro-base, 0deg) + 17deg)); }
+    21% { transform: translate3d(calc(var(--amplitud-zigzag, 42px) * 0.38), calc(var(--aterrizaje, 88vh) * 0.87), 0) rotate(calc(var(--giro-base, 0deg) - 11deg)); }
+    24% { transform: translate3d(0, var(--aterrizaje, 88vh), 0) rotate(var(--giro-base, 0deg)); }
+    26% { transform: translate3d(3px, calc(var(--aterrizaje, 88vh) - 5px), 0) rotate(calc(var(--giro-base, 0deg) + 7deg)); }
+    29% { transform: translate3d(6px, var(--aterrizaje, 88vh), 0) rotate(calc(var(--giro-base, 0deg) + 4deg)); opacity: var(--opacidad-hoja, 0.92); }
     92% { transform: translate3d(6px, var(--aterrizaje, 88vh), 0) rotate(calc(var(--giro-base, 0deg) + 4deg)); opacity: var(--opacidad-hoja, 0.92); }
     100% { transform: translate3d(6px, var(--aterrizaje, 88vh), 0) rotate(calc(var(--giro-base, 0deg) + 4deg)); opacity: 0; }
   }
