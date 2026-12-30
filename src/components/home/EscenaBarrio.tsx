@@ -38,6 +38,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
       const luzIzq = q("luz-izq");
       const furgoneta = q("furgoneta");
       const gotas = q("gotas");
+      const pajaro = raiz.querySelector("[data-pajaro]");
 
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         gsap.set(sol, { y: -46 });
@@ -50,6 +51,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
         gsap.set([luzDer, luzIzq], { opacity: 0 });
         gsap.set(furgoneta, { x: 820 });
         gsap.set(gotas, { opacity: 0 });
+        gsap.set(pajaro, { x: 340 });
         return;
       }
 
@@ -220,6 +222,29 @@ export function EscenaBarrio({ className }: { className?: string }) {
         yoyo: true
       });
       articulada("[data-pajaro]", { x: 1280, duration: 26, ease: "none", repeat: -1 });
+      // Aleteo: cada ala oscila desde el cuerpo, en fase contraria
+      // a su pareja y con un pelín de desfase entre pájaros
+      raiz.querySelectorAll("[data-ala]").forEach((ala, i) => {
+        const sentido = Number(ala.getAttribute("data-sentido") ?? 1);
+        gsap.fromTo(
+          ala,
+          { rotation: -sentido * 14, svgOrigin: ala.getAttribute("data-origen") ?? "0 0" },
+          {
+            rotation: sentido * 18,
+            duration: 0.34,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true,
+            delay: Math.floor(i / 2) * 0.17,
+            scrollTrigger: {
+              trigger: raiz,
+              start: "top 100%",
+              end: "bottom 0%",
+              toggleActions: "play pause resume pause"
+            }
+          }
+        );
+      });
       articulada("[data-hoja]", {
         y: 190,
         x: 60,
@@ -251,6 +276,96 @@ export function EscenaBarrio({ className }: { className?: string }) {
           <path d="M456 98 L600 48 L744 98 Z" fill="#1E4634" />
           <rect x="950" y="128" width="210" height="172" fill="#F3E7D3" stroke="#1E4634" strokeWidth="4" />
           <path d="M938 130 L1055 86 L1172 130 Z" fill="#C8552E" />
+          {/* Detalle de las dos casitas de los extremos, pieza a
+              pieza en el estilo de la escena: filas de teja y
+              cumbrera en el tejado, chimenea con humo, antena,
+              juntas de piedra, esquinas de sillería, zócalo y
+              bajante en la fachada. Va tras las ventanas para no
+              taparlas y sin tocar portales ni gato */}
+          {[
+            { x: 40, top: 120, apex: 76, chim: 182, chimH: 42, antena: false, bajante: 236 },
+            { x: 950, top: 128, apex: 86, chim: 978, chimH: 54, antena: true, bajante: 956 }
+          ].map((casa) => {
+            const cx = casa.x + 105;
+            const alero = casa.top + 2;
+            return (
+              <g key={casa.x}>
+                {/* Filas de teja siguiendo las dos aguas */}
+                {[0.3, 0.55, 0.8].map((t) => {
+                  const y = casa.apex + t * (alero - casa.apex);
+                  const mitad = t * 117;
+                  return (
+                    <g key={t} stroke="#7A3418" opacity="0.4">
+                      <path d={`M${cx - mitad} ${y} H${cx + mitad}`} strokeWidth="3" fill="none" />
+                      {[-0.66, -0.33, 0, 0.33, 0.66].map((f) => (
+                        <path
+                          key={f}
+                          d={`M${cx + f * mitad} ${y} l${f < 0 ? -4 : 4} ${0.22 * (alero - casa.apex)}`}
+                          strokeWidth="2.5"
+                          fill="none"
+                        />
+                      ))}
+                    </g>
+                  );
+                })}
+                {/* Cumbrera con remate */}
+                <path
+                  d={`M${cx - 16} ${casa.apex + 6} L${cx} ${casa.apex - 2} L${cx + 16} ${casa.apex + 6}`}
+                  fill="none"
+                  stroke="#7A3418"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                />
+                <circle cx={cx} cy={casa.apex - 5} r="4" fill="#7A3418" />
+                {/* Chimenea de ladrillo con sombrerete y humo suave */}
+                <g>
+                  <circle cx={casa.chim + 16} cy={casa.apex - 34} r="6" fill="#FFFDF8" opacity="0.55" />
+                  <circle cx={casa.chim + 24} cy={casa.apex - 46} r="8" fill="#FFFDF8" opacity="0.4" />
+                  <rect x={casa.chim} y={casa.apex - 18} width="20" height={casa.chimH} fill="#B84A28" stroke="#7A3418" strokeWidth="2.5" />
+                  <path d={`M${casa.chim} ${casa.apex - 4} h20 M${casa.chim} ${casa.apex + 8} h20`} stroke="#7A3418" strokeWidth="2" opacity="0.6" />
+                  <rect x={casa.chim - 4} y={casa.apex - 24} width="28" height="8" rx="2" fill="#7A3418" />
+                  <rect x={casa.chim + 6} y={casa.apex - 34} width="8" height="12" fill="#7A3418" />
+                </g>
+                {casa.antena && (
+                  <g stroke="#143327" strokeWidth="2.5" strokeLinecap="round">
+                    <path d={`M${cx + 58} ${casa.apex + 22} V${casa.apex - 22}`} />
+                    <path d={`M${cx + 44} ${casa.apex - 14} h28 M${cx + 48} ${casa.apex - 4} h20`} />
+                  </g>
+                )}
+                {/* Sombra del alero sobre la fachada */}
+                <rect x={casa.x + 2} y={casa.top + 10} width="206" height="7" fill="#1E4634" opacity="0.12" />
+                {/* Juntas de piedra de la fachada */}
+                <g stroke="#DCC9A8" strokeWidth="2" opacity="0.75">
+                  {[58, 104, 150].map((dy) => (
+                    <path key={dy} d={`M${casa.x + 6} ${casa.top + dy} H${casa.x + 204}`} />
+                  ))}
+                  {[81, 127].map((dy) =>
+                    [52, 105, 158].map((dx) => (
+                      <path key={`${dy}-${dx}`} d={`M${casa.x + dx} ${casa.top + dy - 12} v24`} />
+                    ))
+                  )}
+                </g>
+                {/* Esquinas de sillería */}
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                  <g key={i} fill="#E7D6B8">
+                    <rect x={casa.x} y={casa.top + 16 + i * 28} width="13" height="15" />
+                    <rect x={casa.x + 197} y={casa.top + 16 + i * 28} width="13" height="15" />
+                  </g>
+                ))}
+                {/* Zócalo y bajante */}
+                <rect x={casa.x + 2} y="288" width="206" height="12" fill="#E7D6B8" />
+                <path d={`M${casa.x + 2} 288 H${casa.x + 208}`} stroke="#DCC9A8" strokeWidth="3" />
+                <rect x={casa.bajante} y={casa.top + 12} width="5" height={284 - casa.top} fill="#2A5A43" opacity="0.55" />
+                <path
+                  d={`M${casa.bajante + 2.5} ${casa.top + 12} q0 -8 ${casa.bajante < cx ? -10 : 10} -8`}
+                  fill="none"
+                  stroke="#2A5A43"
+                  strokeWidth="5"
+                  opacity="0.55"
+                />
+              </g>
+            );
+          })}
           {/* Ventanas y balcones */}
           <g fill="#2A5A43">
             <rect x="76" y="150" width="34" height="48" rx="4" />
@@ -279,9 +394,13 @@ export function EscenaBarrio({ className }: { className?: string }) {
           </g>
           <path d="M60 108 L145 76 L230 108 M492 84 L600 48 L708 84 M970 116 L1055 86 L1140 116" fill="none" stroke="#7A3418" strokeWidth="4" opacity="0.45" />
           {/* Pájaros y hojas al viento */}
+          {/* Pájaros con las alas separadas: cada ala gira desde el
+              cuerpo en sentido contrario a su pareja, aleteo suave */}
           <g data-pajaro transform="translate(-80 0)" stroke="#1E4634" strokeWidth="4" fill="none" strokeLinecap="round">
-            <path d="M0 62 q12 -12 24 0 q12 -12 24 0" />
-            <path d="M56 44 q9 -9 18 0 q9 -9 18 0" />
+            <path data-ala data-origen="24 62" data-sentido="1" d="M0 62 q12 -12 24 0" />
+            <path data-ala data-origen="24 62" data-sentido="-1" d="M24 62 q12 -12 24 0" />
+            <path data-ala data-origen="74 44" data-sentido="1" d="M56 44 q9 -9 18 0" />
+            <path data-ala data-origen="74 44" data-sentido="-1" d="M74 44 q9 -9 18 0" />
           </g>
           <g fill="#C8552E">
             <path data-hoja d="M300 60 q14 4 12 18 q-14 -2 -12 -18" />
@@ -310,6 +429,47 @@ export function EscenaBarrio({ className }: { className?: string }) {
             <rect x="470" y="288" width="260" height="12" fill="#F3E8D2" />
             <path d="M470 288 h260" stroke="#DCC9A8" strokeWidth="3" />
           </g>
+          {/* Acentos de las casitas sobre la fachada: visillos y
+              jardineras en las ventanas, placa sobre el portal y
+              brillo en los cristales de abajo */}
+          {[
+            { ventanas: [76, 180], y: 150, cx: 145, abajo: [76, 180], yAbajo: 224 },
+            { ventanas: [986, 1090], y: 158, cx: 1055, abajo: [986, 1090], yAbajo: 230 }
+          ].map((casa) => (
+            <g key={casa.cx}>
+              {casa.ventanas.map((vx) => (
+                <g key={vx}>
+                  <path d={`M${vx} ${casa.y} h34 v14 q-17 8 -34 0 Z`} fill="#FAF3E7" opacity="0.4" />
+                  <rect x={vx - 6} y={casa.y + 42} width="46" height="10" rx="3" fill="#C8552E" />
+                  <circle cx={vx + 2} cy={casa.y + 40} r="7" fill="#2E6B4F" />
+                  <circle cx={vx + 17} cy={casa.y + 37} r="8" fill="#2A5A43" />
+                  <circle cx={vx + 32} cy={casa.y + 40} r="7" fill="#2E6B4F" />
+                  <circle cx={vx + 8} cy={casa.y + 36} r="3" fill="#E3A72F" />
+                  <circle cx={vx + 24} cy={casa.y + 34} r="3" fill="#C8552E" />
+                </g>
+              ))}
+              {casa.abajo.map((vx) => (
+                <g key={vx}>
+                  <path
+                    d={`M${vx + 6} ${casa.yAbajo + 40} L${vx + 20} ${casa.yAbajo + 8}`}
+                    stroke="#FFFDF8"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    opacity="0.22"
+                  />
+                  <rect x={vx - 4} y={casa.yAbajo + 48} width="42" height="6" rx="3" fill="#DCC9A8" />
+                </g>
+              ))}
+              {/* Placa de la casa sobre el portal, sin número inventado */}
+              <rect x={casa.cx - 11} y={casa.y + 44} width="22" height="15" rx="4" fill="#FFFDF8" stroke="#DCC9A8" strokeWidth="2.5" />
+              <path
+                d={`M${casa.cx - 6} ${casa.y + 52} h12`}
+                stroke="#2E6B4F"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            </g>
+          ))}
           {/* Macetas del balcón central y regadera */}
           <rect x="520" y="150" width="160" height="12" rx="5" fill="#1E4634" />
           <g>
