@@ -6,6 +6,7 @@ import { Reveal } from "@/components/animations/Reveal";
 import { ContactForm } from "@/components/features/contact/ContactForm";
 import { HeroHome } from "@/components/home/HeroHome";
 import { Balanceo, CruceFurgoneta, NoriaServicios, EscenaTienda, Flotante } from "@/components/home/AnimacionesScroll";
+import { FlorSuelta, GuirnaldaBanderines, MacetaFlores } from "@/components/home/AdornosBarrio";
 import { TiendaProceso } from "@/components/home/TiendaProceso";
 import {
   CajaTomates,
@@ -118,8 +119,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="que-hago" aria-labelledby="que-hago-titulo" className="scroll-mt-24">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+      <section id="que-hago" aria-labelledby="que-hago-titulo" className="relative scroll-mt-24 overflow-hidden">
+        <MacetaFlores className="pointer-events-none absolute -left-4 bottom-6 hidden w-28 lg:block" />
+        <MacetaFlores className="pointer-events-none absolute -right-4 bottom-6 hidden w-28 -scale-x-100 lg:block" />
+        <div className="relative mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">Servicios y precios</p>
             <h2 id="que-hago-titulo" className="mt-3 font-display text-4xl font-medium leading-tight text-verde md:text-5xl">
@@ -129,7 +132,16 @@ export default function Home() {
               Precios claros, sin letra pequeña. {notaPrecios}
             </p>
           </Reveal>
-          <NoriaServicios className="mt-10">
+          <div className="relative mt-6" aria-hidden>
+            <GuirnaldaBanderines className="block h-14 w-full md:h-16" />
+            <Flotante giro={7} ritmo={0.7} className="pointer-events-none absolute -top-4 right-6 hidden w-10 md:block">
+              <FlorSuelta className="h-auto w-full" />
+            </Flotante>
+            <Flotante giro={-6} ritmo={1.3} desde="derecha" className="pointer-events-none absolute -top-2 left-8 hidden w-8 md:block">
+              <FlorSuelta petalo="#E3A72F" className="h-auto w-full" />
+            </Flotante>
+          </div>
+          <NoriaServicios className="mt-2">
             <div data-pista className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
               {[...destacados.map((s) => ({ ...s, destacado: true })), ...resto.map((s) => ({ ...s, destacado: false }))].map((s, i) => (
                 <article

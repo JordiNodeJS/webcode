@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
+import { GuirnaldaBanderines, MacetaFlores } from "@/components/home/AdornosBarrio";
 import { notaPrecios } from "@/lib/precios";
 import { servicios } from "@/lib/servicios";
 
@@ -26,7 +27,11 @@ export default function SolucionesPage() {
           Desarrollo web y mantenimiento son lo que más hago; el resto,
           cuando tu negocio lo necesita. {notaPrecios}
         </p>
-        <ul className="mt-10 divide-y divide-borde rounded-[1.75rem] border border-borde bg-papel px-6">
+        <div className="relative mt-6" aria-hidden>
+          <GuirnaldaBanderines className="block h-14 w-full md:h-16" />
+          <MacetaFlores className="pointer-events-none absolute -top-10 right-0 hidden w-20 md:block" />
+        </div>
+        <ul className="mt-4 divide-y divide-borde rounded-[1.75rem] border border-borde bg-papel px-6">
           {servicios.map((s) => (
             <li key={s.slug}>
               <Reveal>
