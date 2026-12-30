@@ -152,34 +152,27 @@ export function EscenaBarrio({ className }: { className?: string }) {
         repeat: -1,
         yoyo: true
       });
-      // Gato pequeño por delante de las fachadas: patas en diagonal
-      // (delantera cercana con trasera lejana y viceversa),
-      // recortadas de la imagen elegida y girando desde hombro y
-      // cadera. Avanza a 90 u/s en ida y vuelta; cada pata, de
-      // unos 23 de largo, barre 2·23·sin16° ≈ 12,7 en 0,15 s,
-      // la misma velocidad, así que no patina.
-      raiz.querySelectorAll("[data-pata-gato]").forEach((pata) => {
-        const fase = Number(pata.getAttribute("data-fase") ?? 0);
-        gsap.fromTo(
-          pata,
-          { rotation: -16 },
-          {
-            rotation: 16,
-            transformOrigin: pata.getAttribute("data-origen") ?? "50% 0%",
-            duration: 0.15,
-            ease: "sine.inOut",
-            repeat: -1,
-            yoyo: true,
-            delay: fase * 0.15,
-            scrollTrigger: {
-              trigger: raiz,
-              start: "top 100%",
-              end: "bottom 0%",
-              toggleActions: "play pause resume pause"
-            }
+      // Prueba 1 pedida por el usuario: gato por fotogramas
+      // generados desde la imagen de referencia (zancada,
+      // recogido, paso y recogido), alternados a 0,15 s para
+      // acompasar el avance de 90 u/s sin deslizarse
+      const fotogramas = raiz.querySelectorAll("[data-fotograma-gato]");
+      if (fotogramas.length) {
+        const ciclo = gsap.timeline({
+          repeat: -1,
+          scrollTrigger: {
+            trigger: raiz,
+            start: "top 100%",
+            end: "bottom 0%",
+            toggleActions: "play pause resume pause"
           }
-        );
-      });
+        });
+        [0, 1, 2, 1].forEach((indice) => {
+          ciclo.set(fotogramas, { opacity: 0 });
+          ciclo.set(fotogramas[indice], { opacity: 1 });
+          ciclo.to({}, { duration: 0.15 });
+        });
+      }
       articulada("[data-cuerpo-gato]", {
         y: -1.2,
         duration: 0.15,
@@ -498,28 +491,14 @@ export function EscenaBarrio({ className }: { className?: string }) {
           <g data-escena="gato-giro">
           <g transform="translate(1120 296)">
             <ellipse cx="0" cy="1" rx="34" ry="4" fill="#122E21" opacity="0.16" />
-            {/* Gato negro con collar mostaza tal como se ve en la
-                imagen elegida, no redibujado: la foto recortada a
-                transparente por piezas articulables (cuerpo con
-                cabeza y cola, y las cuatro patas), como la Vespa
-                con conductor. Las patas lejanas van tras el
-                cuerpo y las cercanas delante; giran desde hombro
-                y cadera en diagonal, así que anda de verdad sin
-                deslizarse y el personaje es el de la foto */}
-            <g data-pata-gato data-fase="1" data-origen="50% 36.2%">
-              <image href="/images/gato-negro-pata-del-lejana-faq-v2.svg" x="-49.6" y="-37.3" width="58.6" height="38.8" />
-            </g>
-            <g data-pata-gato data-fase="0" data-origen="50% 34.5%">
-              <image href="/images/gato-negro-pata-tra-lejana-faq-v2.svg" x="-5.8" y="-37.7" width="43.1" height="40.8" />
-            </g>
+            {/* Prueba 1: gato negro con collar mostaza por
+                fotogramas generados desde la imagen elegida, tal
+                como se ve en la foto, recortados a transparente
+                y alineados en el mismo lienzo */}
             <g data-cuerpo-gato>
-              <image href="/images/gato-negro-cuerpo-faq-v2.svg" x="-46.4" y="-79.7" width="85.5" height="61.5" />
-            </g>
-            <g data-pata-gato data-fase="0" data-origen="50% 35.1%">
-              <image href="/images/gato-negro-pata-del-cercana-faq-v2.svg" x="-33.5" y="-37.3" width="44.6" height="40.2" />
-            </g>
-            <g data-pata-gato data-fase="1" data-origen="50% 34.4%">
-              <image href="/images/gato-negro-pata-tra-cercana-faq-v2.svg" x="3.9" y="-38.1" width="51" height="40.9" />
+              <image data-fotograma-gato href="/images/gato-negro-foto1-faq-v3.svg" x="-48" y="-81.6" width="97.7" height="84.5" />
+              <image data-fotograma-gato href="/images/gato-negro-foto2-faq-v3.svg" x="-48" y="-81.6" width="97.7" height="84.5" opacity="0" />
+              <image data-fotograma-gato href="/images/gato-negro-foto3-faq-v3.svg" x="-48" y="-81.6" width="97.7" height="84.5" opacity="0" />
             </g>
           </g>
           </g>
