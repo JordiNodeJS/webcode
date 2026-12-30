@@ -37,7 +37,7 @@ export function MudanzasCard() {
             src="/images/mudanzasandy-preview-480.png"
             srcSet="/images/mudanzasandy-preview-480.png 480w, /images/mudanzasandy-preview-800.png 800w, /images/mudanzasandy-preview-1200.png 1200w"
             sizes="(max-width: 640px) 480px, (max-width: 1024px) 800px, 1200px"
-            alt="Vista previa de mudanzasandy.es"
+            alt="Vista previa de la web de Mudanzas Andy"
             width={400}
             height={240}
             loading="lazy"
@@ -49,9 +49,9 @@ export function MudanzasCard() {
 
       {/* content */}
       <div className="col-span-2">
-        <h3 className="text-lg font-semibold">mudanzasandy.es</h3>
+        <h3 className="text-lg font-semibold">Mudanzas Andy</h3>
         <p className="text-sm text-muted-foreground mt-2">
-          Sitio público desarrollado con <strong>Astro</strong> y{" "}
+          Web desarrollada con <strong>Astro</strong> y{" "}
           <strong>TypeScript</strong> optimizado para rapidez y buena
           experiencia en móviles.
         </p>
@@ -63,15 +63,6 @@ export function MudanzasCard() {
         </ul>
 
         <div className="mt-4 flex flex-wrap gap-3">
-          <a
-            href="https://mudanzasandy.es"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition"
-          >
-            Ver demo
-          </a>
-
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -112,7 +103,7 @@ export function MudanzasCard() {
                       src="/images/mudanzasandy-preview-1200.png"
                       srcSet="/images/mudanzasandy-preview-480.png 480w, /images/mudanzasandy-preview-800.png 800w, /images/mudanzasandy-preview-1200.png 1200w"
                       sizes="(max-width: 640px) 480px, (max-width: 1024px) 800px, 1200px"
-                      alt="Previsualización ampliada de mudanzasandy.es"
+                      alt="Previsualización ampliada de la web de Mudanzas Andy"
                       width={800}
                       height={480}
                       loading="eager"
@@ -123,15 +114,6 @@ export function MudanzasCard() {
                 </div>
 
                 <div className="mt-4 flex justify-end gap-3">
-                  <a
-                    href="https://mudanzasandy.es"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition"
-                  >
-                    Abrir demo
-                  </a>
-
                   <button
                     type="button"
                     onClick={() => setOpen(false)}

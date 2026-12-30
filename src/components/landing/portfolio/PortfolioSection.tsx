@@ -20,10 +20,10 @@ export function PortfolioSection() {
       category: "Empresa de mudanzas",
       badge: "Caso real",
       description:
-        "Web real de una empresa de mudanzas de Barcelona. Puedes visitarla en mudanzasandy.es.",
+        "Web real de una empresa de mudanzas de Barcelona, clara para explicar sus servicios y pedir presupuesto.",
       image: "/images/mudanzasandy-preview.webp",
       technologies: ["Astro", "TypeScript"],
-      href: "https://mudanzasandy.es",
+      href: null,
       color: "primary"
     },
     {

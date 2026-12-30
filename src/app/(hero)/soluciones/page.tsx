@@ -395,7 +395,7 @@ export default function ServicesIndexPage() {
                   MA
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-2xl font-bold mb-1">MudanzasAndy.es</h3>
+                  <h3 className="text-2xl font-bold mb-1">Mudanzas Andy</h3>
                   <p className="text-sm text-muted-foreground">
                     Empresa de mudanzas en Barcelona
                   </p>
@@ -407,7 +407,7 @@ export default function ServicesIndexPage() {
                 <div className="relative w-full h-[250px] rounded-lg overflow-hidden">
                   <Image
                     src="/images/mudanzasandy-preview.webp"
-                    alt="MudanzasAndy.es - Captura de pantalla del proyecto"
+                    alt="Captura de pantalla de la web de Mudanzas Andy"
                     fill
                     className="object-cover object-top"
                     sizes="(max-width: 768px) 100vw, 50vw"
@@ -460,15 +460,6 @@ export default function ServicesIndexPage() {
                 </ul>
               </div>
 
-              <Button asChild variant="outline" className="w-full">
-                <a
-                  href="https://mudanzasandy.es"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Ver Proyecto →
-                </a>
-              </Button>
             </SolucionCard>
 
             {/* Interior Design Project - Consolidated */}

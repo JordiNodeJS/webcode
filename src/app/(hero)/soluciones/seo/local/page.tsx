@@ -289,7 +289,7 @@ export default function SeoLocalPage() {
                   MA
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-2xl font-bold mb-1">MudanzasAndy.es</h3>
+                  <h3 className="text-2xl font-bold mb-1">Mudanzas Andy</h3>
                   <p className="text-sm text-muted-foreground">
                     Empresa de mudanzas en Barcelona
                   </p>
@@ -313,15 +313,6 @@ export default function SeoLocalPage() {
                 </ul>
               </div>
 
-              <Button asChild variant="outline" className="w-full">
-                <a
-                  href="https://mudanzasandy.es"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Ver Proyecto →
-                </a>
-              </Button>
             </SolucionCard>
 
             {/* SEO Local Process */}

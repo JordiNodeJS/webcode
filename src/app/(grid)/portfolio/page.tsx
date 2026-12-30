@@ -3,7 +3,7 @@ import { MudanzasCard } from "@/components/faq/MudanzasCard";
 export const metadata = {
   title: "Portfolio - WEBCODE | Desarrollo Web Profesional",
   description:
-    "El caso público de WEBCODE: la web de Mudanzas Andy, empresa de mudanzas en Barcelona, desarrollada con Astro y TypeScript. Un ejemplo real de lo que puedo hacer para tu negocio.",
+    "El caso real de WEBCODE: la web de Mudanzas Andy, empresa de mudanzas en Barcelona, desarrollada con Astro y TypeScript. Un ejemplo real de lo que puedo hacer para tu negocio.",
   keywords: [
     "portfolio desarrollo web",
     "proyectos web Barcelona",
@@ -15,7 +15,7 @@ export const metadata = {
   openGraph: {
     title: "Portfolio - WEBCODE | Desarrollo Web Profesional",
     description:
-      "El caso público de WEBCODE: la web de Mudanzas Andy, empresa de mudanzas en Barcelona.",
+      "El caso real de WEBCODE: la web de Mudanzas Andy, empresa de mudanzas en Barcelona.",
     url: "https://webcode.es/portfolio",
     siteName: "WEBCODE",
     images: [
@@ -34,7 +34,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Portfolio - WEBCODE | Desarrollo Web Profesional",
     description:
-      "El caso público de WEBCODE: la web de Mudanzas Andy, empresa de mudanzas en Barcelona.",
+      "El caso real de WEBCODE: la web de Mudanzas Andy, empresa de mudanzas en Barcelona.",
     images: ["https://webcode.es/opengraph-image"]
   },
   robots: {
@@ -63,8 +63,8 @@ export default function PortfolioPage() {
             <span className="text-gradient-webcode">Portfolio</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl">
-            De momento hay un caso público que puedes visitar: la web de
-            Mudanzas Andy, una empresa de mudanzas de Barcelona. Es el único
+            De momento enseño un caso real: la web que hice para Mudanzas
+            Andy, una empresa de mudanzas de Barcelona. Es el único
             trabajo de un cliente real que enseño; en la página de soluciones
             verás además demos que puedes probar.
           </p>

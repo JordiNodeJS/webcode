@@ -388,16 +388,9 @@ const faqs = [
     answer: (
       <>
         <p>
-          Sí. Tengo un caso real público que puedes visitar:
-          <a
-            href="https://mudanzasandy.es"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-1 text-primary underline"
-          >
-            mudanzasandy.es
-          </a>
-          — desarrollado con <strong>Astro</strong> y{" "}
+          Sí. Mi caso real es la web que hice para{" "}
+          <strong>Mudanzas Andy</strong>, una empresa de mudanzas de
+          Barcelona, desarrollada con <strong>Astro</strong> y{" "}
           <strong>TypeScript</strong> para máxima rapidez y optimizaciones de
           rendimiento.
         </p>
