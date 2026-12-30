@@ -526,7 +526,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
         {/* Furgoneta de mudanzas con el mismo diseño detallado que la
             de «Mi caso real» (ObjetosBarrio), ruedas en la calle.
             Escala 0,70: 207 de largo × 125 de alto en la escena,
-            claramente mayor que la Vespa (100 × 69) */}
+            claramente mayor que la Vespa con conductor (104 × 98) */}
         <g data-escena="furgoneta" transform="translate(-340 0)">
           <g transform="translate(-102 190.8) scale(0.7)">
             <ellipse cx="165" cy="202" rx="142" ry="11" fill="#1E4634" opacity="0.14" />
@@ -574,19 +574,20 @@ export function EscenaBarrio({ className }: { className?: string }) {
             </g>
           </g>
         </g>
-        {/* Vespa 1 elegida por el usuario (terracota clásica con
-            asiento crema), imagen recortada a transparencia en
-            /images/vespa-faq.svg. 100 de largo × 69 de alto en la
-            escena, ruedas apoyadas en el asfalto (y=328): algo
-            menos de la mitad del largo del camión (207 × 125) y
-            claramente más baja. Sin conductor, como la imagen
-            elegida. Estelas traseras y vibración del motor para
-            compensar que las ruedas de la imagen no giran */}
+        {/* Conductor 1 elegido por el usuario (chaqueta verde
+            botella, bufanda mostaza y casco crema) sobre la Vespa
+            terracota, imagen recortada a transparencia en
+            /images/vespa-faq.svg. 104 de largo × 98 de alto en la
+            escena, ruedas apoyadas en el asfalto (y=328): la mitad
+            del largo del camión (207 × 125) y claramente más baja
+            aun con el conductor. Estelas traseras y vibración del
+            motor para compensar que las ruedas de la imagen no
+            giran */}
         <g data-escena="vespa" transform="translate(-190 0)">
-          <ellipse cx="68" cy="329" rx="47" ry="4" fill="#122E21" opacity="0.22" />
+          <ellipse cx="69" cy="329" rx="48" ry="4" fill="#122E21" opacity="0.22" />
           <g data-cuerpo-vespa>
             <path d="M-16 282 h26 M-22 297 h30 M-14 312 h24" stroke="#FAF3E7" strokeWidth="3" strokeLinecap="round" opacity="0.45" />
-            <image href="/images/vespa-faq.svg" x="18" y="258.6" width="100" height="69.4" />
+            <image href="/images/vespa-faq.svg" x="17" y="230.9" width="104" height="97.5" />
           </g>
         </g>
       </svg>
