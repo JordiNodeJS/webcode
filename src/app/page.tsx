@@ -178,11 +178,12 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="caso-real" className="relative overflow-hidden bg-crema-2/60">
-        <CruceFurgoneta className="pointer-events-none absolute bottom-3 left-0 w-44 opacity-90 md:w-60">
+        {/* Orden de capas: foto (z-0) < camión (z-10) < texto (z-20). */}
+        <CruceFurgoneta className="pointer-events-none absolute bottom-3 left-0 z-10 w-44 opacity-90 md:w-60">
           <FurgonetaMudanzas className="h-auto w-full" />
         </CruceFurgoneta>
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:px-8 md:py-24">
-          <Reveal>
+          <Reveal className="relative z-0">
             <div className="overflow-hidden rounded-[2rem] border border-borde shadow-[0_12px_32px_rgb(30_70_52/0.12)]">
               <Image
                 src="/images/mudanzasandy-preview.webp"
@@ -193,7 +194,7 @@ export default function Home() {
               />
             </div>
           </Reveal>
-          <Reveal>
+          <Reveal className="relative z-20">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">Caso real</p>
             <h2 id="caso-real" className="mt-3 font-display text-4xl font-medium leading-tight text-verde">
               Mudanzas Andy, sin cifras de <em className="text-terracota">escaparate</em>.
