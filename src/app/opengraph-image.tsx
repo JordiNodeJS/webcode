@@ -1,51 +1,73 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "webcode — Hago webs para tu negocio";
-export const size = { width: 1200, height: 630 };
+export const alt = "WEBCODE - Soluciones Web Profesionales";
+export const size = {
+  width: 1200,
+  height: 630
+};
 export const contentType = "image/png";
 
 export default async function Image() {
-  const stripes = ["#C8552E", "#FAF3E7", "#C8552E", "#FAF3E7", "#C8552E", "#FAF3E7", "#C8552E"];
   return new ImageResponse(
     (
       <div
         style={{
+          fontSize: 60,
+          background: "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
+          alignItems: "center",
           justifyContent: "center",
-          padding: "80px",
-          background: "#FAF3E7",
-          color: "#1E4634",
-          fontFamily: "Georgia, serif"
+          color: "white",
+          fontFamily: "Arial, sans-serif"
         }}
       >
-        <div style={{ display: "flex", marginBottom: 8 }}>
-          {stripes.map((fill, i) => (
-            <div
-              key={i}
-              style={{
-                width: 34,
-                height: 52,
-                background: fill,
-                border: "3px solid #1E4634",
-                borderRadius: "0 0 17px 17px"
-              }}
-            />
-          ))}
-        </div>
-        <div style={{ display: "flex", fontSize: 54, fontWeight: 800, fontFamily: "Arial, sans-serif" }}>
-          webcode<span style={{ color: "#C8552E" }}>.</span>
-        </div>
-        <div style={{ fontSize: 84, lineHeight: 1.05, marginTop: 36, maxWidth: 950 }}>
-          Hago webs para tu negocio.
-        </div>
-        <div style={{ fontSize: 38, marginTop: 24, color: "#4C6154", fontFamily: "Arial, sans-serif" }}>
-          Desde tu barrio hasta donde vendas.
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            textAlign: "center"
+          }}
+        >
+          <div
+            style={{
+              fontSize: 80,
+              fontWeight: "bold",
+              marginBottom: 20,
+              background: "linear-gradient(45deg, #ffffff, #e0e0e0)",
+              backgroundClip: "text",
+              WebkitBackgroundClip: "text",
+              color: "transparent"
+            }}
+          >
+            WEBCODE
+          </div>
+          <div
+            style={{
+              fontSize: 36,
+              color: "#cccccc",
+              maxWidth: 800,
+              lineHeight: 1.3
+            }}
+          >
+            Desarrollo Web Profesional en Barcelona
+          </div>
+          <div
+            style={{
+              fontSize: 24,
+              color: "#999999",
+              marginTop: 20
+            }}
+          >
+            Soluciones Digitales • Next.js • React • TypeScript
+          </div>
         </div>
       </div>
     ),
-    { ...size }
+    {
+      ...size
+    }
   );
 }

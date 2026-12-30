@@ -1,15 +1,321 @@
 import type { Metadata } from "next";
-import { PlantillaServicio } from "@/components/servicios/PlantillaServicio";
-import { servicioPorSlug } from "@/lib/servicios";
-
-const servicio = servicioPorSlug("reservas")!;
+import Link from "next/link";
+import { SolucionCard } from "@/components/soluciones";
+import { PrecioServicio } from "@/components/soluciones/PrecioServicio";
+import { precios } from "@/lib/precios";
+import { Button } from "@/components/ui/button";
+import { Calendar, Check, Mail, Settings, Users } from "@/lib/icons";
 
 export const metadata: Metadata = {
-  title: servicio.tituloSeo,
-  description: servicio.descripcionSeo,
-  alternates: { canonical: `https://webcode.es${servicio.ruta}` }
+  alternates: {
+    canonical: "https://webcode.es/soluciones/reservas"
+  },
+  title: "Sistema de Reservas y Citas | WEBCODE",
+  description:
+    "Agenda online para tu negocio: tus clientes reservan en los horarios que abras, reciben la confirmación por correo y tú gestionas las citas desde tu panel.",
+  openGraph: {
+    title: "Sistema de Reservas y Citas | WEBCODE",
+    description:
+      "Agenda online para negocios por citas, con confirmación por correo y gestión de citas desde tu panel.",
+    images: [
+      {
+        url: "https://webcode.es/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Sistema de Reservas y Citas | WEBCODE",
+        type: "image/png"
+      }
+    ]
+  }
 };
 
-export default function Page() {
-  return <PlantillaServicio servicio={servicio} />;
+export default function ReservasPage() {
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-[image:linear-gradient(to_right,rgb(var(--accent-rgb)_/_0.03),rgb(var(--primary-rgb)_/_0.03),rgb(var(--secondary-rgb)_/_0.03)),linear-gradient(to_bottom_right,rgb(var(--accent-rgb)_/_0.05),rgb(var(--primary-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05))] dark:bg-[image:linear-gradient(to_right,rgb(var(--accent-rgb)_/_0.05),rgb(var(--primary-rgb)_/_0.05),rgb(var(--secondary-rgb)_/_0.05)),linear-gradient(to_bottom_right,rgb(var(--accent-rgb)_/_0.10),rgb(var(--primary-rgb)_/_0.10),rgb(var(--secondary-rgb)_/_0.10))] pt-24 pb-20 md:pb-32">
+        <div className="container mx-auto max-w-6xl px-4 relative z-10">
+          <div className="max-w-3xl">
+            <div className="inline-block mb-6 px-6 py-2 bg-gradient-to-r from-accent/20 to-primary/20 dark:from-accent/30 dark:to-primary/30 text-accent dark:text-accent font-bold text-sm tracking-wider rounded-full border border-accent/30">
+              Reservas y Citas
+            </div>
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-foreground">
+              Tu Agenda Digital{" "}
+              <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
+                sin llamadas
+              </span>
+            </h1>
+            <p className="text-xl md:text-2xl text-muted-foreground mb-8">
+              Tus clientes reservan online en los huecos que tú abras y
+              reciben la confirmación por correo. Tú ves cada cita en tu
+              panel.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Button
+                asChild
+                size="lg"
+                className="font-bold text-lg px-8 py-6 bg-gradient-to-r from-accent to-primary hover:shadow-lg hover:scale-105 transition-all duration-300"
+              >
+                <Link href="/contacto">Configurar Mi Agenda</Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="font-bold text-lg px-8 py-6 hover:bg-gradient-to-r hover:from-accent/10 hover:to-primary/10 transition-all duration-300"
+              >
+                <Link href="/portfolio">Ver Demo</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Grid */}
+      <section className="container mx-auto max-w-6xl px-4 py-20">
+        <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
+          Todo lo que{" "}
+          <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
+            Necesitas
+          </span>{" "}
+          para Gestionar Citas
+        </h2>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          {[
+            {
+              icon: Calendar,
+              title: "Calendario online",
+              description:
+                "Tus clientes reservan online en los horarios que tú defines, desde cualquier dispositivo. Sin llamadas ni mensajes.",
+              features: [
+                "Huecos que tú abres y cierras",
+                "Servicios con su duración",
+                "Días y horas que bloqueas cuando lo necesitas",
+                "Reserva desde el móvil o el ordenador"
+              ]
+            },
+            {
+              icon: Mail,
+              title: "Confirmación por correo",
+              description:
+                "Cuando alguien reserva, recibe la confirmación de su cita por correo y a ti te llega el aviso de la nueva reserva.",
+              features: [
+                "Confirmación por correo a tu cliente",
+                "Aviso de cada nueva cita en tu correo",
+                "Datos de la cita en el mensaje",
+                "Sin que tengas que enviarlo a mano"
+              ]
+            },
+            {
+              icon: Settings,
+              title: "Panel de horarios y servicios",
+              description:
+                "Define cada servicio con su duración, precio y disponibilidad específica, y ajusta tus horarios cuando cambien.",
+              features: [
+                "Duración de cada servicio",
+                "Precio de cada servicio",
+                "Horarios por día de la semana",
+                "Bloques de horas no disponibles"
+              ]
+            },
+            {
+              icon: Users,
+              title: "Gestión de citas",
+              description:
+                "Todas tus citas ordenadas en tu panel, para ver tu día de un vistazo y cambiar lo que haga falta.",
+              features: [
+                "Citas ordenadas por día",
+                "Cambiar o cancelar una cita",
+                "Notas en cada cita",
+                "Tu agenda siempre a mano"
+              ]
+            }
+          ].map((feature) => (
+            <SolucionCard key={feature.title}>
+              <feature.icon className="mb-4 h-12 w-12 text-primary" />
+              <h3 className="text-2xl font-bold mb-3">{feature.title}</h3>
+              <p className="text-muted-foreground mb-4">
+                {feature.description}
+              </p>
+              <ul className="space-y-2 text-sm">
+                {feature.features.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <Check className="h-5 w-5 shrink-0 text-accent" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </SolucionCard>
+          ))}
+        </div>
+      </section>
+
+      {/* Perfect For */}
+      <section className="bg-gradient-to-br from-primary/5 to-accent/5 dark:from-primary/10 dark:to-accent/10 py-20">
+        <div className="container mx-auto max-w-6xl px-4">
+          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-center">
+            Perfecto para{" "}
+            <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
+              Negocios por Citas
+            </span>
+          </h2>
+          <p className="text-xl text-muted-foreground text-center mb-12 max-w-3xl mx-auto">
+            Si tu negocio funciona por citas, esta es tu solución definitiva.
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                type: "Salud & Belleza",
+                examples: [
+                  "Peluquerías y barberías",
+                  "Centros de estética",
+                  "Clínicas dentales",
+                  "Fisioterapia",
+                  "Spa y masajes"
+                ]
+              },
+              {
+                type: "Consultas & Terapias",
+                examples: [
+                  "Psicólogos y coaches",
+                  "Nutricionistas",
+                  "Veterinarios",
+                  "Abogados",
+                  "Asesorías"
+                ]
+              },
+              {
+                type: "Servicios & Educación",
+                examples: [
+                  "Clases particulares",
+                  "Instructores fitness",
+                  "Talleres y cursos",
+                  "Servicios técnicos",
+                  "Consultoría"
+                ]
+              }
+            ].map((category) => (
+              <SolucionCard key={category.type}>
+                <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
+                  {category.type}
+                </h3>
+                <ul className="space-y-2 text-sm">
+                  {category.examples.map((example) => (
+                    <li key={example} className="flex items-start gap-2">
+                      <span className="text-accent font-bold">→</span>
+                      <span>{example}</span>
+                    </li>
+                  ))}
+                </ul>
+              </SolucionCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="container mx-auto max-w-6xl px-4 py-20">
+        <h2 className="text-3xl md:text-5xl font-bold mb-12 text-center">
+          Cómo funciona
+        </h2>
+        <p className="text-center text-muted-foreground mb-12 text-lg max-w-2xl mx-auto">
+          Esto es la puesta en marcha del sistema de reservas. Si además
+          necesitas la web completa, sigo mi proceso habitual.{" "}
+          <Link href="/proceso" className="text-primary underline">
+            Ver mi proceso completo, en 6 fases
+          </Link>
+          .
+        </p>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {[
+            {
+              num: "01",
+              title: "Setup Inicial",
+              desc: "Configuro servicios, horarios, disponibilidad y precios según tu negocio."
+            },
+            {
+              num: "02",
+              title: "Personalización",
+              desc: "Adapto diseño, textos y flujo de reserva a tu marca y necesidades."
+            },
+            {
+              num: "03",
+              title: "Puesta en marcha",
+              desc: "Dejo la agenda en tu web y el correo de confirmación funcionando."
+            },
+            {
+              num: "04",
+              title: "¡A Reservar!",
+              desc: "Publicas tu enlace de reservas y los clientes empiezan a agendar al instante."
+            }
+          ].map((step) => (
+            <SolucionCard key={step.num}>
+              <div className="text-5xl font-bold mb-4 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
+                {step.num}
+              </div>
+              <h3 className="text-xl font-bold mb-3">{step.title}</h3>
+              <p className="text-muted-foreground text-sm">{step.desc}</p>
+            </SolucionCard>
+          ))}
+        </div>
+      </section>
+
+      {/* Precio base único (punto 12) */}
+      <PrecioServicio
+        titulo="Precio"
+        precio={precios.reservas.etiqueta}
+        resumen="Tu agenda en la web, con la puesta en marcha incluida en el primer mes. Sin permanencia: si no te sirve, lo dejas."
+        incluye={[
+          "Puesta en marcha inicial incluida en el primer mes",
+          "Calendario de reservas online",
+          "Confirmación de la cita por correo",
+          "Panel para gestionar servicios, horarios y citas"
+        ]}
+        sube={[
+          "Varios profesionales o locales",
+          "Más servicios o tipos de cita",
+          "Integrarla en una web que ya tienes"
+        ]}
+      />
+
+      {/* CTA */}
+      <section className="relative overflow-hidden bg-gradient-webcode py-20 md:py-28">
+        {/* Decoración de fondo con patrón */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.06),transparent_50%)] dark:bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.04),transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(188,227,229,0.12),transparent_50%)] dark:bg-[radial-gradient(circle_at_70%_80%,rgba(188,227,229,0.08),transparent_50%)]" />
+
+        <div className="container relative z-10 mx-auto max-w-4xl px-4 text-center">
+          <h2 className="neon-cyan-title mb-6 text-3xl font-display font-bold md:text-5xl lg:text-6xl">
+            ¿Quieres tu agenda online?
+          </h2>
+          <p className="mb-8 text-lg font-sans md:text-xl lg:text-2xl text-slate-600 dark:text-white/95">
+            Cuéntame cómo funciona tu agenda y te digo qué necesitas, sin
+            compromiso.
+          </p>
+          <Button
+            asChild
+            size="lg"
+            variant="secondary"
+            className={`
+              font-bold text-base md:text-lg px-6 py-4 md:px-8 md:py-5
+              hover:opacity-90 hover:-translate-y-0.5
+              transition-all duration-200
+              ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
+              border-0
+            `}
+            style={{
+              backgroundColor: `rgb(var(--secondary-rgb))`,
+              color: "rgb(8 11 12)",
+              boxShadow: "var(--shadow-3d-sm)"
+            }}
+          >
+            <Link href="/contacto">Pedir información</Link>
+          </Button>
+        </div>
+      </section>
+    </div>
+  );
 }

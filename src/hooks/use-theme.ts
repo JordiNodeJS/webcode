@@ -1,13 +1,33 @@
 "use client";
 
-// Barrio cálido es crema siempre: no hay modo oscuro.
-// Este hook se mantiene por compatibilidad con componentes heredados.
+import { useTheme as useNextTheme } from "next-themes";
+
+/**
+ * Hook personalizado para manejar el tema oscuro/claro
+ *
+ * Este hook utiliza next-themes para manejar la persistencia del tema
+ * y sincroniza con las preferencias del sistema.
+ */
 export function useTheme() {
+  const { theme, setTheme, resolvedTheme, systemTheme } = useNextTheme();
+
+  // Actualizar el tema cuando cambia
+  const toggleTheme = () => {
+    // Determinar el tema actual real (considerando system)
+    const currentTheme = theme === "system" ? systemTheme : theme;
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+    setTheme(newTheme);
+  };
+
+  // next-themes maneja la hidratación correctamente
+  // resolvedTheme está disponible después del montaje
+  const mounted = resolvedTheme !== undefined;
+
   return {
-    theme: "light" as string,
-    setTheme: (_theme: string) => {},
-    resolvedTheme: "light" as string,
-    toggleTheme: () => {},
-    mounted: true
+    theme,
+    setTheme,
+    resolvedTheme,
+    toggleTheme,
+    mounted
   };
 }

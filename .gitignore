@@ -53,6 +53,3 @@ Thumbs.db
 # kilo code
 .kilocodemodes
 .kilocode/
-# Tests
-/test-results/
-/playwright-report/

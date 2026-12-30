@@ -1,4 +1,4 @@
-import { type Metric, onCLS, onFCP, onINP, onLCP, onTTFB } from "web-vitals";
+import { type Metric, onCLS, onFCP, onFID, onLCP, onTTFB } from "web-vitals";
 
 /**
  * Reporta las métricas Web Vitals a la consola
@@ -15,7 +15,7 @@ const reportWebVitals = (metric: Metric) => {
 export const initWebVitals = () => {
   if (typeof window !== "undefined") {
     onCLS(reportWebVitals);
-    onINP(reportWebVitals);
+    onFID(reportWebVitals);
     onFCP(reportWebVitals);
     onLCP(reportWebVitals);
     onTTFB(reportWebVitals);
