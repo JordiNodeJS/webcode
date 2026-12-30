@@ -615,7 +615,10 @@ export function EscenaBarrio({ className }: { className?: string }) {
         {/* Conductor 1 elegido por el usuario (chaqueta verde
             botella, bufanda mostaza y casco crema) sobre la Vespa
             terracota, imagen recortada a transparencia en
-            /images/vespa-faq.svg. 104 de largo × 98 de alto en la
+            /images/vespa-conductor-faq.svg (nombre nuevo a propósito:
+            el anterior, vespa-faq.svg, quedó cacheado sin conductor
+            en los navegadores por el immutable de un año). 104 de
+            largo × 98 de alto en la
             escena, ruedas apoyadas en el asfalto (y=328): la mitad
             del largo del camión (207 × 125) y claramente más baja
             aun con el conductor. Estelas traseras y vibración del
@@ -625,7 +628,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
           <ellipse cx="69" cy="329" rx="48" ry="4" fill="#122E21" opacity="0.22" />
           <g data-cuerpo-vespa>
             <path d="M-16 282 h26 M-22 297 h30 M-14 312 h24" stroke="#FAF3E7" strokeWidth="3" strokeLinecap="round" opacity="0.45" />
-            <image href="/images/vespa-faq.svg" x="17" y="230.9" width="104" height="97.5" />
+            <image href="/images/vespa-conductor-faq.svg" x="17" y="230.9" width="104" height="97.5" />
           </g>
         </g>
       </svg>
