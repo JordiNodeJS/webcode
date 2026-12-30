@@ -58,8 +58,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
         .fromTo(abierto, { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.7 }, 3)
         .fromTo(bici, { x: -170 }, { x: 1330, duration: 6.5, ease: "none" }, 3.4)
         .fromTo(gotas, { opacity: 0, y: -8 }, { opacity: 1, y: 16, duration: 1.1, repeat: 3, yoyo: true }, 5)
-        .fromTo(gato, { x: 120 }, { x: -1250, duration: 7.5, ease: "none" }, 6.2)
-        .fromTo(furgoneta, { x: -320 }, { x: 1520, duration: 9, ease: "none" }, 7.4)
+        .fromTo(gato, { x: 150 }, { x: -1280, duration: 13, ease: "none" }, 5)
+        .fromTo(furgoneta, { x: -340 }, { x: 1540, duration: 9, ease: "none" }, 7.4)
         .to([abierto], { opacity: 0, duration: 0.8 }, 15.6)
         .to(persiana, { yPercent: 0, duration: 1.6 }, 16)
         .to(sol, { y: 26, duration: 2 }, 16);
@@ -80,11 +80,14 @@ export function EscenaBarrio({ className }: { className?: string }) {
           });
         });
       };
-      raiz.querySelectorAll("[data-rueda]").forEach((rueda, i) => {
+      // Ruedas de la bici: avanza 1500 unidades en 6,5 s (231/s) y
+      // la rueda mide 2π·17 ≈ 107, así que da una vuelta cada
+      // 0,46 s. El pedaleo va a la mitad (desarrollo 2:1).
+      raiz.querySelectorAll("[data-rueda]").forEach((rueda) => {
         gsap.to(rueda, {
           rotation: 360,
-          svgOrigin: i === 0 ? "30 308" : "92 308",
-          duration: 1.1,
+          transformOrigin: "50% 50%",
+          duration: 0.46,
           ease: "none",
           repeat: -1,
           scrollTrigger: {
@@ -95,41 +98,141 @@ export function EscenaBarrio({ className }: { className?: string }) {
           }
         });
       });
-      articulada("[data-pedal]", { rotation: 360, svgOrigin: "61 308", duration: 1.1, ease: "none", repeat: -1 });
-      articulada("[data-pierna]", {
-        rotation: 26,
-        svgOrigin: "62 276",
-        duration: 0.55,
-        ease: "sine.inOut",
+      // Pedaleo con cinemática inversa: cadera fija en el sillín
+      // (56,276), pie clavado al pedal que gira alrededor del eje
+      // (61,308) con radio 13, muslo de 25 y pantorrilla de 27 con
+      // longitudes constantes y rodilla hacia delante.
+      const cadera = { x: 56, y: 276 };
+      const eje = { x: 61, y: 308 };
+      const radioPedal = 13;
+      const muslo = 25;
+      const pantorrilla = 27;
+      const piernas = Array.from(raiz.querySelectorAll("[data-pierna]"));
+      const bielas = Array.from(raiz.querySelectorAll("[data-biela]"));
+      const pedaleo = { angulo: 0 };
+      const colocarPiernas = () => {
+        piernas.forEach((pierna, i) => {
+          const a = pedaleo.angulo + i * Math.PI;
+          const pie = {
+            x: eje.x + radioPedal * Math.cos(a),
+            y: eje.y + radioPedal * Math.sin(a)
+          };
+          const dx = pie.x - cadera.x;
+          const dy = pie.y - cadera.y;
+          const dist = Math.min(Math.hypot(dx, dy), muslo + pantorrilla - 0.01);
+          const cosRodilla =
+            (muslo * muslo + dist * dist - pantorrilla * pantorrilla) /
+            (2 * muslo * dist);
+          const alfa =
+            Math.atan2(dy, dx) - Math.acos(Math.max(-1, Math.min(1, cosRodilla)));
+          const rodilla = {
+            x: cadera.x + muslo * Math.cos(alfa),
+            y: cadera.y + muslo * Math.sin(alfa)
+          };
+          const beta = Math.atan2(pie.y - rodilla.y, pie.x - rodilla.x);
+          const grados = (rad: number) => (rad * 180) / Math.PI;
+          gsap.set(pierna, { rotation: grados(alfa), svgOrigin: "56 276" });
+          const shin = pierna.querySelector("[data-pantorrilla]");
+          if (shin) gsap.set(shin, { rotation: grados(beta - alfa), transformOrigin: "0px 0px" });
+          const pieEl = pierna.querySelector("[data-pie]");
+          if (pieEl) gsap.set(pieEl, { rotation: -grados(beta), transformOrigin: "6px -2px" });
+        });
+        bielas.forEach((biela, i) => {
+          gsap.set(biela, {
+            rotation: ((pedaleo.angulo + i * Math.PI) * 180) / Math.PI,
+            svgOrigin: "61 308"
+          });
+        });
+      };
+      colocarPiernas();
+      gsap.to(pedaleo, {
+        angulo: Math.PI * 2,
+        duration: 0.92,
+        ease: "none",
         repeat: -1,
-        yoyo: true,
-        startAt: { rotation: -26 }
+        onUpdate: colocarPiernas,
+        scrollTrigger: {
+          trigger: raiz,
+          start: "top 100%",
+          end: "bottom 0%",
+          toggleActions: "play pause resume pause"
+        }
       });
       articulada("[data-cuerpo-bici]", {
-        y: -3,
-        rotation: 1.6,
-        svgOrigin: "62 276",
-        duration: 0.55,
+        y: -2,
+        rotation: 1.2,
+        svgOrigin: "56 276",
+        duration: 0.46,
         ease: "sine.inOut",
         repeat: -1,
         yoyo: true
       });
-      articulada("[data-pata-gato]", {
-        rotation: 20,
-        duration: 0.42,
+      // Gato: patas en diagonal (delantera cercana con trasera
+      // lejana y viceversa). Avanza 1430 unidades en 13 s (110/s);
+      // cada pata barre 2·18,4·sin30° ≈ 18,4 en 0,17 s, la misma
+      // velocidad, así que no patina.
+      raiz.querySelectorAll("[data-pata-gato]").forEach((pata) => {
+        const fase = Number(pata.getAttribute("data-fase") ?? 0);
+        gsap.fromTo(
+          pata,
+          { rotation: -30 },
+          {
+            rotation: 30,
+            transformOrigin: "50% 0%",
+            duration: 0.17,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true,
+            delay: fase * 0.17,
+            scrollTrigger: {
+              trigger: raiz,
+              start: "top 100%",
+              end: "bottom 0%",
+              toggleActions: "play pause resume pause"
+            }
+          }
+        );
+      });
+      articulada("[data-cuerpo-gato]", {
+        y: -1.6,
+        duration: 0.17,
         ease: "sine.inOut",
         repeat: -1,
-        yoyo: true,
-        startAt: { rotation: -20 }
+        yoyo: true
       });
       articulada("[data-cola-gato]", {
-        rotation: 14,
-        svgOrigin: "1144 306",
-        duration: 0.9,
+        rotation: 12,
+        transformOrigin: "0% 100%",
+        duration: 0.68,
         ease: "sine.inOut",
         repeat: -1,
         yoyo: true,
-        startAt: { rotation: -10 }
+        startAt: { rotation: -8 }
+      });
+      // Ruedas de la furgoneta: avanza 1880 en 9 s (209/s), rueda
+      // de radio 26·0,62 ≈ 16 (circunferencia ≈ 101): una vuelta
+      // cada 0,48 s.
+      raiz.querySelectorAll("[data-rueda-camion]").forEach((rueda) => {
+        gsap.to(rueda, {
+          rotation: 360,
+          transformOrigin: "50% 50%",
+          duration: 0.48,
+          ease: "none",
+          repeat: -1,
+          scrollTrigger: {
+            trigger: raiz,
+            start: "top 100%",
+            end: "bottom 0%",
+            toggleActions: "play pause resume pause"
+          }
+        });
+      });
+      articulada("[data-carroceria]", {
+        y: 1.1,
+        duration: 0.27,
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true
       });
       articulada("[data-pajaro]", { x: 1280, duration: 26, ease: "none", repeat: -1 });
       articulada("[data-hoja]", {
@@ -155,16 +258,6 @@ export function EscenaBarrio({ className }: { className?: string }) {
         </g>
         {/* Montaña al fondo */}
         <path d="M0 300 V196 C160 168 300 138 470 134 C640 130 760 162 920 168 C1040 172 1120 186 1200 194 V300 Z" fill="#7FA08C" />
-        {/* Furgoneta al fondo, tras los edificios */}
-        <g data-escena="furgoneta" transform="translate(-320 0)">
-          <rect x="0" y="216" width="150" height="52" rx="10" fill="#1E4634" />
-          <path d="M150 230 h34 l22 22 v16 h-56 Z" fill="#2A5A43" />
-          <rect x="156" y="236" width="26" height="18" rx="3" fill="#FAF3E7" />
-          <circle cx="42" cy="272" r="14" fill="#122E21" />
-          <circle cx="168" cy="272" r="14" fill="#122E21" />
-          <circle cx="42" cy="272" r="6" fill="#FAF3E7" />
-          <circle cx="168" cy="272" r="6" fill="#FAF3E7" />
-        </g>
         {/* Edificios del barrio con balcones y macetas */}
         <g>
           <rect x="40" y="120" width="210" height="180" fill="#F3E7D3" stroke="#1E4634" strokeWidth="4" />
@@ -236,17 +329,99 @@ export function EscenaBarrio({ className }: { className?: string }) {
             <rect x="505" y="196" width="190" height="104" />
           </clipPath>
           <g clipPath="url(#escaparate-barrio)">
-            <rect x="525" y="238" width="150" height="8" fill="#1E4634" opacity="0.5" />
-            <rect x="535" y="212" width="26" height="26" rx="4" fill="#C8552E" />
-            <rect x="572" y="206" width="26" height="32" rx="4" fill="#2A5A43" />
-            <rect x="609" y="214" width="26" height="24" rx="4" fill="#E3A72F" />
-            <g data-escena="persiana">
+          {/* Interior encendido al nivel de la tienda de «Cómo trabajo»:
+              arco de luz, banderines, estanterías con botes y cajas,
+              lámpara colgante, mostrador con registradora y planta */}
+          <rect x="505" y="196" width="190" height="104" fill="#F3E8D2" />
+          <path d="M522 300 V238 a78 48 0 0 1 156 0 V300 Z" fill="#FFFDF8" opacity="0.55" />
+          <rect x="505" y="284" width="190" height="16" fill="#E88A63" opacity="0.4" />
+          <path d="M514 206 Q600 228 686 206" fill="none" stroke="#143327" strokeWidth="2" opacity="0.45" />
+          {[
+            { x: 528, y: 211, fill: "#C8552E" },
+            { x: 556, y: 216, fill: "#E3A72F" },
+            { x: 584, y: 218, fill: "#2E6B4F" },
+            { x: 612, y: 216, fill: "#E88A63" },
+            { x: 640, y: 211, fill: "#2E6B4F" }
+          ].map((b) => (
+            <path key={b.x} d={`M${b.x} ${b.y} h16 l-8 13 Z`} fill={b.fill} />
+          ))}
+          {/* Estanterías laterales con cajas y botes etiquetados */}
+          {[240, 262].map((y) => (
+            <g key={y}>
+              <rect x="514" y={y} width="58" height="5" rx="2.5" fill="#1E4634" />
+              <rect x="628" y={y} width="58" height="5" rx="2.5" fill="#1E4634" />
+            </g>
+          ))}
+          {[
+            { x: 518, y: 222, w: 14, h: 18, fill: "#C8552E" },
+            { x: 536, y: 226, w: 11, h: 14, fill: "#E3A72F" },
+            { x: 551, y: 220, w: 16, h: 20, fill: "#2E6B4F" },
+            { x: 518, y: 246, w: 12, h: 16, fill: "#E3A72F" },
+            { x: 534, y: 242, w: 16, h: 20, fill: "#E88A63" },
+            { x: 554, y: 248, w: 11, h: 14, fill: "#1E4634" },
+            { x: 632, y: 224, w: 13, h: 16, fill: "#2E6B4F" },
+            { x: 649, y: 220, w: 16, h: 20, fill: "#E3A72F" },
+            { x: 669, y: 226, w: 12, h: 14, fill: "#C8552E" },
+            { x: 632, y: 244, w: 16, h: 18, fill: "#E88A63" },
+            { x: 652, y: 248, w: 11, h: 14, fill: "#1E4634" },
+            { x: 667, y: 242, w: 15, h: 20, fill: "#2E6B4F" }
+          ].map((caja) => (
+            <g key={`${caja.x}-${caja.y}`}>
+              <rect x={caja.x} y={caja.y} width={caja.w} height={caja.h} rx="2.5" fill={caja.fill} />
+              <path
+                d={`M${caja.x + 2.5} ${caja.y + caja.h / 2} H${caja.x + caja.w - 2.5}`}
+                stroke="#FFFDF8"
+                strokeWidth="2"
+                strokeLinecap="round"
+                opacity="0.55"
+              />
+            </g>
+          ))}
+          {/* Lámpara colgante encendida */}
+          <circle cx="600" cy="240" r="34" fill="#E3A72F" opacity="0.22" />
+          <circle cx="600" cy="240" r="20" fill="#E3A72F" opacity="0.28" />
+          <path d="M600 196 V216" stroke="#143327" strokeWidth="3" strokeLinecap="round" />
+          <path d="M585 232 L592 216 H608 L615 232 Z" fill="#E3A72F" />
+          <rect x="582" y="230" width="36" height="6" rx="3" fill="#A8431F" />
+          <circle cx="600" cy="241" r="6" fill="#FFFDF8" />
+          {/* Mostrador con cajas, registradora y planta */}
+          <rect x="516" y="278" width="168" height="22" fill="#1E4634" />
+          <rect x="510" y="270" width="180" height="10" rx="5" fill="#C8552E" />
+          {[552, 600, 648].map((x) => (
+            <path key={x} d={`M${x} 286 V296`} stroke="#143327" strokeWidth="3" strokeLinecap="round" />
+          ))}
+          <rect x="524" y="254" width="22" height="16" rx="3" fill="#E3A72F" />
+          <rect x="529" y="242" width="15" height="12" rx="2" fill="#E88A63" />
+          <rect x="588" y="256" width="27" height="14" rx="3" fill="#FFFDF8" stroke="#DCC9A8" strokeWidth="2" />
+          <rect x="594" y="244" width="16" height="12" rx="2" fill="#2E6B4F" />
+          <ellipse cx="652" cy="254" rx="5" ry="11" fill="#2E6B4F" transform="rotate(-24 652 254)" />
+          <ellipse cx="662" cy="250" rx="5" ry="12" fill="#1E4634" />
+          <ellipse cx="672" cy="254" rx="5" ry="11" fill="#2E6B4F" transform="rotate(24 672 254)" />
+          <path d="M650 262 H674 L670 270 H654 Z" fill="#C8552E" />
+          {/* Brillo del cristal */}
+          <polygon points="528,300 572,196 594,196 552,300" fill="#FFFDF8" opacity="0.13" />
+          <polygon points="636,300 668,226 680,226 652,300" fill="#FFFDF8" opacity="0.1" />
+          <g data-escena="persiana">
               <rect x="505" y="196" width="190" height="104" fill="#2A5A43" />
               {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-                <rect key={i} x="505" y={206 + i * 12} width="190" height="4" fill="#1E4634" />
+                <g key={i}>
+                  <rect x="505" y={202 + i * 12} width="190" height="2.5" fill="#FFFDF8" opacity="0.16" />
+                  <rect x="505" y={210 + i * 12} width="190" height="3.5" fill="#143327" opacity="0.5" />
+                </g>
               ))}
+              <path d="M568 196 V288 M632 196 V288" stroke="#143327" strokeWidth="2" opacity="0.22" />
+              <path d="M582 232 L590 250 M618 232 L610 250" stroke="#143327" strokeWidth="2" strokeLinecap="round" />
+              <rect x="576" y="248" width="48" height="36" rx="7" fill="#FFFDF8" stroke="#DCC9A8" strokeWidth="2.5" />
+              <circle cx="600" cy="266" r="9" fill="#E3A72F" />
+              <path d="M600 252 v4 M600 276 v4 M586 266 h4 M610 266 h4 M590 256 l3 3 M610 256 l-3 3" stroke="#C8552E" strokeWidth="2.5" strokeLinecap="round" />
+              <rect x="505" y="286" width="190" height="14" fill="#1E4634" />
+              <rect x="505" y="286" width="190" height="3" fill="#E3A72F" opacity="0.85" />
+              <rect x="582" y="290" width="36" height="7" rx="3.5" fill="#143327" />
             </g>
           </g>
+          <rect x="500" y="192" width="7" height="108" rx="3.5" fill="#143327" />
+          <rect x="693" y="192" width="7" height="108" rx="3.5" fill="#143327" />
+          <rect x="494" y="298" width="212" height="9" rx="4.5" fill="#1E4634" />
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <path
               key={i}
@@ -256,6 +431,31 @@ export function EscenaBarrio({ className }: { className?: string }) {
               strokeWidth="2"
             />
           ))}
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <path
+              key={i}
+              d={`M${503 + i * 34.5} 220 a11.25 8 0 0 0 22.5 0`}
+              fill={i % 2 === 0 ? "#C8552E" : "#FAF3E7"}
+              stroke="#1E4634"
+              strokeWidth="2"
+            />
+          ))}
+          <rect x="491" y="186" width="218" height="12" rx="6" fill="#1E4634" />
+          <rect x="491" y="186" width="218" height="4" rx="2" fill="#2E6B4F" />
+          {/* Rótulo con toldito dibujado, sin palabras */}
+          <rect x="522" y="160" width="156" height="24" rx="8" fill="#FFFDF8" stroke="#DCC9A8" strokeWidth="2.5" />
+          <circle cx="540" cy="172" r="4" fill="#E3A72F" />
+          <circle cx="660" cy="172" r="4" fill="#E3A72F" />
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <path
+              key={i}
+              d={`M${576 + i * 8} 166 h8 l-1.5 7 h-5 Z`}
+              fill={i % 2 === 0 ? "#C8552E" : "#FAF3E7"}
+              stroke="#A8431F"
+              strokeWidth="1"
+            />
+          ))}
+          <rect x="588" y="176" width="24" height="4" rx="2" fill="#2E6B4F" />
           <g data-escena="abierto" opacity="0">
             <rect x="552" y="252" width="96" height="34" rx="9" fill="#1E4634" />
             <text x="600" y="275" textAnchor="middle" fontSize="19" fontWeight="700" fill="#FAF3E7" fontFamily="inherit">
@@ -263,9 +463,71 @@ export function EscenaBarrio({ className }: { className?: string }) {
             </text>
           </g>
         </g>
+        {/* Farola y macetas a pie de fachada */}
+        <g>
+          <path d="M452 300 V222 M452 222 q0 -14 16 -14" fill="none" stroke="#143327" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="472" cy="214" r="17" fill="#E3A72F" opacity="0.3" />
+          <path d="M462 208 h20 l-4 14 h-12 Z" fill="#1E4634" />
+          <circle cx="472" cy="216" r="5" fill="#E3A72F" />
+          <ellipse cx="478" cy="282" rx="6" ry="13" fill="#2E6B4F" transform="rotate(-18 478 282)" />
+          <ellipse cx="490" cy="278" rx="6" ry="14" fill="#1E4634" />
+          <path d="M472 292 h36 l-5 10 h-26 Z" fill="#C8552E" />
+          <ellipse cx="716" cy="282" rx="6" ry="13" fill="#2E6B4F" transform="rotate(18 716 282)" />
+          <ellipse cx="704" cy="278" rx="6" ry="14" fill="#1E4634" />
+          <path d="M686 292 h36 l-5 10 h-26 Z" fill="#C8552E" />
+        </g>
         {/* Calle */}
         <rect y="300" width="1200" height="40" fill="#1E4634" />
         <path d="M0 320 h1200" stroke="#FAF3E7" strokeWidth="4" strokeDasharray="36 28" opacity="0.7" />
+        {/* Furgoneta de mudanzas con el mismo diseño detallado que la
+            de «Mi caso real» (ObjetosBarrio), ruedas en la calle */}
+        <g data-escena="furgoneta" transform="translate(-340 0)">
+          <g transform="translate(-102 206.5) scale(0.62)">
+            <ellipse cx="165" cy="202" rx="142" ry="11" fill="#1E4634" opacity="0.14" />
+            <g data-carroceria>
+              {/* Cajas de cartón sobre el techo y baca */}
+              <rect x="52" y="18" width="64" height="38" rx="4" fill="#F3E8D2" />
+              <rect x="80" y="18" width="8" height="38" fill="#DCC9A8" />
+              <path d="M52 32 H116" stroke="#DCC9A8" strokeWidth="4" />
+              <rect x="124" y="28" width="54" height="30" rx="4" fill="#E3A72F" />
+              <rect x="147" y="28" width="8" height="30" fill="#E88A63" />
+              <path d="M124 40 H178" stroke="#E88A63" strokeWidth="4" />
+              <path d="M42 62 H196 M58 56 V62 M110 56 V62 M162 56 V62" stroke="#143327" strokeWidth="6" strokeLinecap="round" />
+              {/* Caja de carga lisa, sin logo */}
+              <rect x="28" y="64" width="176" height="104" rx="16" fill="#FFFDF8" />
+              <rect x="46" y="80" width="140" height="56" rx="12" fill="#FAF3E7" stroke="#DCC9A8" strokeWidth="3" strokeDasharray="2 7" strokeLinecap="round" />
+              <path d="M42 74 V158" stroke="#DCC9A8" strokeWidth="4" strokeLinecap="round" />
+              <circle cx="50" cy="116" r="4" fill="#143327" opacity="0.6" />
+              <rect x="28" y="142" width="176" height="15" fill="#C8552E" />
+              {/* Cabina terracota con ventanilla, puerta y retrovisor */}
+              <path d="M198 168 V94 Q198 80 212 78 L238 76 Q254 76 264 90 L284 116 Q304 122 308 138 V156 Q308 168 296 168 Z" fill="#C8552E" />
+              <polygon points="198,142 308,142 308,157 198,157" fill="#1E4634" />
+              <path d="M212 88 H236 Q247 88 254 99 L265 115 H212 Z" fill="#F3E8D2" />
+              <path d="M239 88 V115" stroke="#A8431F" strokeWidth="4" />
+              <path d="M208 122 H270 V164" fill="none" stroke="#A8431F" strokeWidth="4" strokeLinecap="round" opacity="0.65" />
+              <rect x="248" y="128" width="18" height="6" rx="3" fill="#143327" />
+              <path d="M264 106 L279 100" stroke="#143327" strokeWidth="6" strokeLinecap="round" />
+              <ellipse cx="283" cy="98" rx="7" ry="10" fill="#1E4634" />
+              <circle cx="299" cy="134" r="8" fill="#E3A72F" />
+              <rect x="290" y="156" width="24" height="14" rx="7" fill="#143327" />
+              <rect x="18" y="156" width="26" height="14" rx="7" fill="#143327" />
+              <circle cx="84" cy="168" r="32" fill="#143327" opacity="0.14" />
+              <circle cx="262" cy="168" r="32" fill="#143327" opacity="0.14" />
+            </g>
+            <g data-rueda-camion>
+              <circle cx="84" cy="170" r="26" fill="#143327" />
+              <circle cx="84" cy="170" r="12" fill="#F3E8D2" />
+              <path d="M84 158 v24 M72 170 h24 M76 162 l16 16 M92 162 l-16 16" stroke="#1E4634" strokeWidth="4" />
+              <circle cx="84" cy="170" r="5" fill="#E3A72F" />
+            </g>
+            <g data-rueda-camion>
+              <circle cx="262" cy="170" r="26" fill="#143327" />
+              <circle cx="262" cy="170" r="12" fill="#F3E8D2" />
+              <path d="M262 158 v24 M250 170 h24 M254 162 l16 16 M270 162 l-16 16" stroke="#1E4634" strokeWidth="4" />
+              <circle cx="262" cy="170" r="5" fill="#E3A72F" />
+            </g>
+          </g>
+        </g>
         {/* Bici que cruza */}
         <g data-escena="bici" transform="translate(-170 0)">
           <g data-rueda>
@@ -277,28 +539,60 @@ export function EscenaBarrio({ className }: { className?: string }) {
             <path d="M92 291 v34 M75 308 h34 M80 296 l24 24 M104 296 l-24 24" stroke="#122E21" strokeWidth="2.5" />
           </g>
           <path d="M30 308 L58 276 H84 L92 308 L61 308 L44 282 M84 276 l8 -12 M38 270 h18" fill="none" stroke="#C8552E" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-          <g data-pedal>
-            <path d="M61 308 L48 296 M61 308 L74 320" stroke="#122E21" strokeWidth="4" strokeLinecap="round" />
-            <path d="M40 296 h16 M66 320 h16" stroke="#122E21" strokeWidth="5" strokeLinecap="round" />
+          {/* Pierna lejana, tras el cuadro */}
+          <g data-pierna>
+            <path d="M56 276 L81 276" stroke="#2A5A43" strokeWidth="7" strokeLinecap="round" />
+            <g data-pantorrilla transform="translate(81 276)">
+              <path d="M0 0 L27 0" stroke="#2A5A43" strokeWidth="6" strokeLinecap="round" />
+              <g data-pie transform="translate(27 0)">
+                <path d="M-6 2 h15" stroke="#122E21" strokeWidth="5" strokeLinecap="round" />
+              </g>
+            </g>
+          </g>
+          <g data-biela>
+            <path d="M61 308 L74 308" stroke="#122E21" strokeWidth="4" strokeLinecap="round" />
+            <path d="M66 311 h16" stroke="#122E21" strokeWidth="5" strokeLinecap="round" />
           </g>
           <g data-cuerpo-bici>
             <circle cx="62" cy="240" r="11" fill="#1E4634" />
             <path d="M51 234 a11 11 0 0 1 22 0 Z" fill="#E3A72F" />
             <path d="M62 251 L56 276 M62 258 L84 268" fill="none" stroke="#1E4634" strokeWidth="7" strokeLinecap="round" />
           </g>
-          <path data-pierna d="M56 276 L44 294 L48 296" fill="none" stroke="#1E4634" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-          <path data-pierna d="M56 276 L70 292 L74 318" fill="none" stroke="#2A5A43" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Pierna cercana, delante del cuadro */}
+          <g data-pierna>
+            <path d="M56 276 L81 276" stroke="#1E4634" strokeWidth="7" strokeLinecap="round" />
+            <g data-pantorrilla transform="translate(81 276)">
+              <path d="M0 0 L27 0" stroke="#1E4634" strokeWidth="6" strokeLinecap="round" />
+              <g data-pie transform="translate(27 0)">
+                <path d="M-6 2 h15" stroke="#122E21" strokeWidth="5" strokeLinecap="round" />
+              </g>
+            </g>
+          </g>
+          <g data-biela>
+            <path d="M61 308 L74 308" stroke="#122E21" strokeWidth="4" strokeLinecap="round" />
+            <path d="M66 311 h16" stroke="#122E21" strokeWidth="5" strokeLinecap="round" />
+          </g>
         </g>
-        {/* Gato que cruza en sentido contrario */}
-        <g data-escena="gato" transform="translate(120 0)">
-          <ellipse cx="1120" cy="312" rx="26" ry="13" fill="#122E21" />
-          <circle cx="1096" cy="302" r="12" fill="#122E21" />
-          <path d="M1088 294 l-3 -12 l11 7 M1102 292 l4 -11 l8 10" fill="#122E21" />
-          <path data-cola-gato d="M1144 306 q26 -6 22 -30" fill="none" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
-          <path data-pata-gato d="M1104 320 v12" stroke="#122E21" strokeWidth="6" strokeLinecap="round" style={{ transformOrigin: "1104px 320px" }} />
-          <path data-pata-gato d="M1118 322 v10" stroke="#122E21" strokeWidth="6" strokeLinecap="round" style={{ transformOrigin: "1118px 322px" }} />
-          <path data-pata-gato d="M1132 322 v10" stroke="#122E21" strokeWidth="6" strokeLinecap="round" style={{ transformOrigin: "1132px 322px" }} />
-          <path data-pata-gato d="M1142 320 v12" stroke="#122E21" strokeWidth="6" strokeLinecap="round" style={{ transformOrigin: "1142px 320px" }} />
+        {/* Gato que cruza en sentido contrario, patas en diagonal */}
+        <g data-escena="gato" transform="translate(150 0)">
+          <g transform="translate(1120 328) scale(1.15)">
+            <ellipse cx="0" cy="2" rx="34" ry="4.5" fill="#122E21" opacity="0.25" />
+            {/* Patas lejanas, en tono más claro */}
+            <path data-pata-gato data-fase="1" d="M-19 -15 V1" stroke="#2A5A43" strokeWidth="5.5" strokeLinecap="round" />
+            <path data-pata-gato data-fase="0" d="M17 -15 V1" stroke="#2A5A43" strokeWidth="5.5" strokeLinecap="round" />
+            <g data-cuerpo-gato>
+              <path data-cola-gato d="M27 -30 q24 -4 20 -30" fill="none" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
+              <ellipse cx="0" cy="-26" rx="31" ry="14" fill="#122E21" />
+              <path d="M-14 -38 q6 8 2 16 M2 -40 q6 9 2 18" fill="none" stroke="#2A5A43" strokeWidth="4" strokeLinecap="round" />
+              <circle cx="-34" cy="-36" r="13" fill="#122E21" />
+              <path d="M-43 -45 l-3 -12 l11 7 M-27 -47 l4 -11 l8 10" fill="#122E21" />
+              <circle cx="-39" cy="-37" r="2.2" fill="#E3A72F" />
+              <path d="M-47 -31 h-8 M-46 -27 l-7 3" stroke="#FAF3E7" strokeWidth="1.8" strokeLinecap="round" opacity="0.8" />
+            </g>
+            {/* Patas cercanas */}
+            <path data-pata-gato data-fase="0" d="M-25 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
+            <path data-pata-gato data-fase="1" d="M23 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
+          </g>
         </g>
       </svg>
     </div>
