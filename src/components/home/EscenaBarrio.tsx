@@ -490,15 +490,18 @@ export function EscenaBarrio({ className }: { className?: string }) {
         <g data-escena="gato" transform="translate(-45 0)">
           <g data-escena="gato-giro">
           <g transform="translate(1120 296)">
-            <ellipse cx="0" cy="1" rx="34" ry="4" fill="#122E21" opacity="0.16" />
-            {/* Prueba 1: gato negro con collar mostaza por
-                fotogramas generados desde la imagen elegida, tal
-                como se ve en la foto, recortados a transparente
-                y alineados en el mismo lienzo */}
+            <ellipse cx="0" cy="1" rx="21" ry="3" fill="#122E21" opacity="0.16" />
+            {/* Gato negro con collar mostaza por fotogramas
+                generados desde la imagen elegida, tal como se ve
+                en la foto, recortados a transparente y alineados
+                en el mismo lienzo. Mide 60 × 51,9 en la escena
+                (antes 97,7 × 84,5, más alto que la puerta): más
+                pequeñito, con el collar aún distinguible y la
+                base en el mismo punto del suelo */}
             <g data-cuerpo-gato>
-              <image data-fotograma-gato href="/images/gato-negro-foto1-faq-v3.svg" x="-48" y="-81.6" width="97.7" height="84.5" />
-              <image data-fotograma-gato href="/images/gato-negro-foto2-faq-v3.svg" x="-48" y="-81.6" width="97.7" height="84.5" opacity="0" />
-              <image data-fotograma-gato href="/images/gato-negro-foto3-faq-v3.svg" x="-48" y="-81.6" width="97.7" height="84.5" opacity="0" />
+              <image data-fotograma-gato href="/images/gato-negro-foto1-faq-v3.svg" x="-29.2" y="-49" width="60" height="51.9" />
+              <image data-fotograma-gato href="/images/gato-negro-foto2-faq-v3.svg" x="-29.2" y="-49" width="60" height="51.9" opacity="0" />
+              <image data-fotograma-gato href="/images/gato-negro-foto3-faq-v3.svg" x="-29.2" y="-49" width="60" height="51.9" opacity="0" />
             </g>
           </g>
           </g>
