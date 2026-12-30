@@ -23,17 +23,17 @@ function useBrisa(selector: string, amplitud: number, origen: string, onda = fal
       piezas.forEach((pieza, i) => {
         gsap.fromTo(
           pieza,
-          onda ? { rotation: -amplitud, skewX: -3 } : { rotation: -amplitud },
+          onda ? { rotation: -amplitud, skewX: -5 } : { rotation: -amplitud },
           {
             rotation: amplitud,
-            ...(onda ? { skewX: 3 } : {}),
+            ...(onda ? { skewX: 5 } : {}),
             transformOrigin: origen,
             // En onda todas comparten ritmo y la fase se desfasa a lo
             // largo de la cuerda (delay negativo: cada banderín nace
             // ya dentro de su ciclo), así la brisa recorre la tira
             // sin tirones ni bucle visible
-            duration: onda ? 2.4 : 1.6 + (i % 5) * 0.28,
-            delay: onda ? -i * 0.18 : i * 0.14,
+            duration: onda ? 2 : 1.6 + (i % 5) * 0.28,
+            delay: onda ? -i * 0.15 : i * 0.14,
             ease: "sine.inOut",
             repeat: -1,
             yoyo: true,
@@ -58,7 +58,7 @@ const COLORES = ["#C8552E", "#E3A72F", "#1E4634", "#FAF3E7"];
  * Con `brisa`, la oscilación es más amplia y en onda a lo largo de
  * la cuerda, como si soplara una brisa ligera (prueba en /faqs). */
 export function GuirnaldaBanderines({ className, brisa = false }: { className?: string; brisa?: boolean }) {
-  const ref = useBrisa("[data-banderin]", brisa ? 5 : 2.6, "50% 0%", brisa);
+  const ref = useBrisa("[data-banderin]", brisa ? 8 : 2.6, "50% 0%", brisa);
   const cuerdas = [
     { d: "M0 6 Q 360 74 720 18", puntos: 13, y: (t: number) => 6 + 68 * 2 * t * (1 - t) + 12 * t },
     { d: "M720 18 Q 1080 74 1440 6", puntos: 13, y: (t: number) => 18 + 68 * 2 * t * (1 - t) - 12 * t }
