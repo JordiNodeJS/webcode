@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
 /**
  * Hojas de otoño dibujadas a mano en los huecos laterales.
  *
@@ -10,6 +14,15 @@
  * Piezas SVG en código, en la paleta Barrio cálido, con un balanceo
  * sutil como si cayeran despacio; con prefers-reduced-motion quedan
  * quietas (ver .hoja-lateral en globals.css).
+ *
+ * La caída en zigzag de las hojas que se acumulan va con GSAP
+ * (MotionPathPlugin): trayectoria curva suave por los extremos del
+ * planeo, giro acompasado con keyframes sine y timeline repetido de
+ * 36 s por hoja. GSAP y MotionPath se importan dinámicamente solo
+ * cuando hay hueco lateral (>= 1440px) y no hay reduced-motion, así
+ * pantallas estrechas y móvil no descargan ese peso. Solo
+ * transform/opacity; se pausa con la pestaña oculta o fuera de
+ * pantalla.
  */
 
 type Hoja = {
@@ -99,15 +112,15 @@ function DibujoHoja({ hoja }: { hoja: Hoja }) {
 }
 
 /**
- * Prueba de acumulación: hojas que caen por el lateral y se posan
- * unas sobre otras formando una pequeña montañita en la base, como
- * granos de arena en un cúmulo desordenado. Física simulada ligera,
- * sin motor: cada hoja cae en zigzag suavecito,
- * planeando de lado a lado, aterriza a la altura que
- * le toca según el perfil de la pila —más alto en el centro, más
- * bajo en los bordes—, se asienta con un pequeño rebote y rodadura
- * según su forma y se queda en la pila hasta que el ciclo se
- * reinicia fundiéndose. La montañita de base crece en sincronía.
+ * Acumulación: hojas que caen por el lateral y se posan unas sobre
+ * otras formando una pequeña montañita en la base, como granos de
+ * arena en un cúmulo desordenado. Física simulada ligera, sin motor:
+ * cada hoja cae en zigzag suavecito con GSAP MotionPath, planeando
+ * de lado a lado, aterriza a la altura que le toca según el perfil
+ * de la pila —más alto en el centro, más bajo en los bordes—, se
+ * asienta con un pequeño rebote y rodadura según su forma y se queda
+ * en la pila hasta que el ciclo se reinicia fundiéndose. La
+ * montañita de base crece en sincronía, también con GSAP.
  * Solo transform/opacity; reduced-motion sin caída ni crecimiento.
  */
 type HojaCayendo = Hoja & { aterrizaje: number; ciclo: number };
@@ -183,19 +196,16 @@ function Tira({ lado }: { lado: "izquierda" | "derecha" }) {
             key={`cae-${i}`}
             viewBox="0 0 100 100"
             className="hoja-acumula absolute top-0"
-            style={
-              {
-                left: `${hoja.x}%`,
-                width: hoja.tamano,
-                height: hoja.tamano,
-                "--giro-base": `${hoja.giro}deg`,
-                "--aterrizaje": `${hoja.aterrizaje}vh`,
-                "--opacidad-hoja": hoja.opacidad,
-                "--amplitud-zigzag": `${36 + (i % 3) * 9}px`,
-                animationDuration: `${hoja.ciclo}s`,
-                animationDelay: `${hoja.retraso}s`,
-              } as React.CSSProperties
-            }
+            data-amplitud={36 + (i % 3) * 9}
+            data-aterrizaje={hoja.aterrizaje}
+            data-giro={hoja.giro}
+            data-opacidad={hoja.opacidad}
+            data-retraso={hoja.retraso}
+            style={{
+              left: `${hoja.x}%`,
+              width: hoja.tamano,
+              height: hoja.tamano,
+            }}
           >
             <DibujoHoja hoja={hoja} />
           </svg>
@@ -206,11 +216,164 @@ function Tira({ lado }: { lado: "izquierda" | "derecha" }) {
   );
 }
 
+/** Extremos del planeo: factor de amplitud, fracción del descenso y giro extra. */
+const PLANEO: Array<[number, number, number]> = [
+  [-1, 0.1, 28],
+  [1, 0.24, -28],
+  [-0.92, 0.4, 24],
+  [0.85, 0.56, -22],
+  [-0.62, 0.72, 17],
+  [0.38, 0.87, -11],
+  [0, 1, 0],
+];
+
 export function HojasLaterales() {
+  const raizRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const raiz = raizRef.current;
+    if (!raiz) return;
+
+    const ancho = window.matchMedia("(min-width: 1440px)");
+    const reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let cancelado = false;
+    let limpiar: (() => void) | undefined;
+
+    const arrancar = async () => {
+      if (!ancho.matches || reducido.matches) return;
+      // GSAP + MotionPath solo cuando hay hueco lateral que animar.
+      const [{ default: gsap }, { MotionPathPlugin }] = await Promise.all([
+        import("gsap"),
+        import("gsap/MotionPathPlugin"),
+      ]);
+      if (cancelado || !ancho.matches || reducido.matches) return;
+      gsap.registerPlugin(MotionPathPlugin);
+
+      const alto = window.innerHeight;
+      const lineas: Array<{ pause: () => void; resume: () => void; kill: () => void }> = [];
+
+      raiz.querySelectorAll<SVGSVGElement>(".hoja-acumula").forEach((el) => {
+        const amplitud = Number(el.dataset.amplitud ?? 42);
+        const aterrizaje = (Number(el.dataset.aterrizaje ?? 88) / 100) * alto;
+        const giro = Number(el.dataset.giro ?? 0);
+        const opacidad = Number(el.dataset.opacidad ?? 0.92);
+        const retraso = Number(el.dataset.retraso ?? 0);
+        const inicioY = -0.12 * alto;
+        const caida = 8.64; // 24% del ciclo de 36 s, como antes
+
+        const puntos = PLANEO.map(([factor, fraccion]) => ({
+          x: factor * amplitud,
+          y: fraccion * aterrizaje,
+        }));
+        const giros = PLANEO.map(([, , extra]) => giro + extra);
+
+        gsap.set(el, { x: 0, y: inicioY, rotation: giro - 26, opacity: 0 });
+        const tl = gsap.timeline({ repeat: -1, delay: retraso });
+        tl.to(el, { opacity: opacidad, duration: 1.08, ease: "sine.out" }, 0)
+          // Recorrido en zigzag: MotionPath suaviza la curva por los
+          // extremos del planeo y el easing sine frena al salir y al
+          // llegar a la pila.
+          .to(
+            el,
+            {
+              motionPath: { path: puntos, curviness: 1.5 },
+              duration: caida,
+              ease: "sine.inOut",
+            },
+            0,
+          )
+          // Giro acorde al sentido del planeo, en keyframes sine.
+          .to(
+            el,
+            {
+              keyframes: giros.map((rotation) => ({
+                rotation,
+                duration: caida / giros.length,
+                ease: "sine.inOut",
+              })),
+            },
+            0,
+          )
+          // Asentamiento: rebote y rodadura según la forma.
+          .to(el, { x: 3, y: aterrizaje - 5, rotation: giro + 7, duration: 0.72, ease: "sine.out" })
+          .to(el, { x: 6, y: aterrizaje, rotation: giro + 4, duration: 1.08, ease: "sine.inOut" })
+          // Reposo en la pila y fundido al reiniciar el ciclo.
+          .to({}, { duration: 22.68 })
+          .to(el, { opacity: 0, duration: 2.88, ease: "sine.inOut" })
+          .set(el, { x: 0, y: inicioY, rotation: giro - 26 });
+        lineas.push(tl);
+      });
+
+      // La montañita crece en sincronía con el ciclo de 36 s.
+      raiz.querySelectorAll<SVGSVGElement>(".monton-hojas").forEach((el) => {
+        const tl = gsap.timeline({ repeat: -1 });
+        tl.fromTo(
+          el,
+          { xPercent: -50, scaleY: 0.32, opacity: 0.75, transformOrigin: "50% 100%" },
+          { scaleY: 1, opacity: 1, duration: 23.4, ease: "sine.inOut" },
+        )
+          .to({}, { duration: 9.72 })
+          .to(el, { scaleY: 0.32, opacity: 0.75, duration: 2.88, ease: "sine.inOut" });
+        lineas.push(tl);
+      });
+
+      // Pausa con la pestaña oculta o las tiras fuera de pantalla.
+      let visible = !document.hidden;
+      let enPantalla = true;
+      const aplicarPausa = () =>
+        lineas.forEach((tl) => (visible && enPantalla ? tl.resume() : tl.pause()));
+      const alCambiarVisibilidad = () => {
+        visible = !document.hidden;
+        aplicarPausa();
+      };
+      document.addEventListener("visibilitychange", alCambiarVisibilidad);
+      const observador = new IntersectionObserver(
+        (entradas) => {
+          enPantalla = entradas.some((e) => e.isIntersecting);
+          aplicarPausa();
+        },
+        { threshold: 0 },
+      );
+      raiz.querySelectorAll(":scope > div").forEach((tira) => observador.observe(tira));
+
+      limpiar = () => {
+        document.removeEventListener("visibilitychange", alCambiarVisibilidad);
+        observador.disconnect();
+        lineas.forEach((tl) => tl.kill());
+        gsap.set(raiz.querySelectorAll(".hoja-acumula"), { clearProps: "transform,opacity" });
+        gsap.set(raiz.querySelectorAll(".monton-hojas"), { clearProps: "transform,opacity" });
+      };
+    };
+
+    const reiniciar = () => {
+      limpiar?.();
+      limpiar = undefined;
+      void arrancar();
+    };
+    let temporizador: ReturnType<typeof setTimeout> | undefined;
+    const alRedimensionar = () => {
+      clearTimeout(temporizador);
+      temporizador = setTimeout(reiniciar, 250);
+    };
+
+    void arrancar();
+    ancho.addEventListener("change", reiniciar);
+    reducido.addEventListener("change", reiniciar);
+    window.addEventListener("resize", alRedimensionar);
+    return () => {
+      cancelado = true;
+      clearTimeout(temporizador);
+      ancho.removeEventListener("change", reiniciar);
+      reducido.removeEventListener("change", reiniciar);
+      window.removeEventListener("resize", alRedimensionar);
+      limpiar?.();
+    };
+  }, []);
+
   return (
-    <>
+    <div ref={raizRef}>
       <Tira lado="izquierda" />
       <Tira lado="derecha" />
-    </>
+    </div>
   );
 }
