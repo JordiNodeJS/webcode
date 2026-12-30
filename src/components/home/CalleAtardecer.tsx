@@ -22,11 +22,6 @@ export function CalleAtardecer({ className }: { className?: string }) {
           <stop offset="55%" stopColor="#C8552E" />
           <stop offset="100%" stopColor="#1E4634" />
         </linearGradient>
-        {/* Las piezas Eixample a la luz del atardecer: más
-            oscuras y cálidas que de día */}
-        <filter id="piezas-atardecer">
-          <feColorMatrix type="matrix" values="0.62 0.12 0 0 0.03  0.08 0.5 0.04 0 0.01  0.02 0.06 0.42 0 0.02  0 0 0 1 0" />
-        </filter>
         <radialGradient id="halo-farola" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#E3A72F" stopOpacity="0.85" />
           <stop offset="100%" stopColor="#E3A72F" stopOpacity="0" />
@@ -65,23 +60,24 @@ export function CalleAtardecer({ className }: { className?: string }) {
         <rect x="1246" y="140" width="16" height="16" />
       </g>
 
-      {/* Fachadas cercanas: misma técnica que la escena de FAQ,
-          edificios Eixample por piezas (casa, tienda y casa de la
-          imagen elegida) repetidos a lo ancho y oscurecidos a la
-          luz del atardecer. Las hojas de puerta van cerradas */}
-      <g filter="url(#piezas-atardecer)">
-        {[-30, 393, 816, 1239].map((x) => (
-          <g key={x}>
-            <image href="/images/casa-izq-eixample-faq-v2.svg" x={x} y="55" width="119" height="185" />
-            <image href="/images/tienda-eixample-faq.svg" x={x + 119} y="55" width="186" height="185" />
-            <image href="/images/casa-der-eixample-faq-v2.svg" x={x + 305} y="55" width="118" height="185" />
-            <image href="/images/puerta-izq-eixample-faq.svg" x={x + 73} y="154" width="27" height="78" />
-            <image href="/images/puerta-der-eixample-faq.svg" x={x + 392} y="165" width="25" height="67" />
-          </g>
-        ))}
+      {/* Fachadas cercanas en silueta opaca, con tejados y chimeneas */}
+      <path
+        d="M0 240 V198 H44 V172 L104 154 L164 172 V198 H210 V168 H330 V198 H398 V180 L470 160 L542 180 V198 H606 V158 H752 V198 H842 V176 L912 158 L982 176 V198 H1032 V164 H1150 V198 H1234 V182 L1304 164 L1374 182 V198 H1440 V240 Z"
+        fill="#122E21"
+      />
+      <g fill="#122E21">
+        <rect x="250" y="150" width="18" height="20" />
+        <rect x="664" y="140" width="18" height="20" />
+        <rect x="1082" y="146" width="18" height="20" />
       </g>
-      {/* Velo de anochecer sobre las fachadas */}
-      <rect x="0" y="55" width="1440" height="185" fill="#122E21" opacity="0.28" />
+      {/* Balcones con barandilla en las fachadas cercanas */}
+      <g stroke="#0B2016" strokeWidth="4" strokeLinecap="round">
+        <path d="M226 196 h76 M418 196 h76 M626 186 h76 M1052 192 h76 M1252 196 h76" />
+        <path d="M238 196 v-14 M262 196 v-14 M286 196 v-14 M430 196 v-14 M454 196 v-14 M478 196 v-14 M638 186 v-14 M662 186 v-14 M686 186 v-14 M1064 192 v-14 M1088 192 v-14 M1112 192 v-14" strokeWidth="3" />
+      </g>
+      {/* Escaparate de tienda en planta baja, sin toldo */}
+      <rect x="404" y="206" width="128" height="34" rx="4" fill="#0B2016" />
+      <rect x="1040" y="208" width="96" height="32" rx="4" fill="#0B2016" />
 
       {/* Ventanas y farolas que se encienden scrubbed */}
       <g data-atardecer="luces" opacity="0.15">
