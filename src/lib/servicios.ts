@@ -259,9 +259,9 @@ export const servicios: Servicio[] = [
     slug: "seo",
     ruta: "/soluciones/seo",
     nombre: "SEO técnico",
-    tituloSeo: "SEO técnico desde 280 €, sin comprar enlaces | webcode",
+    tituloSeo: "SEO técnico desde 199 €, sin comprar enlaces | webcode",
     descripcionSeo:
-      "SEO técnico para pequeños negocios desde 280 € sin IVA: velocidad, estructura y que Google entienda tu web. Sin comprar enlaces ni guest posting.",
+      "SEO técnico para pequeños negocios desde 199 € sin IVA: velocidad, estructura y que Google entienda tu web. Sin comprar enlaces ni guest posting.",
     titular: "Que Google te entienda",
     apoyo:
       "El SEO que hago es técnico: que tu web cargue rápido, esté bien estructurada y Google entienda qué vendes y dónde. No compro enlaces ni hago guest posting.",

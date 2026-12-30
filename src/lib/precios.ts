@@ -10,7 +10,7 @@ export const precios = {
   landing: { desde: 199, etiqueta: "199 €" },
   rediseno: { desde: 399, etiqueta: "desde 399 €" },
   reservas: { desde: 35, etiqueta: "desde 35 €/mes" },
-  seo: { desde: 280, etiqueta: "desde 280 €" },
+  seo: { desde: 199, etiqueta: "desde 199 €" },
   seoSeguimiento: { desde: 105, etiqueta: "desde 105 €/mes" },
   consultoria: { desde: 1050, etiqueta: "desde 1.050 €" }
 } as const;

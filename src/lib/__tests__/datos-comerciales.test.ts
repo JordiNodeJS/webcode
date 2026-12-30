@@ -13,7 +13,7 @@ describe("precios", () => {
     expect(precios.landing.desde).toBe(199);
     expect(precios.rediseno.desde).toBe(399);
     expect(precios.reservas.desde).toBe(35);
-    expect(precios.seo.desde).toBe(280);
+    expect(precios.seo.desde).toBe(199);
     expect(precios.seoSeguimiento.desde).toBe(105);
     expect(precios.consultoria.desde).toBe(1050);
   });
