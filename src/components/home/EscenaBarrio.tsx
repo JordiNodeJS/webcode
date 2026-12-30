@@ -498,66 +498,58 @@ export function EscenaBarrio({ className }: { className?: string }) {
           <g data-escena="gato-giro">
           <g transform="translate(1120 296) scale(0.72)">
             <ellipse cx="0" cy="1" rx="34" ry="4" fill="#122E21" opacity="0.16" />
-            {/* Gato 4 elegido por el usuario (gris atigrado con
-                pañuelo terracota), redibujado en SVG con patas
-                articuladas: una sola imagen perdería el movimiento
-                de patas y las poses generadas no serían coherentes
-                entre sí a este tamaño. Misma geometría y ciclo
-                diagonal que antes, así que no patina */}
-            {/* Patas lejanas, en tono más claro, con pata blanca */}
+            {/* Gato 2 elegido por el usuario (negro con collar
+                mostaza, mas facil de portar al formato articulado),
+                redibujado fiel a la foto: silueta negra simple,
+                collar mostaza que se lee a tamano pequeno, ojo
+                verde visible y cola en curva. Misma geometria y
+                ciclo diagonal que antes, asi que no patina */}
+            {/* Patas lejanas, en verde muy oscuro para separarlas */}
             <g data-pata-gato data-fase="1">
-              <path d="M-19 -15 V0" stroke="#A7AFB6" strokeWidth="5.5" strokeLinecap="round" />
-              <ellipse cx="-20" cy="0.5" rx="3.6" ry="2.2" fill="#F3E8D2" />
+              <path d="M-19 -15 V0" stroke="#2A3B33" strokeWidth="5.5" strokeLinecap="round" />
+              <ellipse cx="-20" cy="0.5" rx="3.6" ry="2.2" fill="#2A3B33" />
             </g>
             <g data-pata-gato data-fase="0">
-              <path d="M17 -15 V0" stroke="#A7AFB6" strokeWidth="5.5" strokeLinecap="round" />
-              <ellipse cx="16" cy="0.5" rx="3.6" ry="2.2" fill="#F3E8D2" />
+              <path d="M17 -15 V0" stroke="#2A3B33" strokeWidth="5.5" strokeLinecap="round" />
+              <ellipse cx="16" cy="0.5" rx="3.6" ry="2.2" fill="#2A3B33" />
             </g>
             <g data-cuerpo-gato>
-              {/* Cola gruesa levantada en curva, a rayas anchas,
-                  como la de la foto */}
+              {/* Cola negra levantada en curva, como la de la foto */}
               <g data-cola-gato>
-                <path d="M30 -32 q30 -8 28 -40 q-1 -16 -15 -19" fill="none" stroke="#8A939B" strokeWidth="10" strokeLinecap="round" />
-                <path d="M30 -32 q30 -8 28 -40 q-1 -16 -15 -19" fill="none" stroke="#4A5560" strokeWidth="10" strokeLinecap="round" strokeDasharray="7 9" />
+                <path d="M30 -32 q30 -8 28 -40 q-1 -16 -15 -19" fill="none" stroke="#14201B" strokeWidth="9" strokeLinecap="round" />
               </g>
-              {/* Cuerpo largo gris atigrado, pecho y barriga claros,
-                  rayas curvas anchas como las de la foto */}
-              <ellipse cx="2" cy="-27" rx="36" ry="15" fill="#8A939B" />
-              <path d="M-30 -20 q10 10 26 10 q22 0 38 -6 q-8 9 -30 9 q-24 0 -34 -13" fill="#E4E8EA" />
-              <path d="M-14 -41 q7 11 2 22 M-2 -42 q7 12 2 24 M10 -42 q7 12 2 23 M22 -40 q6 10 1 20 M32 -36 q5 8 0 16" fill="none" stroke="#4A5560" strokeWidth="5" strokeLinecap="round" />
+              {/* Cuerpo largo negro con sombra verde botella en
+                  pecho y barriga, como el volumen de la foto */}
+              <ellipse cx="2" cy="-27" rx="36" ry="15" fill="#14201B" />
               {/* Cabeza de perfil: oreja lejana, oreja cercana con
-                  interior rosado, ojo ámbar, hocico claro y bigotes */}
-              <path d="M-46 -46 l-3 -15 l12 9 Z" fill="#6E7880" />
-              <ellipse cx="-35" cy="-37" rx="14" ry="13" fill="#8A939B" />
-              <path d="M-29 -49 l6 -14 l8 12 Z" fill="#8A939B" />
-              <path d="M-28 -48 l4 -9 l5 8 Z" fill="#D9A08A" />
-              <path d="M-42 -50 q3 5 2 9 M-35 -51 q3 5 2 9 M-28 -38 q8 -2 13 1" fill="none" stroke="#4A5560" strokeWidth="2.6" strokeLinecap="round" />
-              {/* Hocico claro puntiagudo, como el de la foto */}
-              <path d="M-48 -36 q-7 3 -6 8 q1 6 9 7 q8 1 12 -5 q-6 -8 -15 -10" fill="#EDF0F1" />
-              <path d="M-54 -33 l4 1.8 l-3.4 2.8 Z" fill="#B96A4A" />
-              <path d="M-50 -26 q4 3 9 2" fill="none" stroke="#4A5560" strokeWidth="1.8" strokeLinecap="round" />
-              {/* Ojo ámbar grande con brillo */}
-              <ellipse cx="-40" cy="-40" rx="3.8" ry="4.8" fill="#E3A72F" />
-              <ellipse cx="-40.8" cy="-40" rx="1.4" ry="3.4" fill="#122E21" />
+                  interior verde, ojo verde y bigotes crema */}
+              <path d="M-46 -46 l-3 -15 l12 9 Z" fill="#0E1713" />
+              <ellipse cx="-35" cy="-37" rx="14" ry="13" fill="#14201B" />
+              <path d="M-29 -49 l6 -14 l8 12 Z" fill="#14201B" />
+              <path d="M-28 -48 l4 -9 l5 8 Z" fill="#1E6B4F" />
+              {/* Hocico puntiagudo, apenas mas claro que el cuerpo */}
+              <path d="M-48 -36 q-7 3 -6 8 q1 6 9 7 q8 1 12 -5 q-6 -8 -15 -10" fill="#1D2B24" />
+              <path d="M-54 -33 l4 1.8 l-3.4 2.8 Z" fill="#0B120E" />
+              <path d="M-50 -26 q4 3 9 2" fill="none" stroke="#FAF3E7" strokeWidth="1.4" strokeLinecap="round" opacity="0.7" />
+              {/* Ojo verde visible con brillo */}
+              <ellipse cx="-40" cy="-40" rx="3.8" ry="4.8" fill="#2E8B62" />
+              <ellipse cx="-40.8" cy="-40" rx="1.4" ry="3.4" fill="#0B120E" />
               <circle cx="-38.8" cy="-42.5" r="1.1" fill="#FFFDF8" />
               <path d="M-48 -31 h-9 M-47 -27 l-8 3.4" stroke="#FAF3E7" strokeWidth="1.6" strokeLinecap="round" opacity="0.9" />
-              {/* Bufanda terracota con vuelta al cuello y punta
-                  colgando sobre el pecho, como la de la foto */}
-              <path d="M-30 -48 q-7 14 0 26 q10 6 20 0 q-8 -12 -6 -28 Z" fill="#C8552E" />
-              <path d="M-31 -38 q10 7 20 1" fill="none" stroke="#A8431F" strokeWidth="3" strokeLinecap="round" />
-              <path d="M-16 -28 l14 17 l9 -5 l-12 -17 Z" fill="#C8552E" />
-              <path d="M-11 -22 l8 10" stroke="#A8431F" strokeWidth="2.4" strokeLinecap="round" />
+              {/* Collar mostaza con hebilla, grueso para leerse a
+                  tamano pequeno, como el de la foto */}
+              <path d="M-24 -52 q3 15 11 26" fill="none" stroke="#E3A72F" strokeWidth="5" strokeLinecap="round" />
+              <circle cx="-15" cy="-23" r="3.4" fill="none" stroke="#C98A1B" strokeWidth="2.2" />
+              <rect x="-12" y="-28" width="6" height="4.6" rx="1.4" fill="#E3A72F" stroke="#C98A1B" strokeWidth="1.2" />
             </g>
-            {/* Patas cercanas, con raya y pata blanca */}
+            {/* Patas cercanas negras */}
             <g data-pata-gato data-fase="0">
-              <path d="M-25 -15 V0" stroke="#7C868F" strokeWidth="6" strokeLinecap="round" />
-              <path d="M-27.5 -8 h5" stroke="#4A5560" strokeWidth="2.4" strokeLinecap="round" />
-              <ellipse cx="-26" cy="0.5" rx="3.8" ry="2.3" fill="#FAF3E7" />
+              <path d="M-25 -15 V0" stroke="#14201B" strokeWidth="6" strokeLinecap="round" />
+              <ellipse cx="-26" cy="0.5" rx="3.8" ry="2.3" fill="#14201B" />
             </g>
             <g data-pata-gato data-fase="1">
-              <path d="M23 -15 V0" stroke="#7C868F" strokeWidth="6" strokeLinecap="round" />
-              <path d="M20.5 -8 h5" stroke="#4A5560" strokeWidth="2.4" strokeLinecap="round" />
-              <ellipse cx="22" cy="0.5" rx="3.8" ry="2.3" fill="#FAF3E7" />
+              <path d="M23 -15 V0" stroke="#14201B" strokeWidth="6" strokeLinecap="round" />
+              <ellipse cx="22" cy="0.5" rx="3.8" ry="2.3" fill="#14201B" />
             </g>
           </g>
           </g>
