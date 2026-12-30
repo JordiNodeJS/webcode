@@ -102,7 +102,7 @@ export default function FaqsPage() {
           Lo que me preguntan <em className="text-terracota">antes de empezar</em>
         </h1>
         <div className="relative mt-6" aria-hidden>
-          <GuirnaldaBanderines className="block h-14 w-full md:h-16" />
+          <GuirnaldaBanderines brisa className="block h-14 w-full md:h-16" />
           <Flotante giro={7} ritmo={0.8} className="pointer-events-none absolute -top-4 right-8 hidden w-10 md:block">
             <FlorSuelta className="h-auto w-full" />
           </Flotante>
