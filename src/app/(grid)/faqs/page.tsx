@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AcordeonFaq } from "@/components/faq/AcordeonFaq";
+import { FlorSuelta, GuirnaldaBanderines, MacetaFlores } from "@/components/home/AdornosBarrio";
+import { Flotante } from "@/components/home/AnimacionesScroll";
 import { soporteIncluido } from "@/lib/garantia";
 import { notaPrecios, precios } from "@/lib/precios";
 
@@ -64,7 +67,7 @@ const faqs = [
   {
     pregunta: "¿Puedo ver trabajos tuyos?",
     respuesta:
-      "Mi caso real es Mudanzas Andy y puedes visitar su web. Los demás trabajos que enseño son ejemplos y van marcados como tal, nunca como clientes."
+      "Mi caso real es Mudanzas Andy. Los demás trabajos que enseño son ejemplos y van marcados como tal, nunca como clientes."
   },
   {
     pregunta: "¿Y si no sé qué necesito?",
@@ -90,20 +93,24 @@ export default function FaqsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <div className="mx-auto max-w-4xl px-5 pb-16 pt-14 md:px-8 md:pt-20">
+      <div className="relative mx-auto max-w-4xl px-5 pb-16 pt-14 md:px-8 md:pt-20">
+        <MacetaFlores className="pointer-events-none absolute -left-16 bottom-10 hidden w-24 xl:block" />
+        <MacetaFlores className="pointer-events-none absolute -right-16 bottom-10 hidden w-24 -scale-x-100 xl:block" />
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">FAQ</p>
         <h1 className="mt-3 font-display text-4xl font-medium leading-tight text-verde md:text-6xl">
           Lo que me preguntan <em className="text-terracota">antes de empezar</em>
         </h1>
-        <div className="mt-10 divide-y divide-borde rounded-[1.75rem] border border-borde bg-papel px-6">
-          {faqs.map((f) => (
-            <details key={f.pregunta} className="group py-5">
-              <summary className="cursor-pointer list-none font-display text-xl text-verde marker:hidden">
-                {f.pregunta}
-              </summary>
-              <p className="mt-2 leading-relaxed text-texto-suave">{f.respuesta}</p>
-            </details>
-          ))}
+        <div className="relative mt-6" aria-hidden>
+          <GuirnaldaBanderines className="block h-14 w-full md:h-16" />
+          <Flotante giro={7} ritmo={0.8} className="pointer-events-none absolute -top-4 right-8 hidden w-10 md:block">
+            <FlorSuelta className="h-auto w-full" />
+          </Flotante>
+          <Flotante giro={-6} ritmo={1.4} desde="derecha" className="pointer-events-none absolute -top-2 left-10 hidden w-8 md:block">
+            <FlorSuelta petalo="#E3A72F" className="h-auto w-full" />
+          </Flotante>
+        </div>
+        <div className="mt-2">
+          <AcordeonFaq faqs={faqs} />
         </div>
         <p className="mt-8 text-texto-suave">
           ¿Tu pregunta no está aquí?{" "}
