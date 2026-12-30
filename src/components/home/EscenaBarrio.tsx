@@ -9,8 +9,9 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /**
  * Escena cotidiana de un barrio de Barcelona que se cuenta sola en
- * bucle tranquilo: amanece, sube la persiana de la tienda, se enciende
- * el cartel «ABIERTO», pasa una Vespa, riegan las macetas del balcón,
+ * bucle tranquilo: amanece, sube la persiana de la tienda (con la
+ * cortina corrida se entiende que está abierta, sin letrero), pasa
+ * una Vespa, riegan las macetas del balcón,
  * un gato pequeño sale de una casa, pasea por delante de las
  * fachadas, entra en otra y la
  * furgoneta pasa por la calle. Solo transform/opacity;
@@ -27,7 +28,6 @@ export function EscenaBarrio({ className }: { className?: string }) {
       const q = (s: string) => raiz.querySelector(`[data-escena="${s}"]`);
       const sol = q("sol");
       const persiana = q("persiana");
-      const abierto = q("abierto");
       const vespa = q("vespa");
       const gato = q("gato");
       const gatoGiro = q("gato-giro");
@@ -43,7 +43,6 @@ export function EscenaBarrio({ className }: { className?: string }) {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         gsap.set(sol, { y: -46 });
         gsap.set(persiana, { yPercent: -92 });
-        gsap.set(abierto, { opacity: 1 });
         gsap.set(vespa, { x: 180 });
         gsap.set(gato, { x: -260, opacity: 1 });
         gsap.set(recorteGato, { attr: { x: 0, width: 1200 } });
@@ -68,7 +67,6 @@ export function EscenaBarrio({ className }: { className?: string }) {
       });
       tl.fromTo(sol, { y: 26 }, { y: -46, duration: 3.2 }, 0)
         .fromTo(persiana, { yPercent: 0 }, { yPercent: -92, duration: 2.2 }, 1.1)
-        .fromTo(abierto, { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.7 }, 3)
         .fromTo(vespa, { x: -190 }, { x: 1330, duration: 5.8, ease: "none" }, 3.4)
         .fromTo(gotas, { opacity: 0, y: -8 }, { opacity: 1, y: 16, duration: 1.1, repeat: 3, yoyo: true }, 5)
         // El gato sale de la casa de la derecha y entra en la de la
@@ -135,7 +133,6 @@ export function EscenaBarrio({ className }: { className?: string }) {
         .to(luzDer, { opacity: 0, duration: 0.8 }, 28.0)
         .set(gatoGiro, { scaleX: 1, svgOrigin: "1120 296" }, 29.4)
         .set(gato, { opacity: 0 }, 29.4)
-        .to([abierto], { opacity: 0, duration: 0.8 }, 29.2)
         .to(persiana, { yPercent: 0, duration: 1.6 }, 29.6)
         .to(sol, { y: 26, duration: 2 }, 29.6);
 
@@ -375,6 +372,58 @@ export function EscenaBarrio({ className }: { className?: string }) {
               </g>
             );
           })}
+          {/* Detalle del edificio central, el del colmado, con el
+              mismo nivel que las casitas: filas de teja y cumbrera
+              en el tejado verde, chimenea, juntas de piedra,
+              esquinas de sillería, óculos con cruceta y bajante */}
+          <g>
+            {[0.3, 0.55, 0.8].map((t) => {
+              const y = 48 + t * 50;
+              const mitad = t * 144;
+              return (
+                <g key={t} stroke="#143327" opacity="0.45">
+                  <path d={`M${600 - mitad} ${y} H${600 + mitad}`} strokeWidth="3" fill="none" />
+                  {[-0.66, -0.33, 0, 0.33, 0.66].map((f) => (
+                    <path key={f} d={`M${600 + f * mitad} ${y} l${f < 0 ? -5 : 5} 11`} strokeWidth="2.5" fill="none" />
+                  ))}
+                </g>
+              );
+            })}
+            <path d="M582 54 L600 46 L618 54" fill="none" stroke="#143327" strokeWidth="5" strokeLinecap="round" />
+            <circle cx="600" cy="43" r="4" fill="#143327" />
+            <g>
+              <circle cx="688" cy="38" r="6" fill="#FFFDF8" opacity="0.5" />
+              <circle cx="696" cy="27" r="8" fill="#FFFDF8" opacity="0.35" />
+              <rect x="664" y="52" width="20" height="34" fill="#B84A28" stroke="#7A3418" strokeWidth="2.5" />
+              <path d="M664 64 h20 M664 76 h20" stroke="#7A3418" strokeWidth="2" opacity="0.6" />
+              <rect x="660" y="46" width="28" height="8" rx="2" fill="#7A3418" />
+              <rect x="670" y="36" width="8" height="12" fill="#7A3418" />
+            </g>
+            <rect x="472" y="106" width="256" height="7" fill="#1E4634" opacity="0.1" />
+            <g stroke="#E7D6B8" strokeWidth="2" opacity="0.8">
+              {[140, 186].map((dy) => (
+                <path key={dy} d={`M476 ${dy} H724`} />
+              ))}
+              {[540, 600, 660].map((dx) => (
+                <path key={dx} d={`M${dx} 118 v20 M${dx} 150 v28`} />
+              ))}
+            </g>
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <g key={i} fill="#F3E8D2">
+                <rect x="470" y={112 + i * 30} width="13" height="16" />
+                <rect x="717" y={112 + i * 30} width="13" height="16" />
+              </g>
+            ))}
+            {[500, 700].map((cx) => (
+              <g key={cx}>
+                <circle cx={cx} cy="130" r="15" fill="#2A5A43" stroke="#DCC9A8" strokeWidth="4" />
+                <path d={`M${cx - 13} 130 h26 M${cx} 117 v26`} stroke="#FAF3E7" strokeWidth="3" opacity="0.75" />
+                <path d={`M${cx - 8} 140 L${cx + 4} 120`} stroke="#FFFDF8" strokeWidth="3.5" strokeLinecap="round" opacity="0.25" />
+              </g>
+            ))}
+            <rect x="713" y="108" width="5" height="176" fill="#2A5A43" opacity="0.5" />
+            <path d="M715.5 108 q0 -8 10 -8" fill="none" stroke="#2A5A43" strokeWidth="5" opacity="0.5" />
+          </g>
           {/* Ventanas y balcones */}
           <g fill="#2A5A43">
             <rect x="76" y="150" width="34" height="48" rx="4" />
@@ -574,6 +623,33 @@ export function EscenaBarrio({ className }: { className?: string }) {
           <ellipse cx="662" cy="250" rx="5" ry="12" fill="#1E4634" />
           <ellipse cx="672" cy="254" rx="5" ry="11" fill="#2E6B4F" transform="rotate(24 672 254)" />
           <path d="M650 262 H674 L670 270 H654 Z" fill="#C8552E" />
+          {/* Detalle de colmado: ristras colgando a los lados,
+              balanza y cesta de pan sobre el mostrador, sacos y
+              cajas de fruta a pie de escaparate */}
+          <g>
+            {[516, 684].map((x) => (
+              <g key={x}>
+                <path d={`M${x} 204 v34`} stroke="#143327" strokeWidth="2" opacity="0.5" />
+                {[212, 222, 232].map((y, i) => (
+                  <circle key={y} cx={x + (i % 2 === 0 ? -3 : 3)} cy={y} r="4.5" fill={x < 600 ? "#C8552E" : "#E3A72F"} />
+                ))}
+              </g>
+            ))}
+            <g stroke="#143327" strokeWidth="2.5" strokeLinecap="round">
+              <path d="M632 270 V250 M618 254 H646" />
+              <path d="M618 254 l-5 8 M618 254 l5 8 M646 254 l-5 8 M646 254 l5 8" strokeWidth="1.8" opacity="0.7" />
+            </g>
+            <path d="M608 262 a10 5 0 0 0 20 0 Z" fill="#A8431F" />
+            <path d="M636 262 a10 5 0 0 0 20 0 Z" fill="#A8431F" />
+            <circle cx="632" cy="248" r="3.5" fill="#E3A72F" />
+            <path d="M554 270 h34 l-5 -12 h-24 Z" fill="#B99B6B" />
+            <ellipse cx="564" cy="256" rx="9" ry="5" fill="#E3A72F" transform="rotate(-18 564 256)" />
+            <ellipse cx="578" cy="255" rx="9" ry="5" fill="#D98E2B" transform="rotate(14 578 255)" />
+            <path d="M520 300 q-4 -18 8 -22 q12 4 10 22 Z" fill="#DCC9A8" />
+            <path d="M524 284 q6 4 12 0" fill="none" stroke="#B99B6B" strokeWidth="2.5" />
+            <path d="M664 300 q-2 -18 10 -22 q12 4 8 22 Z" fill="#E7D6B8" />
+            <path d="M668 284 q6 4 12 0" fill="none" stroke="#B99B6B" strokeWidth="2.5" />
+          </g>
           {/* Brillo del cristal */}
           <polygon points="528,300 572,196 594,196 552,300" fill="#FFFDF8" opacity="0.13" />
           <polygon points="636,300 668,226 680,226 652,300" fill="#FFFDF8" opacity="0.1" />
@@ -593,11 +669,35 @@ export function EscenaBarrio({ className }: { className?: string }) {
               <rect x="505" y="286" width="190" height="14" fill="#1E4634" />
               <rect x="505" y="286" width="190" height="3" fill="#E3A72F" opacity="0.85" />
               <rect x="582" y="290" width="36" height="7" rx="3.5" fill="#143327" />
+              {/* Remaches y rejilla de ventilación de la persiana */}
+              {[516, 548, 652, 684].map((x) => (
+                <circle key={x} cx={x} cy="293" r="2.2" fill="#E3A72F" opacity="0.8" />
+              ))}
+              {[0, 1, 2].map((i) => (
+                <rect key={i} x={520 + i * 14} y="206" width="9" height="3" rx="1.5" fill="#143327" opacity="0.55" />
+              ))}
+              {[0, 1, 2].map((i) => (
+                <rect key={i} x={648 + i * 14} y="206" width="9" height="3" rx="1.5" fill="#143327" opacity="0.55" />
+              ))}
             </g>
           </g>
-          <rect x="500" y="192" width="7" height="108" rx="3.5" fill="#143327" />
-          <rect x="693" y="192" width="7" height="108" rx="3.5" fill="#143327" />
-          <rect x="494" y="298" width="212" height="9" rx="4.5" fill="#1E4634" />
+          {/* Pilastras del escaparate con capitel y basa, guías de
+              la persiana y peldaño de piedra a la entrada */}
+          {[494, 694].map((x) => (
+            <g key={x}>
+              <rect x={x} y="192" width="12" height="108" fill="#1E4634" />
+              <rect x={x - 2} y="190" width="16" height="9" rx="3" fill="#143327" />
+              <rect x={x - 2} y="291" width="16" height="9" rx="3" fill="#143327" />
+              <path d={`M${x + 6} 204 V286`} stroke="#2E6B4F" strokeWidth="3" strokeLinecap="round" />
+              <circle cx={x + 6} cy="210" r="2.2" fill="#E3A72F" />
+              <circle cx={x + 6} cy="280" r="2.2" fill="#E3A72F" />
+            </g>
+          ))}
+          <rect x="488" y="298" width="224" height="8" rx="4" fill="#DCC9A8" />
+          <path d="M488 302 h224" stroke="#B99B6B" strokeWidth="2" opacity="0.7" />
+          {/* Sombra del toldo sobre el escaparate y brazos de apoyo */}
+          <rect x="505" y="224" width="190" height="10" fill="#143327" opacity="0.14" />
+          <path d="M500 238 L524 214 M700 238 L676 214" stroke="#143327" strokeWidth="4" strokeLinecap="round" />
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <path
               key={i}
@@ -632,12 +732,25 @@ export function EscenaBarrio({ className }: { className?: string }) {
             />
           ))}
           <rect x="588" y="176" width="24" height="4" rx="2" fill="#2E6B4F" />
-          <g data-escena="abierto" opacity="0">
-            <rect x="552" y="252" width="96" height="34" rx="9" fill="#1E4634" />
-            <text x="600" y="275" textAnchor="middle" fontSize="19" fontWeight="700" fill="#FAF3E7" fontFamily="inherit">
-              ABIERTO
-            </text>
-          </g>
+          {/* Cadenas del rótulo y dos farolillos que lo iluminan */}
+          <path d="M536 160 L528 148 M664 160 L672 148" stroke="#143327" strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />
+          {[540, 660].map((x) => (
+            <g key={x}>
+              <circle cx={x} cy="152" r="11" fill="#E3A72F" opacity="0.25" />
+              <path d={`M${x - 6} 146 h12 l-3 9 h-6 Z`} fill="#1E4634" />
+              <circle cx={x} cy="153" r="3" fill="#E3A72F" />
+            </g>
+          ))}
+          {/* Flecos del festón del toldo */}
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <path
+              key={i}
+              d={`M${508 + i * 34.5} 227 v5 M${514 + i * 34.5} 228 v5 M${520 + i * 34.5} 227 v5`}
+              stroke={i % 2 === 0 ? "#A8431F" : "#DCC9A8"}
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          ))}
         </g>
         {/* Recorte de umbral del gato: su rectángulo se mueve por
             fases (salida, paseo, entrada) para ocultar la parte
