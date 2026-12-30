@@ -195,6 +195,59 @@ export function CalleBarrio({ className }: CalleBarrioProps) {
             <image href="/images/puerta-der-eixample-faq.svg" x={x + 625} y="281" width="40" height="106" />
           </g>
         ))}
+        {/* Remate superior: las piezas generadas no traen tejado y
+            quedaban cortadas. Cornisa principal con tejas
+            terracota y cumbrera sobre cada edificio, chimeneas,
+            casetones de azotea y barandilla con plantas y ropa
+            tendida, en el mismo estilo, para que ningún edificio
+            quede sin tejado. Va en la capa de fachadas, así que
+            se mueve con su parallax */}
+        {[-70, 604, 1278].map((x) => (
+          <g key={`tejado-${x}`}>
+            {/* Tejas y cumbrera por edificio */}
+            {[
+              [x, 190],
+              [x + 190, 296],
+              [x + 486, 188]
+            ].map(([bx, bw]) => (
+              <g key={bx}>
+                <polygon points={`${bx - 4},112 ${bx + 14},92 ${bx + bw - 14},92 ${bx + bw + 4},112`} fill={C.terracota} />
+                <rect x={bx + 12} y="88" width={bw - 24} height="7" rx="3.5" fill={C.terracotaOscuro} />
+                <path d={`M ${bx + 6} 104 h ${bw - 12}`} stroke={C.terracotaOscuro} strokeWidth="3" opacity="0.55" />
+                <rect x={bx - 6} y="110" width={bw + 12} height="8" rx="3" fill={C.borde} />
+              </g>
+            ))}
+            {/* Chimeneas y casetones de azotea */}
+            <g fill={C.terracotaOscuro}>
+              <rect x={x + 42} y="66" width="16" height="28" rx="3" />
+              <rect x={x + 38} y="62" width="24" height="8" rx="3" />
+              <rect x={x + 392} y="64" width="16" height="30" rx="3" />
+              <rect x={x + 388} y="60" width="24" height="8" rx="3" />
+              <rect x={x + 560} y="68" width="15" height="26" rx="3" />
+              <rect x={x + 556} y="64" width="23" height="8" rx="3" />
+            </g>
+            <g>
+              <rect x={x + 238} y="70" width="52" height="24" rx="4" fill={C.crema2} stroke={C.borde} strokeWidth="3" />
+              <polygon points={`${x + 234},72 ${x + 264},58 ${x + 294},72`} fill={C.verde} />
+              <rect x={x + 256} y="78" width="16" height="16" rx="3" fill={C.verdeOscuro} />
+            </g>
+            {/* Barandilla de azotea con plantas y ropa tendida */}
+            <g stroke={C.verdeOscuro} strokeWidth="2.6" strokeLinecap="round">
+              <path d={`M ${x + 96} 92 h 76 M ${x + 452} 92 h 70`} />
+              {[104, 122, 140, 160, 460, 478, 496, 514].map((dx) => (
+                <line key={dx} x1={x + dx} y1="92" x2={x + dx} y2="80" />
+              ))}
+            </g>
+            <circle cx={x + 116} cy="76" r="10" fill={C.verdeMedio} />
+            <circle cx={x + 150} cy="74" r="8" fill={C.verde} />
+            <circle cx={x + 482} cy="76" r="9" fill={C.verdeMedio} />
+            <circle cx={x + 112} cy="70" r="3.5" fill={C.terracotaClaro} />
+            <circle cx={x + 486} cy="70" r="3.5" fill={C.mostaza} />
+            <path d={`M ${x + 318} 84 q 30 8 60 0`} fill="none" stroke={C.verdeOscuro} strokeWidth="2" opacity="0.6" />
+            <path d={`M ${x + 330} 87 h 18 l 2 20 h -22 Z`} fill={C.mostaza} />
+            <path d={`M ${x + 354} 88 h 18 l -2 17 h -16 Z`} fill={C.papel} stroke={C.borde} strokeWidth="2" />
+          </g>
+        ))}
       </g>
 
       {/* ================= Acera en primer plano ================= */}
