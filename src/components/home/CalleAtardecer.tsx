@@ -134,6 +134,18 @@ function EdificioSilueta({
         <g fill={color}>
           <rect x={x + 6} y={techo - 10} width={ancho - 12} height="8" />
           <rect x={x + 3} y={techo - 13} width={ancho - 6} height="4" rx="1" />
+          {/* Macetas en la azotea asomando sobre el pretil */}
+          {cercana && (
+            <g>
+              <path
+                d={`M${x + 26} ${techo - 13} q-8 -12 -18 -13 q3 10 12 14 M${x + 30} ${techo - 13} q1 -14 9 -20 q4 11 -3 19`}
+                fill="#2E6B4F"
+              />
+              <polygon
+                points={`${x + 20},${techo - 13} ${x + 38},${techo - 13} ${x + 35},${techo - 4} ${x + 23},${techo - 4}`}
+              />
+            </g>
+          )}
         </g>
       )}
 
@@ -190,11 +202,30 @@ function EdificioSilueta({
       {/* Escaparate en planta baja con su toldo en silueta */}
       {e.tienda && (
         <g>
+          {/* Rótulo sin palabras sobre el toldo, con sus farolillos */}
+          <rect x={x + ancho / 2 - 34} y="188" width="68" height="13" rx="3" fill={oscuro} />
+          <g fill="#FAF3E7" opacity="0.55">
+            <circle cx={x + ancho / 2 - 22} cy="194.5" r="2.4" />
+            <rect x={x + ancho / 2 - 14} y="192.5" width="26" height="4" rx="2" />
+            <circle cx={x + ancho / 2 + 22} cy="194.5" r="2.4" />
+          </g>
           <polygon
             points={`${x + 12},206 ${x + ancho - 12},206 ${x + ancho - 18},214 ${x + 18},214`}
             fill={oscuro}
           />
+          {/* Festón del toldo */}
+          <path
+            d={`M${x + 18} 214 ${Array.from({ length: 7 }, () => `q${(ancho - 36) / 14} 6 ${(ancho - 36) / 7} 0`).join(" ")}`}
+            fill={oscuro}
+          />
           <rect x={x + 18} y="216" width={ancho - 36} height="24" fill={oscuro} />
+          {/* Cajas de mercado a pie de escaparate */}
+          <g fill={oscuro}>
+            <rect x={x + 8} y="228" width="20" height="12" />
+            <rect x={x + 12} y="218" width="17" height="11" />
+            <circle cx={x + 17} cy="216" r="4" />
+            <circle cx={x + 25} cy="215" r="4" />
+          </g>
         </g>
       )}
     </g>
@@ -217,6 +248,133 @@ function Balcones({ e, color }: { e: Edificio; color: string }) {
           <path d={`M${v.x - 6} ${v.y + 13} h26`} strokeWidth="2" />
         </g>
       ))}
+    </g>
+  );
+}
+
+/** Maceta con planta en algunos balcones, repartida por semilla. */
+function MacetasBalcon({ e }: { e: Edificio }) {
+  if (!e.balcones) return null;
+  const ventanas = ventanasDe(e, true).filter(
+    (v, i) => v.y < 200 && (e.semilla + i) % 3 === 0,
+  );
+  return (
+    <g>
+      {ventanas.map((v) => (
+        <g key={`m${v.x}-${v.y}`}>
+          <path
+            d={`M${v.x - 2} ${v.y + 13} q-6 -8 -12 -7 q4 7 9 9 M${v.x + 4} ${v.y + 12} q0 -10 6 -14 q3 8 -2 13 M${v.x + 10} ${v.y + 13} q7 -7 13 -5 q-3 7 -10 8`}
+            fill="#2E6B4F"
+          />
+          <polygon
+            points={`${v.x - 4},${v.y + 13} ${v.x + 16},${v.y + 13} ${v.x + 13},${v.y + 22} ${v.x - 1},${v.y + 22}`}
+            fill="#0B2016"
+          />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** Ropa tendida entre azoteas: cuerda combada y prendas en silueta. */
+function RopaTendida({
+  x1,
+  y1,
+  x2,
+  y2,
+}: {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}) {
+  const medioX = (x1 + x2) / 2;
+  const comba = Math.max(y1, y2) + 14;
+  const prendas: Array<[number, string]> = [
+    [0.22, "#0B2016"],
+    [0.46, "#A8431F"],
+    [0.7, "#0B2016"],
+  ];
+  return (
+    <g>
+      <path
+        d={`M${x1} ${y1 + 16} V${y1} M${x2} ${y2 + 16} V${y2}`}
+        stroke="#0B2016"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <path
+        d={`M${x1} ${y1} Q${medioX} ${comba} ${x2} ${y2}`}
+        fill="none"
+        stroke="#0B2016"
+        strokeWidth="2"
+      />
+      {prendas.map(([t, color]) => {
+        const x = x1 + (x2 - x1) * t;
+        const y = (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * comba + t * t * y2;
+        return (
+          <g key={t} fill={color}>
+            <path
+              d={`M${x - 11} ${y} h22 l4 9 l-7 3 v17 h-16 v-17 l-7 -3 Z`}
+            />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+/** Gato sentado en un tejado, cola enroscada, mirando el atardecer. */
+function GatoTejado({ x, y }: { x: number; y: number }) {
+  return (
+    <g fill="#0B2016">
+      <path
+        d={`M${x} ${y} q-2 -16 7 -22 q2 -7 9 -7 q6 0 8 5 l3 -6 l3 7 q7 3 6 11 q8 4 6 12 Z`}
+      />
+      <path
+        d={`M${x + 2} ${y - 2} q-14 2 -16 -8 q-1 -7 5 -9`}
+        fill="none"
+        stroke="#0B2016"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
+/** Árbol de calle en primer plano, copa redonda y tronco con ramas. */
+function ArbolCalle({ x, escala = 1 }: { x: number; escala?: number }) {
+  return (
+    <g transform={`translate(${x} 240) scale(${escala})`} fill="#0B2016">
+      <path d="M-3 0 q1 -34 -2 -58 l6 0 q-1 24 3 58 Z" />
+      <path
+        d="M0 -52 q-16 -10 -26 -26 M1 -56 q14 -12 20 -28 M0 -60 q-2 -16 4 -30"
+        fill="none"
+        stroke="#0B2016"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+      <circle cx="-24" cy="-86" r="26" />
+      <circle cx="18" cy="-94" r="30" />
+      <circle cx="-2" cy="-112" r="28" />
+      <circle cx="-30" cy="-64" r="18" />
+      <circle cx="28" cy="-70" r="20" />
+    </g>
+  );
+}
+
+/** Banco, papelera y bolardos: mobiliario de la acera. */
+function Mobiliario({ x }: { x: number }) {
+  return (
+    <g fill="#0B2016">
+      <rect x={x} y="222" width="52" height="5" rx="2" />
+      <rect x={x + 2} y="212" width="48" height="4" rx="2" />
+      <rect x={x + 4} y="216" width="4" height="8" />
+      <rect x={x + 44} y="216" width="4" height="8" />
+      <rect x={x + 5} y="227" width="5" height="13" />
+      <rect x={x + 42} y="227" width="5" height="13" />
+      <path d={`M${x + 66} 240 l3 -20 h16 l3 20 Z`} />
+      <rect x={x + 67} y="217" width="18" height="4" rx="2" />
     </g>
   );
 }
@@ -281,6 +439,14 @@ export function CalleAtardecer({ className }: { className?: string }) {
         <path d="M1174 116 l8 -19 l8 19 Z" />
       </g>
 
+      {/* Pájaros volviendo a casa sobre la cresta */}
+      <g fill="none" stroke="#122E21" strokeWidth="2.6" strokeLinecap="round">
+        <path d="M392 62 q7 -7 14 0 q7 -7 14 0" />
+        <path d="M448 44 q6 -6 12 0 q6 -6 12 0" />
+        <path d="M820 54 q7 -7 14 0 q7 -7 14 0" />
+        <path d="M874 38 q5 -5 10 0 q5 -5 10 0" />
+      </g>
+
       {/* Plano lejano y plano cercano: la diferencia de tono da la profundidad */}
       {LEJANOS.map((e) => (
         <EdificioSilueta key={e.x} e={e} color="#1E4634" oscuro="#16382A" cercana={false} />
@@ -314,11 +480,40 @@ export function CalleAtardecer({ className }: { className?: string }) {
         <circle cx="1202" cy="197" r="34" fill="url(#halo-farola)" />
       </g>
 
+      {/* Humo suave de dos chimeneas cercanas */}
+      <g fill="#FAF3E7">
+        <circle cx="1018" cy="150" r="7" opacity="0.28" />
+        <circle cx="1028" cy="136" r="10" opacity="0.2" />
+        <circle cx="1042" cy="120" r="13" opacity="0.13" />
+        <circle cx="1226" cy="146" r="6" opacity="0.28" />
+        <circle cx="1236" cy="133" r="9" opacity="0.19" />
+        <circle cx="1249" cy="118" r="12" opacity="0.12" />
+      </g>
+
+      {/* Ropa tendida entre azoteas y gato en un tejado */}
+      <RopaTendida x1={486} y1={172} x2={646} y2={162} />
+      <RopaTendida x1={1136} y1={180} x2={1296} y2={166} />
+      <GatoTejado x={884} y={170} />
+
       {/* Barandillas delante de la luz, acera y farolas en primer plano */}
       {CERCANOS.map((e) => (
         <Balcones key={e.x} e={e} color="#0B2016" />
       ))}
+      {CERCANOS.map((e) => (
+        <MacetasBalcon key={`mac-${e.x}`} e={e} />
+      ))}
       <rect x="0" y="236" width="1440" height="4" fill="#0B2016" />
+      {/* Detalle de calle: tapa de alcantarilla y bolardos */}
+      <ellipse cx="560" cy="238" rx="16" ry="2.4" fill="#1E4634" />
+      <g fill="#0B2016">
+        <rect x="402" y="224" width="7" height="14" rx="3" />
+        <rect x="912" y="224" width="7" height="14" rx="3" />
+        <rect x="1352" y="224" width="7" height="14" rx="3" />
+      </g>
+      <ArbolCalle x={86} />
+      <ArbolCalle x={1378} escala={0.88} />
+      <Mobiliario x={300} />
+      <Mobiliario x={770} />
       <Farola x={250} />
       <Farola x={720} />
       <Farola x={1190} />
