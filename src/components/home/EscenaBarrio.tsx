@@ -303,6 +303,32 @@ export function EscenaBarrio({ className }: { className?: string }) {
             <path data-hoja d="M820 44 q14 4 12 18 q-14 -2 -12 -18" fill="#E3A72F" />
             <path data-hoja d="M560 70 q14 4 12 18 q-14 -2 -12 -18" fill="#2A5A43" />
           </g>
+          {/* Cornisas, marcos con cruceta y alféizares */}
+          <g>
+            <rect x="34" y="116" width="222" height="9" rx="4" fill="#DCC9A8" />
+            <rect x="944" y="124" width="222" height="9" rx="4" fill="#DCC9A8" />
+            <rect x="464" y="92" width="272" height="9" rx="4" fill="#DCC9A8" />
+            <g stroke="#FAF3E7" strokeWidth="3" opacity="0.75">
+              <path d="M93 150 v48 M76 174 h34 M197 150 v48 M180 174 h34 M93 224 v48 M76 248 h34 M197 224 v48 M180 248 h34" />
+              <path d="M1003 158 v48 M986 182 h34 M1107 158 v48 M1090 182 h34 M1003 230 v48 M986 254 h34 M1107 230 v48 M1090 254 h34" />
+            </g>
+            <g fill="#DCC9A8">
+              <rect x="70" y="200" width="46" height="7" rx="3" />
+              <rect x="174" y="200" width="46" height="7" rx="3" />
+              <rect x="980" y="208" width="46" height="7" rx="3" />
+              <rect x="1084" y="208" width="46" height="7" rx="3" />
+            </g>
+            {/* Portales con arco a pie de calle */}
+            <path d="M118 300 v-52 a27 27 0 0 1 54 0 v52 Z" fill="#1E4634" />
+            <path d="M127 300 v-46 a18 18 0 0 1 36 0 v46 Z" fill="#2E6B4F" />
+            <circle cx="158" cy="272" r="3.5" fill="#E3A72F" />
+            <path d="M1028 300 v-52 a27 27 0 0 1 54 0 v52 Z" fill="#1E4634" />
+            <path d="M1037 300 v-46 a18 18 0 0 1 36 0 v46 Z" fill="#2E6B4F" />
+            <circle cx="1068" cy="272" r="3.5" fill="#E3A72F" />
+            {/* Zócalo de la fachada central */}
+            <rect x="470" y="288" width="260" height="12" fill="#F3E8D2" />
+            <path d="M470 288 h260" stroke="#DCC9A8" strokeWidth="3" />
+          </g>
           {/* Macetas del balcón central y regadera */}
           <rect x="520" y="150" width="160" height="12" rx="5" fill="#1E4634" />
           <g>
@@ -477,7 +503,12 @@ export function EscenaBarrio({ className }: { className?: string }) {
           <path d="M686 292 h36 l-5 10 h-26 Z" fill="#C8552E" />
         </g>
         {/* Calle */}
-        <rect y="300" width="1200" height="40" fill="#1E4634" />
+        <rect y="296" width="1200" height="10" fill="#DCC9A8" />
+        <path d="M0 296 h1200" stroke="#B99B6B" strokeWidth="2" />
+        {[60, 180, 300, 420, 540, 660, 780, 900, 1020, 1140].map((x) => (
+          <path key={x} d={`M${x} 296 v10`} stroke="#B99B6B" strokeWidth="2" opacity="0.7" />
+        ))}
+        <rect y="306" width="1200" height="34" fill="#1E4634" />
         <path d="M0 320 h1200" stroke="#FAF3E7" strokeWidth="4" strokeDasharray="36 28" opacity="0.7" />
         {/* Furgoneta de mudanzas con el mismo diseño detallado que la
             de «Mi caso real» (ObjetosBarrio), ruedas en la calle */}
