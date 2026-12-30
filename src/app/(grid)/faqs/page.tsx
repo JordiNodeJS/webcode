@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AcordeonFaq } from "@/components/faq/AcordeonFaq";
 import { FlorSuelta, GuirnaldaBanderines, MacetaFlores } from "@/components/home/AdornosBarrio";
 import { Flotante } from "@/components/home/AnimacionesScroll";
+import { EscenaBarrio } from "@/components/home/EscenaBarrio";
 import { soporteIncluido } from "@/lib/garantia";
 import { notaPrecios, precios } from "@/lib/precios";
 
@@ -109,7 +110,8 @@ export default function FaqsPage() {
             <FlorSuelta petalo="#E3A72F" className="h-auto w-full" />
           </Flotante>
         </div>
-        <div className="mt-2">
+        <EscenaBarrio className="mt-2 overflow-hidden rounded-[1.75rem] border border-borde" />
+        <div className="mt-6">
           <AcordeonFaq faqs={faqs} />
         </div>
         <p className="mt-8 text-texto-suave">
