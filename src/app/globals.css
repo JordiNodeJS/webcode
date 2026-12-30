@@ -1180,3 +1180,44 @@ body { background: #FAF3E7; color: #1E4634; }
 @media (prefers-reduced-motion: reduce) {
   .hoja-lateral { animation: none; transform: rotate(var(--giro-base, 0deg)); }
 }
+
+/* Prueba de acumulación lateral: hojas que caen y se posan en una
+   montañita. Física simulada ligera con keyframes: caída con
+   balanceo, aterrizaje con rebote y rodadura de asentamiento, y
+   reposo en la pila hasta fundirse al reiniciar el ciclo. La
+   montañita crece en sincronía. Solo transform/opacity. */
+@media (prefers-reduced-motion: no-preference) {
+  .hoja-acumula {
+    opacity: 0;
+    animation-name: hoja-cae-acumula;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform, opacity;
+  }
+  @keyframes hoja-cae-acumula {
+    0% { transform: translate3d(0, -12vh, 0) rotate(calc(var(--giro-base, 0deg) - 24deg)); opacity: 0; }
+    3% { opacity: var(--opacidad-hoja, 0.92); }
+    9% { transform: translate3d(-14px, calc(var(--aterrizaje, 88vh) * 0.45), 0) rotate(calc(var(--giro-base, 0deg) + 18deg)); }
+    15% { transform: translate3d(10px, calc(var(--aterrizaje, 88vh) * 0.82), 0) rotate(calc(var(--giro-base, 0deg) - 10deg)); }
+    18% { transform: translate3d(0, var(--aterrizaje, 88vh), 0) rotate(var(--giro-base, 0deg)); }
+    20% { transform: translate3d(3px, calc(var(--aterrizaje, 88vh) - 5px), 0) rotate(calc(var(--giro-base, 0deg) + 7deg)); }
+    23% { transform: translate3d(6px, var(--aterrizaje, 88vh), 0) rotate(calc(var(--giro-base, 0deg) + 4deg)); opacity: var(--opacidad-hoja, 0.92); }
+    92% { transform: translate3d(6px, var(--aterrizaje, 88vh), 0) rotate(calc(var(--giro-base, 0deg) + 4deg)); opacity: var(--opacidad-hoja, 0.92); }
+    100% { transform: translate3d(6px, var(--aterrizaje, 88vh), 0) rotate(calc(var(--giro-base, 0deg) + 4deg)); opacity: 0; }
+  }
+  .monton-hojas {
+    transform-origin: 50% 100%;
+    animation: monton-hojas-crece 36s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+  @keyframes monton-hojas-crece {
+    0% { transform: translateX(-50%) scaleY(0.32); opacity: 0.75; }
+    65% { transform: translateX(-50%) scaleY(1); opacity: 1; }
+    92% { transform: translateX(-50%) scaleY(1); opacity: 1; }
+    100% { transform: translateX(-50%) scaleY(0.32); opacity: 0.75; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hoja-acumula { display: none; }
+  .monton-hojas { animation: none; transform: translateX(-50%) scaleY(0.55); }
+}

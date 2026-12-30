@@ -98,6 +98,53 @@ function DibujoHoja({ hoja }: { hoja: Hoja }) {
   }
 }
 
+/**
+ * Prueba de acumulación: hojas que caen por el lateral y se posan
+ * unas sobre otras formando una pequeña montañita en la base, como
+ * granos de arena en un cúmulo desordenado. Física simulada ligera,
+ * sin motor: cada hoja cae balanceándose, aterriza a la altura que
+ * le toca según el perfil de la pila —más alto en el centro, más
+ * bajo en los bordes—, se asienta con un pequeño rebote y rodadura
+ * según su forma y se queda en la pila hasta que el ciclo se
+ * reinicia fundiéndose. La montañita de base crece en sincronía.
+ * Solo transform/opacity; reduced-motion sin caída ni crecimiento.
+ */
+type HojaCayendo = Hoja & { aterrizaje: number; ciclo: number };
+
+const HOJAS_CAYENDO: HojaCayendo[] = [
+  { tipo: "arce", color: "#C8552E", x: 30, y: 0, tamano: 64, giro: -20, opacidad: 0.95, duracion: 36, retraso: 0, aterrizaje: 88, ciclo: 36 },
+  { tipo: "simple", color: "#E3A72F", x: 55, y: 0, tamano: 44, giro: 30, opacidad: 0.9, duracion: 36, retraso: 2.4, aterrizaje: 90, ciclo: 36 },
+  { tipo: "ginkgo", color: "#1E4634", x: 16, y: 0, tamano: 50, giro: -14, opacidad: 0.9, duracion: 36, retraso: 4.8, aterrizaje: 92, ciclo: 36 },
+  { tipo: "roble", color: "#E3A72F", x: 42, y: 0, tamano: 58, giro: 18, opacidad: 0.92, duracion: 36, retraso: 7.2, aterrizaje: 87, ciclo: 36 },
+  { tipo: "simple", color: "#A8431F", x: 68, y: 0, tamano: 40, giro: -34, opacidad: 0.9, duracion: 36, retraso: 9.6, aterrizaje: 91, ciclo: 36 },
+  { tipo: "arce", color: "#2E6B4F", x: 24, y: 0, tamano: 56, giro: 12, opacidad: 0.92, duracion: 36, retraso: 12, aterrizaje: 86, ciclo: 36 },
+  { tipo: "ginkgo", color: "#C8552E", x: 50, y: 0, tamano: 52, giro: -26, opacidad: 0.95, duracion: 36, retraso: 14.4, aterrizaje: 85, ciclo: 36 },
+  { tipo: "ramita", color: "#1E4634", x: 36, y: 0, tamano: 48, giro: 22, opacidad: 0.88, duracion: 36, retraso: 16.8, aterrizaje: 84, ciclo: 36 },
+  { tipo: "simple", color: "#E3A72F", x: 60, y: 0, tamano: 42, giro: -18, opacidad: 0.9, duracion: 36, retraso: 19.2, aterrizaje: 86, ciclo: 36 },
+  { tipo: "arce", color: "#C8552E", x: 44, y: 0, tamano: 60, giro: 28, opacidad: 0.95, duracion: 36, retraso: 21.6, aterrizaje: 83, ciclo: 36 },
+];
+
+function Montanita() {
+  const hojasBase: Array<[number, number, number, string, number]> = [
+    [18, 96, 54, "#A8431F", -24], [52, 100, 62, "#E3A72F", 14], [92, 94, 58, "#C8552E", -10],
+    [132, 100, 64, "#1E4634", 20], [172, 96, 56, "#E3A72F", -18], [210, 100, 60, "#C8552E", 8],
+    [248, 96, 52, "#2E6B4F", -28], [36, 78, 48, "#E3A72F", 22], [76, 72, 54, "#2E6B4F", -16],
+    [116, 68, 58, "#C8552E", 12], [156, 72, 50, "#E3A72F", -22], [196, 78, 52, "#A8431F", 18],
+    [62, 52, 44, "#C8552E", -12], [104, 46, 50, "#E3A72F", 16], [146, 52, 46, "#1E4634", -20],
+    [86, 30, 40, "#2E6B4F", 10], [126, 26, 44, "#C8552E", -14],
+  ];
+  const tipos: Hoja["tipo"][] = ["arce", "simple", "ginkgo", "roble", "ramita"];
+  return (
+    <svg viewBox="0 0 300 130" className="monton-hojas absolute bottom-0 left-1/2 w-[92%] -translate-x-1/2" focusable="false">
+      {hojasBase.map(([x, y, tamano, color, giro], i) => (
+        <g key={i} transform={`translate(${x} ${y}) rotate(${giro}) scale(${tamano / 100})`} opacity="0.95">
+          <DibujoHoja hoja={{ tipo: tipos[i % tipos.length], color, x: 0, y: 0, tamano, giro, opacidad: 1, duracion: 1, retraso: 0 }} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 function Tira({ lado }: { lado: "izquierda" | "derecha" }) {
   return (
     <div
@@ -129,6 +176,29 @@ function Tira({ lado }: { lado: "izquierda" | "derecha" }) {
             <DibujoHoja hoja={hoja} />
           </svg>
         ))}
+
+        {HOJAS_CAYENDO.map((hoja, i) => (
+          <svg
+            key={`cae-${i}`}
+            viewBox="0 0 100 100"
+            className="hoja-acumula absolute top-0"
+            style={
+              {
+                left: `${hoja.x}%`,
+                width: hoja.tamano,
+                height: hoja.tamano,
+                "--giro-base": `${hoja.giro}deg`,
+                "--aterrizaje": `${hoja.aterrizaje}vh`,
+                "--opacidad-hoja": hoja.opacidad,
+                animationDuration: `${hoja.ciclo}s`,
+                animationDelay: `${hoja.retraso}s`,
+              } as React.CSSProperties
+            }
+          >
+            <DibujoHoja hoja={hoja} />
+          </svg>
+        ))}
+        <Montanita />
       </div>
     </div>
   );
