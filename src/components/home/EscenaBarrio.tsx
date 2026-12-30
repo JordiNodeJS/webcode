@@ -29,6 +29,10 @@ export function EscenaBarrio({ className }: { className?: string }) {
       const abierto = q("abierto");
       const vespa = q("vespa");
       const gato = q("gato");
+      const puertaDer = q("puerta-der");
+      const puertaIzq = q("puerta-izq");
+      const luzDer = q("luz-der");
+      const luzIzq = q("luz-izq");
       const furgoneta = q("furgoneta");
       const gotas = q("gotas");
 
@@ -38,6 +42,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
         gsap.set(abierto, { opacity: 1 });
         gsap.set(vespa, { x: 180 });
         gsap.set(gato, { x: -260 });
+        gsap.set([puertaDer, puertaIzq], { scaleX: 1, skewY: 0 });
+        gsap.set([luzDer, luzIzq], { opacity: 0 });
         gsap.set(furgoneta, { x: 820 });
         gsap.set(gotas, { opacity: 0 });
         return;
@@ -59,7 +65,19 @@ export function EscenaBarrio({ className }: { className?: string }) {
         .fromTo(abierto, { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.7 }, 3)
         .fromTo(vespa, { x: -190 }, { x: 1330, duration: 5.8, ease: "none" }, 3.4)
         .fromTo(gotas, { opacity: 0, y: -8 }, { opacity: 1, y: 16, duration: 1.1, repeat: 3, yoyo: true }, 5)
-        .fromTo(gato, { x: 110 }, { x: -1180, duration: 14.3, ease: "none" }, 3.8)
+        // El gato sale de la casa de la derecha y entra en la de la
+        // izquierda: las puertas se abren solas, con luz cálida
+        // interior, y se cierran tras él. Cruza por detrás de los
+        // edificios (recorte por huecos y portales) a 90 u/s.
+        .fromTo(puertaDer, { scaleX: 1, skewY: 0, transformOrigin: "0% 50%" }, { scaleX: 0.14, skewY: -5, duration: 0.8 }, 3.6)
+        .fromTo(luzDer, { opacity: 0 }, { opacity: 0.95, duration: 0.8 }, 3.6)
+        .fromTo(gato, { x: -65 }, { x: -975, duration: 10.1, ease: "none" }, 4.2)
+        .to(puertaDer, { scaleX: 1, skewY: 0, duration: 0.8 }, 5.2)
+        .to(luzDer, { opacity: 0, duration: 0.8 }, 5.2)
+        .fromTo(puertaIzq, { scaleX: 1, skewY: 0, transformOrigin: "100% 50%" }, { scaleX: 0.14, skewY: 5, duration: 0.8 }, 13.4)
+        .fromTo(luzIzq, { opacity: 0 }, { opacity: 0.95, duration: 0.8 }, 13.4)
+        .to(puertaIzq, { scaleX: 1, skewY: 0, duration: 0.8 }, 14.7)
+        .to(luzIzq, { opacity: 0, duration: 0.8 }, 14.7)
         .fromTo(furgoneta, { x: -340 }, { x: 1540, duration: 9, ease: "none" }, 7.4)
         .to([abierto], { opacity: 0, duration: 0.8 }, 15.6)
         .to(persiana, { yPercent: 0, duration: 1.6 }, 16)
@@ -111,7 +129,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
       });
       // Gato pequeño tras los edificios: patas en diagonal
       // (delantera cercana con trasera lejana y viceversa). A
-      // escala 0,72 avanza 1290 unidades en 14,3 s (90/s, más
+      // escala 0,72 avanza 910 unidades en 10,1 s (90/s, más
       // lento por la perspectiva); cada pata barre
       // 2·16·0,72·sin36° ≈ 13,5 en 0,15 s, la misma velocidad,
       // así que no patina.
@@ -202,29 +220,6 @@ export function EscenaBarrio({ className }: { className?: string }) {
         </g>
         {/* Montaña al fondo */}
         <path d="M0 300 V196 C160 168 300 138 470 134 C640 130 760 162 920 168 C1040 172 1120 186 1200 194 V300 Z" fill="#7FA08C" />
-        {/* Gato pequeño que se cuela por detrás de los edificios:
-            capa trasera, se le ve en los huecos entre fachadas y
-            queda oculto cuando lo tapa un edificio */}
-        <g data-escena="gato" transform="translate(110 0)">
-          <g transform="translate(1120 296) scale(0.72)">
-            <ellipse cx="0" cy="1" rx="34" ry="4" fill="#122E21" opacity="0.16" />
-            {/* Patas lejanas, en tono más claro */}
-            <path data-pata-gato data-fase="1" d="M-19 -15 V1" stroke="#2A5A43" strokeWidth="5.5" strokeLinecap="round" />
-            <path data-pata-gato data-fase="0" d="M17 -15 V1" stroke="#2A5A43" strokeWidth="5.5" strokeLinecap="round" />
-            <g data-cuerpo-gato>
-              <path data-cola-gato d="M27 -30 q24 -4 20 -30" fill="none" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
-              <ellipse cx="0" cy="-26" rx="31" ry="14" fill="#122E21" />
-              <path d="M-14 -38 q6 8 2 16 M2 -40 q6 9 2 18" fill="none" stroke="#2A5A43" strokeWidth="4" strokeLinecap="round" />
-              <circle cx="-34" cy="-36" r="13" fill="#122E21" />
-              <path d="M-43 -45 l-3 -12 l11 7 M-27 -47 l4 -11 l8 10" fill="#122E21" />
-              <circle cx="-39" cy="-37" r="2.2" fill="#E3A72F" />
-              <path d="M-47 -31 h-8 M-46 -27 l-7 3" stroke="#FAF3E7" strokeWidth="1.8" strokeLinecap="round" opacity="0.8" />
-            </g>
-            {/* Patas cercanas */}
-            <path data-pata-gato data-fase="0" d="M-25 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
-            <path data-pata-gato data-fase="1" d="M23 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
-          </g>
-        </g>
         {/* Edificios del barrio con balcones y macetas */}
         <g>
           <rect x="40" y="120" width="210" height="180" fill="#F3E7D3" stroke="#1E4634" strokeWidth="4" />
@@ -287,11 +282,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
             </g>
             {/* Portales con arco a pie de calle */}
             <path d="M118 300 v-52 a27 27 0 0 1 54 0 v52 Z" fill="#1E4634" />
-            <path d="M127 300 v-46 a18 18 0 0 1 36 0 v46 Z" fill="#2E6B4F" />
-            <circle cx="158" cy="272" r="3.5" fill="#E3A72F" />
             <path d="M1028 300 v-52 a27 27 0 0 1 54 0 v52 Z" fill="#1E4634" />
-            <path d="M1037 300 v-46 a18 18 0 0 1 36 0 v46 Z" fill="#2E6B4F" />
-            <circle cx="1068" cy="272" r="3.5" fill="#E3A72F" />
             {/* Zócalo de la fachada central */}
             <rect x="470" y="288" width="260" height="12" fill="#F3E8D2" />
             <path d="M470 288 h260" stroke="#DCC9A8" strokeWidth="3" />
@@ -318,6 +309,12 @@ export function EscenaBarrio({ className }: { className?: string }) {
           </g>
           {/* Tienda con toldo y persiana que sube */}
           <rect x="505" y="196" width="190" height="104" fill="#E3A72F" opacity="0.3" />
+          <clipPath id="paso-gato">
+            <rect x="250" y="170" width="220" height="136" />
+            <rect x="730" y="170" width="220" height="136" />
+            <rect x="114" y="242" width="62" height="64" />
+            <rect x="1024" y="242" width="62" height="64" />
+          </clipPath>
           <clipPath id="escaparate-barrio">
             <rect x="505" y="196" width="190" height="104" />
           </clipPath>
@@ -455,6 +452,47 @@ export function EscenaBarrio({ className }: { className?: string }) {
               ABIERTO
             </text>
           </g>
+        </g>
+        {/* Luz cálida interior de los portales, tras el gato */}
+        <path data-escena="luz-izq" d="M127 300 v-46 a18 18 0 0 1 36 0 v46 Z" fill="#E3A72F" opacity="0" />
+        <path data-escena="luz-der" d="M1037 300 v-46 a18 18 0 0 1 36 0 v46 Z" fill="#E3A72F" opacity="0" />
+        {/* Gato pequeño que sale de la casa de la derecha, se cuela
+            por detrás de los edificios y entra en la de la izquierda:
+            el recorte solo lo deja ver en los huecos entre fachadas
+            y en los portales, nunca sobre una fachada */}
+        <g data-escena="gato" transform="translate(-65 0)" clipPath="url(#paso-gato)">
+          <g transform="translate(1120 296) scale(0.72)">
+            <ellipse cx="0" cy="1" rx="34" ry="4" fill="#122E21" opacity="0.16" />
+            {/* Patas lejanas, en tono más claro */}
+            <path data-pata-gato data-fase="1" d="M-19 -15 V1" stroke="#2A5A43" strokeWidth="5.5" strokeLinecap="round" />
+            <path data-pata-gato data-fase="0" d="M17 -15 V1" stroke="#2A5A43" strokeWidth="5.5" strokeLinecap="round" />
+            <g data-cuerpo-gato>
+              <path data-cola-gato d="M27 -30 q24 -4 20 -30" fill="none" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
+              <ellipse cx="0" cy="-26" rx="31" ry="14" fill="#122E21" />
+              <path d="M-14 -38 q6 8 2 16 M2 -40 q6 9 2 18" fill="none" stroke="#2A5A43" strokeWidth="4" strokeLinecap="round" />
+              <circle cx="-34" cy="-36" r="13" fill="#122E21" />
+              <path d="M-43 -45 l-3 -12 l11 7 M-27 -47 l4 -11 l8 10" fill="#122E21" />
+              <circle cx="-39" cy="-37" r="2.2" fill="#E3A72F" />
+              <path d="M-47 -31 h-8 M-46 -27 l-7 3" stroke="#FAF3E7" strokeWidth="1.8" strokeLinecap="round" opacity="0.8" />
+            </g>
+            {/* Patas cercanas */}
+            <path data-pata-gato data-fase="0" d="M-25 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
+            <path data-pata-gato data-fase="1" d="M23 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
+          </g>
+        </g>
+        {/* Puertas de los portales, sobre el gato: se abren solas
+            al salir y al entrar, con marco, cuarterones y pomo */}
+        <g data-escena="puerta-izq">
+          <path d="M127 300 v-46 a18 18 0 0 1 36 0 v46 Z" fill="#2E6B4F" stroke="#143327" strokeWidth="2.5" />
+          <rect x="134" y="262" width="22" height="14" rx="3" fill="none" stroke="#143327" strokeWidth="2" opacity="0.55" />
+          <rect x="134" y="281" width="22" height="14" rx="3" fill="none" stroke="#143327" strokeWidth="2" opacity="0.55" />
+          <circle cx="157" cy="279" r="3.5" fill="#E3A72F" />
+        </g>
+        <g data-escena="puerta-der">
+          <path d="M1037 300 v-46 a18 18 0 0 1 36 0 v46 Z" fill="#2E6B4F" stroke="#143327" strokeWidth="2.5" />
+          <rect x="1044" y="262" width="22" height="14" rx="3" fill="none" stroke="#143327" strokeWidth="2" opacity="0.55" />
+          <rect x="1044" y="281" width="22" height="14" rx="3" fill="none" stroke="#143327" strokeWidth="2" opacity="0.55" />
+          <circle cx="1043" cy="279" r="3.5" fill="#E3A72F" />
         </g>
         {/* Farola y macetas a pie de fachada */}
         <g>
