@@ -5,7 +5,7 @@ import { ArrowRight, CalendarCheck, Heart, MapPin, Scissors, ShoppingBag, Store 
 import { Reveal } from "@/components/animations/Reveal";
 import { ContactForm } from "@/components/features/contact/ContactForm";
 import { HeroHome } from "@/components/home/HeroHome";
-import { Balanceo, CruceFurgoneta, EscaparatesHorizontal, EscenaTienda, Flotante } from "@/components/home/AnimacionesScroll";
+import { Balanceo, CruceFurgoneta, NoriaServicios, EscenaTienda, Flotante } from "@/components/home/AnimacionesScroll";
 import { TiendaProceso } from "@/components/home/TiendaProceso";
 import {
   CajaTomates,
@@ -126,12 +126,13 @@ export default function Home() {
               Precios claros, sin letra pequeña. {notaPrecios}
             </p>
           </Reveal>
-          <EscaparatesHorizontal className="mt-10 overflow-hidden py-6 lg:-mx-2 lg:px-2">
-            <div data-pista className="grid gap-5 sm:grid-cols-2 lg:flex lg:w-max lg:gap-6">
+          <NoriaServicios className="mt-10">
+            <div data-pista className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
               {[...destacados.map((s) => ({ ...s, destacado: true })), ...resto.map((s) => ({ ...s, destacado: false }))].map((s, i) => (
                 <article
                   key={s.titulo}
-                  className={`relative flex h-full flex-col overflow-hidden rounded-[1.75rem] lg:w-[21rem] lg:shrink-0 ${
+                  data-tarjeta
+                  className={`relative flex h-full flex-col overflow-hidden rounded-[1.75rem] shadow-[0_18px_40px_rgb(30_70_52/0.14)] ${
                     s.destacado ? "bg-verde text-crema" : "border border-borde bg-papel"
                   }`}
                 >
@@ -163,7 +164,7 @@ export default function Home() {
                 </article>
               ))}
             </div>
-          </EscaparatesHorizontal>
+          </NoriaServicios>
           <Reveal>
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[1.75rem] bg-crema-2 p-7">
               <p className="max-w-xl font-display text-2xl text-verde">

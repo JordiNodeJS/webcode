@@ -122,33 +122,110 @@ export function Balanceo({ children, className }: { children: ReactNode; classNa
 }
 
 /**
- * Escaparates de servicios en horizontal fijado, solo en escritorio:
- * la sección se queda quieta y la fila de tarjetas pasa de lado con el
- * scroll. En móvil y con reduced-motion es una lista vertical normal.
+ * Servicios y precios como rueda de noria virtual: en escritorio las
+ * tarjetas giran en un carrusel 3D sobre el eje vertical, scrubbed con
+ * el scroll y la escena fijada. La tarjeta principal queda adelantada
+ * hacia el espectador (translateZ máximo, escala y opacidad plenas);
+ * las demás giran por los lados, se alejan y desaparecen por detrás
+ * (backface oculta). Solo la frontal recibe clics y foco.
+ * En móvil, entrada suave con leve giro 3D sin fijar. Con
+ * reduced-motion o sin JS, rejilla estática con todo visible.
  */
-export function EscaparatesHorizontal({ children, className }: { children: ReactNode; className?: string }) {
+export function NoriaServicios({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      if (sinMovimiento()) return;
-      if (!window.matchMedia("(min-width: 1024px)").matches) return;
-      const pista = ref.current?.querySelector<HTMLElement>("[data-pista]");
-      if (!pista || !ref.current) return;
-      const distancia = () => Math.max(0, pista.scrollWidth - (ref.current?.clientWidth ?? 0));
-      gsap.to(pista, {
-        x: () => -distancia(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: ref.current,
-          start: "top 22%",
-          end: () => `+=${distancia()}`,
-          scrub: 0.7,
-          pin: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true
-        }
+      if (sinMovimiento() || !ref.current) return;
+      const raiz = ref.current;
+      const pista = raiz.querySelector<HTMLElement>("[data-pista]");
+      const tarjetas = Array.from(raiz.querySelectorAll<HTMLElement>("[data-tarjeta]"));
+      if (!pista || tarjetas.length === 0) return;
+
+      const mm = gsap.matchMedia();
+
+      // Escritorio: noria 3D fijada, una tarjeta al frente por tramo.
+      mm.add("(min-width: 1024px)", () => {
+        const radio = 380;
+        const paso = 360 / tarjetas.length;
+        const giroTotal = paso * (tarjetas.length - 1);
+
+        gsap.set(raiz, { position: "relative", height: "34rem", overflow: "hidden", perspective: 1600 });
+        gsap.set(pista, {
+          position: "absolute",
+          inset: 0,
+          display: "block",
+          transformStyle: "preserve-3d",
+          transform: `translateZ(${-radio}px)`
+        });
+        tarjetas.forEach((t) => {
+          gsap.set(t, {
+            position: "absolute",
+            left: "50%",
+            top: "50%",
+            width: "21rem",
+            height: "25rem",
+            backfaceVisibility: "hidden",
+            willChange: "transform, opacity"
+          });
+        });
+
+        const pintar = (progreso: number) => {
+          const giro = -giroTotal * progreso;
+          tarjetas.forEach((t, i) => {
+            const angulo = giro + i * paso;
+            const cos = Math.cos((angulo * Math.PI) / 180);
+            const frente = Math.max(0, cos);
+            const escala = 0.92 + 0.1 * frente;
+            t.style.transform =
+              `translate(-50%, -50%) rotateY(${angulo}deg) translateZ(${radio}px) scale(${escala})`;
+            t.style.opacity = String(cos <= 0 ? 0 : 0.25 + 0.75 * frente);
+            t.style.zIndex = String(Math.round(cos * 100));
+            const activa = cos > 0.85;
+            t.style.pointerEvents = activa ? "auto" : "none";
+            t.querySelectorAll<HTMLElement>("a, button").forEach((el) => {
+              el.tabIndex = activa ? 0 : -1;
+            });
+          });
+        };
+        pintar(0);
+
+        const estado = { progreso: 0 };
+        gsap.to(estado, {
+          progreso: 1,
+          ease: "none",
+          onUpdate: () => pintar(estado.progreso),
+          scrollTrigger: {
+            trigger: raiz,
+            start: "top 20%",
+            end: `+=${tarjetas.length * 320}`,
+            scrub: 0.7,
+            pin: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true
+          }
+        });
       });
+
+      // Móvil y tableta: sin fijar; cada tarjeta entra con leve giro 3D.
+      mm.add("(max-width: 1023px)", () => {
+        gsap.set(pista, { perspective: 1000 });
+        tarjetas.forEach((t) => {
+          gsap.fromTo(
+            t,
+            { rotationY: -10, y: 36, opacity: 0.35, transformOrigin: "50% 50%" },
+            {
+              rotationY: 0,
+              y: 0,
+              opacity: 1,
+              ease: "none",
+              scrollTrigger: { trigger: t, start: "top 96%", end: "top 55%", scrub: 0.6 }
+            }
+          );
+        });
+      });
+
+      return () => mm.revert();
     },
     { scope: ref }
   );
