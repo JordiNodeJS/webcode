@@ -321,8 +321,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
           orden de pintado de siempre: las estáticas (cielo,
           edificios, interior, toldo, farola y calle) no se
           repintan por fotograma y cada capa animada (sol,
-          pájaros y hojas, gotas, persiana, gato y puertas,
-          vehículos) repinta solo lo suyo. La primera capa
+          pájaros, gotas, persiana, gato y puertas,
+          vehículos y hojas en primer plano) repinta solo lo suyo. La primera capa
           reserva la altura; el resto va absoluto encima */}
       <svg viewBox="0 0 1200 340" className="block aspect-[60/17] h-auto w-full" focusable="false" preserveAspectRatio="xMidYMid slice">
         <rect width="1200" height="340" fill="#FAF3E7" />
@@ -516,7 +516,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
         </g>
       </svg>
       <svg viewBox="0 0 1200 340" className="absolute inset-0 block h-full w-full [transform:translateZ(0)]" focusable="false" preserveAspectRatio="xMidYMid slice">
-          {/* Pájaros y hojas al viento */}
+          {/* Pájaros al viento: quedan tras las fachadas */}
           {/* Pájaros con las alas separadas: cada ala gira desde el
               cuerpo en sentido contrario a su pareja, aleteo suave */}
           <g data-pajaro transform="translate(-80 0)" stroke="#1E4634" strokeWidth="4" fill="none" strokeLinecap="round">
@@ -525,36 +525,6 @@ export function EscenaBarrio({ className }: { className?: string }) {
             <path data-ala data-origen="74 44" data-sentido="1" d="M56 44 q9 -9 18 0" />
             <path data-ala data-origen="74 44" data-sentido="-1" d="M74 44 q9 -9 18 0" />
           </g>
-          {/* Hojas de otoño con forma, nervio y tallo, en los
-              colores de la paleta; unas más cerca (grandes y
-              opacas) y otras lejos (pequeñas y suaves). La
-              posición del marcado es la quieta de
-              reduced-motion; la caída continua la pone GSAP */}
-          {[
-            { x: 286, y: 64, escala: 1.15, fill: "#C8552E", opacidad: 1, duracion: 10.5, fase: 0.12 },
-            { x: 438, y: 42, escala: 0.72, fill: "#E3A72F", opacidad: 0.6, duracion: 13, fase: 0.55 },
-            { x: 566, y: 78, escala: 0.95, fill: "#A8431F", opacidad: 0.9, duracion: 11.5, fase: 0.82 },
-            { x: 742, y: 50, escala: 0.66, fill: "#D98E2B", opacidad: 0.55, duracion: 14, fase: 0.3 },
-            { x: 862, y: 70, escala: 1.25, fill: "#E3A72F", opacidad: 1, duracion: 9.5, fase: 0.68 },
-            { x: 1018, y: 46, escala: 0.85, fill: "#2E6B4F", opacidad: 0.8, duracion: 12, fase: 0.44 }
-          ].map((hoja) => (
-            <g
-              key={hoja.x}
-              data-hoja
-              data-x={hoja.x}
-              data-escala={hoja.escala}
-              data-opacidad={hoja.opacidad}
-              data-duracion={hoja.duracion}
-              data-fase={hoja.fase}
-              transform={`translate(${hoja.x} ${hoja.y}) scale(${hoja.escala})`}
-              opacity={hoja.opacidad}
-            >
-              <path d="M0 0 Q3 -13 16 -17 Q24 -18 26 -16 Q25 -4 14 3 Q5 7 0 0 Z" fill={hoja.fill} />
-              <path d="M1 -1 Q12 -8 24 -15" fill="none" stroke="#7A3418" strokeWidth="1.8" strokeLinecap="round" opacity="0.55" />
-              <path d="M7 -5 l2 -5 M13 -8 l3 -5 M8 -3 l6 1 M15 -7 l6 0" stroke="#7A3418" strokeWidth="1.3" strokeLinecap="round" opacity="0.4" />
-              <path d="M0 0 q-4 3 -7 3" fill="none" stroke="#7A3418" strokeWidth="2" strokeLinecap="round" />
-            </g>
-          ))}
       </svg>
       <svg viewBox="0 0 1200 340" className="absolute inset-0 block h-full w-full" focusable="false" preserveAspectRatio="xMidYMid slice">
           {/* Cornisas, marcos con cruceta y alféizares */}
@@ -1047,6 +1017,40 @@ export function EscenaBarrio({ className }: { className?: string }) {
             <image href="/images/vespa-conductor-faq.svg" x="17" y="230.9" width="104" height="97.5" />
           </g>
         </g>
+      </svg>
+      <svg viewBox="0 0 1200 340" className="absolute inset-0 block h-full w-full [transform:translateZ(0)]" focusable="false" preserveAspectRatio="xMidYMid slice">
+          {/* Hojas en primer plano, sobre casas, ventanas, tienda,
+              gato y vehículos: caen delante de toda la escena */}
+          {/* Hojas de otoño con forma, nervio y tallo, en los
+              colores de la paleta; unas más cerca (grandes y
+              opacas) y otras lejos (pequeñas y suaves). La
+              posición del marcado es la quieta de
+              reduced-motion; la caída continua la pone GSAP */}
+          {[
+            { x: 286, y: 64, escala: 1.15, fill: "#C8552E", opacidad: 1, duracion: 10.5, fase: 0.12 },
+            { x: 438, y: 42, escala: 0.72, fill: "#E3A72F", opacidad: 0.6, duracion: 13, fase: 0.55 },
+            { x: 566, y: 78, escala: 0.95, fill: "#A8431F", opacidad: 0.9, duracion: 11.5, fase: 0.82 },
+            { x: 742, y: 50, escala: 0.66, fill: "#D98E2B", opacidad: 0.55, duracion: 14, fase: 0.3 },
+            { x: 862, y: 70, escala: 1.25, fill: "#E3A72F", opacidad: 1, duracion: 9.5, fase: 0.68 },
+            { x: 1018, y: 46, escala: 0.85, fill: "#2E6B4F", opacidad: 0.8, duracion: 12, fase: 0.44 }
+          ].map((hoja) => (
+            <g
+              key={hoja.x}
+              data-hoja
+              data-x={hoja.x}
+              data-escala={hoja.escala}
+              data-opacidad={hoja.opacidad}
+              data-duracion={hoja.duracion}
+              data-fase={hoja.fase}
+              transform={`translate(${hoja.x} ${hoja.y}) scale(${hoja.escala})`}
+              opacity={hoja.opacidad}
+            >
+              <path d="M0 0 Q3 -13 16 -17 Q24 -18 26 -16 Q25 -4 14 3 Q5 7 0 0 Z" fill={hoja.fill} />
+              <path d="M1 -1 Q12 -8 24 -15" fill="none" stroke="#7A3418" strokeWidth="1.8" strokeLinecap="round" opacity="0.55" />
+              <path d="M7 -5 l2 -5 M13 -8 l3 -5 M8 -3 l6 1 M15 -7 l6 0" stroke="#7A3418" strokeWidth="1.3" strokeLinecap="round" opacity="0.4" />
+              <path d="M0 0 q-4 3 -7 3" fill="none" stroke="#7A3418" strokeWidth="2" strokeLinecap="round" />
+            </g>
+          ))}
       </svg>
     </div>
   );
