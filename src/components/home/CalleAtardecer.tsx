@@ -2,18 +2,250 @@
 // POR DETRÁS de la montaña y los edificios (siluetas opacas encima) y
 // se encienden ventanas y farolas al llegar al final de la página.
 // Ilustración SVG decorativa en la paleta Barrio cálido, sin textos.
+//
+// La geometría va por edificios, no como un solo bloque: cada casa
+// tiene su ancho, su altura y su tejado (plano con pretil, a dos aguas
+// con cumbrera o a una agua), chimeneas con sombrerete, casetones,
+// antenas, cornisas y una rejilla de ventanas alineada con la fachada,
+// para que la silueta se lea como un barrio y no como cajas.
 
-const VENTANAS_LEJANAS: Array<[number, number]> = [
-  [96, 176], [132, 176], [300, 162], [336, 162], [560, 170], [596, 170],
-  [800, 160], [836, 160], [1240, 166], [1276, 166], [1380, 178]
+type Tejado = "plano" | "dos-aguas" | "una-agua";
+
+interface Edificio {
+  x: number;
+  ancho: number;
+  /** Cota superior de la fachada; el tejado va por encima. */
+  techo: number;
+  tejado: Tejado;
+  /** Desplazamiento de la chimenea desde el borde izquierdo. */
+  chimenea?: number;
+  caseton?: boolean;
+  antena?: boolean;
+  buhardilla?: boolean;
+  balcones?: boolean;
+  tienda?: boolean;
+  /** Semilla para repartir ventanas encendidas sin que se repita el patrón. */
+  semilla: number;
+}
+
+const LEJANOS: Edificio[] = [
+  { x: -10, ancho: 150, techo: 156, tejado: "dos-aguas", chimenea: 96, semilla: 1 },
+  { x: 148, ancho: 118, techo: 144, tejado: "plano", caseton: true, semilla: 2 },
+  { x: 274, ancho: 142, techo: 162, tejado: "plano", chimenea: 30, semilla: 3 },
+  { x: 424, ancho: 126, techo: 148, tejado: "dos-aguas", buhardilla: true, semilla: 4 },
+  { x: 558, ancho: 158, techo: 166, tejado: "plano", antena: true, semilla: 5 },
+  { x: 724, ancho: 132, techo: 142, tejado: "plano", caseton: true, chimenea: 88, semilla: 6 },
+  { x: 864, ancho: 148, techo: 158, tejado: "dos-aguas", chimenea: 34, semilla: 7 },
+  { x: 1020, ancho: 122, techo: 150, tejado: "plano", semilla: 8 },
+  { x: 1150, ancho: 156, techo: 164, tejado: "plano", antena: true, semilla: 9 },
+  { x: 1314, ancho: 136, techo: 146, tejado: "dos-aguas", buhardilla: true, chimenea: 92, semilla: 10 },
 ];
 
-const VENTANAS_CERCANAS: Array<[number, number]> = [
-  [54, 206], [92, 206], [238, 188], [276, 188], [640, 182], [678, 182], [716, 182], [876, 198], [914, 198],
-  [1064, 186], [1102, 186], [1266, 200], [1304, 200]
+const CERCANOS: Edificio[] = [
+  { x: -16, ancho: 176, techo: 186, tejado: "dos-aguas", chimenea: 118, balcones: true, semilla: 11 },
+  { x: 168, ancho: 148, techo: 172, tejado: "plano", caseton: true, balcones: true, semilla: 12 },
+  { x: 324, ancho: 164, techo: 190, tejado: "plano", tienda: true, semilla: 13 },
+  { x: 496, ancho: 138, techo: 176, tejado: "dos-aguas", buhardilla: true, chimenea: 28, balcones: true, semilla: 14 },
+  { x: 642, ancho: 172, techo: 166, tejado: "plano", caseton: true, antena: true, balcones: true, semilla: 15 },
+  { x: 822, ancho: 146, techo: 188, tejado: "dos-aguas", chimenea: 96, semilla: 16 },
+  { x: 976, ancho: 158, techo: 174, tejado: "plano", tienda: true, balcones: true, semilla: 17 },
+  { x: 1142, ancho: 140, techo: 184, tejado: "plano", chimenea: 92, semilla: 18 },
+  { x: 1290, ancho: 166, techo: 170, tejado: "dos-aguas", buhardilla: true, balcones: true, semilla: 19 },
 ];
+
+interface Ventana {
+  x: number;
+  y: number;
+  encendida: boolean;
+}
+
+/** Rejilla de ventanas de una fachada: columnas y filas regulares. */
+function ventanasDe(e: Edificio, cercana: boolean): Ventana[] {
+  const pasoX = cercana ? 38 : 32;
+  const pasoY = cercana ? 32 : 28;
+  const margen = cercana ? 22 : 18;
+  const columnas = Math.max(1, Math.floor((e.ancho - margen * 2) / pasoX) + 1);
+  const hueco = (e.ancho - margen * 2) / Math.max(1, columnas - 1 || 1);
+  const ventanas: Ventana[] = [];
+  let fila = 0;
+  for (let y = e.techo + 18; y < 218; y += pasoY, fila++) {
+    if (e.tienda && y > 196) break;
+    for (let c = 0; c < columnas; c++) {
+      const x = columnas === 1 ? e.x + e.ancho / 2 - 7 : e.x + margen + c * hueco - 7;
+      // Patrón determinista: unas encendidas, otras apagadas, sin filas enteras.
+      const encendida = (e.semilla * 7 + fila * 3 + c * 5) % 5 < 2;
+      ventanas.push({ x, y, encendida });
+    }
+  }
+  return ventanas;
+}
+
+function Chimenea({ x, base, color }: { x: number; base: number; color: string }) {
+  return (
+    <g fill={color}>
+      <rect x={x} y={base - 22} width="14" height="22" />
+      <rect x={x - 2} y={base - 26} width="18" height="5" rx="1" />
+      <rect x={x + 2} y={base - 31} width="4" height="6" />
+      <rect x={x + 8} y={base - 31} width="4" height="6" />
+    </g>
+  );
+}
+
+function EdificioSilueta({
+  e,
+  color,
+  oscuro,
+  cercana,
+}: {
+  e: Edificio;
+  color: string;
+  oscuro: string;
+  cercana: boolean;
+}) {
+  const { x, ancho, techo } = e;
+  const alturaTejado = cercana ? 20 : 17;
+  const cumbreraY = techo - alturaTejado;
+  const ventanas = ventanasDe(e, cercana).filter((v) => !v.encendida);
+  const anchoVentana = cercana ? 14 : 12;
+  const altoVentana = cercana ? 18 : 15;
+
+  return (
+    <g>
+      {/* Cuerpo y cornisa que remata la fachada */}
+      <rect x={x} y={techo} width={ancho} height={240 - techo} fill={color} />
+      <rect x={x - 4} y={techo - 3} width={ancho + 8} height="5" fill={color} />
+
+      {/* Tejado según tipo, con alero que sobresale de la fachada */}
+      {e.tejado === "dos-aguas" && (
+        <g fill={color}>
+          <polygon
+            points={`${x - 6},${techo - 2} ${x + ancho * 0.22},${cumbreraY} ${x + ancho * 0.78},${cumbreraY} ${x + ancho + 6},${techo - 2}`}
+          />
+          <rect x={x + ancho * 0.22 - 3} y={cumbreraY - 3} width={ancho * 0.56 + 6} height="4" rx="2" />
+        </g>
+      )}
+      {e.tejado === "una-agua" && (
+        <polygon
+          points={`${x - 6},${techo - 2} ${x + ancho + 6},${techo - 14} ${x + ancho + 6},${techo - 8} ${x - 6},${techo + 4}`}
+          fill={color}
+        />
+      )}
+      {e.tejado === "plano" && (
+        <g fill={color}>
+          <rect x={x + 6} y={techo - 10} width={ancho - 12} height="8" />
+          <rect x={x + 3} y={techo - 13} width={ancho - 6} height="4" rx="1" />
+        </g>
+      )}
+
+      {/* Buhardilla asomando por la pendiente */}
+      {e.buhardilla && e.tejado === "dos-aguas" && (
+        <g fill={color}>
+          <rect x={x + ancho / 2 - 11} y={cumbreraY + 8} width="22" height="18" />
+          <polygon
+            points={`${x + ancho / 2 - 14},${cumbreraY + 9} ${x + ancho / 2},${cumbreraY - 2} ${x + ancho / 2 + 14},${cumbreraY + 9}`}
+          />
+          <rect x={x + ancho / 2 - 5} y={cumbreraY + 12} width="10" height="12" fill={oscuro} />
+        </g>
+      )}
+
+      {/* Casetón de azotea con su puertecita */}
+      {e.caseton && (
+        <g fill={color}>
+          <rect x={x + ancho * 0.58} y={techo - 30} width="28" height="17" />
+          <rect x={x + ancho * 0.58 - 3} y={techo - 34} width="34" height="5" rx="1" />
+        </g>
+      )}
+
+      {/* Antena de televisión de toda la vida */}
+      {e.antena && (
+        <g stroke={color} strokeWidth="2" strokeLinecap="round">
+          <path d={`M${x + ancho * 0.24} ${techo - 8} V${techo - 34}`} />
+          <path d={`M${x + ancho * 0.24 - 10} ${techo - 32} h20`} />
+          <path d={`M${x + ancho * 0.24 - 7} ${techo - 26} h14`} />
+        </g>
+      )}
+
+      {e.chimenea !== undefined && (
+        <Chimenea
+          x={x + e.chimenea}
+          base={e.tejado === "plano" ? techo - 8 : cumbreraY + 10}
+          color={color}
+        />
+      )}
+
+      {/* Ventanas apagadas, en la rejilla de la fachada */}
+      <g fill={oscuro}>
+        {ventanas.map((v) => (
+          <rect
+            key={`${v.x}-${v.y}`}
+            x={v.x}
+            y={v.y}
+            width={anchoVentana}
+            height={altoVentana}
+            rx="2"
+          />
+        ))}
+      </g>
+
+      {/* Escaparate en planta baja con su toldo en silueta */}
+      {e.tienda && (
+        <g>
+          <polygon
+            points={`${x + 12},206 ${x + ancho - 12},206 ${x + ancho - 18},214 ${x + 18},214`}
+            fill={oscuro}
+          />
+          <rect x={x + 18} y="216" width={ancho - 36} height="24" fill={oscuro} />
+        </g>
+      )}
+    </g>
+  );
+}
+
+/** Balcón bajo cada ventana: losa corta y barandilla de barrotes. */
+function Balcones({ e, color }: { e: Edificio; color: string }) {
+  if (!e.balcones) return null;
+  const ventanas = ventanasDe(e, true).filter((v) => v.y < 200);
+  return (
+    <g stroke={color} strokeLinecap="round">
+      {ventanas.map((v) => (
+        <g key={`${v.x}-${v.y}`}>
+          <path d={`M${v.x - 7} ${v.y + 22} h28`} strokeWidth="3" />
+          <path
+            d={`M${v.x - 4} ${v.y + 22} v-10 M${v.x + 3} ${v.y + 22} v-10 M${v.x + 10} ${v.y + 22} v-10 M${v.x + 17} ${v.y + 22} v-10`}
+            strokeWidth="2"
+          />
+          <path d={`M${v.x - 6} ${v.y + 13} h26`} strokeWidth="2" />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+function Farola({ x }: { x: number }) {
+  return (
+    <g>
+      <path d={`M${x} 240 V202`} stroke="#0B2016" strokeWidth="5" strokeLinecap="round" />
+      <path
+        d={`M${x} 204 q0 -10 12 -11`}
+        fill="none"
+        stroke="#0B2016"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      <polygon points={`${x + 4},193 ${x + 20},193 ${x + 16},202 ${x + 8},202`} fill="#0B2016" />
+      <circle cx={x + 12} cy="197" r="5" fill="#FAF3E7" />
+    </g>
+  );
+}
 
 export function CalleAtardecer({ className }: { className?: string }) {
+  const encendidasLejanas = LEJANOS.flatMap((e) =>
+    ventanasDe(e, false).filter((v) => v.encendida),
+  );
+  const encendidasCercanas = CERCANOS.flatMap((e) =>
+    ventanasDe(e, true).filter((v) => v.encendida),
+  );
+
   return (
     <svg viewBox="0 0 1440 240" className={className} aria-hidden focusable="false" preserveAspectRatio="xMidYMax slice">
       <defs>
@@ -49,62 +281,47 @@ export function CalleAtardecer({ className }: { className?: string }) {
         <path d="M1174 116 l8 -19 l8 19 Z" />
       </g>
 
-      {/* Edificios lejanos, opacos, perfiles y tejados variados */}
-      <path
-        d="M0 240 V186 H70 V158 L120 140 L170 158 V186 H262 V146 H352 V186 H470 V164 L540 144 L610 164 V186 H742 V150 H852 V186 H980 V168 L1048 150 L1116 168 V186 H1206 V154 H1310 V186 H1440 V240 Z"
-        fill="#1E4634"
-      />
-      <g fill="#16382A">
-        <rect x="292" y="132" width="16" height="16" />
-        <rect x="782" y="136" width="16" height="16" />
-        <rect x="1246" y="140" width="16" height="16" />
-      </g>
+      {/* Plano lejano y plano cercano: la diferencia de tono da la profundidad */}
+      {LEJANOS.map((e) => (
+        <EdificioSilueta key={e.x} e={e} color="#1E4634" oscuro="#16382A" cercana={false} />
+      ))}
+      {CERCANOS.map((e) => (
+        <EdificioSilueta key={e.x} e={e} color="#122E21" oscuro="#0B2016" cercana />
+      ))}
 
-      {/* Fachadas cercanas en silueta opaca, con tejados y chimeneas */}
-      <path
-        d="M0 240 V198 H44 V172 L104 154 L164 172 V198 H210 V168 H330 V198 H398 V180 L470 160 L542 180 V198 H606 V158 H752 V198 H842 V176 L912 158 L982 176 V198 H1032 V164 H1150 V198 H1234 V182 L1304 164 L1374 182 V198 H1440 V240 Z"
-        fill="#122E21"
-      />
-      <g fill="#122E21">
-        <rect x="250" y="150" width="18" height="20" />
-        <rect x="664" y="140" width="18" height="20" />
-        <rect x="1082" y="146" width="18" height="20" />
-      </g>
-      {/* Balcones con barandilla en las fachadas cercanas */}
-      <g stroke="#0B2016" strokeWidth="4" strokeLinecap="round">
-        <path d="M226 196 h76 M418 196 h76 M626 186 h76 M1052 192 h76 M1252 196 h76" />
-        <path d="M238 196 v-14 M262 196 v-14 M286 196 v-14 M430 196 v-14 M454 196 v-14 M478 196 v-14 M638 186 v-14 M662 186 v-14 M686 186 v-14 M1064 192 v-14 M1088 192 v-14 M1112 192 v-14" strokeWidth="3" />
-      </g>
-      {/* Escaparate de tienda en planta baja, sin toldo */}
-      <rect x="404" y="206" width="128" height="34" rx="4" fill="#0B2016" />
-      <rect x="1040" y="208" width="96" height="32" rx="4" fill="#0B2016" />
-
-      {/* Ventanas y farolas que se encienden scrubbed */}
+      {/* Ventanas, escaparates y farolas que se encienden scrubbed */}
       <g data-atardecer="luces" opacity="0.15">
         <g fill="#E3A72F">
-          {VENTANAS_LEJANAS.map(([x, y]) => (
-            <rect key={`l${x}-${y}`} x={x} y={y} width="13" height="16" rx="2" opacity="0.8" />
+          {encendidasLejanas.map((v) => (
+            <rect key={`l${v.x}-${v.y}`} x={v.x} y={v.y} width="12" height="15" rx="2" opacity="0.45" />
           ))}
-          {VENTANAS_CERCANAS.map(([x, y]) => (
-            <rect key={`c${x}-${y}`} x={x} y={y} width="15" height="19" rx="2" />
+          {encendidasCercanas.map((v) => (
+            <rect key={`c${v.x}-${v.y}`} x={v.x} y={v.y} width="14" height="18" rx="2" />
           ))}
         </g>
-        <rect x="410" y="211" width="116" height="24" rx="3" fill="#E3A72F" opacity="0.85" />
-        <rect x="1046" y="213" width="84" height="22" rx="3" fill="#E3A72F" opacity="0.85" />
-        <circle cx="250" cy="196" r="34" fill="url(#halo-farola)" />
-        <circle cx="720" cy="196" r="34" fill="url(#halo-farola)" />
-        <circle cx="1190" cy="196" r="34" fill="url(#halo-farola)" />
+        {CERCANOS.filter((e) => e.tienda).map((e) => (
+          <g key={e.x}>
+            <rect x={e.x + 24} y="219" width={e.ancho - 48} height="18" rx="2" fill="#E3A72F" opacity="0.9" />
+            <path
+              d={`M${e.x + e.ancho / 2} 219 v18 M${e.x + e.ancho * 0.32} 219 v18 M${e.x + e.ancho * 0.68} 219 v18`}
+              stroke="#122E21"
+              strokeWidth="4"
+            />
+          </g>
+        ))}
+        <circle cx="262" cy="197" r="34" fill="url(#halo-farola)" />
+        <circle cx="732" cy="197" r="34" fill="url(#halo-farola)" />
+        <circle cx="1202" cy="197" r="34" fill="url(#halo-farola)" />
       </g>
-      <g stroke="#0B2016" strokeWidth="5" strokeLinecap="round">
-        <path d="M250 240 V198" />
-        <path d="M720 240 V198" />
-        <path d="M1190 240 V198" />
-      </g>
-      <g fill="#FAF3E7">
-        <circle cx="250" cy="194" r="7" />
-        <circle cx="720" cy="194" r="7" />
-        <circle cx="1190" cy="194" r="7" />
-      </g>
+
+      {/* Barandillas delante de la luz, acera y farolas en primer plano */}
+      {CERCANOS.map((e) => (
+        <Balcones key={e.x} e={e} color="#0B2016" />
+      ))}
+      <rect x="0" y="236" width="1440" height="4" fill="#0B2016" />
+      <Farola x={250} />
+      <Farola x={720} />
+      <Farola x={1190} />
     </svg>
   );
 }
