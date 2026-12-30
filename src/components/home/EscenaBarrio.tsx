@@ -36,9 +36,9 @@ export function EscenaBarrio({ className }: { className?: string }) {
         gsap.set(sol, { y: -46 });
         gsap.set(persiana, { yPercent: -92 });
         gsap.set(abierto, { opacity: 1 });
-        gsap.set(vespa, { x: 430 });
+        gsap.set(vespa, { x: 180 });
         gsap.set(gato, { x: -260 });
-        gsap.set(furgoneta, { x: 520 });
+        gsap.set(furgoneta, { x: 820 });
         gsap.set(gotas, { opacity: 0 });
         return;
       }
@@ -82,13 +82,13 @@ export function EscenaBarrio({ className }: { className?: string }) {
         });
       };
       // Ruedas de la Vespa: avanza 1520 unidades en 5,8 s (262/s)
-      // y la rueda mide 2π·15 ≈ 94, así que da una vuelta cada
-      // 0,36 s, a la velocidad real de avance.
+      // y la rueda, a escala 0,78, mide 2π·15·0,78 ≈ 74, así que
+      // da una vuelta cada 0,28 s, a la velocidad real de avance.
       raiz.querySelectorAll("[data-rueda-vespa]").forEach((rueda) => {
         gsap.to(rueda, {
           rotation: 360,
           transformOrigin: "50% 50%",
-          duration: 0.36,
+          duration: 0.28,
           ease: "none",
           repeat: -1,
           scrollTrigger: {
@@ -154,13 +154,13 @@ export function EscenaBarrio({ className }: { className?: string }) {
         startAt: { rotation: -8 }
       });
       // Ruedas de la furgoneta: avanza 1880 en 9 s (209/s), rueda
-      // de radio 26·0,62 ≈ 16 (circunferencia ≈ 101): una vuelta
-      // cada 0,48 s.
+      // de radio 26·0,70 ≈ 18 (circunferencia ≈ 114): una vuelta
+      // cada 0,55 s.
       raiz.querySelectorAll("[data-rueda-camion]").forEach((rueda) => {
         gsap.to(rueda, {
           rotation: 360,
           transformOrigin: "50% 50%",
-          duration: 0.48,
+          duration: 0.55,
           ease: "none",
           repeat: -1,
           scrollTrigger: {
@@ -478,9 +478,11 @@ export function EscenaBarrio({ className }: { className?: string }) {
         <rect y="306" width="1200" height="34" fill="#1E4634" />
         <path d="M0 320 h1200" stroke="#FAF3E7" strokeWidth="4" strokeDasharray="36 28" opacity="0.7" />
         {/* Furgoneta de mudanzas con el mismo diseño detallado que la
-            de «Mi caso real» (ObjetosBarrio), ruedas en la calle */}
+            de «Mi caso real» (ObjetosBarrio), ruedas en la calle.
+            Escala 0,70: 207 de largo × 125 de alto en la escena,
+            claramente mayor que la Vespa (97 × 101) */}
         <g data-escena="furgoneta" transform="translate(-340 0)">
-          <g transform="translate(-102 206.5) scale(0.62)">
+          <g transform="translate(-102 190.8) scale(0.7)">
             <ellipse cx="165" cy="202" rx="142" ry="11" fill="#1E4634" opacity="0.14" />
             <g data-carroceria>
               {/* Cajas de cartón sobre el techo y baca */}
@@ -528,8 +530,11 @@ export function EscenaBarrio({ className }: { className?: string }) {
         </g>
         {/* Vespa clásica con conductor que cruza la calle: escudo
             frontal curvo, faro redondo, asiento corrido, caja de
-            naranjas en la parrilla y ruedas en el asfalto */}
+            naranjas en la parrilla y ruedas en el asfalto. Escala
+            0,78 anclada al suelo (y=328): 97 de largo × 101 de
+            alto, algo menos de la mitad del largo del camión */}
         <g data-escena="vespa" transform="translate(-190 0)">
+         <g transform="translate(16.7 72.2) scale(0.78)">
           <ellipse cx="76" cy="330" rx="62" ry="4.5" fill="#122E21" opacity="0.22" />
           <g data-cuerpo-vespa>
             {/* Pierna lejana del conductor, tras la carrocería */}
@@ -590,6 +595,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
             <path d="M112 306 v14 M105 313 h14 M107 308 l10 10 M117 308 l-10 10" stroke="#1E4634" strokeWidth="3" />
             <circle cx="112" cy="313" r="3" fill="#E3A72F" />
           </g>
+         </g>
         </g>
       </svg>
     </div>
