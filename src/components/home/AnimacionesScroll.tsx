@@ -15,19 +15,26 @@ function sinMovimiento() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** Objeto recortado que entra flotando con leve rotación y parallax. */
+/**
+ * Objeto recortado que entra flotando con leve rotación y parallax.
+ * `ritmo` marca la velocidad respecto al scroll: menor que 1 se mueve
+ * despacio y con más suavizado, mayor que 1 recorre más y responde
+ * antes, para que objetos vecinos no floten al mismo ritmo.
+ */
 export function Flotante({
   children,
   className,
   giro = 5,
   distancia = 46,
-  desde = "izquierda"
+  desde = "izquierda",
+  ritmo = 1
 }: {
   children: ReactNode;
   className?: string;
   giro?: number;
   distancia?: number;
   desde?: "izquierda" | "derecha";
+  ritmo?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -35,7 +42,7 @@ export function Flotante({
     () => {
       if (sinMovimiento()) return;
       const movil = window.matchMedia("(max-width: 767px)").matches;
-      const d = movil ? distancia * 0.45 : distancia;
+      const d = (movil ? distancia * 0.45 : distancia) * ritmo;
       gsap.fromTo(
         ref.current,
         { y: d, x: desde === "izquierda" ? -d * 0.5 : d * 0.5, rotation: desde === "izquierda" ? -giro : giro, opacity: 0.35 },
@@ -45,7 +52,7 @@ export function Flotante({
           rotation: desde === "izquierda" ? giro * 0.6 : -giro * 0.6,
           opacity: 1,
           ease: "none",
-          scrollTrigger: { trigger: ref.current, start: "top 95%", end: "bottom 25%", scrub: 0.6 }
+          scrollTrigger: { trigger: ref.current, start: "top 95%", end: "bottom 25%", scrub: 0.6 / ritmo }
         }
       );
     },

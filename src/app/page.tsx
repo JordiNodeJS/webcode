@@ -31,6 +31,7 @@ const publicos = [
     icono: Scissors,
     objeto: SillaPeluqueria,
     giro: 5,
+    ritmo: 0.6,
     titulo: "Peluquerías y servicios de barrio",
     texto: "Tu web con tus servicios, tus horarios y reservas online, para que te pidan cita sin tener que llamar.",
     href: "/soluciones/reservas",
@@ -40,6 +41,7 @@ const publicos = [
     icono: Store,
     objeto: CajaTomates,
     giro: -4,
+    ritmo: 1.05,
     titulo: "Tiendas y quien vende productos",
     texto: "Catálogo, pedidos y envíos para vender desde tu ciudad o tu comarca, sin montar un Amazon.",
     href: "/soluciones/e-commerce",
@@ -49,6 +51,7 @@ const publicos = [
     icono: Heart,
     objeto: PerchaCamisa,
     giro: 6,
+    ritmo: 1.55,
     titulo: "Artistas y artesanos",
     texto: "Tu obra bien enseñada y, si quieres, a la venta. Una web tan cuidada como tu trabajo.",
     href: "/soluciones/web-development",
@@ -97,7 +100,7 @@ export default function Home() {
             {publicos.map((p) => (
               <Reveal key={p.titulo}>
                 <article className="relative h-full rounded-[1.75rem] border border-borde bg-papel p-7 shadow-[0_8px_24px_rgb(30_70_52/0.06)]">
-                  <Flotante giro={p.giro} className="pointer-events-none absolute -top-12 right-3 w-24 md:w-28">
+                  <Flotante giro={p.giro} ritmo={p.ritmo} className="pointer-events-none absolute -top-12 right-3 w-24 md:w-28">
                     <p.objeto className="h-auto w-full drop-shadow-[0_10px_14px_rgb(30_70_52/0.18)]" />
                   </Flotante>
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-crema-2 text-terracota-oscuro">
