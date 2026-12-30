@@ -161,6 +161,17 @@ export default function Home() {
                       Ver cómo lo hago <ArrowRight aria-hidden className="h-4 w-4" />
                     </Link>
                   </div>
+                  {/* Brillo que recorre la tarjeta al llegar al foco de la
+                      noria; lo mueve AnimacionesScroll, sin JS queda oculto. */}
+                  <span
+                    data-brillo
+                    aria-hidden
+                    className="pointer-events-none absolute inset-y-[-20%] left-0 w-1/2 opacity-0"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, transparent, rgb(227 167 47 / 0.18) 35%, rgb(255 252 244 / 0.75) 50%, rgb(227 167 47 / 0.18) 65%, transparent)"
+                    }}
+                  />
                 </article>
               ))}
             </div>

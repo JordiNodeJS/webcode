@@ -125,9 +125,11 @@ export function Balanceo({ children, className }: { children: ReactNode; classNa
  * Servicios y precios como rueda de noria virtual: en escritorio las
  * tarjetas giran en un carrusel 3D sobre el eje vertical, scrubbed con
  * el scroll y la escena fijada. La tarjeta principal queda adelantada
- * hacia el espectador (translateZ máximo, escala y opacidad plenas);
- * las demás giran por los lados, se alejan y desaparecen por detrás
- * (backface oculta). Solo la frontal recibe clics y foco.
+ * hacia el espectador (translateZ máximo, escala 1,12 y opacidad
+ * plena) y un brillo ligero la recorre de esquina a esquina al llegar
+ * al foco, una vez por llegada; las demás giran por los lados, se
+ * alejan y desaparecen por detrás (backface oculta). Solo la frontal
+ * recibe clics y foco.
  * En móvil, entrada suave con leve giro 3D sin fijar. Con
  * reduced-motion o sin JS, rejilla estática con todo visible.
  */
@@ -175,13 +177,37 @@ export function NoriaServicios({ children, className }: { children: ReactNode; c
           });
         });
 
+        // Brillo de esquina a esquina al llegar al foco: una sola pasada
+        // por llegada (se rearma cuando la tarjeta deja el frente), solo
+        // transform/opacity y sin bloquear clics.
+        const enFoco = tarjetas.map(() => false);
+        const brillar = (t: HTMLElement) => {
+          const brillo = t.querySelector<HTMLElement>("[data-brillo]");
+          if (!brillo) return;
+          const rect = raiz.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.8 || rect.bottom < window.innerHeight * 0.2) return;
+          gsap.killTweensOf(brillo);
+          gsap
+            .timeline()
+            .fromTo(
+              brillo,
+              { xPercent: -240, skewX: -18, opacity: 0 },
+              { xPercent: 340, skewX: -18, duration: 0.9, ease: "power2.out" },
+              0
+            )
+            .to(brillo, { opacity: 1, duration: 0.18, ease: "none" }, 0)
+            .to(brillo, { opacity: 0, duration: 0.25, ease: "none" }, 0.65);
+        };
+
         const pintar = (progreso: number) => {
           const giro = -giroTotal * progreso;
           tarjetas.forEach((t, i) => {
             const angulo = giro + i * paso;
             const cos = Math.cos((angulo * Math.PI) / 180);
             const frente = Math.max(0, cos);
-            const escala = 0.84 + 0.18 * frente;
+            // La frontal crece a 1,12; el cubo concentra el crecimiento
+            // cerca del foco y deja las laterales en ~0,91, sin solapes.
+            const escala = 0.8 + 0.32 * Math.pow(frente, 3);
             t.style.transform =
               `translate(-50%, -50%) rotateY(${angulo}deg) translateZ(${radio}px) scale(${escala})`;
             t.style.opacity = String(cos <= 0 ? 0 : 0.12 + 0.88 * Math.pow(frente, 1.6));
@@ -191,6 +217,12 @@ export function NoriaServicios({ children, className }: { children: ReactNode; c
             t.querySelectorAll<HTMLElement>("a, button").forEach((el) => {
               el.tabIndex = activa ? 0 : -1;
             });
+            if (cos > 0.92 && !enFoco[i]) {
+              enFoco[i] = true;
+              brillar(t);
+            } else if (cos < 0.7) {
+              enFoco[i] = false;
+            }
           });
         };
         pintar(0);
@@ -227,6 +259,20 @@ export function NoriaServicios({ children, className }: { children: ReactNode; c
               scrollTrigger: { trigger: t, start: "top 96%", end: "top 55%", scrub: 0.6 }
             }
           );
+          // Brillo sutil, una sola vez al entrar la tarjeta en pantalla.
+          const brillo = t.querySelector<HTMLElement>("[data-brillo]");
+          if (brillo) {
+            gsap
+              .timeline({ scrollTrigger: { trigger: t, start: "top 62%", once: true } })
+              .fromTo(
+                brillo,
+                { xPercent: -240, skewX: -18, opacity: 0 },
+                { xPercent: 340, skewX: -18, duration: 1, ease: "power2.out" },
+                0
+              )
+              .to(brillo, { opacity: 0.8, duration: 0.2, ease: "none" }, 0)
+              .to(brillo, { opacity: 0, duration: 0.3, ease: "none" }, 0.7);
+          }
         });
       });
 
