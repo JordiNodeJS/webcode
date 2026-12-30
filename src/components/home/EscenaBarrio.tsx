@@ -45,7 +45,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
         gsap.set(persiana, { yPercent: -92 });
         gsap.set(abierto, { opacity: 1 });
         gsap.set(vespa, { x: 180 });
-        gsap.set(gato, { x: -260 });
+        gsap.set(gato, { x: -260, opacity: 1 });
         gsap.set(recorteGato, { attr: { x: 0, width: 1200 } });
         gsap.set([puertaDer, puertaIzq], { scaleX: 1, skewY: 0 });
         gsap.set([luzDer, luzIzq], { opacity: 0 });
@@ -93,7 +93,13 @@ export function EscenaBarrio({ className }: { className?: string }) {
         .fromTo(luzDer, { opacity: 0 }, { opacity: 0.95, duration: 0.8 }, 3.3)
         .set(recorteGato, { attr: { x: 0, width: 1073 } }, 0)
         .set(gatoGiro, { scaleX: 1, svgOrigin: "1120 296" }, 0)
-        .set(gato, { opacity: 1 }, 0)
+        // Oculto dentro de casa hasta que la puerta se abre del
+        // todo y empieza a salir: sin esto, al recargar se le
+        // veía andando en la esquina izquierda, porque el
+        // fromTo de la vuelta (x: -1049) se renderizaba al crear
+        // la línea de tiempo por el immediateRender de GSAP
+        .set(gato, { opacity: 0 }, 0)
+        .set(gato, { opacity: 1 }, 4.2)
         .fromTo(gato, { x: -45 }, { x: -1045, duration: 11.11, ease: "none" }, 4.2)
         .set(recorteGato, { attr: { x: 0, width: 1200 } }, 5.1)
         .to(puertaDer, { scaleX: 1, skewY: 0, duration: 0.8 }, 5.2)
@@ -114,7 +120,10 @@ export function EscenaBarrio({ className }: { className?: string }) {
         .fromTo(puertaIzq, { scaleX: 1, skewY: 0, transformOrigin: "100% 50%" }, { scaleX: 0.14, skewY: 5, duration: 0.8 }, 16.2)
         .fromTo(luzIzq, { opacity: 0 }, { opacity: 0.95, duration: 0.8 }, 16.2)
         .set(gato, { opacity: 1 }, 16.4)
-        .fromTo(gato, { x: -1049 }, { x: 0, duration: 11.66, ease: "none" }, 16.5)
+        // immediateRender: false para que este fromTo no se
+        // aplique al crear la línea de tiempo y deje al gato
+        // en la esquina izquierda nada más cargar la página
+        .fromTo(gato, { x: -1049 }, { x: 0, duration: 11.66, ease: "none", immediateRender: false }, 16.5)
         .set(recorteGato, { attr: { x: 0, width: 1200 } }, 18.0)
         .to(puertaIzq, { scaleX: 1, skewY: 0, duration: 0.8 }, 18.0)
         .to(luzIzq, { opacity: 0, duration: 0.8 }, 18.0)
@@ -125,7 +134,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
         .to(puertaDer, { scaleX: 1, skewY: 0, duration: 0.8 }, 28.0)
         .to(luzDer, { opacity: 0, duration: 0.8 }, 28.0)
         .set(gatoGiro, { scaleX: 1, svgOrigin: "1120 296" }, 29.4)
-        .set(gato, { opacity: 1 }, 29.4)
+        .set(gato, { opacity: 0 }, 29.4)
         .to([abierto], { opacity: 0, duration: 0.8 }, 29.2)
         .to(persiana, { yPercent: 0, duration: 1.6 }, 29.6)
         .to(sol, { y: 26, duration: 2 }, 29.6);
@@ -671,7 +680,10 @@ export function EscenaBarrio({ className }: { className?: string }) {
           <circle cx="1043" cy="279" r="3.5" fill="#E3A72F" />
         </g>
         <g clipPath="url(#umbral-gato)">
-        <g data-escena="gato" transform="translate(-45 0)">
+        {/* Opacidad 0 de partida: dentro de casa con la puerta
+            cerrada hasta que la animación lo saca; así al
+            cargar no se ve fuera de sitio ni un instante */}
+        <g data-escena="gato" transform="translate(-45 0)" opacity="0">
           <g data-escena="gato-giro">
           <g transform="translate(1120 296)">
             <ellipse cx="0" cy="1" rx="21" ry="3" fill="#122E21" opacity="0.16" />
