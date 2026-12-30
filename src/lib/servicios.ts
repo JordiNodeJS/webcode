@@ -21,9 +21,9 @@ export const servicios: Servicio[] = [
     slug: "web-development",
     ruta: "/soluciones/web-development",
     nombre: "Web para tu negocio",
-    tituloSeo: "Página web para tu negocio desde 1.050 € | webcode",
+    tituloSeo: "Página web para tu negocio desde 500 € | webcode",
     descripcionSeo:
-      "Diseño web a medida en Barcelona para pequeños negocios, desde 1.050 € sin IVA. Una sola persona, trato directo y precios a la vista.",
+      "Diseño web a medida en Barcelona para pequeños negocios, desde 500 € sin IVA. Una sola persona, trato directo y precios a la vista.",
     titular: "Una web hecha para tu negocio, no una plantilla con tu logo",
     apoyo:
       "Presento tu negocio como es, con tus servicios, tus horarios y una forma clara de contactarte. Pensada para que te encuentren en Google y para que se entienda en el móvil.",
@@ -144,9 +144,9 @@ export const servicios: Servicio[] = [
     slug: "landing-pages",
     ruta: "/soluciones/landing-pages",
     nombre: "Página de campaña",
-    tituloSeo: "Landing page desde 560 € | webcode",
+    tituloSeo: "Landing page 199 € | webcode",
     descripcionSeo:
-      "Una landing page para tu campaña, colección o evento desde 560 € sin IVA. Una página, un objetivo, hecha a medida en Barcelona.",
+      "Una landing page para tu campaña, colección o evento por 199 € sin IVA. Una página, un objetivo, hecha a medida en Barcelona.",
     titular: "Una página, un objetivo",
     apoyo:
       "Para una colección, un evento o una promoción: una sola página que explica, convence y recoge contactos o reservas.",
@@ -179,9 +179,9 @@ export const servicios: Servicio[] = [
     slug: "rediseno",
     ruta: "/soluciones/rediseno",
     nombre: "Rediseño web",
-    tituloSeo: "Rediseño de tu web desde 840 € | webcode",
+    tituloSeo: "Rediseño de tu web desde 399 € | webcode",
     descripcionSeo:
-      "Rediseño de tu página web antigua desde 840 € sin IVA: como nueva, sin perder tus textos, tu dominio ni tu posicionamiento.",
+      "Rediseño de tu página web antigua desde 399 € sin IVA: como nueva, sin perder tus textos, tu dominio ni tu posicionamiento.",
     titular: "Tu web vieja, como nueva",
     apoyo:
       "Si tu web se ve antigua, no se entiende en el móvil o nadie te contacta desde ella, la rehago conservando lo que ya funciona.",

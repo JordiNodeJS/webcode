@@ -8,7 +8,9 @@ describe("servicios", () => {
   });
   it("cada servicio tiene precio, titular SEO y preguntas", () => {
     for (const s of servicios) {
-      expect(s.precio).toContain("desde");
+      // Precio cerrado en la página de campaña; «desde» en el resto.
+      expect(s.precio).toContain("€");
+      if (s.slug !== "landing-pages") expect(s.precio).toContain("desde");
       expect(s.tituloSeo.length).toBeLessThanOrEqual(75);
       expect(s.descripcionSeo.length).toBeGreaterThan(80);
       expect(s.preguntas.length).toBeGreaterThan(0);

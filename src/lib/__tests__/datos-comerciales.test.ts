@@ -7,23 +7,25 @@ import { fasesProceso } from "@/lib/proceso";
 // precios únicos sin IVA, proceso de 6 fases y garantía única.
 describe("precios", () => {
   it("mantiene los precios acordados de los 8 servicios", () => {
-    expect(precios.desarrollo.desde).toBe(1050);
+    expect(precios.desarrollo.desde).toBe(500);
     expect(precios.mantenimiento.desde).toBe(35);
     expect(precios.ecommerce.desde).toBe(1750);
-    expect(precios.landing.desde).toBe(560);
-    expect(precios.rediseno.desde).toBe(840);
+    expect(precios.landing.desde).toBe(199);
+    expect(precios.rediseno.desde).toBe(399);
     expect(precios.reservas.desde).toBe(35);
     expect(precios.seo.desde).toBe(280);
     expect(precios.seoSeguimiento.desde).toBe(105);
     expect(precios.consultoria.desde).toBe(1050);
   });
 
-  it("cada etiqueta dice «desde» y coincide con la cifra", () => {
+  it("cada etiqueta coincide con la cifra y el «desde» donde corresponde", () => {
     for (const precio of Object.values(precios)) {
-      expect(precio.etiqueta.startsWith("desde ")).toBe(true);
       expect(precio.etiqueta).toContain("€");
     }
-    expect(precios.desarrollo.etiqueta).toBe("desde 1.050 €");
+    // La página de campaña es precio cerrado; el resto parte de un «desde».
+    expect(precios.landing.etiqueta).toBe("199 €");
+    expect(precios.rediseno.etiqueta).toBe("desde 399 €");
+    expect(precios.desarrollo.etiqueta).toBe("desde 500 €");
     expect(precios.mantenimiento.etiqueta).toBe("desde 35 €/mes");
   });
 

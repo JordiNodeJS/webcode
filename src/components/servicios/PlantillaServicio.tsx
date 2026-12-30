@@ -24,7 +24,10 @@ export function PlantillaServicio({ servicio }: { servicio: Servicio }) {
             priceCurrency: "EUR",
             priceSpecification: {
               "@type": "PriceSpecification",
-              minPrice: Number(servicio.precio.replace(/[^0-9]/g, "")),
+              // Precio cerrado (página de campaña) frente a «desde» del resto.
+              ...(servicio.precio.startsWith("desde ")
+                ? { minPrice: Number(servicio.precio.replace(/[^0-9]/g, "")) }
+                : { price: Number(servicio.precio.replace(/[^0-9]/g, "")) }),
               priceCurrency: "EUR",
               valueAddedTaxIncluded: false
             }
