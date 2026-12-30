@@ -145,8 +145,13 @@ export function NoriaServicios({ children, className }: { children: ReactNode; c
       const mm = gsap.matchMedia();
 
       // Escritorio: noria 3D fijada, una tarjeta al frente por tramo.
+      // Radio amplio y tarjeta estrecha para que las vecinas (a 45°)
+      // no se superpongan en ningún punto del giro: con radio 540 y
+      // tarjeta de 19rem queda aire visible entre la frontal y las
+      // laterales, y la escena (unos 870px) cabe en 1024px sin
+      // scroll horizontal.
       mm.add("(min-width: 1024px)", () => {
-        const radio = 380;
+        const radio = 540;
         const paso = 360 / tarjetas.length;
         const giroTotal = paso * (tarjetas.length - 1);
 
@@ -163,7 +168,7 @@ export function NoriaServicios({ children, className }: { children: ReactNode; c
             position: "absolute",
             left: "50%",
             top: "50%",
-            width: "21rem",
+            width: "19rem",
             height: "25rem",
             backfaceVisibility: "hidden",
             willChange: "transform, opacity"
@@ -176,10 +181,10 @@ export function NoriaServicios({ children, className }: { children: ReactNode; c
             const angulo = giro + i * paso;
             const cos = Math.cos((angulo * Math.PI) / 180);
             const frente = Math.max(0, cos);
-            const escala = 0.92 + 0.1 * frente;
+            const escala = 0.84 + 0.18 * frente;
             t.style.transform =
               `translate(-50%, -50%) rotateY(${angulo}deg) translateZ(${radio}px) scale(${escala})`;
-            t.style.opacity = String(cos <= 0 ? 0 : 0.25 + 0.75 * frente);
+            t.style.opacity = String(cos <= 0 ? 0 : 0.12 + 0.88 * Math.pow(frente, 1.6));
             t.style.zIndex = String(Math.round(cos * 100));
             const activa = cos > 0.85;
             t.style.pointerEvents = activa ? "auto" : "none";
