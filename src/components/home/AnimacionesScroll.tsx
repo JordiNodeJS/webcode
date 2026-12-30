@@ -209,7 +209,13 @@ export function NoriaServicios({ children, className }: { children: ReactNode; c
         const pintar = (progreso: number) => {
           const giro = -giroTotal * progreso;
           tarjetas.forEach((t, i) => {
-            const angulo = giro + i * paso;
+            // Espaciado dinámico: la modulación acerca cada tarjeta al
+            // frente (la que se aproxima se junta a la que continúa y el
+            // hueco se cierra en el relevo, ~36px, frente a ~57px con
+            // una tarjeta centrada; al alejarse se abre a la inversa).
+            // Comprobado geométricamente: sin solapes en todo el giro.
+            const bruto = giro + i * paso;
+            const angulo = bruto - 5.5 * Math.sin((2 * bruto * Math.PI) / 180);
             const cos = Math.cos((angulo * Math.PI) / 180);
             const frente = Math.max(0, cos);
             // La frontal crece a 1,12; el cubo concentra el crecimiento
