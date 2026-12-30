@@ -5,7 +5,7 @@ import { ArrowRight, CalendarCheck, Heart, MapPin, Scissors, ShoppingBag, Store 
 import { Reveal } from "@/components/animations/Reveal";
 import { ContactForm } from "@/components/features/contact/ContactForm";
 import { HeroHome } from "@/components/home/HeroHome";
-import { Balanceo, CruceFurgoneta, NoriaServicios, EscenaTienda, Flotante } from "@/components/home/AnimacionesScroll";
+import { Balanceo, CaidaRebote, CruceFurgoneta, NoriaServicios, EscenaTienda, Flotante } from "@/components/home/AnimacionesScroll";
 import { FlorSuelta, GuirnaldaBanderines, MacetaFlores } from "@/components/home/AdornosBarrio";
 import { TiendaProceso } from "@/components/home/TiendaProceso";
 import {
@@ -98,8 +98,8 @@ export default function Home() {
             </h2>
           </Reveal>
           <div className="mt-16 grid gap-5 md:grid-cols-3">
-            {publicos.map((p) => (
-              <Reveal key={p.titulo}>
+            {publicos.map((p, i) => (
+              <CaidaRebote key={p.titulo} retraso={i * 0.16}>
                 <article className="relative h-full rounded-[1.75rem] border border-borde bg-papel p-7 shadow-[0_8px_24px_rgb(30_70_52/0.06)]">
                   <Flotante giro={p.giro} ritmo={p.ritmo} className="pointer-events-none absolute -top-12 right-3 w-24 md:w-28">
                     <p.objeto className="h-auto w-full drop-shadow-[0_10px_14px_rgb(30_70_52/0.18)]" />
@@ -113,7 +113,7 @@ export default function Home() {
                     {p.enlace} <ArrowRight aria-hidden className="h-4 w-4" />
                   </Link>
                 </article>
-              </Reveal>
+              </CaidaRebote>
             ))}
           </div>
         </div>

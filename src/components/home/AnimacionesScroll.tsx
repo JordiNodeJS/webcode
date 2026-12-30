@@ -100,6 +100,49 @@ export function CruceFurgoneta({ children, className }: { children: ReactNode; c
   );
 }
 
+/**
+ * Tarjeta que aparece cayendo y rebotando hasta su posición final,
+ * una sola vez al entrar en pantalla y escalonada con `retraso`.
+ * Solo transform/opacity; reduced-motion la deja en su sitio.
+ */
+export function CaidaRebote({
+  children,
+  className,
+  retraso = 0
+}: {
+  children: ReactNode;
+  className?: string;
+  retraso?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (sinMovimiento()) return;
+      const movil = window.matchMedia("(max-width: 767px)").matches;
+      gsap.fromTo(
+        ref.current,
+        { y: movil ? -70 : -130, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1.15,
+          delay: retraso,
+          ease: "bounce.out",
+          scrollTrigger: { trigger: ref.current, start: "top 90%", once: true }
+        }
+      );
+    },
+    { scope: ref }
+  );
+
+  return (
+    <div ref={ref} className={className}>
+      {children}
+    </div>
+  );
+}
+
 /** Cartel colgante que se balancea como un péndulo con el scroll. */
 export function Balanceo({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
