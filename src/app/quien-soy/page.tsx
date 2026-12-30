@@ -3,6 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/animations/Reveal";
 import { AwningSymbol } from "@/components/brand/Logo";
+import { CalleBarrio } from "@/components/home/CalleBarrio";
+import { soporteIncluido } from "@/lib/garantia";
+import { servicios } from "@/lib/servicios";
 
 export const metadata: Metadata = {
   title: "Quién soy: una sola persona detrás de webcode | webcode",
@@ -21,10 +24,49 @@ export default function QuienSoyPage() {
         </h1>
         <div className="mt-10 grid gap-10 md:grid-cols-[0.85fr_1.15fr]">
           <Reveal>
-            <div className="flex aspect-[4/5] flex-col items-center justify-center rounded-[2rem] border border-borde bg-crema-2 p-8 text-center">
-              <AwningSymbol className="w-36" />
-              <p className="mt-6 font-display text-3xl text-verde">webcode.</p>
-              <p className="mt-2 text-texto-suave">estudio web en Barcelona</p>
+            <div className="flex h-full flex-col overflow-hidden rounded-[2rem] border border-borde bg-crema-2">
+              <div className="flex flex-col items-center px-8 pt-10 text-center">
+                <AwningSymbol className="w-32" />
+                <p className="mt-5 font-display text-3xl text-verde">webcode.</p>
+                <p className="mt-1 text-texto-suave">estudio web en Barcelona</p>
+                <p className="mt-5 max-w-xs font-display text-xl leading-snug text-verde">
+                  Hago webs para tu negocio.{" "}
+                  <em className="text-terracota">Desde tu barrio hasta donde vendas.</em>
+                </p>
+              </div>
+              <dl className="mx-8 mt-8 space-y-4 border-t border-dashed border-borde pt-7 text-left">
+                {[
+                  ["Experiencia", "Más de 5 años haciendo webs"],
+                  ["Trato", "Directo conmigo, sin intermediarios: diseño, programo y mantengo yo"],
+                  ["Zona", "Barcelona y comarcas próximas"],
+                  [
+                    "Para quién",
+                    "Pequeño comercio de barrio —peluquería, colmado, tienda de ropa—, quien vende sus productos y artistas y artesanos que enseñan su obra"
+                  ],
+                  ["Lo que más hago", "Desarrollo web y mantenimiento"],
+                  ["Garantía", soporteIncluido]
+                ].map(([termino, detalle]) => (
+                  <div key={termino} className="grid grid-cols-[7.5rem_1fr] gap-3">
+                    <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-terracota-oscuro">
+                      {termino}
+                    </dt>
+                    <dd className="leading-relaxed text-texto-suave">{detalle}</dd>
+                  </div>
+                ))}
+              </dl>
+              <ul className="mx-8 mt-7 flex flex-wrap gap-2" aria-label="Servicios">
+                {servicios
+                  .filter((s) => s.slug !== "seo-local")
+                  .map((s) => (
+                    <li
+                      key={s.slug}
+                      className="rounded-full border border-borde bg-papel px-3 py-1 text-sm text-verde"
+                    >
+                      {s.nombre}
+                    </li>
+                  ))}
+              </ul>
+              <CalleBarrio className="mt-auto block h-auto w-full pt-8" />
             </div>
           </Reveal>
           <Reveal>
