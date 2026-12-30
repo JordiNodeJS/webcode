@@ -21,9 +21,9 @@ export const servicios: Servicio[] = [
     slug: "web-development",
     ruta: "/soluciones/web-development",
     nombre: "Web para tu negocio",
-    tituloSeo: "Página web para tu negocio desde 1.500 € | webcode",
+    tituloSeo: "Página web para tu negocio desde 1.050 € | webcode",
     descripcionSeo:
-      "Diseño web a medida en Barcelona para pequeños negocios, desde 1.500 € sin IVA. Una sola persona, trato directo y precios a la vista.",
+      "Diseño web a medida en Barcelona para pequeños negocios, desde 1.050 € sin IVA. Una sola persona, trato directo y precios a la vista.",
     titular: "Una web hecha para tu negocio, no una plantilla con tu logo",
     apoyo:
       "Presento tu negocio como es, con tus servicios, tus horarios y una forma clara de contactarte. Pensada para que te encuentren en Google y para que se entienda en el móvil.",
@@ -63,9 +63,9 @@ export const servicios: Servicio[] = [
     slug: "mantenimiento",
     ruta: "/soluciones/mantenimiento",
     nombre: "Mantenimiento",
-    tituloSeo: "Mantenimiento web desde 49 €/mes | webcode",
+    tituloSeo: "Mantenimiento web desde 35 €/mes | webcode",
     descripcionSeo:
-      "Mantenimiento de tu página web desde 49 €/mes sin IVA: actualizaciones, copias de seguridad y cambios pequeños, hablando siempre conmigo.",
+      "Mantenimiento de tu página web desde 35 €/mes sin IVA: actualizaciones, copias de seguridad y cambios pequeños, hablando siempre conmigo.",
     titular: "Tu web al día sin que tengas que pensar en ella",
     apoyo:
       "Actualizaciones, copias de seguridad y cambios pequeños hechos por la misma persona que hizo tu web. Sin tickets ni intermediarios.",
@@ -103,9 +103,9 @@ export const servicios: Servicio[] = [
     slug: "e-commerce",
     ruta: "/soluciones/e-commerce",
     nombre: "Tienda online",
-    tituloSeo: "Tienda online para tu negocio desde 2.500 € | webcode",
+    tituloSeo: "Tienda online para tu negocio desde 1.750 € | webcode",
     descripcionSeo:
-      "Tienda online para pequeños negocios y cooperativas desde 2.500 € sin IVA: catálogo, pagos, pedidos y envíos desde tu barrio o tu comarca.",
+      "Tienda online para pequeños negocios y cooperativas desde 1.750 € sin IVA: catálogo, pagos, pedidos y envíos desde tu barrio o tu comarca.",
     titular: "Tu tienda también vende cuando bajas la persiana",
     apoyo:
       "Catálogo, pagos y envíos pensados para un negocio pequeño: que comprar sea fácil y que gestionar pedidos no te coma el día.",
@@ -144,9 +144,9 @@ export const servicios: Servicio[] = [
     slug: "landing-pages",
     ruta: "/soluciones/landing-pages",
     nombre: "Página de campaña",
-    tituloSeo: "Landing page desde 800 € | webcode",
+    tituloSeo: "Landing page desde 560 € | webcode",
     descripcionSeo:
-      "Una landing page para tu campaña, colección o evento desde 800 € sin IVA. Una página, un objetivo, hecha a medida en Barcelona.",
+      "Una landing page para tu campaña, colección o evento desde 560 € sin IVA. Una página, un objetivo, hecha a medida en Barcelona.",
     titular: "Una página, un objetivo",
     apoyo:
       "Para una colección, un evento o una promoción: una sola página que explica, convence y recoge contactos o reservas.",
@@ -179,9 +179,9 @@ export const servicios: Servicio[] = [
     slug: "rediseno",
     ruta: "/soluciones/rediseno",
     nombre: "Rediseño web",
-    tituloSeo: "Rediseño de tu web desde 1.200 € | webcode",
+    tituloSeo: "Rediseño de tu web desde 840 € | webcode",
     descripcionSeo:
-      "Rediseño de tu página web antigua desde 1.200 € sin IVA: como nueva, sin perder tus textos, tu dominio ni tu posicionamiento.",
+      "Rediseño de tu página web antigua desde 840 € sin IVA: como nueva, sin perder tus textos, tu dominio ni tu posicionamiento.",
     titular: "Tu web vieja, como nueva",
     apoyo:
       "Si tu web se ve antigua, no se entiende en el móvil o nadie te contacta desde ella, la rehago conservando lo que ya funciona.",
@@ -219,9 +219,9 @@ export const servicios: Servicio[] = [
     slug: "reservas",
     ruta: "/soluciones/reservas",
     nombre: "Reservas y citas",
-    tituloSeo: "Reservas online para tu negocio desde 49 €/mes | webcode",
+    tituloSeo: "Reservas online para tu negocio desde 35 €/mes | webcode",
     descripcionSeo:
-      "Sistema de reservas online para peluquerías y servicios de barrio desde 49 €/mes sin IVA: tu agenda en la web, sin llamadas constantes.",
+      "Sistema de reservas online para peluquerías y servicios de barrio desde 35 €/mes sin IVA: tu agenda en la web, sin llamadas constantes.",
     titular: "Tu agenda en la web",
     apoyo:
       "Que tus clientes pidan cita desde la web viendo tus huecos reales, y tú recibas la reserva ordenada sin estar pendiente del teléfono.",
@@ -259,9 +259,9 @@ export const servicios: Servicio[] = [
     slug: "seo",
     ruta: "/soluciones/seo",
     nombre: "SEO técnico",
-    tituloSeo: "SEO técnico desde 400 €, sin comprar enlaces | webcode",
+    tituloSeo: "SEO técnico desde 280 €, sin comprar enlaces | webcode",
     descripcionSeo:
-      "SEO técnico para pequeños negocios desde 400 € sin IVA: velocidad, estructura y que Google entienda tu web. Sin comprar enlaces ni guest posting.",
+      "SEO técnico para pequeños negocios desde 280 € sin IVA: velocidad, estructura y que Google entienda tu web. Sin comprar enlaces ni guest posting.",
     titular: "Que Google te entienda",
     apoyo:
       "El SEO que hago es técnico: que tu web cargue rápido, esté bien estructurada y Google entienda qué vendes y dónde. No compro enlaces ni hago guest posting.",
@@ -278,7 +278,7 @@ export const servicios: Servicio[] = [
       "Informe en llano de qué se ha hecho y qué vigilar"
     ],
     subePrecio: [
-      "Seguimiento mensual opcional desde 150 €/mes",
+      "Seguimiento mensual opcional desde 105 €/mes",
       "Reescribir textos de muchas páginas"
     ],
     preguntas: [
@@ -339,9 +339,9 @@ export const servicios: Servicio[] = [
     slug: "consulting",
     ruta: "/soluciones/consulting",
     nombre: "Consultoría",
-    tituloSeo: "Consultoría web desde 1.500 €, primera llamada gratuita | webcode",
+    tituloSeo: "Consultoría web desde 1.050 €, primera llamada gratuita | webcode",
     descripcionSeo:
-      "Consultoría web para pequeños negocios desde 1.500 € sin IVA, con primera llamada gratuita: qué haría yo con tu web y en qué orden.",
+      "Consultoría web para pequeños negocios desde 1.050 € sin IVA, con primera llamada gratuita: qué haría yo con tu web y en qué orden.",
     titular: "Antes de construir, lo pensamos",
     apoyo:
       "Si no sabes qué necesitas —web nueva, tienda, reservas, SEO o nada de eso— lo miramos juntos y sales con un plan claro y ordenado.",

@@ -8,7 +8,7 @@ import { servicios } from "@/lib/servicios";
 export const metadata: Metadata = {
   title: "Servicios y precios de diseño web en Barcelona | webcode",
   description:
-    "Qué hago y cuánto cuesta: web desde 1.500 €, tienda online desde 2.500 €, mantenimiento desde 49 €/mes. Precios sin IVA y trato directo en Barcelona.",
+    "Qué hago y cuánto cuesta: web desde 1.050 €, tienda online desde 1.750 €, mantenimiento desde 35 €/mes. Precios sin IVA y trato directo en Barcelona.",
   alternates: { canonical: "https://webcode.es/soluciones" }
 };
 

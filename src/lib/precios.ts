@@ -3,15 +3,15 @@
 // un único «desde» por servicio, para que las cifras no se desincronicen.
 // Todos los precios son sin IVA.
 export const precios = {
-  desarrollo: { desde: 1500, etiqueta: "desde 1.500 €" },
-  mantenimiento: { desde: 49, etiqueta: "desde 49 €/mes" },
-  ecommerce: { desde: 2500, etiqueta: "desde 2.500 €" },
-  landing: { desde: 800, etiqueta: "desde 800 €" },
-  rediseno: { desde: 1200, etiqueta: "desde 1.200 €" },
-  reservas: { desde: 49, etiqueta: "desde 49 €/mes" },
-  seo: { desde: 400, etiqueta: "desde 400 €" },
-  seoSeguimiento: { desde: 150, etiqueta: "desde 150 €/mes" },
-  consultoria: { desde: 1500, etiqueta: "desde 1.500 €" }
+  desarrollo: { desde: 1050, etiqueta: "desde 1.050 €" },
+  mantenimiento: { desde: 35, etiqueta: "desde 35 €/mes" },
+  ecommerce: { desde: 1750, etiqueta: "desde 1.750 €" },
+  landing: { desde: 560, etiqueta: "desde 560 €" },
+  rediseno: { desde: 840, etiqueta: "desde 840 €" },
+  reservas: { desde: 35, etiqueta: "desde 35 €/mes" },
+  seo: { desde: 280, etiqueta: "desde 280 €" },
+  seoSeguimiento: { desde: 105, etiqueta: "desde 105 €/mes" },
+  consultoria: { desde: 1050, etiqueta: "desde 1.050 €" }
 } as const;
 
 export const notaPrecios =

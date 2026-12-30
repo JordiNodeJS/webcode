@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   ...generateSEOMetadata({
     title: "Diseño web en Barcelona para pequeños negocios | webcode",
     description:
-      "Hago webs para tu negocio, desde tu barrio hasta donde vendas. Una sola persona en Barcelona, trato directo y precios a la vista: web desde 1.500 €, mantenimiento desde 49 €/mes.",
+      "Hago webs para tu negocio, desde tu barrio hasta donde vendas. Una sola persona en Barcelona, trato directo y precios a la vista: web desde 1.050 €, mantenimiento desde 35 €/mes.",
     keywords: [
       "diseño web Barcelona",
       "páginas web para negocios",
