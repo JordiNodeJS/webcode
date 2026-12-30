@@ -105,12 +105,6 @@ export default function QuienSoyPage() {
                 que he hecho. Los demás trabajos que puedas ver son ejemplos
                 y van marcados como tal.
               </p>
-              <a
-                href="https://mudanzasandy.es"
-                className="mt-4 inline-flex min-h-11 items-center rounded-full bg-verde px-5 font-semibold text-crema transition hover:bg-verde-oscuro"
-              >
-                Ver su web
-              </a>
             </div>
             <Link
               href="/contacto"

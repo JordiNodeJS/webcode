@@ -219,12 +219,6 @@ export default function Home() {
               clientes.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href="https://mudanzasandy.es"
-                className="inline-flex min-h-12 items-center rounded-full bg-verde px-6 font-semibold text-crema transition hover:bg-verde-oscuro"
-              >
-                Ver su web
-              </a>
               <Link href="/quien-soy" className="inline-flex min-h-12 items-center rounded-full border-2 border-verde px-6 font-semibold text-verde transition hover:bg-verde hover:text-crema">
                 Quién está detrás
               </Link>
