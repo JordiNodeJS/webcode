@@ -470,21 +470,59 @@ export function EscenaBarrio({ className }: { className?: string }) {
         <g data-escena="gato" transform="translate(-45 0)">
           <g transform="translate(1120 296) scale(0.72)">
             <ellipse cx="0" cy="1" rx="34" ry="4" fill="#122E21" opacity="0.16" />
-            {/* Patas lejanas, en tono más claro */}
-            <path data-pata-gato data-fase="1" d="M-19 -15 V1" stroke="#2A5A43" strokeWidth="5.5" strokeLinecap="round" />
-            <path data-pata-gato data-fase="0" d="M17 -15 V1" stroke="#2A5A43" strokeWidth="5.5" strokeLinecap="round" />
-            <g data-cuerpo-gato>
-              <path data-cola-gato d="M27 -30 q24 -4 20 -30" fill="none" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
-              <ellipse cx="0" cy="-26" rx="31" ry="14" fill="#122E21" />
-              <path d="M-14 -38 q6 8 2 16 M2 -40 q6 9 2 18" fill="none" stroke="#2A5A43" strokeWidth="4" strokeLinecap="round" />
-              <circle cx="-34" cy="-36" r="13" fill="#122E21" />
-              <path d="M-43 -45 l-3 -12 l11 7 M-27 -47 l4 -11 l8 10" fill="#122E21" />
-              <circle cx="-39" cy="-37" r="2.2" fill="#E3A72F" />
-              <path d="M-47 -31 h-8 M-46 -27 l-7 3" stroke="#FAF3E7" strokeWidth="1.8" strokeLinecap="round" opacity="0.8" />
+            {/* Gato 4 elegido por el usuario (gris atigrado con
+                pañuelo terracota), redibujado en SVG con patas
+                articuladas: una sola imagen perdería el movimiento
+                de patas y las poses generadas no serían coherentes
+                entre sí a este tamaño. Misma geometría y ciclo
+                diagonal que antes, así que no patina */}
+            {/* Patas lejanas, en tono más claro, con pata blanca */}
+            <g data-pata-gato data-fase="1">
+              <path d="M-19 -15 V0" stroke="#A7AFB6" strokeWidth="5.5" strokeLinecap="round" />
+              <ellipse cx="-20" cy="0.5" rx="3.6" ry="2.2" fill="#F3E8D2" />
             </g>
-            {/* Patas cercanas */}
-            <path data-pata-gato data-fase="0" d="M-25 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
-            <path data-pata-gato data-fase="1" d="M23 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
+            <g data-pata-gato data-fase="0">
+              <path d="M17 -15 V0" stroke="#A7AFB6" strokeWidth="5.5" strokeLinecap="round" />
+              <ellipse cx="16" cy="0.5" rx="3.6" ry="2.2" fill="#F3E8D2" />
+            </g>
+            <g data-cuerpo-gato>
+              {/* Cola levantada a rayas, como la del diseño */}
+              <g data-cola-gato>
+                <path d="M27 -30 q26 -6 22 -34 q-2 -12 -13 -13" fill="none" stroke="#8A939B" strokeWidth="7" strokeLinecap="round" />
+                <path d="M27 -30 q26 -6 22 -34 q-2 -12 -13 -13" fill="none" stroke="#4A5560" strokeWidth="7" strokeLinecap="round" strokeDasharray="5 8" />
+              </g>
+              {/* Cuerpo gris atigrado con barriga clara */}
+              <ellipse cx="0" cy="-26" rx="31" ry="14" fill="#8A939B" />
+              <path d="M-24 -17 q24 8 48 0 q-6 7 -24 7 q-18 0 -24 -7" fill="#D8DDE1" />
+              <path d="M-12 -39 q5 9 1 17 M0 -40 q5 10 1 19 M12 -39 q5 9 1 17 M22 -35 q4 7 0 13" fill="none" stroke="#4A5560" strokeWidth="4" strokeLinecap="round" />
+              {/* Cabeza de perfil: oreja lejana, oreja cercana con
+                  interior rosado, ojo ámbar, hocico claro y bigotes */}
+              <path d="M-44 -44 l-2 -13 l11 8 Z" fill="#6E7880" />
+              <circle cx="-34" cy="-36" r="13" fill="#8A939B" />
+              <path d="M-28 -47 l5 -12 l7 11 Z" fill="#8A939B" />
+              <path d="M-27 -46 l3.4 -7.5 l4.2 6.8 Z" fill="#D9A08A" />
+              <path d="M-40 -48 q3 4 2 8 M-34 -49 q3 4 2 8" fill="none" stroke="#4A5560" strokeWidth="2.4" strokeLinecap="round" />
+              <ellipse cx="-43" cy="-30" rx="6.5" ry="5" fill="#D8DDE1" />
+              <path d="M-49.5 -33 l3.4 1.6 l-3 2.4 Z" fill="#C8552E" />
+              <ellipse cx="-39" cy="-38" rx="3" ry="3.8" fill="#E3A72F" />
+              <ellipse cx="-39.6" cy="-38" rx="1.1" ry="2.6" fill="#122E21" />
+              <path d="M-47 -29 h-8 M-46 -25.5 l-7 3" stroke="#FAF3E7" strokeWidth="1.6" strokeLinecap="round" opacity="0.9" />
+              {/* Pañuelo terracota al cuello, con la punta colgando */}
+              <path d="M-27 -44 q-4 12 3 20 l9 -3 q-6 -8 -4 -19 Z" fill="#C8552E" />
+              <path d="M-18 -27 l10 13 l7 -4 l-9 -13 Z" fill="#C8552E" />
+              <path d="M-14 -22 l6 8" stroke="#A8431F" strokeWidth="2" strokeLinecap="round" />
+            </g>
+            {/* Patas cercanas, con raya y pata blanca */}
+            <g data-pata-gato data-fase="0">
+              <path d="M-25 -15 V0" stroke="#7C868F" strokeWidth="6" strokeLinecap="round" />
+              <path d="M-27.5 -8 h5" stroke="#4A5560" strokeWidth="2.4" strokeLinecap="round" />
+              <ellipse cx="-26" cy="0.5" rx="3.8" ry="2.3" fill="#FAF3E7" />
+            </g>
+            <g data-pata-gato data-fase="1">
+              <path d="M23 -15 V0" stroke="#7C868F" strokeWidth="6" strokeLinecap="round" />
+              <path d="M20.5 -8 h5" stroke="#4A5560" strokeWidth="2.4" strokeLinecap="round" />
+              <ellipse cx="22" cy="0.5" rx="3.8" ry="2.3" fill="#FAF3E7" />
+            </g>
           </g>
         </g>
         </g>
