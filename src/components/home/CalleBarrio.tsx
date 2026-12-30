@@ -79,137 +79,6 @@ function Pajaro({ x, y, escala = 1 }: { x: number; y: number; escala?: number })
   );
 }
 
-/** Ventana con contraventanas opcionales y jardinera opcional. (x, y) = esquina superior izquierda del cristal. */
-function Ventana({
-  x,
-  y,
-  contraventana,
-  jardinera = false,
-}: {
-  x: number;
-  y: number;
-  contraventana?: string;
-  jardinera?: boolean;
-}) {
-  return (
-    <g>
-      {contraventana && (
-        <>
-          <rect x={x - 15} y={y - 2} width="13" height="48" rx="3" fill={contraventana} />
-          <rect x={x + 36} y={y - 2} width="13" height="48" rx="3" fill={contraventana} />
-          {[10, 20, 30].map((dy) => (
-            <g key={dy} stroke={C.verdeOscuro} strokeWidth="1.6" opacity="0.25">
-              <line x1={x - 13} y1={y + dy} x2={x - 4} y2={y + dy} />
-              <line x1={x + 38} y1={y + dy} x2={x + 47} y2={y + dy} />
-            </g>
-          ))}
-        </>
-      )}
-      <rect x={x - 3} y={y - 3} width="40" height="50" rx="5" fill={C.papel} />
-      <rect x={x} y={y} width="34" height="44" rx="3" fill={C.verdeOscuro} />
-      <polygon points={`${x + 4},${y + 40} ${x + 18},${y + 4} ${x + 26},${y + 4} ${x + 12},${y + 40}`} fill={C.papel} opacity="0.16" />
-      <line x1={x + 17} y1={y} x2={x + 17} y2={y + 44} stroke={C.papel} strokeWidth="3" />
-      <line x1={x} y1={y + 22} x2={x + 34} y2={y + 22} stroke={C.papel} strokeWidth="3" />
-      <rect x={x - 6} y={y + 47} width="46" height="5" rx="2.5" fill={C.borde} />
-      {jardinera && (
-        <g>
-          <rect x={x - 4} y={y + 52} width="42" height="10" rx="3" fill={C.terracota} />
-          {[-1, 9, 19, 29].map((dx, i) => (
-            <g key={dx}>
-              <circle cx={x + dx + 4} cy={y + 51} r="7" fill={i % 2 ? C.verdeMedio : C.verde} />
-              <circle cx={x + dx + 1} cy={y + 47} r="3" fill={i % 2 ? C.mostaza : C.terracotaClaro} />
-            </g>
-          ))}
-        </g>
-      )}
-    </g>
-  );
-}
-
-/** Balcón con puerta acristalada, barandilla y plantas. (x, y) = centro superior de la puerta. */
-function Balcon({ x, y }: { x: number; y: number }) {
-  return (
-    <g>
-      <rect x={x - 19} y={y - 3} width="38" height="60" rx="5" fill={C.papel} />
-      <rect x={x - 16} y={y} width="32" height="57" rx="3" fill={C.verdeOscuro} />
-      <polygon points={`${x - 12},${y + 52} ${x + 2},${y + 5} ${x + 9},${y + 5} ${x - 5},${y + 52}`} fill={C.papel} opacity="0.16" />
-      <line x1={x} y1={y} x2={x} y2={y + 57} stroke={C.papel} strokeWidth="3" />
-      {/* plantas tras la barandilla */}
-      <circle cx={x - 26} cy={y + 44} r="11" fill={C.verdeMedio} />
-      <circle cx={x + 26} cy={y + 44} r="11" fill={C.verde} />
-      <circle cx={x - 30} cy={y + 38} r="3.5" fill={C.terracotaClaro} />
-      <circle cx={x + 22} cy={y + 37} r="3.5" fill={C.mostaza} />
-      <path d={`M ${x - 34} ${y + 50} h 16 l -3 10 h -10 Z`} fill={C.terracota} />
-      <path d={`M ${x + 18} ${y + 50} h 16 l -3 10 h -10 Z`} fill={C.terracotaOscuro} />
-      {/* barandilla y losa */}
-      {[-36, -24, -12, 0, 12, 24, 36].map((dx) => (
-        <line key={dx} x1={x + dx} y1={y + 34} x2={x + dx} y2={y + 60} stroke={C.verdeOscuro} strokeWidth="2.6" />
-      ))}
-      <rect x={x - 40} y={y + 31} width="80" height="5" rx="2.5" fill={C.verdeOscuro} />
-      <rect x={x - 44} y={y + 60} width="88" height="7" rx="3" fill={C.borde} />
-    </g>
-  );
-}
-
-/** Toldo de tienda a rayas con borde festoneado. (x, y) = esquina superior izquierda. */
-function Toldo({ x, y, ancho, color }: { x: number; y: number; ancho: number; color: string }) {
-  const rayas = 8;
-  return (
-    <g>
-      {Array.from({ length: rayas }, (_, i) => {
-        const arribaX = x + 10 + (i * (ancho - 20)) / rayas;
-        const arribaAncho = (ancho - 20) / rayas;
-        const abajoX = x + (i * ancho) / rayas;
-        const abajoAncho = ancho / rayas;
-        const relleno = i % 2 === 0 ? color : C.crema;
-        return (
-          <g key={i}>
-            <polygon
-              points={`${arribaX},${y} ${arribaX + arribaAncho},${y} ${abajoX + abajoAncho},${y + 26} ${abajoX},${y + 26}`}
-              fill={relleno}
-            />
-            <circle cx={abajoX + abajoAncho / 2} cy={y + 26} r={abajoAncho / 2} fill={relleno} />
-          </g>
-        );
-      })}
-      <rect x={x + 6} y={y - 4} width={ancho - 12} height="6" rx="3" fill={C.verdeOscuro} opacity="0.35" />
-    </g>
-  );
-}
-
-/** Escaparate de tienda con estanterías y botes, sin ningún rótulo. */
-function Escaparate({ x, y, ancho }: { x: number; y: number; ancho: number }) {
-  const botes = [0.14, 0.34, 0.54, 0.74, 0.9];
-  return (
-    <g>
-      <rect x={x - 4} y={y - 4} width={ancho + 8} height="72" rx="7" fill={C.verde} />
-      <rect x={x} y={y} width={ancho} height="64" rx="4" fill={C.verdeOscuro} />
-      <rect x={x + 8} y={y + 22} width={ancho - 16} height="4" rx="2" fill={C.borde} opacity="0.8" />
-      <rect x={x + 8} y={y + 44} width={ancho - 16} height="4" rx="2" fill={C.borde} opacity="0.8" />
-      {botes.map((t, i) => (
-        <g key={t}>
-          <rect x={x + ancho * t - 6} y={y + 8} width="12" height="14" rx="3" fill={[C.mostaza, C.terracotaClaro, C.crema, C.terracota, C.verdeMedio][i]} />
-          <circle cx={x + ancho * t} cy={y + 37} r="7" fill={[C.terracota, C.mostaza, C.verdeMedio, C.crema, C.terracotaClaro][i]} />
-        </g>
-      ))}
-      <polygon points={`${x + 14},${y + 62} ${x + 44},${y + 2} ${x + 58},${y + 2} ${x + 28},${y + 62}`} fill={C.papel} opacity="0.13" />
-    </g>
-  );
-}
-
-/** Puerta de portal o de tienda con arco y pomo. (x, y) = esquina superior izquierda. */
-function Puerta({ x, y, color }: { x: number; y: number; color: string }) {
-  return (
-    <g>
-      <path d={`M ${x - 4} ${y + 76} V ${y + 14} a 24 14 0 0 1 48 0 V ${y + 76} Z`} fill={C.papel} />
-      <path d={`M ${x} ${y + 76} V ${y + 14} a 20 11 0 0 1 40 0 V ${y + 76} Z`} fill={color} />
-      <rect x={x + 8} y={y + 16} width="24" height="26" rx="4" fill={C.verdeOscuro} opacity="0.85" />
-      <line x1={x + 20} y1={y + 16} x2={x + 20} y2={y + 42} stroke={color} strokeWidth="3" />
-      <circle cx={x + 33} cy={y + 52} r="3.2" fill={C.mostaza} />
-    </g>
-  );
-}
-
 /** Maceta grande de acera con planta frondosa. (x, y) = centro de la base. */
 function Maceta({ x, y, escala = 1 }: { x: number; y: number; escala?: number }) {
   return (
@@ -310,104 +179,22 @@ export function CalleBarrio({ className }: CalleBarrioProps) {
       </g>
 
       {/* ================= Fachadas del barrio ================= */}
+      {/* Misma técnica que la escena de FAQ: edificios Eixample
+          generados por separado como piezas (casa, tienda y casa
+          de la imagen elegida por el usuario), compuestos en
+          capas y repetidos a lo ancho de la calle. Las hojas de
+          puerta van cerradas sobre cada portal. Los assets ya se
+          sirven en /faqs, así que no añaden peso nuevo */}
       <g data-capa="fachadas">
-        {/* Casa 1 — tienda con toldo terracota */}
-        <g>
-          <rect x="-30" y="182" width="224" height="218" fill={C.crema2} />
-          <polygon points="-42,186 82,146 206,186" fill={C.terracota} />
-          <rect x="140" y="138" width="18" height="34" rx="3" fill={C.terracotaOscuro} />
-          <Ventana x={26} y={202} contraventana={C.verdeMedio} jardinera />
-          <Ventana x={116} y={202} contraventana={C.verdeMedio} />
-          <Toldo x={18} y={272} ancho={150} color={C.terracota} />
-          <Escaparate x={30} y={306} ancho={126} />
-        </g>
-
-        {/* Casa 2 — alta, balcón y portal */}
-        <g>
-          <rect x="186" y="148" width="196" height="252" fill={C.papel} />
-          <rect x="178" y="138" width="212" height="14" rx="5" fill={C.terracotaOscuro} />
-          <Ventana x={222} y={168} contraventana={C.terracotaClaro} />
-          <Ventana x={306} y={168} contraventana={C.terracotaClaro} jardinera />
-          <Balcon x={284} y={228} />
-          <Ventana x={200} y={234} />
-          <Puerta x={322} y={292} color={C.verde} />
-          <Ventana x={222} y={300} contraventana={C.verdeMedio} />
-          <rect x="196" y="222" width="176" height="5" fill={C.borde} opacity="0.8" />
-        </g>
-
-        {/* Casa 3 — tienda con toldo verde */}
-        <g>
-          <rect x="374" y="188" width="220" height="212" fill={C.crema} />
-          <polygon points="362,192 484,152 606,192" fill={C.verde} />
-          <Ventana x={414} y={208} contraventana={C.terracota} jardinera />
-          <Ventana x={504} y={208} contraventana={C.terracota} />
-          <Toldo x={402} y={276} ancho={164} color={C.verdeMedio} />
-          <Escaparate x={414} y={310} ancho={140} />
-        </g>
-
-        {/* Casa 4 — balcón y tienda pequeña terracota */}
-        <g>
-          <rect x="586" y="158" width="206" height="242" fill={C.crema2} />
-          <rect x="578" y="148" width="222" height="14" rx="5" fill={C.verde} />
-          <rect x="730" y="118" width="17" height="34" rx="3" fill={C.terracotaOscuro} />
-          <Ventana x={618} y={178} contraventana={C.verdeMedio} />
-          <Ventana x={712} y={178} contraventana={C.verdeMedio} jardinera />
-          <Balcon x={650} y={230} />
-          <Toldo x={700} y={284} ancho={84} color={C.terracota} />
-          <Escaparate x={708} y={316} ancho={68} />
-        </g>
-
-        {/* Casa 5 — tienda con toldo verde */}
-        <g>
-          <rect x="784" y="192" width="228" height="208" fill={C.papel} />
-          <polygon points="772,196 898,156 1024,196" fill={C.terracotaOscuro} />
-          <Ventana x={826} y={212} contraventana={C.verde} />
-          <Ventana x={924} y={212} contraventana={C.verde} jardinera />
-          <Toldo x={814} y={278} ancho={168} color={C.verdeMedio} />
-          <Escaparate x={826} y={312} ancho={144} />
-        </g>
-
-        {/* Casa 6 — alta, balcón y portal */}
-        <g>
-          <rect x="1004" y="152" width="206" height="248" fill={C.crema2} />
-          <rect x="996" y="142" width="222" height="14" rx="5" fill={C.terracota} />
-          <Ventana x={1040} y={172} contraventana={C.verdeMedio} jardinera />
-          <Ventana x={1126} y={172} contraventana={C.verdeMedio} />
-          <Balcon x={1072} y={232} />
-          <Ventana x={1148} y={238} />
-          <Puerta x={1146} y={294} color={C.terracotaOscuro} />
-          <rect x="1014" y="226" width="186" height="5" fill={C.borde} opacity="0.8" />
-        </g>
-
-        {/* Casa 7 — tienda con toldo terracota, recortada a la derecha */}
-        <g>
-          <rect x="1202" y="182" width="272" height="218" fill={C.crema} />
-          <polygon points="1190,186 1338,144 1486,186" fill={C.verde} />
-          <rect x="1420" y="136" width="18" height="34" rx="3" fill={C.terracotaOscuro} />
-          <Ventana x={1246} y={202} contraventana={C.terracotaClaro} />
-          <Ventana x={1340} y={202} contraventana={C.terracotaClaro} jardinera />
-          <Toldo x={1232} y={272} ancho={168} color={C.terracota} />
-          <Escaparate x={1244} y={306} ancho={144} />
-        </g>
-
-        {/* Ropa tendida entre las casas 4 y 5 */}
-        <g>
-          <path d="M 742 206 Q 800 224 858 208" fill="none" stroke={C.verdeOscuro} strokeWidth="2.4" opacity="0.55" />
-          <path d="M 758 211 h 24 l 3 30 h -30 Z" fill={C.mostaza} />
-          <path d="M 790 215 h 26 l -2 24 h -22 Z" fill={C.papel} stroke={C.borde} strokeWidth="2" />
-          <path d="M 824 212 h 22 l 4 28 h -30 Z" fill={C.terracotaClaro} />
-        </g>
-
-        {/* Bajantes y un aparato de aire acondicionado */}
-        <g stroke={C.borde} strokeWidth="5" strokeLinecap="round">
-          <line x1="382" y1="196" x2="382" y2="400" />
-          <line x1="792" y1="200" x2="792" y2="400" />
-          <line x1="1210" y1="190" x2="1210" y2="400" />
-        </g>
-        <g>
-          <rect x="880" y="246" width="38" height="28" rx="4" fill={C.crema2} stroke={C.borde} strokeWidth="2.5" />
-          <circle cx="899" cy="260" r="9" fill="none" stroke={C.borde} strokeWidth="2.5" />
-        </g>
+        {[-70, 604, 1278].map((x) => (
+          <g key={x}>
+            <image href="/images/casa-izq-eixample-faq-v2.svg" x={x} y="105" width="190" height="295" />
+            <image href="/images/tienda-eixample-faq.svg" x={x + 190} y="105" width="296" height="295" />
+            <image href="/images/casa-der-eixample-faq-v2.svg" x={x + 486} y="105" width="188" height="295" />
+            <image href="/images/puerta-izq-eixample-faq.svg" x={x + 116} y="263" width="43" height="125" />
+            <image href="/images/puerta-der-eixample-faq.svg" x={x + 625} y="281" width="40" height="106" />
+          </g>
+        ))}
       </g>
 
       {/* ================= Acera en primer plano ================= */}
