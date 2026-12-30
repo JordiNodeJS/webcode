@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import { FooterSection } from "@/components/landing/Footer.Section";
+import { HojasLaterales } from "@/components/layouts/HojasLaterales";
 import { HeaderNavigation } from "@/components/landing/hero/Hero.HeaderNavigation";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { generateSEOMetadata } from "@/lib/seo-metadata";
@@ -51,6 +52,7 @@ export default function RootLayout({
         <StructuredData type="WebSite" />
       </head>
       <body className={`${fraunces.variable} ${inter.variable} bg-crema font-sans text-verde antialiased`}>
+        <HojasLaterales />
         <div className="flex min-h-screen flex-col">
           <HeaderNavigation />
           <main className="flex-1">{children}</main>

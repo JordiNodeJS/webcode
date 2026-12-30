@@ -1161,3 +1161,22 @@ body { background: #FAF3E7; color: #1E4634; }
     to { transform: translate3d(var(--deriva, 0px), 190px, 0) rotate(var(--giro, 320deg)); opacity: 0; }
   }
 }
+
+/* Hojas laterales en pantallas anchas: balanceo sutil como si cayeran
+   despacio. Solo transform; quietas con reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .hoja-lateral {
+    animation-name: hoja-lateral-balanceo;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    will-change: transform;
+  }
+  @keyframes hoja-lateral-balanceo {
+    from { transform: translate3d(0, -6px, 0) rotate(calc(var(--giro-base, 0deg) - 5deg)); }
+    to { transform: translate3d(4px, 8px, 0) rotate(calc(var(--giro-base, 0deg) + 5deg)); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hoja-lateral { animation: none; transform: rotate(var(--giro-base, 0deg)); }
+}
