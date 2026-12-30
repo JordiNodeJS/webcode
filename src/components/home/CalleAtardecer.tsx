@@ -9,8 +9,7 @@ const VENTANAS_LEJANAS: Array<[number, number]> = [
 ];
 
 const VENTANAS_CERCANAS: Array<[number, number]> = [
-  [54, 206], [92, 206], [238, 188], [276, 188], [430, 202], [468, 202],
-  [640, 182], [678, 182], [716, 182], [876, 198], [914, 198],
+  [54, 206], [92, 206], [238, 188], [276, 188], [640, 182], [678, 182], [716, 182], [876, 198], [914, 198],
   [1064, 186], [1102, 186], [1266, 200], [1304, 200]
 ];
 
@@ -71,15 +70,14 @@ export function CalleAtardecer({ className }: { className?: string }) {
         <rect x="664" y="140" width="18" height="20" />
         <rect x="1082" y="146" width="18" height="20" />
       </g>
-      {/* Toldos de tienda en la planta baja */}
-      <g>
-        {[0, 1, 2, 3].map((i) => (
-          <path key={`a${i}`} d={`M${404 + i * 34} 214 h34 l-5 14 h-24 Z`} fill={i % 2 === 0 ? "#C8552E" : "#FAF3E7"} />
-        ))}
-        {[0, 1, 2, 3].map((i) => (
-          <path key={`b${i}`} d={`M${1038 + i * 28} 216 h28 l-4 12 h-20 Z`} fill={i % 2 === 0 ? "#E3A72F" : "#FAF3E7"} />
-        ))}
+      {/* Balcones con barandilla en las fachadas cercanas */}
+      <g stroke="#0B2016" strokeWidth="4" strokeLinecap="round">
+        <path d="M226 196 h76 M418 196 h76 M626 186 h76 M1052 192 h76 M1252 196 h76" />
+        <path d="M238 196 v-14 M262 196 v-14 M286 196 v-14 M430 196 v-14 M454 196 v-14 M478 196 v-14 M638 186 v-14 M662 186 v-14 M686 186 v-14 M1064 192 v-14 M1088 192 v-14 M1112 192 v-14" strokeWidth="3" />
       </g>
+      {/* Escaparate de tienda en planta baja, sin toldo */}
+      <rect x="404" y="206" width="128" height="34" rx="4" fill="#0B2016" />
+      <rect x="1040" y="208" width="96" height="32" rx="4" fill="#0B2016" />
 
       {/* Ventanas y farolas que se encienden scrubbed */}
       <g data-atardecer="luces" opacity="0.15">
@@ -91,6 +89,8 @@ export function CalleAtardecer({ className }: { className?: string }) {
             <rect key={`c${x}-${y}`} x={x} y={y} width="15" height="19" rx="2" />
           ))}
         </g>
+        <rect x="410" y="211" width="116" height="24" rx="3" fill="#E3A72F" opacity="0.85" />
+        <rect x="1046" y="213" width="84" height="22" rx="3" fill="#E3A72F" opacity="0.85" />
         <circle cx="250" cy="196" r="34" fill="url(#halo-farola)" />
         <circle cx="720" cy="196" r="34" fill="url(#halo-farola)" />
         <circle cx="1190" cy="196" r="34" fill="url(#halo-farola)" />
