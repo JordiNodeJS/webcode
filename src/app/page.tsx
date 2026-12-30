@@ -5,7 +5,7 @@ import { ArrowRight, CalendarCheck, Heart, MapPin, Scissors, ShoppingBag, Store 
 import { Reveal } from "@/components/animations/Reveal";
 import { ContactForm } from "@/components/features/contact/ContactForm";
 import { HeroHome } from "@/components/home/HeroHome";
-import { Balanceo, CruceFurgoneta, EscenaTienda, Flotante } from "@/components/home/AnimacionesScroll";
+import { Balanceo, CruceFurgoneta, EscaparatesHorizontal, EscenaTienda, Flotante } from "@/components/home/AnimacionesScroll";
 import { TiendaProceso } from "@/components/home/TiendaProceso";
 import {
   CajaTomates,
@@ -126,36 +126,44 @@ export default function Home() {
               Precios claros, sin letra pequeña. {notaPrecios}
             </p>
           </Reveal>
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {destacados.map((s) => (
-              <Reveal key={s.titulo}>
-                <article className="relative h-full rounded-[1.75rem] bg-verde p-8 text-crema">
-                  <span className="pegatina-precio pointer-events-none absolute -right-3 -top-6 block w-16 md:w-20" aria-hidden>
-                    <PegatinaPrecio className="h-auto w-full drop-shadow-[0_8px_12px_rgb(30_70_52/0.25)]" />
-                  </span>
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-display text-3xl">{s.titulo}</h3>
-                    <p className="font-display text-2xl text-mostaza">{s.precio}</p>
+          <EscaparatesHorizontal className="mt-10 overflow-hidden py-6 lg:-mx-2 lg:px-2">
+            <div data-pista className="grid gap-5 sm:grid-cols-2 lg:flex lg:w-max lg:gap-6">
+              {[...destacados.map((s) => ({ ...s, destacado: true })), ...resto.map((s) => ({ ...s, destacado: false }))].map((s, i) => (
+                <article
+                  key={s.titulo}
+                  className={`relative flex h-full flex-col overflow-hidden rounded-[1.75rem] lg:w-[21rem] lg:shrink-0 ${
+                    s.destacado ? "bg-verde text-crema" : "border border-borde bg-papel"
+                  }`}
+                >
+                  <div
+                    aria-hidden
+                    className="h-4 shrink-0"
+                    style={{
+                      background: `repeating-linear-gradient(90deg, ${["#C8552E", "#E3A72F", "#1E4634"][i % 3]} 0 22px, #FAF3E7 22px 44px)`
+                    }}
+                  />
+                  {s.destacado && (
+                    <span className="pegatina-precio pointer-events-none absolute right-3 top-7 block w-14" aria-hidden>
+                      <PegatinaPrecio className="h-auto w-full drop-shadow-[0_8px_12px_rgb(30_70_52/0.25)]" />
+                    </span>
+                  )}
+                  <div className="flex flex-1 flex-col p-7">
+                    <h3 className={`font-display text-2xl ${s.destacado ? "" : "text-verde"}`}>{s.titulo}</h3>
+                    <p className={`mt-1 font-display text-xl ${s.destacado ? "text-mostaza" : "text-terracota-oscuro"}`}>{s.precio}</p>
+                    <p className={`mt-3 flex-1 leading-relaxed ${s.destacado ? "text-crema/85" : "text-texto-suave"}`}>{s.texto}</p>
+                    <Link
+                      href={s.href}
+                      className={`mt-5 inline-flex items-center gap-1.5 font-semibold underline-offset-4 hover:underline ${
+                        s.destacado ? "text-mostaza" : "text-terracota-oscuro"
+                      }`}
+                    >
+                      Ver cómo lo hago <ArrowRight aria-hidden className="h-4 w-4" />
+                    </Link>
                   </div>
-                  <p className="mt-3 leading-relaxed text-crema/85">{s.texto}</p>
-                  <Link href={s.href} className="mt-5 inline-flex items-center gap-1.5 font-semibold text-mostaza underline-offset-4 hover:underline">
-                    Ver cómo lo hago <ArrowRight aria-hidden className="h-4 w-4" />
-                  </Link>
                 </article>
-              </Reveal>
-            ))}
-          </div>
-          <ul className="mt-6 divide-y divide-borde rounded-[1.75rem] border border-borde bg-papel px-6">
-            {resto.map((s) => (
-              <li key={s.titulo} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-5">
-                <Link href={s.href} className="font-display text-xl text-verde underline-offset-4 hover:text-terracota-oscuro hover:underline">
-                  {s.titulo}
-                </Link>
-                <span className="font-semibold text-terracota-oscuro">{s.precio}</span>
-                <span className="w-full text-texto-suave sm:w-auto sm:flex-1">{s.texto}</span>
-              </li>
-            ))}
-          </ul>
+              ))}
+            </div>
+          </EscaparatesHorizontal>
           <Reveal>
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[1.75rem] bg-crema-2 p-7">
               <p className="max-w-xl font-display text-2xl text-verde">

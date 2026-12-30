@@ -122,6 +122,45 @@ export function Balanceo({ children, className }: { children: ReactNode; classNa
 }
 
 /**
+ * Escaparates de servicios en horizontal fijado, solo en escritorio:
+ * la sección se queda quieta y la fila de tarjetas pasa de lado con el
+ * scroll. En móvil y con reduced-motion es una lista vertical normal.
+ */
+export function EscaparatesHorizontal({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (sinMovimiento()) return;
+      if (!window.matchMedia("(min-width: 1024px)").matches) return;
+      const pista = ref.current?.querySelector<HTMLElement>("[data-pista]");
+      if (!pista || !ref.current) return;
+      const distancia = () => Math.max(0, pista.scrollWidth - (ref.current?.clientWidth ?? 0));
+      gsap.to(pista, {
+        x: () => -distancia(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: ref.current,
+          start: "top 22%",
+          end: () => `+=${distancia()}`,
+          scrub: 0.7,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true
+        }
+      });
+    },
+    { scope: ref }
+  );
+
+  return (
+    <div ref={ref} className={className}>
+      {children}
+    </div>
+  );
+}
+
+/**
  * Escena de la tienda del proceso: la persiana sube scrubbed mientras se
  * leen las fases y el toldo se despliega. Sin JS la persiana se ve bajada
  * (decorativa); con reduced-motion queda subida, estado final.
