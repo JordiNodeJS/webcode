@@ -97,8 +97,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
         .fromTo(puertaDer, { scaleX: 1, skewY: 0, transformOrigin: "0% 50%" }, { scaleX: 0.14, skewY: -5, duration: 0.8 }, 3.3)
         .fromTo(luzDer, { opacity: 0 }, { opacity: 0.95, duration: 0.8 }, 3.3)
         .set(recorteGato, { attr: { x: 0, width: 1082 } }, 0)
-        .set(marcoIda, { opacity: 1 }, 0)
-        .set(marcoVuelta, { opacity: 0 }, 0)
+        .set(marcoIda, { attr: { opacity: 1 } }, 0)
+        .set(marcoVuelta, { attr: { opacity: 0 } }, 0)
         .set(gatoGiro, { scaleX: 1, svgOrigin: "1120 296" }, 0)
         // Oculto dentro de casa hasta que la puerta se abre del
         // todo y empieza a salir: sin esto, al recargar se le
@@ -127,8 +127,14 @@ export function EscenaBarrio({ className }: { className?: string }) {
         // Dentro de casa y girado: se intercambian los lados
         // del marco para la vuelta sin que se note, porque las
         // dos mitades tienen la misma forma y color
-        .set(marcoIda, { opacity: 0 }, 16.4)
-        .set(marcoVuelta, { opacity: 1 }, 16.4)
+        // El intercambio va con attr y antes de que la puerta
+        // se abra y el gato se haga visible: con opacity de
+        // estilo sobre el atributo opacity="0" de los grupos
+        // de la vuelta, el lado derecho del marco izquierdo
+        // no tapaba al gato al salir y se le veía pasar por
+        // debajo de ese lado
+        .set(marcoIda, { attr: { opacity: 0 } }, 16.2)
+        .set(marcoVuelta, { attr: { opacity: 1 } }, 16.2)
         .fromTo(puertaIzq, { scaleX: 1, skewY: 0, transformOrigin: "100% 50%" }, { scaleX: 0.14, skewY: 5, duration: 0.8 }, 16.2)
         .fromTo(luzIzq, { opacity: 0 }, { opacity: 0.95, duration: 0.8 }, 16.2)
         .set(gato, { opacity: 1 }, 16.4)
@@ -147,8 +153,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
         .to(luzDer, { opacity: 0, duration: 0.8 }, 28.0)
         .set(gatoGiro, { scaleX: 1, svgOrigin: "1120 296" }, 29.4)
         .set(gato, { opacity: 0 }, 29.4)
-        .set(marcoIda, { opacity: 1 }, 29.4)
-        .set(marcoVuelta, { opacity: 0 }, 29.4)
+        .set(marcoIda, { attr: { opacity: 1 } }, 29.4)
+        .set(marcoVuelta, { attr: { opacity: 0 } }, 29.4)
         .to(persiana, { yPercent: 0, duration: 1.6 }, 29.6)
         .to(sol, { y: 26, duration: 2 }, 29.6);
 
