@@ -11,11 +11,11 @@ describe("precios", () => {
     expect(precios.mantenimiento.desde).toBe(35);
     expect(precios.ecommerce.desde).toBe(1750);
     expect(precios.landing.desde).toBe(199);
-    expect(precios.rediseno.desde).toBe(399);
+    expect(precios.rediseno.desde).toBe(270);
     expect(precios.reservas.desde).toBe(35);
     expect(precios.seo.desde).toBe(199);
     expect(precios.seoSeguimiento.desde).toBe(105);
-    expect(precios.consultoria.desde).toBe(1050);
+    expect(precios.consultoria.desde).toBe(30);
   });
 
   it("cada etiqueta coincide con la cifra y el «desde» donde corresponde", () => {
@@ -24,7 +24,7 @@ describe("precios", () => {
     }
     // La página de campaña es precio cerrado; el resto parte de un «desde».
     expect(precios.landing.etiqueta).toBe("199 €");
-    expect(precios.rediseno.etiqueta).toBe("desde 399 €");
+    expect(precios.rediseno.etiqueta).toBe("desde 270 €");
     expect(precios.desarrollo.etiqueta).toBe("desde 500 €");
     expect(precios.mantenimiento.etiqueta).toBe("desde 35 €/mes");
   });

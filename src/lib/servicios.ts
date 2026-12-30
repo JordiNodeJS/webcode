@@ -179,9 +179,9 @@ export const servicios: Servicio[] = [
     slug: "rediseno",
     ruta: "/soluciones/rediseno",
     nombre: "Rediseño web",
-    tituloSeo: "Rediseño de tu web desde 399 € | webcode",
+    tituloSeo: "Rediseño de tu web desde 270 € | webcode",
     descripcionSeo:
-      "Rediseño de tu página web antigua desde 399 € sin IVA: como nueva, sin perder tus textos, tu dominio ni tu posicionamiento.",
+      "Rediseño de tu página web antigua desde 270 € sin IVA: como nueva, sin perder tus textos, tu dominio ni tu posicionamiento.",
     titular: "Tu web vieja, como nueva",
     apoyo:
       "Si tu web se ve antigua, no se entiende en el móvil o nadie te contacta desde ella, la rehago conservando lo que ya funciona.",
@@ -339,9 +339,9 @@ export const servicios: Servicio[] = [
     slug: "consulting",
     ruta: "/soluciones/consulting",
     nombre: "Consultoría",
-    tituloSeo: "Consultoría web desde 1.050 €, primera llamada gratuita | webcode",
+    tituloSeo: "Consultoría web desde 30 €, primera llamada gratuita | webcode",
     descripcionSeo:
-      "Consultoría web para pequeños negocios desde 1.050 € sin IVA, con primera llamada gratuita: qué haría yo con tu web y en qué orden.",
+      "Consultoría web para pequeños negocios desde 30 € sin IVA, con primera llamada gratuita: qué haría yo con tu web y en qué orden.",
     titular: "Antes de construir, lo pensamos",
     apoyo:
       "Si no sabes qué necesitas —web nueva, tienda, reservas, SEO o nada de eso— lo miramos juntos y sales con un plan claro y ordenado.",
