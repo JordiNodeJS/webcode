@@ -83,7 +83,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
         .to(persiana, { yPercent: 0, duration: 1.6 }, 16)
         .to(sol, { y: 26, duration: 2 }, 16);
 
-      // Piezas articuladas: ruedas y motor de la Vespa, patas y cola del gato,
+      // Piezas articuladas: motor de la Vespa, patas y cola del gato,
       // pájaros y hojas. Cada una con su ritmo; pausa fuera de pantalla.
       const articulada = (selector: string, vars: gsap.TweenVars) => {
         raiz.querySelectorAll(selector).forEach((pieza, i) => {
@@ -99,29 +99,14 @@ export function EscenaBarrio({ className }: { className?: string }) {
           });
         });
       };
-      // Ruedas de la Vespa: avanza 1520 unidades en 5,8 s (262/s)
-      // y la rueda, a escala 0,78, mide 2π·15·0,78 ≈ 74, así que
-      // da una vuelta cada 0,28 s, a la velocidad real de avance.
-      raiz.querySelectorAll("[data-rueda-vespa]").forEach((rueda) => {
-        gsap.to(rueda, {
-          rotation: 360,
-          transformOrigin: "50% 50%",
-          duration: 0.28,
-          ease: "none",
-          repeat: -1,
-          scrollTrigger: {
-            trigger: raiz,
-            start: "top 100%",
-            end: "bottom 0%",
-            toggleActions: "play pause resume pause"
-          }
-        });
-      });
       // Vibración leve del motor y balanceo mínimo de la Vespa.
+      // La imagen es estática (ruedas sin giro): la vibración, el
+      // balanceo y las estelas traseras compensan el avance para
+      // que no parezca deslizarse sobre el asfalto.
       articulada("[data-cuerpo-vespa]", {
         y: -0.9,
         rotation: 0.35,
-        svgOrigin: "76 313",
+        svgOrigin: "68 320",
         duration: 0.12,
         ease: "sine.inOut",
         repeat: -1,
@@ -523,7 +508,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
         {/* Furgoneta de mudanzas con el mismo diseño detallado que la
             de «Mi caso real» (ObjetosBarrio), ruedas en la calle.
             Escala 0,70: 207 de largo × 125 de alto en la escena,
-            claramente mayor que la Vespa (97 × 101) */}
+            claramente mayor que la Vespa (100 × 69) */}
         <g data-escena="furgoneta" transform="translate(-340 0)">
           <g transform="translate(-102 190.8) scale(0.7)">
             <ellipse cx="165" cy="202" rx="142" ry="11" fill="#1E4634" opacity="0.14" />
@@ -571,74 +556,20 @@ export function EscenaBarrio({ className }: { className?: string }) {
             </g>
           </g>
         </g>
-        {/* Vespa clásica con conductor que cruza la calle: escudo
-            frontal curvo, faro redondo, asiento corrido, caja de
-            naranjas en la parrilla y ruedas en el asfalto. Escala
-            0,78 anclada al suelo (y=328): 97 de largo × 101 de
-            alto, algo menos de la mitad del largo del camión */}
+        {/* Vespa 1 elegida por el usuario (terracota clásica con
+            asiento crema), imagen recortada a transparencia en
+            /images/vespa-faq.svg. 100 de largo × 69 de alto en la
+            escena, ruedas apoyadas en el asfalto (y=328): algo
+            menos de la mitad del largo del camión (207 × 125) y
+            claramente más baja. Sin conductor, como la imagen
+            elegida. Estelas traseras y vibración del motor para
+            compensar que las ruedas de la imagen no giran */}
         <g data-escena="vespa" transform="translate(-190 0)">
-         <g transform="translate(16.7 72.2) scale(0.78)">
-          <ellipse cx="76" cy="330" rx="62" ry="4.5" fill="#122E21" opacity="0.22" />
+          <ellipse cx="68" cy="329" rx="47" ry="4" fill="#122E21" opacity="0.22" />
           <g data-cuerpo-vespa>
-            {/* Pierna lejana del conductor, tras la carrocería */}
-            <path d="M74 262 L92 276 L94 300" fill="none" stroke="#2A5A43" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
-            {/* Carrocería trasera curva y tapa lateral crema */}
-            <path d="M20 310 C12 284 26 262 54 260 L74 260 C88 260 92 274 90 292 L88 310 Z" fill="#C8552E" />
-            <path d="M30 302 C26 284 36 270 54 269 L68 269 C78 269 81 279 80 292 L79 302 Z" fill="#FAF3E7" opacity="0.9" />
-            <path d="M38 288 q16 -8 34 -2" fill="none" stroke="#A8431F" strokeWidth="3.5" strokeLinecap="round" />
-            {/* Guardabarros trasero y escape */}
-            <path d="M23 313 A17 17 0 0 1 57 313" fill="none" stroke="#A8431F" strokeWidth="7" strokeLinecap="round" />
-            <path d="M30 318 H66" stroke="#143327" strokeWidth="6" strokeLinecap="round" />
-            <rect x="22" y="313" width="16" height="9" rx="4.5" fill="#2A5A43" />
-            {/* Suelo plano y escudo frontal curvo */}
-            <path d="M82 300 H108 L112 310 H84 Z" fill="#143327" />
-            <path d="M100 310 C98 282 102 254 114 236 L130 242 C120 262 118 288 124 310 Z" fill="#C8552E" />
-            <path d="M108 302 C107 280 110 258 118 244" fill="none" stroke="#FAF3E7" strokeWidth="4" strokeLinecap="round" opacity="0.75" />
-            {/* Guardabarros delantero con cresta */}
-            <path d="M95 313 A17 17 0 0 1 129 313" fill="none" stroke="#C8552E" strokeWidth="8" strokeLinecap="round" />
-            <path d="M112 288 q3 -7 8 -8" fill="none" stroke="#A8431F" strokeWidth="4" strokeLinecap="round" />
-            {/* Asiento corrido y parrilla con caja de naranjas */}
-            <rect x="44" y="250" width="48" height="11" rx="5.5" fill="#1E4634" />
-            <path d="M52 261 v7 M84 261 v7" stroke="#143327" strokeWidth="4" strokeLinecap="round" />
-            <path d="M16 252 H44 M20 252 v8 M40 252 v8" stroke="#143327" strokeWidth="4" strokeLinecap="round" />
-            <path d="M12 228 H44 L41 252 H15 Z" fill="#B99B6B" />
-            <path d="M13 236 H43 M14 244 H42" stroke="#8A6D3B" strokeWidth="3" />
-            <circle cx="20" cy="226" r="7" fill="#E3A72F" />
-            <circle cx="33" cy="223" r="7.5" fill="#E88A63" />
-            <circle cx="27" cy="215" r="7" fill="#E3A72F" />
-            <path d="M27 208 q4 -6 10 -6" fill="none" stroke="#2E6B4F" strokeWidth="3.5" strokeLinecap="round" />
-            {/* Manillar, espejo y faro redondo */}
-            <path d="M122 242 L112 226 M112 226 q-9 -4 -15 1" fill="none" stroke="#143327" strokeWidth="5" strokeLinecap="round" />
-            <path d="M114 224 L106 206" stroke="#143327" strokeWidth="3.5" strokeLinecap="round" />
-            <ellipse cx="104" cy="202" rx="6" ry="8" fill="#1E4634" transform="rotate(-14 104 202)" />
-            <ellipse cx="104" cy="202" rx="3.5" ry="5.5" fill="#F3E8D2" transform="rotate(-14 104 202)" />
-            <circle cx="128" cy="236" r="8" fill="#143327" />
-            <circle cx="129" cy="236" r="5.5" fill="#E3A72F" />
-            <circle cx="127" cy="234" r="2" fill="#FFFDF8" />
-            {/* Conductor con casco, manos en el manillar y pies en el suelo */}
-            <path d="M76 224 L70 254" stroke="#1E4634" strokeWidth="13" strokeLinecap="round" />
-            <path d="M74 232 L98 228" stroke="#1E4634" strokeWidth="8" strokeLinecap="round" />
-            <circle cx="100" cy="228" r="4.5" fill="#F3E8D2" />
-            <path d="M72 254 L94 270 L97 300" fill="none" stroke="#143327" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M90 303 h16" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
-            <circle cx="78" cy="210" r="11" fill="#F3E8D2" />
-            <path d="M66 210 a12 12 0 0 1 24 0 l0 3 h-24 Z" fill="#E3A72F" />
-            <path d="M66 213 h24" stroke="#A8431F" strokeWidth="3.5" strokeLinecap="round" />
-            <circle cx="84" cy="211" r="1.8" fill="#122E21" />
+            <path d="M-16 282 h26 M-22 297 h30 M-14 312 h24" stroke="#FAF3E7" strokeWidth="3" strokeLinecap="round" opacity="0.45" />
+            <image href="/images/vespa-faq.svg" x="18" y="258.6" width="100" height="69.4" />
           </g>
-          <g data-rueda-vespa>
-            <circle cx="40" cy="313" r="15" fill="#122E21" />
-            <circle cx="40" cy="313" r="7.5" fill="#F3E8D2" />
-            <path d="M40 306 v14 M33 313 h14 M35 308 l10 10 M45 308 l-10 10" stroke="#1E4634" strokeWidth="3" />
-            <circle cx="40" cy="313" r="3" fill="#E3A72F" />
-          </g>
-          <g data-rueda-vespa>
-            <circle cx="112" cy="313" r="15" fill="#122E21" />
-            <circle cx="112" cy="313" r="7.5" fill="#F3E8D2" />
-            <path d="M112 306 v14 M105 313 h14 M107 308 l10 10 M117 308 l-10 10" stroke="#1E4634" strokeWidth="3" />
-            <circle cx="112" cy="313" r="3" fill="#E3A72F" />
-          </g>
-         </g>
         </g>
       </svg>
     </div>
