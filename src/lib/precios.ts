@@ -1,17 +1,18 @@
 // Fuente única de precios base.
 // La FAQ, el índice de soluciones y la página de cada servicio leen de aquí:
-// un único «desde» por servicio, para que las cifras no se desincronicen.
+// un único precio base por servicio, para que las cifras no se desincronicen.
+// La página de campaña es precio cerrado (199 €); el resto parte de un «desde».
 // Todos los precios son sin IVA.
 export const precios = {
-  desarrollo: { desde: 1500, etiqueta: "desde 1.500 €" },
-  mantenimiento: { desde: 49, etiqueta: "desde 49 €/mes" },
-  ecommerce: { desde: 2500, etiqueta: "desde 2.500 €" },
-  landing: { desde: 800, etiqueta: "desde 800 €" },
-  rediseno: { desde: 1200, etiqueta: "desde 1.200 €" },
-  reservas: { desde: 49, etiqueta: "desde 49 €/mes" },
-  seo: { desde: 400, etiqueta: "desde 400 €" },
-  seoSeguimiento: { desde: 150, etiqueta: "desde 150 €/mes" },
-  consultoria: { desde: 1500, etiqueta: "desde 1.500 €" }
+  desarrollo: { desde: 500, etiqueta: "desde 500 €" },
+  mantenimiento: { desde: 35, etiqueta: "desde 35 €/mes" },
+  ecommerce: { desde: 1750, etiqueta: "desde 1.750 €" },
+  landing: { desde: 199, etiqueta: "199 €" },
+  rediseno: { desde: 399, etiqueta: "desde 399 €" },
+  reservas: { desde: 35, etiqueta: "desde 35 €/mes" },
+  seo: { desde: 199, etiqueta: "desde 199 €" },
+  seoSeguimiento: { desde: 105, etiqueta: "desde 105 €/mes" },
+  consultoria: { desde: 1050, etiqueta: "desde 1.050 €" }
 } as const;
 
 export const notaPrecios =
