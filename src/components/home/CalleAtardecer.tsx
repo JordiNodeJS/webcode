@@ -1,6 +1,18 @@
-// La calle del barrio al atardecer para el pie: el sol mostaza baja tras
-// los tejados y se encienden las farolas al llegar al final de la página.
+// La calle del barrio al atardecer para el pie: el sol mostaza baja
+// POR DETRÁS de la montaña y los edificios (siluetas opacas encima) y
+// se encienden ventanas y farolas al llegar al final de la página.
 // Ilustración SVG decorativa en la paleta Barrio cálido, sin textos.
+
+const VENTANAS_LEJANAS: Array<[number, number]> = [
+  [96, 176], [132, 176], [300, 162], [336, 162], [560, 170], [596, 170],
+  [800, 160], [836, 160], [1240, 166], [1276, 166], [1380, 178]
+];
+
+const VENTANAS_CERCANAS: Array<[number, number]> = [
+  [54, 206], [92, 206], [238, 188], [276, 188], [430, 202], [468, 202],
+  [640, 182], [678, 182], [716, 182], [876, 198], [914, 198],
+  [1064, 186], [1102, 186], [1266, 200], [1304, 200]
+];
 
 export function CalleAtardecer({ className }: { className?: string }) {
   return (
@@ -19,45 +31,71 @@ export function CalleAtardecer({ className }: { className?: string }) {
 
       <rect x="0" y="0" width="1440" height="240" fill="url(#cielo-atardecer)" />
 
-      {/* Sol que baja scrubbed tras los tejados */}
+      {/* Sol que baja scrubbed: va primero, todo lo demás lo tapa */}
       <g data-atardecer="sol">
-        <circle cx="1080" cy="86" r="52" fill="#FAF3E7" opacity="0.35" />
-        <circle cx="1080" cy="86" r="38" fill="#E3A72F" />
+        <circle cx="1080" cy="80" r="54" fill="#FAF3E7" opacity="0.35" />
+        <circle cx="1080" cy="80" r="39" fill="#E3A72F" />
       </g>
 
-      {/* Tejados lejanos */}
+      {/* Montaña tipo Collserola: cresta suave, opaca, con pinos */}
       <path
-        d="M0 240 V168 L120 168 L180 132 L300 132 L360 168 L520 168 L590 126 L720 126 L790 168 L950 168 L1020 138 L1160 138 L1230 168 L1440 168 V240 Z"
+        d="M0 240 V150 C120 128 210 104 330 96 C450 88 540 116 660 122 C780 128 860 96 980 92 C1100 88 1180 118 1300 128 C1360 133 1400 138 1440 142 V240 Z"
         fill="#2A5A43"
-        opacity="0.75"
       />
-
-      {/* Fachadas cercanas en silueta */}
-      <path
-        d="M0 240 V196 H150 V160 H310 V196 H470 V148 H640 V196 H820 V164 H990 V196 H1150 V152 H1320 V196 H1440 V240 Z"
-        fill="#16382A"
-      />
-
-      {/* Ventanas encendidas */}
-      <g fill="#E3A72F">
-        <rect x="52" y="208" width="16" height="20" rx="2" />
-        <rect x="196" y="176" width="16" height="20" rx="2" opacity="0.85" />
-        <rect x="392" y="208" width="16" height="20" rx="2" opacity="0.7" />
-        <rect x="540" y="166" width="16" height="20" rx="2" />
-        <rect x="706" y="208" width="16" height="20" rx="2" opacity="0.8" />
-        <rect x="884" y="180" width="16" height="20" rx="2" />
-        <rect x="1058" y="208" width="16" height="20" rx="2" opacity="0.75" />
-        <rect x="1216" y="170" width="16" height="20" rx="2" />
-        <rect x="1364" y="208" width="16" height="20" rx="2" opacity="0.85" />
+      <g fill="#2A5A43">
+        <path d="M238 108 l10 -26 l10 26 Z" />
+        <path d="M262 112 l8 -20 l8 20 Z" />
+        <path d="M706 126 l10 -24 l10 24 Z" />
+        <path d="M1148 112 l10 -26 l10 26 Z" />
+        <path d="M1174 116 l8 -19 l8 19 Z" />
       </g>
 
-      {/* Farolas: halo que se enciende scrubbed */}
+      {/* Edificios lejanos, opacos, perfiles y tejados variados */}
+      <path
+        d="M0 240 V186 H70 V158 L120 140 L170 158 V186 H262 V146 H352 V186 H470 V164 L540 144 L610 164 V186 H742 V150 H852 V186 H980 V168 L1048 150 L1116 168 V186 H1206 V154 H1310 V186 H1440 V240 Z"
+        fill="#1E4634"
+      />
+      <g fill="#16382A">
+        <rect x="292" y="132" width="16" height="16" />
+        <rect x="782" y="136" width="16" height="16" />
+        <rect x="1246" y="140" width="16" height="16" />
+      </g>
+
+      {/* Fachadas cercanas en silueta opaca, con tejados y chimeneas */}
+      <path
+        d="M0 240 V198 H44 V172 L104 154 L164 172 V198 H210 V168 H330 V198 H398 V180 L470 160 L542 180 V198 H606 V158 H752 V198 H842 V176 L912 158 L982 176 V198 H1032 V164 H1150 V198 H1234 V182 L1304 164 L1374 182 V198 H1440 V240 Z"
+        fill="#122E21"
+      />
+      <g fill="#122E21">
+        <rect x="250" y="150" width="18" height="20" />
+        <rect x="664" y="140" width="18" height="20" />
+        <rect x="1082" y="146" width="18" height="20" />
+      </g>
+      {/* Toldos de tienda en la planta baja */}
+      <g>
+        {[0, 1, 2, 3].map((i) => (
+          <path key={`a${i}`} d={`M${404 + i * 34} 214 h34 l-5 14 h-24 Z`} fill={i % 2 === 0 ? "#C8552E" : "#FAF3E7"} />
+        ))}
+        {[0, 1, 2, 3].map((i) => (
+          <path key={`b${i}`} d={`M${1038 + i * 28} 216 h28 l-4 12 h-20 Z`} fill={i % 2 === 0 ? "#E3A72F" : "#FAF3E7"} />
+        ))}
+      </g>
+
+      {/* Ventanas y farolas que se encienden scrubbed */}
       <g data-atardecer="luces" opacity="0.15">
+        <g fill="#E3A72F">
+          {VENTANAS_LEJANAS.map(([x, y]) => (
+            <rect key={`l${x}-${y}`} x={x} y={y} width="13" height="16" rx="2" opacity="0.8" />
+          ))}
+          {VENTANAS_CERCANAS.map(([x, y]) => (
+            <rect key={`c${x}-${y}`} x={x} y={y} width="15" height="19" rx="2" />
+          ))}
+        </g>
         <circle cx="250" cy="196" r="34" fill="url(#halo-farola)" />
         <circle cx="720" cy="196" r="34" fill="url(#halo-farola)" />
         <circle cx="1190" cy="196" r="34" fill="url(#halo-farola)" />
       </g>
-      <g stroke="#0F2A1F" strokeWidth="5" strokeLinecap="round">
+      <g stroke="#0B2016" strokeWidth="5" strokeLinecap="round">
         <path d="M250 240 V198" />
         <path d="M720 240 V198" />
         <path d="M1190 240 V198" />
