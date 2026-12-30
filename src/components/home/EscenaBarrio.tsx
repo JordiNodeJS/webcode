@@ -43,7 +43,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
         gsap.set(persiana, { yPercent: -92 });
         gsap.set(abierto, { opacity: 1 });
         gsap.set(vespa, { x: 180 });
-        gsap.set(gato, { x: -260 });
+        gsap.set(gato, { x: -360 });
         gsap.set(recorteGato, { attr: { x: 0, width: 1200 } });
         gsap.set([puertaDer, puertaIzq], { scaleX: 1, skewY: 0 });
         gsap.set([luzDer, luzIzq], { opacity: 0 });
@@ -73,24 +73,24 @@ export function EscenaBarrio({ className }: { className?: string }) {
         // interior, y se cierran tras él. Cruza por delante de
         // las fachadas, visible entero, a 90 u/s. El recorte de
         // umbral oculta la parte del gato que ya está dentro de
-        // casa (a la derecha de x=1073 al salir, a la izquierda
-        // de x=127 al entrar), para que ni la cabeza ni la cola
+        // casa (a la derecha de x=1018 al salir, a la izquierda
+        // de x=320 al entrar), para que ni la cabeza ni la cola
         // asomen por los bordes de la puerta al cerrarse; durante
         // el paseo el recorte se abre del todo. Los cambios de
         // recorte se hacen cuando el gato está lejos del umbral,
         // así que no se nota ningún corte.
         .fromTo(puertaDer, { scaleX: 1, skewY: 0, transformOrigin: "0% 50%" }, { scaleX: 0.14, skewY: -5, duration: 0.8 }, 3.6)
-        .fromTo(luzDer, { opacity: 0 }, { opacity: 0.95, duration: 0.8 }, 3.6)
-        .set(recorteGato, { attr: { x: 0, width: 1073 } }, 0)
-        .fromTo(gato, { x: -45 }, { x: -1010, duration: 10.7, ease: "none" }, 4.2)
+        .fromTo(luzDer, { opacity: 0 }, { opacity: 0.5, duration: 0.8 }, 3.6)
+        .set(recorteGato, { attr: { x: 0, width: 1018 } }, 0)
+        .fromTo(gato, { x: -123 }, { x: -779, duration: 7.3, ease: "none" }, 4.2)
         .set(recorteGato, { attr: { x: 0, width: 1200 } }, 5.1)
-        .set(recorteGato, { attr: { x: 127, width: 1073 } }, 12.5)
+        .set(recorteGato, { attr: { x: 320, width: 880 } }, 9.8)
         .to(puertaDer, { scaleX: 1, skewY: 0, duration: 0.8 }, 5.2)
         .to(luzDer, { opacity: 0, duration: 0.8 }, 5.2)
-        .fromTo(puertaIzq, { scaleX: 1, skewY: 0, transformOrigin: "100% 50%" }, { scaleX: 0.14, skewY: 5, duration: 0.8 }, 13.4)
-        .fromTo(luzIzq, { opacity: 0 }, { opacity: 0.95, duration: 0.8 }, 13.4)
-        .to(puertaIzq, { scaleX: 1, skewY: 0, duration: 0.8 }, 14.9)
-        .to(luzIzq, { opacity: 0, duration: 0.8 }, 14.9)
+        .fromTo(puertaIzq, { scaleX: 1, skewY: 0, transformOrigin: "100% 50%" }, { scaleX: 0.14, skewY: 5, duration: 0.8 }, 10.6)
+        .fromTo(luzIzq, { opacity: 0 }, { opacity: 0.5, duration: 0.8 }, 10.6)
+        .to(puertaIzq, { scaleX: 1, skewY: 0, duration: 0.8 }, 12)
+        .to(luzIzq, { opacity: 0, duration: 0.8 }, 12)
         .fromTo(furgoneta, { x: -340 }, { x: 1540, duration: 9, ease: "none" }, 7.4)
         .to([abierto], { opacity: 0, duration: 0.8 }, 15.6)
         .to(persiana, { yPercent: 0, duration: 1.6 }, 16)
@@ -119,7 +119,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
       articulada("[data-cuerpo-vespa]", {
         y: -0.9,
         rotation: 0.35,
-        svgOrigin: "68 320",
+        svgOrigin: "68 410",
         duration: 0.12,
         ease: "sine.inOut",
         repeat: -1,
@@ -127,7 +127,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
       });
       // Gato pequeño por delante de las fachadas: patas en diagonal
       // (delantera cercana con trasera lejana y viceversa). A
-      // escala 0,72 avanza 965 unidades en 10,7 s (90/s, más
+      // escala 0,72 avanza 656 unidades en 7,3 s (90/s, más
       // lento por la perspectiva); cada pata barre
       // 2·16·0,72·sin36° ≈ 13,5 en 0,15 s, la misma velocidad,
       // así que no patina.
@@ -210,240 +210,74 @@ export function EscenaBarrio({ className }: { className?: string }) {
 
   return (
     <div ref={ref} className={className} aria-hidden>
-      <svg viewBox="0 0 1200 340" className="block aspect-[60/17] h-auto w-full" focusable="false" preserveAspectRatio="xMidYMid slice">
-        <rect width="1200" height="340" fill="#FAF3E7" />
+      <svg viewBox="0 0 1200 430" className="block aspect-[120/43] h-auto w-full" focusable="false" preserveAspectRatio="xMidYMid slice">
+        <rect width="1200" height="430" fill="#FAF3E7" />
         <g data-escena="sol">
-          <circle cx="150" cy="128" r="46" fill="#E3A72F" opacity="0.35" />
-          <circle cx="150" cy="128" r="32" fill="#E3A72F" />
+          <circle cx="110" cy="110" r="42" fill="#E3A72F" opacity="0.35" />
+          <circle cx="110" cy="110" r="29" fill="#E3A72F" />
         </g>
-        {/* Montaña al fondo */}
-        <path d="M0 300 V196 C160 168 300 138 470 134 C640 130 760 162 920 168 C1040 172 1120 186 1200 194 V300 Z" fill="#7FA08C" />
-        {/* Edificios del barrio con balcones y macetas */}
-        <g>
-          <rect x="40" y="120" width="210" height="180" fill="#F3E7D3" stroke="#1E4634" strokeWidth="4" />
-          <path d="M28 122 L145 76 L262 122 Z" fill="#C8552E" />
-          <rect x="470" y="96" width="260" height="204" fill="#FFFDF8" stroke="#1E4634" strokeWidth="4" />
-          <path d="M456 98 L600 48 L744 98 Z" fill="#1E4634" />
-          <rect x="950" y="128" width="210" height="172" fill="#F3E7D3" stroke="#1E4634" strokeWidth="4" />
-          <path d="M938 130 L1055 86 L1172 130 Z" fill="#C8552E" />
-          {/* Ventanas y balcones */}
-          <g fill="#2A5A43">
-            <rect x="76" y="150" width="34" height="48" rx="4" />
-            <rect x="180" y="150" width="34" height="48" rx="4" />
-            <rect x="76" y="224" width="34" height="48" rx="4" />
-            <rect x="180" y="224" width="34" height="48" rx="4" />
-            <rect x="986" y="158" width="34" height="48" rx="4" />
-            <rect x="1090" y="158" width="34" height="48" rx="4" />
-            <rect x="986" y="230" width="34" height="48" rx="4" />
-            <rect x="1090" y="230" width="34" height="48" rx="4" />
-          </g>
-          <g stroke="#1E4634" strokeWidth="4">
-            <path d="M64 204 h58 M168 204 h58 M974 212 h58 M1078 212 h58" />
-            <path d="M72 204 v-16 M88 204 v-16 M104 204 v-16 M176 204 v-16 M192 204 v-16 M208 204 v-16 M982 212 v-16 M998 212 v-16 M1014 212 v-16 M1086 212 v-16 M1102 212 v-16 M1118 212 v-16" strokeWidth="3" />
-          </g>
-          {/* Contraventanas y tejas */}
-          <g fill="#2A5A43">
-            <rect x="62" y="150" width="12" height="48" rx="3" />
-            <rect x="112" y="150" width="12" height="48" rx="3" />
-            <rect x="166" y="150" width="12" height="48" rx="3" />
-            <rect x="216" y="150" width="12" height="48" rx="3" />
-            <rect x="972" y="158" width="12" height="48" rx="3" />
-            <rect x="1022" y="158" width="12" height="48" rx="3" />
-            <rect x="1076" y="158" width="12" height="48" rx="3" />
-            <rect x="1126" y="158" width="12" height="48" rx="3" />
-          </g>
-          <path d="M60 108 L145 76 L230 108 M492 84 L600 48 L708 84 M970 116 L1055 86 L1140 116" fill="none" stroke="#7A3418" strokeWidth="4" opacity="0.45" />
-          {/* Pájaros y hojas al viento */}
-          <g data-pajaro transform="translate(-80 0)" stroke="#1E4634" strokeWidth="4" fill="none" strokeLinecap="round">
-            <path d="M0 62 q12 -12 24 0 q12 -12 24 0" />
-            <path d="M56 44 q9 -9 18 0 q9 -9 18 0" />
-          </g>
-          <g fill="#C8552E">
-            <path data-hoja d="M300 60 q14 4 12 18 q-14 -2 -12 -18" />
-            <path data-hoja d="M820 44 q14 4 12 18 q-14 -2 -12 -18" fill="#E3A72F" />
-            <path data-hoja d="M560 70 q14 4 12 18 q-14 -2 -12 -18" fill="#2A5A43" />
-          </g>
-          {/* Cornisas, marcos con cruceta y alféizares */}
-          <g>
-            <rect x="34" y="116" width="222" height="9" rx="4" fill="#DCC9A8" />
-            <rect x="944" y="124" width="222" height="9" rx="4" fill="#DCC9A8" />
-            <rect x="464" y="92" width="272" height="9" rx="4" fill="#DCC9A8" />
-            <g stroke="#FAF3E7" strokeWidth="3" opacity="0.75">
-              <path d="M93 150 v48 M76 174 h34 M197 150 v48 M180 174 h34 M93 224 v48 M76 248 h34 M197 224 v48 M180 248 h34" />
-              <path d="M1003 158 v48 M986 182 h34 M1107 158 v48 M1090 182 h34 M1003 230 v48 M986 254 h34 M1107 230 v48 M1090 254 h34" />
-            </g>
-            <g fill="#DCC9A8">
-              <rect x="70" y="200" width="46" height="7" rx="3" />
-              <rect x="174" y="200" width="46" height="7" rx="3" />
-              <rect x="980" y="208" width="46" height="7" rx="3" />
-              <rect x="1084" y="208" width="46" height="7" rx="3" />
-            </g>
-            {/* Portales con arco a pie de calle */}
-            <path d="M118 300 v-52 a27 27 0 0 1 54 0 v52 Z" fill="#1E4634" />
-            <path d="M1028 300 v-52 a27 27 0 0 1 54 0 v52 Z" fill="#1E4634" />
-            {/* Zócalo de la fachada central */}
-            <rect x="470" y="288" width="260" height="12" fill="#F3E8D2" />
-            <path d="M470 288 h260" stroke="#DCC9A8" strokeWidth="3" />
-          </g>
-          {/* Macetas del balcón central y regadera */}
-          <rect x="520" y="150" width="160" height="12" rx="5" fill="#1E4634" />
-          <g>
-            <path d="M536 150 h34 l-5 24 h-24 Z" fill="#C8552E" />
-            <path d="M586 150 h34 l-5 24 h-24 Z" fill="#C8552E" />
-            <path d="M636 150 h34 l-5 24 h-24 Z" fill="#C8552E" />
-            <circle cx="553" cy="138" r="13" fill="#2A5A43" />
-            <circle cx="603" cy="134" r="15" fill="#2A5A43" />
-            <circle cx="653" cy="138" r="13" fill="#2A5A43" />
-            <circle cx="545" cy="132" r="6" fill="#C8552E" />
-            <circle cx="603" cy="126" r="7" fill="#E3A72F" />
-            <circle cx="662" cy="132" r="6" fill="#C8552E" />
-          </g>
-          <g data-escena="gotas" opacity="0" fill="#7FA08C">
-            <circle cx="553" cy="112" r="4" />
-            <circle cx="578" cy="104" r="4" />
-            <circle cx="603" cy="112" r="4" />
-            <circle cx="628" cy="104" r="4" />
-            <circle cx="653" cy="112" r="4" />
-          </g>
-          {/* Tienda con toldo y persiana que sube */}
-          <rect x="505" y="196" width="190" height="104" fill="#E3A72F" opacity="0.3" />
-          <clipPath id="escaparate-barrio">
-            <rect x="505" y="196" width="190" height="104" />
-          </clipPath>
-          <g clipPath="url(#escaparate-barrio)">
-          {/* Interior encendido al nivel de la tienda de «Cómo trabajo»:
-              arco de luz, banderines, estanterías con botes y cajas,
-              lámpara colgante, mostrador con registradora y planta */}
-          <rect x="505" y="196" width="190" height="104" fill="#F3E8D2" />
-          <path d="M522 300 V238 a78 48 0 0 1 156 0 V300 Z" fill="#FFFDF8" opacity="0.55" />
-          <rect x="505" y="284" width="190" height="16" fill="#E88A63" opacity="0.4" />
-          <path d="M514 206 Q600 228 686 206" fill="none" stroke="#143327" strokeWidth="2" opacity="0.45" />
-          {[
-            { x: 528, y: 211, fill: "#C8552E" },
-            { x: 556, y: 216, fill: "#E3A72F" },
-            { x: 584, y: 218, fill: "#2E6B4F" },
-            { x: 612, y: 216, fill: "#E88A63" },
-            { x: 640, y: 211, fill: "#2E6B4F" }
-          ].map((b) => (
-            <path key={b.x} d={`M${b.x} ${b.y} h16 l-8 13 Z`} fill={b.fill} />
-          ))}
-          {/* Estanterías laterales con cajas y botes etiquetados */}
-          {[240, 262].map((y) => (
-            <g key={y}>
-              <rect x="514" y={y} width="58" height="5" rx="2.5" fill="#1E4634" />
-              <rect x="628" y={y} width="58" height="5" rx="2.5" fill="#1E4634" />
-            </g>
-          ))}
-          {[
-            { x: 518, y: 222, w: 14, h: 18, fill: "#C8552E" },
-            { x: 536, y: 226, w: 11, h: 14, fill: "#E3A72F" },
-            { x: 551, y: 220, w: 16, h: 20, fill: "#2E6B4F" },
-            { x: 518, y: 246, w: 12, h: 16, fill: "#E3A72F" },
-            { x: 534, y: 242, w: 16, h: 20, fill: "#E88A63" },
-            { x: 554, y: 248, w: 11, h: 14, fill: "#1E4634" },
-            { x: 632, y: 224, w: 13, h: 16, fill: "#2E6B4F" },
-            { x: 649, y: 220, w: 16, h: 20, fill: "#E3A72F" },
-            { x: 669, y: 226, w: 12, h: 14, fill: "#C8552E" },
-            { x: 632, y: 244, w: 16, h: 18, fill: "#E88A63" },
-            { x: 652, y: 248, w: 11, h: 14, fill: "#1E4634" },
-            { x: 667, y: 242, w: 15, h: 20, fill: "#2E6B4F" }
-          ].map((caja) => (
-            <g key={`${caja.x}-${caja.y}`}>
-              <rect x={caja.x} y={caja.y} width={caja.w} height={caja.h} rx="2.5" fill={caja.fill} />
-              <path
-                d={`M${caja.x + 2.5} ${caja.y + caja.h / 2} H${caja.x + caja.w - 2.5}`}
-                stroke="#FFFDF8"
-                strokeWidth="2"
-                strokeLinecap="round"
-                opacity="0.55"
-              />
-            </g>
-          ))}
-          {/* Lámpara colgante encendida */}
-          <circle cx="600" cy="240" r="34" fill="#E3A72F" opacity="0.22" />
-          <circle cx="600" cy="240" r="20" fill="#E3A72F" opacity="0.28" />
-          <path d="M600 196 V216" stroke="#143327" strokeWidth="3" strokeLinecap="round" />
-          <path d="M585 232 L592 216 H608 L615 232 Z" fill="#E3A72F" />
-          <rect x="582" y="230" width="36" height="6" rx="3" fill="#A8431F" />
-          <circle cx="600" cy="241" r="6" fill="#FFFDF8" />
-          {/* Mostrador con cajas, registradora y planta */}
-          <rect x="516" y="278" width="168" height="22" fill="#1E4634" />
-          <rect x="510" y="270" width="180" height="10" rx="5" fill="#C8552E" />
-          {[552, 600, 648].map((x) => (
-            <path key={x} d={`M${x} 286 V296`} stroke="#143327" strokeWidth="3" strokeLinecap="round" />
-          ))}
-          <rect x="524" y="254" width="22" height="16" rx="3" fill="#E3A72F" />
-          <rect x="529" y="242" width="15" height="12" rx="2" fill="#E88A63" />
-          <rect x="588" y="256" width="27" height="14" rx="3" fill="#FFFDF8" stroke="#DCC9A8" strokeWidth="2" />
-          <rect x="594" y="244" width="16" height="12" rx="2" fill="#2E6B4F" />
-          <ellipse cx="652" cy="254" rx="5" ry="11" fill="#2E6B4F" transform="rotate(-24 652 254)" />
-          <ellipse cx="662" cy="250" rx="5" ry="12" fill="#1E4634" />
-          <ellipse cx="672" cy="254" rx="5" ry="11" fill="#2E6B4F" transform="rotate(24 672 254)" />
-          <path d="M650 262 H674 L670 270 H654 Z" fill="#C8552E" />
-          {/* Brillo del cristal */}
-          <polygon points="528,300 572,196 594,196 552,300" fill="#FFFDF8" opacity="0.13" />
-          <polygon points="636,300 668,226 680,226 652,300" fill="#FFFDF8" opacity="0.1" />
+        {/* Calle Eixample elegida por el usuario, generada por
+            separado edificio a edificio y compuesta en capas:
+            casa izquierda con su puerta, tienda central con
+            escaparate y toldo, y casa derecha con su puerta.
+            Cada pieza es un WebP optimizado incrustado en un SVG
+            con nombre nuevo (la caché inmutable de un año impide
+            reutilizar nombres). Tras las puertas de las casas el
+            interior va pintado cálido en la propia pieza, para
+            que al abrirse se vea la luz de dentro */}
+        <image href="/images/casa-izq-eixample-faq.svg" x="168" y="8" width="244" height="378" />
+        <image href="/images/tienda-eixample-faq.svg" x="412" y="8" width="380" height="378" />
+        <image href="/images/casa-der-eixample-faq.svg" x="792" y="8" width="241" height="378" />
+        {/* Pájaros y hojas al viento, sobre las fachadas */}
+        <g data-pajaro transform="translate(-80 0)" stroke="#1E4634" strokeWidth="4" fill="none" strokeLinecap="round">
+          <path d="M0 62 q12 -12 24 0 q12 -12 24 0" />
+          <path d="M56 44 q9 -9 18 0 q9 -9 18 0" />
+        </g>
+        <g fill="#C8552E">
+          <path data-hoja d="M300 60 q14 4 12 18 q-14 -2 -12 -18" />
+          <path data-hoja d="M820 44 q14 4 12 18 q-14 -2 -12 -18" fill="#E3A72F" />
+          <path data-hoja d="M560 70 q14 4 12 18 q-14 -2 -12 -18" fill="#2A5A43" />
+        </g>
+        {/* Gotas de riego sobre las macetas del balcón central */}
+        <g data-escena="gotas" opacity="0" fill="#7FA08C">
+          <circle cx="500" cy="92" r="4" />
+          <circle cx="540" cy="84" r="4" />
+          <circle cx="580" cy="92" r="4" />
+          <circle cx="620" cy="84" r="4" />
+          <circle cx="655" cy="92" r="4" />
+        </g>
+        {/* Persiana de la tienda que sube sobre el escaparate de
+            la pieza central, con su cartelito del sol */}
+        <clipPath id="escaparate-barrio">
+          <rect x="452" y="214" width="222" height="143" />
+        </clipPath>
+        <g clipPath="url(#escaparate-barrio)">
           <g data-escena="persiana">
-              <rect x="505" y="196" width="190" height="104" fill="#2A5A43" />
-              {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-                <g key={i}>
-                  <rect x="505" y={202 + i * 12} width="190" height="2.5" fill="#FFFDF8" opacity="0.16" />
-                  <rect x="505" y={210 + i * 12} width="190" height="3.5" fill="#143327" opacity="0.5" />
-                </g>
-              ))}
-              <path d="M568 196 V288 M632 196 V288" stroke="#143327" strokeWidth="2" opacity="0.22" />
-              <path d="M582 232 L590 250 M618 232 L610 250" stroke="#143327" strokeWidth="2" strokeLinecap="round" />
-              <rect x="576" y="248" width="48" height="36" rx="7" fill="#FFFDF8" stroke="#DCC9A8" strokeWidth="2.5" />
-              <circle cx="600" cy="266" r="9" fill="#E3A72F" />
-              <path d="M600 252 v4 M600 276 v4 M586 266 h4 M610 266 h4 M590 256 l3 3 M610 256 l-3 3" stroke="#C8552E" strokeWidth="2.5" strokeLinecap="round" />
-              <rect x="505" y="286" width="190" height="14" fill="#1E4634" />
-              <rect x="505" y="286" width="190" height="3" fill="#E3A72F" opacity="0.85" />
-              <rect x="582" y="290" width="36" height="7" rx="3.5" fill="#143327" />
-            </g>
+            <rect x="452" y="214" width="222" height="143" fill="#2A5A43" />
+            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+              <g key={i}>
+                <rect x="452" y={220 + i * 13} width="222" height="2.5" fill="#FFFDF8" opacity="0.16" />
+                <rect x="452" y={228 + i * 13} width="222" height="3.5" fill="#143327" opacity="0.5" />
+              </g>
+            ))}
+            <path d="M526 214 V343 M600 214 V343" stroke="#143327" strokeWidth="2" opacity="0.22" />
+            <path d="M545 252 L553 270 M581 252 L573 270" stroke="#143327" strokeWidth="2" strokeLinecap="round" />
+            <rect x="539" y="268" width="48" height="36" rx="7" fill="#FFFDF8" stroke="#DCC9A8" strokeWidth="2.5" />
+            <circle cx="563" cy="286" r="9" fill="#E3A72F" />
+            <path d="M563 272 v4 M563 296 v4 M549 286 h4 M577 286 h4 M553 276 l3 3 M573 276 l-3 3" stroke="#C8552E" strokeWidth="2.5" strokeLinecap="round" />
+            <rect x="452" y="341" width="222" height="16" fill="#1E4634" />
+            <rect x="452" y="341" width="222" height="3" fill="#E3A72F" opacity="0.85" />
+            <rect x="545" y="346" width="36" height="7" rx="3.5" fill="#143327" />
           </g>
-          <rect x="500" y="192" width="7" height="108" rx="3.5" fill="#143327" />
-          <rect x="693" y="192" width="7" height="108" rx="3.5" fill="#143327" />
-          <rect x="494" y="298" width="212" height="9" rx="4.5" fill="#1E4634" />
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <path
-              key={i}
-              d={`M${497 + i * 34.5} 196 h34.5 l-6 24 h-22.5 Z`}
-              fill={i % 2 === 0 ? "#C8552E" : "#FAF3E7"}
-              stroke="#1E4634"
-              strokeWidth="2"
-            />
-          ))}
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <path
-              key={i}
-              d={`M${503 + i * 34.5} 220 a11.25 8 0 0 0 22.5 0`}
-              fill={i % 2 === 0 ? "#C8552E" : "#FAF3E7"}
-              stroke="#1E4634"
-              strokeWidth="2"
-            />
-          ))}
-          <rect x="491" y="186" width="218" height="12" rx="6" fill="#1E4634" />
-          <rect x="491" y="186" width="218" height="4" rx="2" fill="#2E6B4F" />
-          {/* Rótulo con toldito dibujado, sin palabras */}
-          <rect x="522" y="160" width="156" height="24" rx="8" fill="#FFFDF8" stroke="#DCC9A8" strokeWidth="2.5" />
-          <circle cx="540" cy="172" r="4" fill="#E3A72F" />
-          <circle cx="660" cy="172" r="4" fill="#E3A72F" />
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <path
-              key={i}
-              d={`M${576 + i * 8} 166 h8 l-1.5 7 h-5 Z`}
-              fill={i % 2 === 0 ? "#C8552E" : "#FAF3E7"}
-              stroke="#A8431F"
-              strokeWidth="1"
-            />
-          ))}
-          <rect x="588" y="176" width="24" height="4" rx="2" fill="#2E6B4F" />
-          <g data-escena="abierto" opacity="0">
-            <rect x="552" y="252" width="96" height="34" rx="9" fill="#1E4634" />
-            <text x="600" y="275" textAnchor="middle" fontSize="19" fontWeight="700" fill="#FAF3E7" fontFamily="inherit">
-              ABIERTO
-            </text>
-          </g>
+        </g>
+        {/* Toldo de la tienda, extraído de la misma imagen, sobre
+            la persiana para que esta se recoja tras él */}
+        <image href="/images/toldo-eixample-faq.svg" x="412" y="168" width="288" height="55" />
+        <g data-escena="abierto" opacity="0">
+          <rect x="515" y="292" width="96" height="34" rx="9" fill="#1E4634" />
+          <text x="563" y="315" textAnchor="middle" fontSize="19" fontWeight="700" fill="#FAF3E7" fontFamily="inherit">
+            ABIERTO
+          </text>
         </g>
         {/* Recorte de umbral del gato: su rectángulo se mueve por
             fases (salida, paseo, entrada) para ocultar la parte
@@ -451,24 +285,24 @@ export function EscenaBarrio({ className }: { className?: string }) {
             por los bordes de la puerta. Va en un grupo estático
             envolvente, no en el grupo que GSAP desplaza */}
         <clipPath id="umbral-gato">
-          <rect data-escena="recorte-gato" x="0" y="0" width="1073" height="340" />
+          <rect data-escena="recorte-gato" x="0" y="0" width="1018" height="430" />
         </clipPath>
         {/* Luz cálida interior de los portales, tras el gato */}
-        <path data-escena="luz-izq" d="M127 300 v-46 a18 18 0 0 1 36 0 v46 Z" fill="#E3A72F" opacity="0" />
-        <path data-escena="luz-der" d="M1037 300 v-46 a18 18 0 0 1 36 0 v46 Z" fill="#E3A72F" opacity="0" />
+        <rect data-escena="luz-izq" x="320" y="215" width="42" height="155" fill="#E3A72F" opacity="0" />
+        <rect data-escena="luz-der" x="976" y="233" width="42" height="137" fill="#E3A72F" opacity="0" />
         {/* Gato pequeño que sale de la casa de la derecha, camina
             por delante de las fachadas, visible entero durante
             todo el paseo, y entra en la de la izquierda. Va tras
             las puertas (que se dibujan después): oculto dentro de
             casa con la puerta cerrada, sale cuando esta se abre
             con su luz interior y queda tapado al entrar y
-            cerrarse, sin atravesar paredes. La farola y las
-            macetas, dibujadas después, le dan profundidad. El
+            cerrarse, sin atravesar paredes. Los olivos en maceta
+            de la propia imagen le dan profundidad. El
             recorte de umbral (grupo estático envolvente) oculta
             la parte que ya cruzó la puerta */}
         <g clipPath="url(#umbral-gato)">
-        <g data-escena="gato" transform="translate(-45 0)">
-          <g transform="translate(1120 296) scale(0.72)">
+        <g data-escena="gato" transform="translate(-123 0)">
+          <g transform="translate(1120 376) scale(0.72)">
             <ellipse cx="0" cy="1" rx="34" ry="4" fill="#122E21" opacity="0.16" />
             {/* Gato 4 elegido por el usuario (gris atigrado con
                 pañuelo terracota), redibujado en SVG con patas
@@ -526,47 +360,26 @@ export function EscenaBarrio({ className }: { className?: string }) {
           </g>
         </g>
         </g>
-        {/* Puertas de los portales, sobre el gato: se abren solas
-            al salir y al entrar, con marco, cuarterones y pomo */}
+        {/* Puertas de las casas, sobre el gato: hojas extraídas
+            de la misma imagen Eixample, se abren solas al salir
+            y al entrar sin que el gato toque el pomo */}
         <g data-escena="puerta-izq">
-          <path d="M127 300 v-46 a18 18 0 0 1 36 0 v46 Z" fill="#2E6B4F" stroke="#143327" strokeWidth="2.5" />
-          <rect x="134" y="262" width="22" height="14" rx="3" fill="none" stroke="#143327" strokeWidth="2" opacity="0.55" />
-          <rect x="134" y="281" width="22" height="14" rx="3" fill="none" stroke="#143327" strokeWidth="2" opacity="0.55" />
-          <circle cx="157" cy="279" r="3.5" fill="#E3A72F" />
+          <image href="/images/puerta-izq-eixample-faq.svg" x="320" y="215" width="42" height="155" />
         </g>
         <g data-escena="puerta-der">
-          <path d="M1037 300 v-46 a18 18 0 0 1 36 0 v46 Z" fill="#2E6B4F" stroke="#143327" strokeWidth="2.5" />
-          <rect x="1044" y="262" width="22" height="14" rx="3" fill="none" stroke="#143327" strokeWidth="2" opacity="0.55" />
-          <rect x="1044" y="281" width="22" height="14" rx="3" fill="none" stroke="#143327" strokeWidth="2" opacity="0.55" />
-          <circle cx="1043" cy="279" r="3.5" fill="#E3A72F" />
+          <image href="/images/puerta-der-eixample-faq.svg" x="976" y="233" width="42" height="137" />
         </g>
-        {/* Farola y macetas a pie de fachada */}
-        <g>
-          <path d="M452 300 V222 M452 222 q0 -14 16 -14" fill="none" stroke="#143327" strokeWidth="5" strokeLinecap="round" />
-          <circle cx="472" cy="214" r="17" fill="#E3A72F" opacity="0.3" />
-          <path d="M462 208 h20 l-4 14 h-12 Z" fill="#1E4634" />
-          <circle cx="472" cy="216" r="5" fill="#E3A72F" />
-          <ellipse cx="478" cy="282" rx="6" ry="13" fill="#2E6B4F" transform="rotate(-18 478 282)" />
-          <ellipse cx="490" cy="278" rx="6" ry="14" fill="#1E4634" />
-          <path d="M472 292 h36 l-5 10 h-26 Z" fill="#C8552E" />
-          <ellipse cx="716" cy="282" rx="6" ry="13" fill="#2E6B4F" transform="rotate(18 716 282)" />
-          <ellipse cx="704" cy="278" rx="6" ry="14" fill="#1E4634" />
-          <path d="M686 292 h36 l-5 10 h-26 Z" fill="#C8552E" />
-        </g>
-        {/* Calle */}
-        <rect y="296" width="1200" height="10" fill="#DCC9A8" />
-        <path d="M0 296 h1200" stroke="#B99B6B" strokeWidth="2" />
-        {[60, 180, 300, 420, 540, 660, 780, 900, 1020, 1140].map((x) => (
-          <path key={x} d={`M${x} 296 v10`} stroke="#B99B6B" strokeWidth="2" opacity="0.7" />
-        ))}
-        <rect y="306" width="1200" height="34" fill="#1E4634" />
-        <path d="M0 320 h1200" stroke="#FAF3E7" strokeWidth="4" strokeDasharray="36 28" opacity="0.7" />
+        {/* Calle: la acera la trae la propia imagen; debajo, el
+            asfalto por donde pasan camión y Vespa */}
+        <rect y="386" width="1200" height="44" fill="#1E4634" />
+        <path d="M0 386 h1200" stroke="#B99B6B" strokeWidth="3" />
+        <path d="M0 408 h1200" stroke="#FAF3E7" strokeWidth="4" strokeDasharray="36 28" opacity="0.7" />
         {/* Furgoneta de mudanzas con el mismo diseño detallado que la
             de «Mi caso real» (ObjetosBarrio), ruedas en la calle.
             Escala 0,70: 207 de largo × 125 de alto en la escena,
             claramente mayor que la Vespa con conductor (104 × 98) */}
         <g data-escena="furgoneta" transform="translate(-340 0)">
-          <g transform="translate(-102 190.8) scale(0.7)">
+          <g transform="translate(-102 280.8) scale(0.7)">
             <ellipse cx="165" cy="202" rx="142" ry="11" fill="#1E4634" opacity="0.14" />
             <g data-carroceria>
               {/* Cajas de cartón sobre el techo y baca */}
@@ -619,16 +432,16 @@ export function EscenaBarrio({ className }: { className?: string }) {
             el anterior, vespa-faq.svg, quedó cacheado sin conductor
             en los navegadores por el immutable de un año). 104 de
             largo × 98 de alto en la
-            escena, ruedas apoyadas en el asfalto (y=328): la mitad
+            escena, ruedas apoyadas en el asfalto (y=418): la mitad
             del largo del camión (207 × 125) y claramente más baja
             aun con el conductor. Estelas traseras y vibración del
             motor para compensar que las ruedas de la imagen no
             giran */}
         <g data-escena="vespa" transform="translate(-190 0)">
-          <ellipse cx="69" cy="329" rx="48" ry="4" fill="#122E21" opacity="0.22" />
+          <ellipse cx="69" cy="419" rx="48" ry="4" fill="#122E21" opacity="0.22" />
           <g data-cuerpo-vespa>
-            <path d="M-16 282 h26 M-22 297 h30 M-14 312 h24" stroke="#FAF3E7" strokeWidth="3" strokeLinecap="round" opacity="0.45" />
-            <image href="/images/vespa-conductor-faq.svg" x="17" y="230.9" width="104" height="97.5" />
+            <path d="M-16 372 h26 M-22 387 h30 M-14 402 h24" stroke="#FAF3E7" strokeWidth="3" strokeLinecap="round" opacity="0.45" />
+            <image href="/images/vespa-conductor-faq.svg" x="17" y="320.9" width="104" height="97.5" />
           </g>
         </g>
       </svg>
