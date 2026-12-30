@@ -1148,3 +1148,16 @@ body { background: #FAF3E7; color: #1E4634; }
     }
   }
 }
+
+/* Confeti de papelitos tras enviar el formulario: solo transform/opacity,
+   y solo si no hay reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .confeti-papelito {
+    animation: confeti-cae 2.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    animation-delay: var(--retraso, 0s);
+  }
+  @keyframes confeti-cae {
+    from { transform: translate3d(0, -12px, 0) rotate(0deg); opacity: 1; }
+    to { transform: translate3d(var(--deriva, 0px), 190px, 0) rotate(var(--giro, 320deg)); opacity: 0; }
+  }
+}

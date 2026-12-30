@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useState, type CSSProperties, type FormEvent } from "react";
 import { contactoSchema } from "@/lib/contacto";
 
 type Estado = "idle" | "enviando" | "ok" | "error";
@@ -9,6 +9,32 @@ type Estado = "idle" | "enviando" | "ok" | "error";
 const campo =
   "w-full rounded-xl border border-borde bg-papel px-4 py-3 text-verde placeholder:text-texto-suave/70 focus:outline-none focus:ring-[3px] focus:ring-verde/40";
 const etiqueta = "mb-1.5 block text-sm font-semibold text-verde";
+
+
+const coloresConfeti = ["#C8552E", "#E3A72F", "#1E4634", "#A8431F"];
+
+/** Papelitos en colores de la paleta, solo tras un envío correcto. */
+function Confeti() {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+      {Array.from({ length: 36 }, (_, i) => (
+        <span
+          key={i}
+          className="confeti-papelito absolute top-0 block h-2.5 w-1.5 rounded-[2px]"
+          style={
+            {
+              left: `${(i * 37) % 100}%`,
+              background: coloresConfeti[i % coloresConfeti.length],
+              "--deriva": `${((i * 53) % 90) - 45}px`,
+              "--giro": `${240 + ((i * 71) % 360)}deg`,
+              "--retraso": `${(i % 9) * 0.09}s`
+            } as CSSProperties
+          }
+        />
+      ))}
+    </div>
+  );
+}
 
 export function ContactForm() {
   const [estado, setEstado] = useState<Estado>("idle");
@@ -57,7 +83,8 @@ export function ContactForm() {
 
   if (estado === "ok") {
     return (
-      <div role="status" className="rounded-3xl border border-borde bg-papel p-8">
+      <div role="status" className="relative overflow-hidden rounded-3xl border border-borde bg-papel p-8">
+        <Confeti />
         <p className="font-display text-2xl text-verde">Mensaje enviado. Gracias.</p>
         <p className="mt-2 text-texto-suave">
           Lo leo yo y te respondo al email que me has dejado. Sin compromiso.
