@@ -459,8 +459,12 @@ export function EscenaBarrio({ className }: { className?: string }) {
         {/* Gato pequeño que sale de la casa de la derecha, se cuela
             por detrás de los edificios y entra en la de la izquierda:
             el recorte solo lo deja ver en los huecos entre fachadas
-            y en los portales, nunca sobre una fachada */}
-        <g data-escena="gato" transform="translate(-65 0)" clipPath="url(#paso-gato)">
+            y en los portales, nunca sobre una fachada. El recorte va
+            en un grupo estático envolvente: si va en el grupo que
+            GSAP desplaza, el recorte viaja con el gato, su posición
+            relativa nunca cambia y el gato queda invisible siempre */}
+        <g clipPath="url(#paso-gato)">
+        <g data-escena="gato" transform="translate(-65 0)">
           <g transform="translate(1120 296) scale(0.72)">
             <ellipse cx="0" cy="1" rx="34" ry="4" fill="#122E21" opacity="0.16" />
             {/* Patas lejanas, en tono más claro */}
@@ -479,6 +483,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
             <path data-pata-gato data-fase="0" d="M-25 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
             <path data-pata-gato data-fase="1" d="M23 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
           </g>
+        </g>
         </g>
         {/* Puertas de los portales, sobre el gato: se abren solas
             al salir y al entrar, con marco, cuarterones y pomo */}
