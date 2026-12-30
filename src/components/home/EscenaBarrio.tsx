@@ -316,13 +316,24 @@ export function EscenaBarrio({ className }: { className?: string }) {
   );
 
   return (
-    <div ref={ref} className={className} aria-hidden>
+    <div ref={ref} className={`relative ${className ?? ""}`} aria-hidden>
+      {/* Escena separada en capas SVG superpuestas en el mismo
+          orden de pintado de siempre: las estáticas (cielo,
+          edificios, interior, toldo, farola y calle) no se
+          repintan por fotograma y cada capa animada (sol,
+          pájaros y hojas, gotas, persiana, gato y puertas,
+          vehículos) repinta solo lo suyo. La primera capa
+          reserva la altura; el resto va absoluto encima */}
       <svg viewBox="0 0 1200 340" className="block aspect-[60/17] h-auto w-full" focusable="false" preserveAspectRatio="xMidYMid slice">
         <rect width="1200" height="340" fill="#FAF3E7" />
+      </svg>
+      <svg viewBox="0 0 1200 340" className="absolute inset-0 block h-full w-full [transform:translateZ(0)]" focusable="false" preserveAspectRatio="xMidYMid slice">
         <g data-escena="sol">
           <circle cx="150" cy="128" r="46" fill="#E3A72F" opacity="0.35" />
           <circle cx="150" cy="128" r="32" fill="#E3A72F" />
         </g>
+      </svg>
+      <svg viewBox="0 0 1200 340" className="absolute inset-0 block h-full w-full" focusable="false" preserveAspectRatio="xMidYMid slice">
         {/* Montaña al fondo */}
         <path d="M0 300 V196 C160 168 300 138 470 134 C640 130 760 162 920 168 C1040 172 1120 186 1200 194 V300 Z" fill="#7FA08C" />
         {/* Edificios del barrio con balcones y macetas */}
@@ -502,6 +513,9 @@ export function EscenaBarrio({ className }: { className?: string }) {
             <rect x="1126" y="158" width="12" height="48" rx="3" />
           </g>
           <path d="M60 108 L145 76 L230 108 M492 84 L600 48 L708 84 M970 116 L1055 86 L1140 116" fill="none" stroke="#7A3418" strokeWidth="4" opacity="0.45" />
+        </g>
+      </svg>
+      <svg viewBox="0 0 1200 340" className="absolute inset-0 block h-full w-full [transform:translateZ(0)]" focusable="false" preserveAspectRatio="xMidYMid slice">
           {/* Pájaros y hojas al viento */}
           {/* Pájaros con las alas separadas: cada ala gira desde el
               cuerpo en sentido contrario a su pareja, aleteo suave */}
@@ -541,6 +555,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
               <path d="M0 0 q-4 3 -7 3" fill="none" stroke="#7A3418" strokeWidth="2" strokeLinecap="round" />
             </g>
           ))}
+      </svg>
+      <svg viewBox="0 0 1200 340" className="absolute inset-0 block h-full w-full" focusable="false" preserveAspectRatio="xMidYMid slice">
           {/* Cornisas, marcos con cruceta y alféizares */}
           <g>
             <rect x="34" y="116" width="222" height="9" rx="4" fill="#DCC9A8" />
@@ -617,6 +633,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
             <circle cx="603" cy="126" r="7" fill="#E3A72F" />
             <circle cx="662" cy="132" r="6" fill="#C8552E" />
           </g>
+      </svg>
+      <svg viewBox="0 0 1200 340" className="absolute inset-0 block h-full w-full [transform:translateZ(0)]" focusable="false" preserveAspectRatio="xMidYMid slice">
           <g data-escena="gotas" opacity="0" fill="#7FA08C">
             <circle cx="553" cy="112" r="4" />
             <circle cx="578" cy="104" r="4" />
@@ -624,6 +642,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
             <circle cx="628" cy="104" r="4" />
             <circle cx="653" cy="112" r="4" />
           </g>
+      </svg>
+      <svg viewBox="0 0 1200 340" className="absolute inset-0 block h-full w-full" focusable="false" preserveAspectRatio="xMidYMid slice">
           {/* Tienda con toldo y persiana que sube */}
           <rect x="505" y="196" width="190" height="104" fill="#E3A72F" opacity="0.3" />
           <clipPath id="escaparate-barrio">
@@ -729,6 +749,13 @@ export function EscenaBarrio({ className }: { className?: string }) {
           {/* Brillo del cristal */}
           <polygon points="528,300 572,196 594,196 552,300" fill="#FFFDF8" opacity="0.13" />
           <polygon points="636,300 668,226 680,226 652,300" fill="#FFFDF8" opacity="0.1" />
+          </g>
+      </svg>
+      <svg viewBox="0 0 1200 340" className="absolute inset-0 block h-full w-full [transform:translateZ(0)]" focusable="false" preserveAspectRatio="xMidYMid slice">
+          <clipPath id="escaparate-persiana">
+            <rect x="505" y="196" width="190" height="104" />
+          </clipPath>
+          <g clipPath="url(#escaparate-persiana)">
           <g data-escena="persiana">
               <rect x="505" y="196" width="190" height="104" fill="#2A5A43" />
               {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
@@ -757,6 +784,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
               ))}
             </g>
           </g>
+      </svg>
+      <svg viewBox="0 0 1200 340" className="absolute inset-0 block h-full w-full" focusable="false" preserveAspectRatio="xMidYMid slice">
           {/* Pilastras del escaparate con capitel y basa, guías de
               la persiana y peldaño de piedra a la entrada */}
           {[494, 694].map((x) => (
@@ -827,7 +856,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
               strokeLinecap="round"
             />
           ))}
-        </g>
+      </svg>
+      <svg viewBox="0 0 1200 340" className="absolute inset-0 block h-full w-full [transform:translateZ(0)]" focusable="false" preserveAspectRatio="xMidYMid slice">
         {/* Recorte de umbral del gato: su rectángulo se mueve por
             fases (salida, paseo, entrada) para ocultar la parte
             del gato que ya está dentro de casa y que nada asome
@@ -922,6 +952,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
           <path d="M145 221 a27 27 0 0 1 27 27 v52 h-9 v-46 a18 18 0 0 0 -18 -18 Z" />
           <path d="M1055 221 a27 27 0 0 1 27 27 v52 h-9 v-46 a18 18 0 0 0 -18 -18 Z" />
         </g>
+      </svg>
+      <svg viewBox="0 0 1200 340" className="absolute inset-0 block h-full w-full" focusable="false" preserveAspectRatio="xMidYMid slice">
         {/* Farola y macetas a pie de fachada */}
         <g>
           <path d="M452 300 V222 M452 222 q0 -14 16 -14" fill="none" stroke="#143327" strokeWidth="5" strokeLinecap="round" />
@@ -943,6 +975,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
         ))}
         <rect y="306" width="1200" height="34" fill="#1E4634" />
         <path d="M0 320 h1200" stroke="#FAF3E7" strokeWidth="4" strokeDasharray="36 28" opacity="0.7" />
+      </svg>
+      <svg viewBox="0 0 1200 340" className="absolute inset-0 block h-full w-full [transform:translateZ(0)]" focusable="false" preserveAspectRatio="xMidYMid slice">
         {/* Furgoneta de mudanzas con el mismo diseño detallado que la
             de «Mi caso real» (ObjetosBarrio), ruedas en la calle.
             Escala 0,70: 207 de largo × 125 de alto en la escena,
