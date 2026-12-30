@@ -34,6 +34,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
       const recorteGato = q("recorte-gato");
       const puertaDer = q("puerta-der");
       const puertaIzq = q("puerta-izq");
+      const marcoIda = [q("marco-trasero-ida"), q("marco-delantero-ida")];
+      const marcoVuelta = [q("marco-trasero-vuelta"), q("marco-delantero-vuelta")];
       const luzDer = q("luz-der");
       const luzIzq = q("luz-izq");
       const furgoneta = q("furgoneta");
@@ -75,8 +77,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
         // cierran tras él. Cruza por delante de las fachadas,
         // visible entero, a 90 u/s en ambos sentidos. El recorte
         // de umbral oculta la parte del gato que ya está dentro de
-        // casa (a la derecha de x=1073, a la izquierda de x=127,
-        // las jambas de cada portal) y el recorrido llega hasta
+        // casa (a la derecha de x=1082, a la izquierda de x=118,
+        // los bordes exteriores de cada marco) y el recorrido llega hasta
         // dentro del todo en ambas casas; en cuanto la cola cruza
         // el umbral el gato se apaga, para que ni se le vea un
         // ratito detrás de la puerta ni asome nada por los bordes
@@ -85,11 +87,18 @@ export function EscenaBarrio({ className }: { className?: string }) {
         // puerta se abre del todo antes de que el gato llegue al
         // portal y se cierra cuando la cola ya cruzó, para que
         // nunca camine contra la hoja ni quede partido por ella:
-        // la hoja va tras el gato y el marco del arco sobre él,
-        // así cruza el hueco con la profundidad consistente.
+        // la hoja va tras el gato y el marco va partido en sus
+        // dos lados, uno tras el gato y otro sobre él según el
+        // sentido del cruce: el primer lado que se encuentra
+        // queda por detrás del gato y el segundo lo tapa, así
+        // pasa entre los dos lados del marco con la profundidad
+        // correcta en los cuatro cruces. Al girar dentro de
+        // casa se intercambian los lados.
         .fromTo(puertaDer, { scaleX: 1, skewY: 0, transformOrigin: "0% 50%" }, { scaleX: 0.14, skewY: -5, duration: 0.8 }, 3.3)
         .fromTo(luzDer, { opacity: 0 }, { opacity: 0.95, duration: 0.8 }, 3.3)
-        .set(recorteGato, { attr: { x: 0, width: 1073 } }, 0)
+        .set(recorteGato, { attr: { x: 0, width: 1082 } }, 0)
+        .set(marcoIda, { opacity: 1 }, 0)
+        .set(marcoVuelta, { opacity: 0 }, 0)
         .set(gatoGiro, { scaleX: 1, svgOrigin: "1120 296" }, 0)
         // Oculto dentro de casa hasta que la puerta se abre del
         // todo y empieza a salir: sin esto, al recargar se le
@@ -102,7 +111,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
         .set(recorteGato, { attr: { x: 0, width: 1200 } }, 5.1)
         .to(puertaDer, { scaleX: 1, skewY: 0, duration: 0.8 }, 5.2)
         .to(luzDer, { opacity: 0, duration: 0.8 }, 5.2)
-        .set(recorteGato, { attr: { x: 127, width: 1073 } }, 13.2)
+        .set(recorteGato, { attr: { x: 118, width: 1082 } }, 13.2)
         .fromTo(puertaIzq, { scaleX: 1, skewY: 0, transformOrigin: "100% 50%" }, { scaleX: 0.14, skewY: 5, duration: 0.8 }, 13.0)
         .fromTo(luzIzq, { opacity: 0 }, { opacity: 0.95, duration: 0.8 }, 13.0)
         .to(puertaIzq, { scaleX: 1, skewY: 0, duration: 0.8 }, 15.15)
@@ -114,7 +123,12 @@ export function EscenaBarrio({ className }: { className?: string }) {
         // de la derecha, su origen. Las puertas se abren solas
         // en cada salida y llegada
         .set(gatoGiro, { scaleX: -1, svgOrigin: "1120 296" }, 16.4)
-        .set(recorteGato, { attr: { x: 127, width: 1073 } }, 16.4)
+        .set(recorteGato, { attr: { x: 118, width: 1082 } }, 16.4)
+        // Dentro de casa y girado: se intercambian los lados
+        // del marco para la vuelta sin que se note, porque las
+        // dos mitades tienen la misma forma y color
+        .set(marcoIda, { opacity: 0 }, 16.4)
+        .set(marcoVuelta, { opacity: 1 }, 16.4)
         .fromTo(puertaIzq, { scaleX: 1, skewY: 0, transformOrigin: "100% 50%" }, { scaleX: 0.14, skewY: 5, duration: 0.8 }, 16.2)
         .fromTo(luzIzq, { opacity: 0 }, { opacity: 0.95, duration: 0.8 }, 16.2)
         .set(gato, { opacity: 1 }, 16.4)
@@ -125,7 +139,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
         .set(recorteGato, { attr: { x: 0, width: 1200 } }, 18.0)
         .to(puertaIzq, { scaleX: 1, skewY: 0, duration: 0.8 }, 18.0)
         .to(luzIzq, { opacity: 0, duration: 0.8 }, 18.0)
-        .set(recorteGato, { attr: { x: 0, width: 1073 } }, 25.8)
+        .set(recorteGato, { attr: { x: 0, width: 1082 } }, 25.8)
         .fromTo(puertaDer, { scaleX: 1, skewY: 0, transformOrigin: "0% 50%" }, { scaleX: 0.14, skewY: -5, duration: 0.8 }, 26.4)
         .fromTo(luzDer, { opacity: 0 }, { opacity: 0.95, duration: 0.8 }, 26.4)
         .to(gato, { opacity: 0, duration: 0.2 }, 28.05)
@@ -133,6 +147,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
         .to(luzDer, { opacity: 0, duration: 0.8 }, 28.0)
         .set(gatoGiro, { scaleX: 1, svgOrigin: "1120 296" }, 29.4)
         .set(gato, { opacity: 0 }, 29.4)
+        .set(marcoIda, { opacity: 1 }, 29.4)
+        .set(marcoVuelta, { opacity: 0 }, 29.4)
         .to(persiana, { yPercent: 0, duration: 1.6 }, 29.6)
         .to(sol, { y: 26, duration: 2 }, 29.6);
 
@@ -827,7 +843,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
             por los bordes de la puerta. Va en un grupo estático
             envolvente, no en el grupo que GSAP desplaza */}
         <clipPath id="umbral-gato">
-          <rect data-escena="recorte-gato" x="0" y="0" width="1073" height="340" />
+          <rect data-escena="recorte-gato" x="0" y="0" width="1082" height="340" />
         </clipPath>
         {/* Luz cálida interior de los portales, tras el gato */}
         <path data-escena="luz-izq" d="M127 300 v-46 a18 18 0 0 1 36 0 v46 Z" fill="#E3A72F" opacity="0" />
@@ -835,8 +851,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
         {/* Gato pequeño que sale de la casa de la derecha, camina
             por delante de las fachadas, visible entero durante
             todo el paseo, y entra en la de la izquierda. Va sobre
-            las hojas (dibujadas antes) y bajo el marco del arco
-            (dibujado después): oculto dentro de casa con la puerta
+            las hojas (dibujadas antes) y entre los dos lados del
+            marco del arco: oculto dentro de casa con la puerta
             cerrada, sale por el hueco cuando esta se abre con su
             luz interior y desaparece al cruzar el umbral, sin
             atravesar paredes ni quedar partido por la hoja ni por
@@ -860,6 +876,21 @@ export function EscenaBarrio({ className }: { className?: string }) {
           <rect x="1044" y="262" width="22" height="14" rx="3" fill="none" stroke="#143327" strokeWidth="2" opacity="0.55" />
           <rect x="1044" y="281" width="22" height="14" rx="3" fill="none" stroke="#143327" strokeWidth="2" opacity="0.55" />
           <circle cx="1043" cy="279" r="3.5" fill="#E3A72F" />
+        </g>
+        {/* Lado trasero de cada marco, tras el gato: en la ida
+            (hacia la izquierda) es el lado derecho de cada
+            portal, el primero que se encuentra el gato al salir
+            de la derecha y al entrar en la izquierda, y el gato
+            pasa por encima de él; en la vuelta es el izquierdo.
+            Las dos mitades tienen la misma forma y color, así
+            que intercambiarlas dentro de casa no se nota */}
+        <g data-escena="marco-trasero-ida" fill="#1E4634">
+          <path d="M145 221 a27 27 0 0 1 27 27 v52 h-9 v-46 a18 18 0 0 0 -18 -18 Z" />
+          <path d="M1055 221 a27 27 0 0 1 27 27 v52 h-9 v-46 a18 18 0 0 0 -18 -18 Z" />
+        </g>
+        <g data-escena="marco-trasero-vuelta" fill="#1E4634" opacity="0">
+          <path d="M118 300 v-52 a27 27 0 0 1 27 -27 v15 a18 18 0 0 0 -18 18 v46 Z" />
+          <path d="M1028 300 v-52 a27 27 0 0 1 27 -27 v15 a18 18 0 0 0 -18 18 v46 Z" />
         </g>
         <g clipPath="url(#umbral-gato)">
         {/* Opacidad 0 de partida: dentro de casa con la puerta
@@ -885,21 +916,21 @@ export function EscenaBarrio({ className }: { className?: string }) {
           </g>
         </g>
         </g>
-        {/* Marco de los arcos sobre el gato: el anillo entre el
-            arco exterior y el hueco de la puerta, para que al
-            cruzar nunca pinte sobre el marco ni se vea el corte
-            del recorte fuera del hueco; dentro del hueco y ya en
-            la acera se le ve entero */}
-        <path
-          fillRule="evenodd"
-          d="M118 300 v-52 a27 27 0 0 1 54 0 v52 Z M127 300 v-46 a18 18 0 0 1 36 0 v46 Z"
-          fill="#1E4634"
-        />
-        <path
-          fillRule="evenodd"
-          d="M1028 300 v-52 a27 27 0 0 1 54 0 v52 Z M1037 300 v-46 a18 18 0 0 1 36 0 v46 Z"
-          fill="#1E4634"
-        />
+        {/* Lado delantero de cada marco, sobre el gato: en la
+            ida es el lado izquierdo de cada portal, el segundo
+            que se encuentra, y lo tapa al cruzar; en la vuelta
+            es el derecho. Así el gato pasa entre los dos lados
+            del marco, nunca por detrás de todo ni por encima de
+            todo, y no se ve el corte del recorte fuera del
+            hueco */}
+        <g data-escena="marco-delantero-ida" fill="#1E4634">
+          <path d="M118 300 v-52 a27 27 0 0 1 27 -27 v15 a18 18 0 0 0 -18 18 v46 Z" />
+          <path d="M1028 300 v-52 a27 27 0 0 1 27 -27 v15 a18 18 0 0 0 -18 18 v46 Z" />
+        </g>
+        <g data-escena="marco-delantero-vuelta" fill="#1E4634" opacity="0">
+          <path d="M145 221 a27 27 0 0 1 27 27 v52 h-9 v-46 a18 18 0 0 0 -18 -18 Z" />
+          <path d="M1055 221 a27 27 0 0 1 27 27 v52 h-9 v-46 a18 18 0 0 0 -18 -18 Z" />
+        </g>
         {/* Farola y macetas a pie de fachada */}
         <g>
           <path d="M452 300 V222 M452 222 q0 -14 16 -14" fill="none" stroke="#143327" strokeWidth="5" strokeLinecap="round" />
