@@ -11,7 +11,8 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
  * Escena cotidiana de un barrio de Barcelona que se cuenta sola en
  * bucle tranquilo: amanece, sube la persiana de la tienda, se enciende
  * el cartel «ABIERTO», pasa una Vespa, riegan las macetas del balcón,
- * un gato pequeño se cuela por detrás de los edificios y la
+ * un gato pequeño sale de una casa, pasea por delante de las
+ * fachadas, entra en otra y la
  * furgoneta pasa por la calle. Solo transform/opacity;
  * se pausa fuera de pantalla y con reduced-motion queda el estado
  * final (tienda abierta, sin movimiento).
@@ -67,8 +68,8 @@ export function EscenaBarrio({ className }: { className?: string }) {
         .fromTo(gotas, { opacity: 0, y: -8 }, { opacity: 1, y: 16, duration: 1.1, repeat: 3, yoyo: true }, 5)
         // El gato sale de la casa de la derecha y entra en la de la
         // izquierda: las puertas se abren solas, con luz cálida
-        // interior, y se cierran tras él. Cruza por detrás de los
-        // edificios (recorte por huecos y portales) a 90 u/s.
+        // interior, y se cierran tras él. Cruza por delante de
+        // las fachadas, visible entero, a 90 u/s.
         .fromTo(puertaDer, { scaleX: 1, skewY: 0, transformOrigin: "0% 50%" }, { scaleX: 0.14, skewY: -5, duration: 0.8 }, 3.6)
         .fromTo(luzDer, { opacity: 0 }, { opacity: 0.95, duration: 0.8 }, 3.6)
         .fromTo(gato, { x: -65 }, { x: -975, duration: 10.1, ease: "none" }, 4.2)
@@ -112,7 +113,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
         repeat: -1,
         yoyo: true
       });
-      // Gato pequeño tras los edificios: patas en diagonal
+      // Gato pequeño por delante de las fachadas: patas en diagonal
       // (delantera cercana con trasera lejana y viceversa). A
       // escala 0,72 avanza 910 unidades en 10,1 s (90/s, más
       // lento por la perspectiva); cada pata barre
@@ -294,12 +295,6 @@ export function EscenaBarrio({ className }: { className?: string }) {
           </g>
           {/* Tienda con toldo y persiana que sube */}
           <rect x="505" y="196" width="190" height="104" fill="#E3A72F" opacity="0.3" />
-          <clipPath id="paso-gato">
-            <rect x="250" y="170" width="220" height="136" />
-            <rect x="730" y="170" width="220" height="136" />
-            <rect x="114" y="242" width="62" height="64" />
-            <rect x="1024" y="242" width="62" height="64" />
-          </clipPath>
           <clipPath id="escaparate-barrio">
             <rect x="505" y="196" width="190" height="104" />
           </clipPath>
@@ -441,14 +436,14 @@ export function EscenaBarrio({ className }: { className?: string }) {
         {/* Luz cálida interior de los portales, tras el gato */}
         <path data-escena="luz-izq" d="M127 300 v-46 a18 18 0 0 1 36 0 v46 Z" fill="#E3A72F" opacity="0" />
         <path data-escena="luz-der" d="M1037 300 v-46 a18 18 0 0 1 36 0 v46 Z" fill="#E3A72F" opacity="0" />
-        {/* Gato pequeño que sale de la casa de la derecha, se cuela
-            por detrás de los edificios y entra en la de la izquierda:
-            el recorte solo lo deja ver en los huecos entre fachadas
-            y en los portales, nunca sobre una fachada. El recorte va
-            en un grupo estático envolvente: si va en el grupo que
-            GSAP desplaza, el recorte viaja con el gato, su posición
-            relativa nunca cambia y el gato queda invisible siempre */}
-        <g clipPath="url(#paso-gato)">
+        {/* Gato pequeño que sale de la casa de la derecha, camina
+            por delante de las fachadas, visible entero durante
+            todo el paseo, y entra en la de la izquierda. Va tras
+            las puertas (que se dibujan después): oculto dentro de
+            casa con la puerta cerrada, sale cuando esta se abre
+            con su luz interior y queda tapado al entrar y
+            cerrarse, sin atravesar paredes. La farola y las
+            macetas, dibujadas después, le dan profundidad */}
         <g data-escena="gato" transform="translate(-65 0)">
           <g transform="translate(1120 296) scale(0.72)">
             <ellipse cx="0" cy="1" rx="34" ry="4" fill="#122E21" opacity="0.16" />
@@ -468,7 +463,6 @@ export function EscenaBarrio({ className }: { className?: string }) {
             <path data-pata-gato data-fase="0" d="M-25 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
             <path data-pata-gato data-fase="1" d="M23 -15 V1" stroke="#122E21" strokeWidth="6" strokeLinecap="round" />
           </g>
-        </g>
         </g>
         {/* Puertas de los portales, sobre el gato: se abren solas
             al salir y al entrar, con marco, cuarterones y pomo */}
