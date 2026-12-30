@@ -152,7 +152,7 @@ export function EscenaBarrio({ className }: { className?: string }) {
         .to(persiana, { yPercent: 0, duration: 1.6 }, 29.6)
         .to(sol, { y: 26, duration: 2 }, 29.6);
 
-      // Piezas articuladas: motor de la Vespa, patas y cola del gato,
+      // Piezas articuladas: motor de la Vespa, vaivén del gato,
       // pájaros y hojas. Cada una con su ritmo; pausa fuera de pantalla.
       const articulada = (selector: string, vars: gsap.TweenVars) => {
         raiz.querySelectorAll(selector).forEach((pieza, i) => {
@@ -208,15 +208,6 @@ export function EscenaBarrio({ className }: { className?: string }) {
         ease: "sine.inOut",
         repeat: -1,
         yoyo: true
-      });
-      articulada("[data-cola-gato]", {
-        rotation: 12,
-        transformOrigin: "0% 100%",
-        duration: 0.68,
-        ease: "sine.inOut",
-        repeat: -1,
-        yoyo: true,
-        startAt: { rotation: -8 }
       });
       // Ruedas de la furgoneta: avanza 1880 en 9 s (209/s), rueda
       // de radio 26·0,70 ≈ 18 (circunferencia ≈ 114): una vuelta
@@ -908,9 +899,9 @@ export function EscenaBarrio({ className }: { className?: string }) {
                 pequeñito, con el collar aún distinguible y la
                 base en el mismo punto del suelo */}
             <g data-cuerpo-gato>
-              <image data-fotograma-gato href="/images/gato-negro-foto1-faq-v3.svg" x="-29.2" y="-49" width="60" height="51.9" />
-              <image data-fotograma-gato href="/images/gato-negro-foto2-faq-v3.svg" x="-29.2" y="-49" width="60" height="51.9" opacity="0" />
-              <image data-fotograma-gato href="/images/gato-negro-foto3-faq-v3.svg" x="-29.2" y="-49" width="60" height="51.9" opacity="0" />
+              <image data-fotograma-gato href="/images/gato-negro-foto1-faq-v4.svg" x="-29.2" y="-49" width="60" height="51.9" />
+              <image data-fotograma-gato href="/images/gato-negro-foto2-faq-v4.svg" x="-29.2" y="-49" width="60" height="51.9" opacity="0" />
+              <image data-fotograma-gato href="/images/gato-negro-foto3-faq-v4.svg" x="-29.2" y="-49" width="60" height="51.9" opacity="0" />
             </g>
           </g>
           </g>
