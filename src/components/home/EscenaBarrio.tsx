@@ -251,14 +251,58 @@ export function EscenaBarrio({ className }: { className?: string }) {
           }
         );
       });
-      articulada("[data-hoja]", {
-        y: 190,
-        x: 60,
-        rotation: 240,
-        duration: 7,
-        ease: "sine.inOut",
-        repeat: -1,
-        repeatDelay: 2.5
+      // Hojas cayendo en bucle continuo sin cortes: cada hoja
+      // nace invisible sobre la escena, aparece fundiéndose,
+      // cae balanceándose y girando, y se apaga al llegar al
+      // suelo; el final y el principio son el mismo estado
+      // (invisible), así el reinicio nunca se nota. Las fases
+      // van desfasadas con retraso negativo, de modo que
+      // siempre hay hojas cayendo y nunca empiezan todas a la
+      // vez. El balanceo y el giro completan ciclos enteros
+      // dentro de cada caída para enlazar sin salto
+      raiz.querySelectorAll("[data-hoja]").forEach((hoja) => {
+        const x = Number(hoja.getAttribute("data-x") ?? 300);
+        const escala = Number(hoja.getAttribute("data-escala") ?? 1);
+        const duracion = Number(hoja.getAttribute("data-duracion") ?? 11);
+        const fase = Number(hoja.getAttribute("data-fase") ?? 0);
+        const balanceos = 3;
+        gsap.set(hoja, { x, y: -34, scale: escala, opacity: 0, rotation: -24 });
+        const caida = gsap.timeline({
+          repeat: -1,
+          delay: -fase * duracion,
+          scrollTrigger: {
+            trigger: raiz,
+            start: "top 100%",
+            end: "bottom 0%",
+            toggleActions: "play pause resume pause"
+          }
+        });
+        caida
+          .to(hoja, { y: 282, duration: duracion, ease: "none" }, 0)
+          .to(hoja, { opacity: Number(hoja.getAttribute("data-opacidad") ?? 1), duration: duracion * 0.12, ease: "sine.out" }, 0)
+          .to(hoja, { opacity: 0, duration: duracion * 0.14, ease: "sine.in" }, duracion * 0.86)
+          .to(
+            hoja,
+            {
+              x: x + 26,
+              duration: duracion / (balanceos * 2),
+              ease: "sine.inOut",
+              repeat: balanceos * 2 - 1,
+              yoyo: true
+            },
+            0
+          )
+          .to(
+            hoja,
+            {
+              rotation: 38,
+              duration: duracion / (balanceos * 2),
+              ease: "sine.inOut",
+              repeat: balanceos * 2 - 1,
+              yoyo: true
+            },
+            0
+          );
       });
     },
     { scope: ref }
@@ -460,11 +504,36 @@ export function EscenaBarrio({ className }: { className?: string }) {
             <path data-ala data-origen="74 44" data-sentido="1" d="M56 44 q9 -9 18 0" />
             <path data-ala data-origen="74 44" data-sentido="-1" d="M74 44 q9 -9 18 0" />
           </g>
-          <g fill="#C8552E">
-            <path data-hoja d="M300 60 q14 4 12 18 q-14 -2 -12 -18" />
-            <path data-hoja d="M820 44 q14 4 12 18 q-14 -2 -12 -18" fill="#E3A72F" />
-            <path data-hoja d="M560 70 q14 4 12 18 q-14 -2 -12 -18" fill="#2A5A43" />
-          </g>
+          {/* Hojas de otoño con forma, nervio y tallo, en los
+              colores de la paleta; unas más cerca (grandes y
+              opacas) y otras lejos (pequeñas y suaves). La
+              posición del marcado es la quieta de
+              reduced-motion; la caída continua la pone GSAP */}
+          {[
+            { x: 286, y: 64, escala: 1.15, fill: "#C8552E", opacidad: 1, duracion: 10.5, fase: 0.12 },
+            { x: 438, y: 42, escala: 0.72, fill: "#E3A72F", opacidad: 0.6, duracion: 13, fase: 0.55 },
+            { x: 566, y: 78, escala: 0.95, fill: "#A8431F", opacidad: 0.9, duracion: 11.5, fase: 0.82 },
+            { x: 742, y: 50, escala: 0.66, fill: "#D98E2B", opacidad: 0.55, duracion: 14, fase: 0.3 },
+            { x: 862, y: 70, escala: 1.25, fill: "#E3A72F", opacidad: 1, duracion: 9.5, fase: 0.68 },
+            { x: 1018, y: 46, escala: 0.85, fill: "#2E6B4F", opacidad: 0.8, duracion: 12, fase: 0.44 }
+          ].map((hoja) => (
+            <g
+              key={hoja.x}
+              data-hoja
+              data-x={hoja.x}
+              data-escala={hoja.escala}
+              data-opacidad={hoja.opacidad}
+              data-duracion={hoja.duracion}
+              data-fase={hoja.fase}
+              transform={`translate(${hoja.x} ${hoja.y}) scale(${hoja.escala})`}
+              opacity={hoja.opacidad}
+            >
+              <path d="M0 0 Q3 -13 16 -17 Q24 -18 26 -16 Q25 -4 14 3 Q5 7 0 0 Z" fill={hoja.fill} />
+              <path d="M1 -1 Q12 -8 24 -15" fill="none" stroke="#7A3418" strokeWidth="1.8" strokeLinecap="round" opacity="0.55" />
+              <path d="M7 -5 l2 -5 M13 -8 l3 -5 M8 -3 l6 1 M15 -7 l6 0" stroke="#7A3418" strokeWidth="1.3" strokeLinecap="round" opacity="0.4" />
+              <path d="M0 0 q-4 3 -7 3" fill="none" stroke="#7A3418" strokeWidth="2" strokeLinecap="round" />
+            </g>
+          ))}
           {/* Cornisas, marcos con cruceta y alféizares */}
           <g>
             <rect x="34" y="116" width="222" height="9" rx="4" fill="#DCC9A8" />
