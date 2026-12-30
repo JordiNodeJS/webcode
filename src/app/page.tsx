@@ -5,7 +5,8 @@ import { ArrowRight, CalendarCheck, Heart, MapPin, Scissors, ShoppingBag, Store 
 import { Reveal } from "@/components/animations/Reveal";
 import { ContactForm } from "@/components/features/contact/ContactForm";
 import { HeroHome } from "@/components/home/HeroHome";
-import { Flotante } from "@/components/home/AnimacionesScroll";
+import { EscenaTienda, Flotante } from "@/components/home/AnimacionesScroll";
+import { TiendaProceso } from "@/components/home/TiendaProceso";
 import { CajaTomates, PerchaCamisa, SillaPeluqueria } from "@/components/home/ObjetosBarrio";
 import { soporteIncluido } from "@/lib/garantia";
 import { notaPrecios, precios } from "@/lib/precios";
@@ -206,7 +207,11 @@ export default function Home() {
               Así de <em className="text-terracota">sencillo</em>, paso a paso.
             </h2>
           </Reveal>
-          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid items-start gap-10 lg:grid-cols-[0.75fr_1.25fr]">
+            <EscenaTienda className="mx-auto w-full max-w-sm lg:sticky lg:top-28">
+              <TiendaProceso className="h-auto w-full drop-shadow-[0_16px_28px_rgb(30_70_52/0.14)]" />
+            </EscenaTienda>
+            <ol className="grid gap-5 sm:grid-cols-2">
             {fasesProceso.map((fase) => (
               <li key={fase.numero}>
                 <Reveal className="h-full">
@@ -219,6 +224,7 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          </div>
           <p className="mt-8 text-texto-suave">
             {soporteIncluido}.{" "}
             <Link href="/proceso" className="font-semibold text-terracota-oscuro underline-offset-4 hover:underline">
