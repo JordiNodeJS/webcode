@@ -79,33 +79,289 @@ function Pajaro({ x, y, escala = 1 }: { x: number; y: number; escala?: number })
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* Piezas de acera                                                     */
+/*                                                                     */
+/* Misma técnica que la Vespa y el gato de FAQ: cada detalle de la     */
+/* calle es una pieza separada, dibujada con detalle en el estilo      */
+/* Barrio cálido/Eixample y pegada después en la capa de acera del     */
+/* parallax. Todas apoyan su base en la acera con su sombra, así       */
+/* ninguna flota sobre el pavimento.                                   */
+/* ------------------------------------------------------------------ */
+
+/** Sombra suave de contacto con la acera. */
+function Sombra({ x, y, rx }: { x: number; y: number; rx: number }) {
+  return <ellipse cx={x} cy={y} rx={rx} ry={rx * 0.16} fill={C.verdeOscuro} opacity="0.18" />;
+}
+
 /** Maceta grande de acera con planta frondosa. (x, y) = centro de la base. */
 function Maceta({ x, y, escala = 1 }: { x: number; y: number; escala?: number }) {
+  const hojas: Array<[number, number, number, string]> = [
+    [-24, -66, -32, C.verde], [-13, -80, -16, C.verdeMedio], [0, -88, 0, C.verde],
+    [14, -80, 16, C.verdeMedio], [25, -64, 32, C.verde], [-18, -54, -42, C.verdeMedio],
+    [19, -52, 42, C.verdeMedio],
+  ];
   return (
     <g transform={`translate(${x} ${y}) scale(${escala})`}>
-      <path d="M -4 -34 C -26 -52 -34 -66 -30 -84 C -16 -76 -6 -58 -2 -42 Z" fill={C.verdeMedio} />
-      <path d="M 4 -34 C 24 -54 34 -64 32 -84 C 18 -74 8 -56 4 -42 Z" fill={C.verde} />
-      <path d="M 0 -36 C -6 -60 -4 -78 2 -94 C 10 -78 10 -58 4 -40 Z" fill={C.verdeMedio} />
-      <circle cx="-20" cy="-62" r="4" fill={C.terracotaClaro} />
-      <circle cx="18" cy="-70" r="4" fill={C.mostaza} />
-      <circle cx="0" cy="-82" r="4" fill={C.terracotaClaro} />
-      <path d="M -26 -38 h 52 l -7 38 h -38 Z" fill={C.terracota} />
-      <rect x="-30" y="-46" width="60" height="11" rx="4" fill={C.terracotaOscuro} />
+      <Sombra x={3} y={0} rx={34} />
+      {hojas.map(([hx, hy, giro, color]) => (
+        <g key={`${hx}-${hy}`} transform={`rotate(${giro} ${hx} ${hy + 22})`}>
+          <path d={`M ${hx} ${hy + 24} C ${hx - 9} ${hy + 10} ${hx - 8} ${hy - 4} ${hx} ${hy - 14} C ${hx + 8} ${hy - 4} ${hx + 9} ${hy + 10} ${hx} ${hy + 24} Z`} fill={color} />
+          <path d={`M ${hx} ${hy + 22} V ${hy - 10}`} stroke={C.verdeOscuro} strokeWidth="1.6" opacity="0.45" />
+        </g>
+      ))}
+      {([[-20, -70], [16, -76], [0, -92], [-6, -60], [24, -58]] as const).map(([fx, fy], i) => (
+        <g key={`${fx}-${fy}`}>
+          <circle cx={fx} cy={fy} r="4.6" fill={i % 2 ? C.mostaza : C.terracotaClaro} />
+          <circle cx={fx} cy={fy} r="1.8" fill={C.papel} />
+        </g>
+      ))}
+      <path d="M -27 -38 h 54 l -7 38 h -40 Z" fill={C.terracota} />
+      <path d="M 12 -38 h 15 l -7 38 h -8 Z" fill={C.terracotaOscuro} opacity="0.55" />
+      <path d="M -24 -26 h 48 M -22 -14 h 44" stroke={C.terracotaOscuro} strokeWidth="2.4" opacity="0.65" />
+      <rect x="-31" y="-47" width="62" height="11" rx="4" fill={C.terracotaOscuro} />
+      <rect x="-31" y="-47" width="62" height="4" rx="2" fill={C.terracotaClaro} opacity="0.7" />
+      <ellipse cx="0" cy="-45" rx="26" ry="4" fill="#5A3A28" />
     </g>
   );
 }
 
 /** Caja de mercado con fruta. (x, y) = esquina superior izquierda. */
 function Caja({ x, y, fruta }: { x: number; y: number; fruta: string }) {
+  const piezas: Array<[number, number]> = [[10, -3], [26, -7], [42, -3], [57, -6], [18, -14], [34, -16], [50, -14]];
   return (
     <g>
-      {[8, 24, 40, 56].map((dx, i) => (
-        <circle key={dx} cx={x + dx} cy={y - 2 - (i % 2) * 5} r="9" fill={fruta} />
+      <Sombra x={x + 36} y={y + 31} rx={38} />
+      {piezas.map(([dx, dy]) => (
+        <g key={`${dx}-${dy}`}>
+          <circle cx={x + dx} cy={y + dy} r="9.5" fill={fruta} />
+          <circle cx={x + dx - 3} cy={y + dy - 3} r="3" fill={C.papel} opacity="0.5" />
+          <path d={`M ${x + dx} ${y + dy - 9} q 3 -5 8 -5 q -1 5 -8 5`} fill={C.verdeMedio} />
+        </g>
       ))}
-      <circle cx={x + 32} cy={y - 13} r="9" fill={fruta} />
-      <path d={`M ${x} ${y} h 68 l -6 30 h -56 Z`} fill={C.crema2} stroke={C.borde} strokeWidth="3" />
-      <line x1={x + 4} y1={y + 11} x2={x + 64} y2={y + 11} stroke={C.borde} strokeWidth="3" />
-      <line x1={x + 6} y1={y + 21} x2={x + 62} y2={y + 21} stroke={C.borde} strokeWidth="3" />
+      <path d={`M ${x} ${y} h 68 l -6 30 h -56 Z`} fill="#D9A05B" />
+      <path d={`M ${x + 48} ${y} h 20 l -6 30 h -14 Z`} fill="#B97F3E" opacity="0.8" />
+      {[9, 18, 27].map((dy) => (
+        <line key={dy} x1={x + 3} y1={y + dy} x2={x + 65} y2={y + dy} stroke="#A96F32" strokeWidth="2.6" />
+      ))}
+      {[14, 34, 54].map((dx) => (
+        <line key={dx} x1={x + dx} y1={y + 1} x2={x + dx - 2} y2={y + 29} stroke="#A96F32" strokeWidth="3" opacity="0.75" />
+      ))}
+      <rect x={x - 2} y={y - 3} width="72" height="6" rx="3" fill="#B97F3E" />
+      <rect x={x + 25} y={y + 10} width="18" height="11" rx="2" fill={C.papel} opacity="0.92" transform={`rotate(-4 ${x + 34} ${y + 15})`} />
+      <circle cx={x + 34} cy={y + 15.5} r="3" fill={fruta} />
+    </g>
+  );
+}
+
+/** Árbol de calle con alcorque, tronco con ramas y copa de naranjo. */
+function ArbolCalle({ x, y, escala = 1, variante = 0 }: { x: number; y: number; escala?: number; variante?: number }) {
+  const copas: Array<[number, number, number, string]> = [
+    [0, -168, 52, C.verde], [-42, -140, 38, C.verdeMedio], [42, -142, 40, C.verde],
+    [-20, -182, 36, C.verdeMedio], [24, -184, 34, C.verde], [0, -146, 44, C.verdeMedio],
+    [-52, -116, 28, C.verde], [54, -118, 29, C.verdeMedio],
+  ];
+  const hojas = Array.from({ length: 26 }, (_, i) => {
+    const ang = (i * 137.5 + variante * 40) * (Math.PI / 180);
+    const radio = 24 + ((i * 29) % 44);
+    return [Math.cos(ang) * radio * 1.25, -152 + Math.sin(ang) * radio * 0.82, (i * 47) % 70 - 35] as const;
+  });
+  const naranjas: Array<[number, number]> = [[-38, -158], [-8, -188], [30, -166], [52, -128], [-56, -124], [12, -136], [-24, -118]];
+  return (
+    <g transform={`translate(${x} ${y}) scale(${escala})`}>
+      <Sombra x={10} y={2} rx={62} />
+      {/* alcorque con rejilla y tierra */}
+      <polygon points="-46,0 -34,-9 40,-9 52,0" fill="#8A6A4A" />
+      <polygon points="-46,0 -34,-9 40,-9 52,0" fill="none" stroke={C.verdeOscuro} strokeWidth="2.4" opacity="0.6" />
+      {[-28, -12, 4, 20].map((dx) => (
+        <line key={dx} x1={dx} y1="-1" x2={dx + 8} y2="-8" stroke={C.verdeOscuro} strokeWidth="2" opacity="0.55" />
+      ))}
+      {/* tronco y ramas */}
+      <path d="M -8 0 C -6 -34 -5 -62 -9 -92 L -34 -128 M -4 -88 C -2 -108 2 -124 10 -140 M 0 -84 C 8 -102 20 -116 34 -128 M 7 0 C 6 -36 5 -64 8 -94" fill="none" stroke="#6B4630" strokeWidth="11" strokeLinecap="round" />
+      <path d="M -3 -6 C -2 -36 -1 -60 -4 -86 M 3 -20 C 3 -44 3 -66 5 -88" fill="none" stroke="#4E3120" strokeWidth="2.4" opacity="0.7" />
+      <path d="M -8 0 q -10 2 -16 0 M 7 0 q 10 2 16 0" fill="none" stroke="#6B4630" strokeWidth="6" strokeLinecap="round" />
+      {/* copa por capas */}
+      {copas.map(([cx, cy, r, color]) => (
+        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} fill={color} />
+      ))}
+      {hojas.map(([hx, hy, giro], i) => (
+        <ellipse key={i} cx={hx} cy={hy} rx="9" ry="5" fill={i % 3 ? C.verdeMedio : "#7FB069"} opacity="0.85" transform={`rotate(${giro} ${hx} ${hy})`} />
+      ))}
+      {naranjas.map(([nx, ny]) => (
+        <g key={`${nx}-${ny}`}>
+          <circle cx={nx} cy={ny} r="6" fill="#E07B2A" />
+          <circle cx={nx - 2} cy={ny - 2} r="2" fill={C.papel} opacity="0.65" />
+          <path d={`M ${nx} ${ny - 6} q 4 -5 9 -4 q -2 5 -9 4`} fill={C.verdeMedio} />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** Farola clásica de fundición con farol de cristal cálido. */
+function Farola({ x, y, escala = 1 }: { x: number; y: number; escala?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${escala})`}>
+      <Sombra x={4} y={0} rx={26} />
+      <circle cx="46" cy="-146" r="34" fill={C.mostaza} opacity="0.24" />
+      <path d="M -16 0 h 32 l -5 -14 h -22 Z" fill={C.verdeOscuro} />
+      <rect x="-9" y="-24" width="18" height="11" rx="3" fill={C.verde} />
+      <path d="M -4 -24 V -128 q 0 -20 20 -20 h 18" fill="none" stroke={C.verdeOscuro} strokeWidth="7" strokeLinecap="round" />
+      <path d="M -1 -30 V -122" stroke={C.verdeMedio} strokeWidth="2" opacity="0.8" />
+      {[-52, -88, -118].map((dy) => (
+        <rect key={dy} x="-8" y={dy} width="16" height="6" rx="3" fill={C.verde} />
+      ))}
+      <path d="M 8 -132 q 10 2 12 12 q -10 0 -14 -6" fill="none" stroke={C.verdeOscuro} strokeWidth="3.4" strokeLinecap="round" />
+      {/* placa de calle en el fuste, sin texto inventado */}
+      <rect x="-13" y="-104" width="26" height="15" rx="3" fill={C.papel} stroke={C.verde} strokeWidth="2.4" />
+      <path d="M -8 -97 h 16 M -8 -92.5 h 10" stroke={C.terracota} strokeWidth="2.2" strokeLinecap="round" />
+      {/* farol */}
+      <rect x="40" y="-166" width="12" height="9" rx="3" fill={C.verdeOscuro} />
+      <polygon points="28,-157 64,-157 57,-120 35,-120" fill={C.verdeOscuro} />
+      <polygon points="33,-152 59,-152 54,-125 38,-125" fill="#F6C453" />
+      <polygon points="46,-152 59,-152 54,-125 46,-125" fill="#E3A72F" opacity="0.75" />
+      <circle cx="46" cy="-139" r="7" fill="#FFF3C4" />
+      <path d="M 46 -152 V -125 M 33 -139 h 26" stroke={C.verdeOscuro} strokeWidth="2.4" opacity="0.75" />
+      <polygon points="24,-157 68,-157 58,-168 34,-168" fill={C.verde} />
+      <circle cx="46" cy="-171" r="3.6" fill={C.verdeOscuro} />
+      <rect x="38" y="-120" width="16" height="6" rx="3" fill={C.verdeOscuro} />
+    </g>
+  );
+}
+
+/** Banco de listones de madera con patas de fundición. */
+function Banco({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <Sombra x={58} y={2} rx={66} />
+      {/* respaldo */}
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          <rect x="4" y={-56 + i * 13} width="108" height="9" rx="4.5" fill={i === 1 ? "#B97F3E" : "#C98D4B"} />
+          <path d={`M 12 ${-51.5 + i * 13} h 92`} stroke="#A96F32" strokeWidth="1.8" opacity="0.7" />
+        </g>
+      ))}
+      {/* asiento */}
+      {[0, 1].map((i) => (
+        <rect key={i} x="0" y={-16 + i * 10} width="116" height="8" rx="4" fill={i ? "#B97F3E" : "#C98D4B"} />
+      ))}
+      {/* patas y reposabrazos de fundición */}
+      {[10, 98].map((px) => (
+        <g key={px} fill={C.verdeOscuro}>
+          <path d={`M ${px} -58 q -4 26 2 42 l 4 16 h 9 l -5 -18 q -3 -20 0 -40 Z`} />
+          <path d={`M ${px - 4} -30 q 14 -6 24 -2 l -1 7 q -12 -3 -21 2 Z`} />
+          <rect x={px - 3} y="-3" width="20" height="5" rx="2.5" />
+        </g>
+      ))}
+      {/* libro olvidado en el asiento */}
+      <g transform="rotate(-6 78 -20)">
+        <rect x="64" y="-25" width="28" height="7" rx="2" fill={C.terracota} />
+        <rect x="67" y="-23.5" width="22" height="3.4" fill={C.papel} />
+      </g>
+    </g>
+  );
+}
+
+/** Bicicleta de paseo con radios, guardabarros y cesta de flores. */
+function Bicicleta({ x, y }: { x: number; y: number }) {
+  const radios = (cx: number) =>
+    Array.from({ length: 8 }, (_, i) => {
+      const a = (i * Math.PI) / 4;
+      return <line key={i} x1={cx} y1={y - 26} x2={cx + Math.cos(a) * 23} y2={y - 26 + Math.sin(a) * 23} stroke={C.borde} strokeWidth="1.7" />;
+    });
+  return (
+    <g>
+      <Sombra x={x + 52} y={y + 2} rx={66} />
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx={x} cy={y - 26} r="26" stroke={C.verdeOscuro} strokeWidth="5" />
+        <circle cx={x + 98} cy={y - 26} r="26" stroke={C.verdeOscuro} strokeWidth="5" />
+        {radios(x)}
+        {radios(x + 98)}
+        <path d={`M ${x - 24} ${y - 38} A 27 27 0 0 1 ${x + 22} ${y - 42}`} stroke={C.verde} strokeWidth="4" />
+        <path d={`M ${x + 74} ${y - 42} A 27 27 0 0 1 ${x + 122} ${y - 36}`} stroke={C.verde} strokeWidth="4" />
+        <path d={`M ${x} ${y - 26} L ${x + 42} ${y - 68} L ${x + 84} ${y - 64} L ${x + 52} ${y - 26} L ${x + 28} ${y - 26} L ${x + 46} ${y - 66}`} stroke={C.terracota} strokeWidth="6" />
+        <path d={`M ${x + 84} ${y - 64} L ${x + 98} ${y - 26} M ${x + 84} ${y - 64} L ${x + 90} ${y - 78} M ${x + 80} ${y - 80} q 12 -7 22 1`} stroke={C.verdeOscuro} strokeWidth="5" />
+        <path d={`M ${x + 52} ${y - 26} L ${x + 30} ${y - 12} M ${x + 52} ${y - 26} l 12 10`} stroke={C.verdeOscuro} strokeWidth="3.4" />
+        <path d={`M ${x + 38} ${y - 24} L ${x + 24} ${y - 2}`} stroke={C.verdeOscuro} strokeWidth="3.4" />
+      </g>
+      <circle cx={x} cy={y - 26} r="4" fill={C.verdeOscuro} />
+      <circle cx={x + 98} cy={y - 26} r="4" fill={C.verdeOscuro} />
+      <circle cx={x + 52} cy={y - 26} r="8" fill="none" stroke={C.verdeOscuro} strokeWidth="3.6" />
+      <path d={`M ${x + 30} ${y - 78} q 14 -6 26 0 q -4 7 -14 7 h -10 q -6 -3 -2 -7`} fill="#6B4630" />
+      {/* cesta de mimbre con flores y pan */}
+      <g>
+        <path d={`M ${x + 96} ${y - 72} h 38 l -6 28 h -26 Z`} fill="#D9A05B" />
+        {[0, 1, 2].map((i) => (
+          <path key={i} d={`M ${x + 98 + i * 2} ${y - 62 + i * 8} h ${34 - i * 4}`} stroke="#A96F32" strokeWidth="2.6" />
+        ))}
+        {[104, 116, 128].map((dx) => (
+          <line key={dx} x1={x + dx} y1={y - 70} x2={x + dx - 3} y2={y - 46} stroke="#A96F32" strokeWidth="2.4" opacity="0.8" />
+        ))}
+        <rect x={x + 94} y={y - 76} width="42" height="7" rx="3.5" fill="#B97F3E" />
+        <path d={`M ${x + 104} ${y - 76} q 2 -14 12 -18 q 4 10 -4 18`} fill="#E8B96A" />
+        {([[122, -84, C.terracotaClaro], [132, -80, C.mostaza], [114, -88, C.papel]] as const).map(([dx, dy, color]) => (
+          <g key={dx}>
+            <circle cx={x + dx} cy={y + dy} r="6" fill={color} />
+            <circle cx={x + dx} cy={y + dy} r="2.2" fill={C.terracotaOscuro} />
+          </g>
+        ))}
+      </g>
+    </g>
+  );
+}
+
+/** Papelera de fundición con tapa y franjas. */
+function Papelera({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <Sombra x={3} y={0} rx={24} />
+      <path d="M -17 -52 h 34 l -4 52 h -26 Z" fill={C.verde} />
+      <path d="M 6 -52 h 11 l -4 52 h -7 Z" fill={C.verdeOscuro} opacity="0.75" />
+      {[-40, -28, -16].map((dy) => (
+        <path key={dy} d={`M -16 ${dy} h 32`} stroke={C.verdeOscuro} strokeWidth="3" opacity="0.8" />
+      ))}
+      {[-10, 0, 10].map((dx) => (
+        <line key={dx} x1={dx} y1="-50" x2={dx * 0.8} y2="-3" stroke={C.verdeOscuro} strokeWidth="2.4" opacity="0.65" />
+      ))}
+      <rect x="-20" y="-60" width="40" height="9" rx="4.5" fill={C.verdeOscuro} />
+      <rect x="-11" y="-66" width="22" height="7" rx="3.5" fill={C.verde} />
+      <circle cx="0" cy="-34" r="6" fill="none" stroke={C.mostaza} strokeWidth="2.6" />
+    </g>
+  );
+}
+
+/** Bolardo de fundición con banda reflectante. */
+function Bolardo({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <Sombra x={3} y={0} rx={15} />
+      <path d="M -8 0 v -34 a 8 8 0 0 1 16 0 v 34 Z" fill={C.verdeOscuro} />
+      <path d="M 2 -40 a 8 8 0 0 1 6 6 v 34 h -6 Z" fill={C.verde} opacity="0.85" />
+      <rect x="-8" y="-30" width="16" height="6" fill={C.papel} />
+      <rect x="-11" y="-4" width="22" height="5" rx="2.5" fill={C.verde} />
+    </g>
+  );
+}
+
+/** Arbusto de esquina por capas de hojas con flores. */
+function Arbusto({ x, y, escala = 1 }: { x: number; y: number; escala?: number }) {
+  const bolas: Array<[number, number, number, string]> = [
+    [0, -26, 34, C.verdeOscuro], [-34, -14, 26, C.verde], [34, -16, 28, C.verde],
+    [-14, -40, 24, C.verdeMedio], [18, -42, 22, C.verdeMedio],
+  ];
+  return (
+    <g transform={`translate(${x} ${y}) scale(${escala})`}>
+      {bolas.map(([cx, cy, r, color]) => (
+        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} fill={color} />
+      ))}
+      {Array.from({ length: 14 }, (_, i) => {
+        const hx = -44 + ((i * 23) % 88);
+        const hy = -52 + ((i * 17) % 40);
+        return <ellipse key={i} cx={hx} cy={hy} rx="7" ry="4" fill={i % 3 ? C.verdeMedio : "#7FB069"} opacity="0.9" transform={`rotate(${(i * 39) % 70 - 35} ${hx} ${hy})`} />;
+      })}
+      {([[-26, -38], [8, -50], [30, -30], [-6, -24]] as const).map(([fx, fy], i) => (
+        <circle key={`${fx}-${fy}`} cx={fx} cy={fy} r="3.6" fill={i % 2 ? C.mostaza : C.terracotaClaro} />
+      ))}
     </g>
   );
 }
@@ -424,82 +680,69 @@ export function CalleBarrio({ className }: CalleBarrioProps) {
             <rect key={x} x={x} y="386" width="64" height="6" rx="3" />
           ))}
         </g>
-
-        {/* farola */}
-        <g>
-          <circle cx="172" cy="232" r="30" fill={C.mostaza} opacity="0.28" />
-          <path d="M 128 378 V 238 q 0 -22 24 -22 h 14" fill="none" stroke={C.verdeOscuro} strokeWidth="8" strokeLinecap="round" />
-          <path d="M 156 214 h 32 l -6 30 h -20 Z" fill={C.verdeOscuro} />
-          <circle cx="172" cy="232" r="11" fill={C.mostaza} />
-          <rect x="166" y="204" width="12" height="10" rx="3" fill={C.verdeOscuro} />
-          <path d="M 114 378 h 28 l -5 -18 h -18 Z" fill={C.verdeOscuro} />
-        </g>
-
-        {/* banco */}
-        <g fill={C.verde}>
-          <rect x="640" y="330" width="104" height="9" rx="4" />
-          <rect x="640" y="346" width="104" height="9" rx="4" />
-          <rect x="636" y="360" width="112" height="9" rx="4" fill={C.terracotaOscuro} />
-          <rect x="648" y="369" width="9" height="14" fill={C.verdeOscuro} />
-          <rect x="728" y="369" width="9" height="14" fill={C.verdeOscuro} />
-        </g>
-
-        {/* bicicleta apoyada junto a la tienda */}
-        <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="452" cy="356" r="25" stroke={C.verdeOscuro} strokeWidth="5" />
-          <circle cx="546" cy="356" r="25" stroke={C.verdeOscuro} strokeWidth="5" />
-          <path d="M 452 356 L 492 316 L 530 356 L 478 356 L 500 318" stroke={C.terracota} strokeWidth="6" />
-          <path d="M 530 356 L 544 320 M 534 314 q 12 -6 20 2" stroke={C.verdeOscuro} strokeWidth="5" />
-          <path d="M 492 316 L 486 306 M 474 304 h 24" stroke={C.verdeOscuro} strokeWidth="6" />
-          <circle cx="500" cy="356" r="7" stroke={C.verdeOscuro} strokeWidth="4" />
+        {/* baldosas panot y tapa de alcantarilla */}
+        <g fill={C.borde} opacity="0.55">
+          {[150, 320, 490, 660, 830, 1000, 1170, 1340].map((x) => (
+            <g key={x}>
+              <circle cx={x} cy="360" r="3.2" />
+              <circle cx={x + 34} cy="368" r="3.2" />
+              <circle cx={x + 68} cy="360" r="3.2" />
+            </g>
+          ))}
         </g>
         <g>
-          <path d="M 552 318 h 34 l -6 24 h -22 Z" fill={C.borde} />
-          <circle cx="562" cy="314" r="8" fill={C.verdeMedio} />
-          <circle cx="576" cy="312" r="7" fill={C.terracotaClaro} />
+          <ellipse cx="430" cy="392" rx="34" ry="7" fill={C.verde} />
+          <ellipse cx="430" cy="391" rx="27" ry="5" fill="none" stroke={C.verdeMedio} strokeWidth="2.4" />
+          <path d="M 410 391 h 40" stroke={C.verdeMedio} strokeWidth="2.4" />
         </g>
+
+        {/* Detalles de la calle, pieza a pieza en la capa de acera.
+            Árboles y farolas detrás del resto para dar profundidad;
+            banco, bici, cajas y macetas en primer plano, apoyados
+            en la acera con su sombra y sin tapar los escaparates */}
+        <ArbolCalle x={700} y={356} escala={0.94} variante={1} />
+        <Farola x={128} y={358} />
+        <Farola x={800} y={358} escala={0.94} />
+        <ArbolCalle x={1346} y={360} escala={1.12} variante={2} />
+
+        <Banco x={636} y={360} />
+        <Papelera x={782} y={360} />
+        <Bicicleta x={452} y={358} />
 
         {/* cajas de mercado */}
-        <Caja x={872} y={348} fruta={C.terracotaClaro} />
-        <Caja x={946} y={348} fruta={C.mostaza} />
-        <Caja x={909} y={316} fruta={C.verdeMedio} />
+        <Caja x={872} y={324} fruta={C.terracotaClaro} />
+        <Caja x={946} y={324} fruta={C.mostaza} />
+        <Caja x={909} y={292} fruta={C.verdeMedio} />
 
         {/* macetas */}
-        <Maceta x={268} y={382} escala={0.95} />
-        <Maceta x={1086} y={384} />
-        <Maceta x={36} y={388} escala={1.15} />
+        <Maceta x={268} y={358} escala={0.95} />
+        <Maceta x={1086} y={360} />
+        <Maceta x={36} y={364} escala={1.15} />
+
+        {/* bolardos del bordillo */}
+        <Bolardo x={214} y={360} />
+        <Bolardo x={1048} y={360} />
+        <Bolardo x={1272} y={360} />
 
         {/* gato sentado mirando la calle */}
-        <g fill={C.verdeOscuro}>
-          <path d="M 1178 382 q -4 -34 12 -40 q 18 -6 24 12 q 5 16 2 28 Z" />
-          <circle cx="1198" cy="334" r="12" />
-          <polygon points="1189,326 1191,314 1199,322" />
-          <polygon points="1200,322 1208,314 1209,327" />
-          <path d="M 1178 380 q -24 2 -30 -12 q 16 4 28 2 Z" />
-        </g>
-
-        {/* árbol recortado a la derecha */}
-        <g>
-          <path d="M 1406 400 q 4 -70 -6 -118 l 16 0 q -4 52 6 118 Z" fill={C.verdeOscuro} />
-          <circle cx="1408" cy="238" r="58" fill={C.verde} />
-          <circle cx="1358" cy="272" r="40" fill={C.verdeMedio} />
-          <circle cx="1462" cy="276" r="44" fill={C.verdeOscuro} />
-          <circle cx="1384" cy="222" r="6" fill={C.mostaza} />
-          <circle cx="1428" cy="258" r="6" fill={C.terracotaClaro} />
-          <circle cx="1366" cy="282" r="5" fill={C.mostaza} />
+        <g transform="translate(0 -24)">
+          <Sombra x={1196} y={384} rx={34} />
+          <g fill={C.verdeOscuro}>
+            <path d="M 1178 382 q -4 -34 12 -40 q 18 -6 24 12 q 5 16 2 28 Z" />
+            <circle cx="1198" cy="334" r="12" />
+            <polygon points="1189,326 1191,314 1199,322" />
+            <polygon points="1200,322 1208,314 1209,327" />
+            <path d="M 1178 380 q -24 2 -30 -12 q 16 4 28 2 Z" />
+          </g>
+          <path d="M 1188 344 q 10 5 20 1" fill="none" stroke={C.terracota} strokeWidth="4" strokeLinecap="round" />
+          <circle cx="1204" cy="333" r="2.2" fill={C.mostaza} />
+          <path d="M 1210 340 l 10 -2 M 1210 344 l 10 2" stroke={C.crema} strokeWidth="1.6" strokeLinecap="round" opacity="0.8" />
+          <path d="M 1158 372 q 8 3 16 2 M 1164 366 q 7 3 14 2" stroke={C.verdeMedio} strokeWidth="2.6" fill="none" strokeLinecap="round" />
         </g>
 
         {/* arbustos de las esquinas, extendidos fuera del encuadre */}
-        <g fill={C.verdeOscuro}>
-          <circle cx="-16" cy="386" r="42" />
-          <circle cx="52" cy="398" r="36" />
-          <circle cx="1456" cy="390" r="46" />
-          <circle cx="1396" cy="402" r="34" />
-        </g>
-        <g fill={C.verdeMedio}>
-          <circle cx="8" cy="372" r="7" />
-          <circle cx="1440" cy="376" r="7" />
-        </g>
+        <Arbusto x={-6} y={378} escala={1.15} />
+        <Arbusto x={1452} y={380} escala={1.2} />
       </g>
     </svg>
   );
