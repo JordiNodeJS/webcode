@@ -172,7 +172,7 @@ export default function Home() {
                     className="pointer-events-none absolute inset-y-[-20%] left-0 w-1/2 opacity-0"
                     style={{
                       background:
-                        "linear-gradient(90deg, transparent, rgb(227 167 47 / 0.18) 35%, rgb(255 252 244 / 0.75) 50%, rgb(227 167 47 / 0.18) 65%, transparent)"
+                        "linear-gradient(90deg, transparent, rgb(227 167 47 / 0.07) 35%, rgb(255 252 244 / 0.32) 50%, rgb(227 167 47 / 0.07) 65%, transparent)"
                     }}
                   />
                 </article>

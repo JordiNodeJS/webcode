@@ -199,11 +199,11 @@ export function NoriaServicios({ children, className }: { children: ReactNode; c
             .fromTo(
               brillo,
               { xPercent: -240, skewX: -18, opacity: 0 },
-              { xPercent: 340, skewX: -18, duration: 0.9, ease: "power2.out" },
+              { xPercent: 340, skewX: -18, duration: 1.1, ease: "power2.out" },
               0
             )
-            .to(brillo, { opacity: 1, duration: 0.18, ease: "none" }, 0)
-            .to(brillo, { opacity: 0, duration: 0.25, ease: "none" }, 0.65);
+            .to(brillo, { opacity: 0.55, duration: 0.25, ease: "none" }, 0)
+            .to(brillo, { opacity: 0, duration: 0.35, ease: "none" }, 0.75);
         };
 
         const pintar = (progreso: number) => {
@@ -283,7 +283,7 @@ export function NoriaServicios({ children, className }: { children: ReactNode; c
                 { xPercent: 340, skewX: -18, duration: 1, ease: "power2.out" },
                 0
               )
-              .to(brillo, { opacity: 0.8, duration: 0.2, ease: "none" }, 0)
+              .to(brillo, { opacity: 0.45, duration: 0.25, ease: "none" }, 0)
               .to(brillo, { opacity: 0, duration: 0.3, ease: "none" }, 0.7);
           }
         });
