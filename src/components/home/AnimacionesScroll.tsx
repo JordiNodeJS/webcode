@@ -249,8 +249,12 @@ export function NoriaServicios({ children, className }: { children: ReactNode; c
             .to(brillo, { opacity: 0, duration: 0.35, ease: "none" }, 0.75);
         };
 
+        const contador = raiz.querySelector<HTMLElement>("[data-contador]");
         const pintar = (progreso: number) => {
           const giro = -giroTotal * progreso;
+          const actual = Math.round(progreso * (tarjetas.length - 1));
+          raiz.dataset.actual = String(actual);
+          if (contador) contador.textContent = `${actual + 1} de ${tarjetas.length}`;
           tarjetas.forEach((t, i) => {
             // Espaciado dinámico: la modulación acerca cada tarjeta al
             // frente (la que se aproxima se junta a la que continúa y el
@@ -266,7 +270,7 @@ export function NoriaServicios({ children, className }: { children: ReactNode; c
             const escala = 0.8 + 0.32 * Math.pow(frente, 3);
             t.style.transform =
               `translate(-50%, -50%) rotateY(${angulo}deg) translateZ(${radio}px) scale(${escala})`;
-            t.style.opacity = String(cos <= 0 ? 0 : 0.12 + 0.88 * Math.pow(frente, 1.6));
+            t.style.opacity = String(cos <= 0 ? 0 : 0.35 + 0.65 * Math.pow(frente, 1.6));
             t.style.zIndex = String(Math.round(cos * 100));
             const activa = cos > 0.85;
             t.style.pointerEvents = activa ? "auto" : "none";
@@ -283,8 +287,14 @@ export function NoriaServicios({ children, className }: { children: ReactNode; c
         };
         pintar(0);
 
+        // Controles de la noria: flechas, contador y enlace a los 8
+        // servicios siempre visibles en escritorio, para no obligar a
+        // girar hasta encontrar el que se busca.
+        const controles = raiz.querySelector<HTMLElement>("[data-controles]");
+        if (controles) controles.style.display = "flex";
+
         const estado = { progreso: 0 };
-        gsap.to(estado, {
+        const tween = gsap.to(estado, {
           progreso: 1,
           ease: "none",
           onUpdate: () => pintar(estado.progreso),
@@ -298,6 +308,24 @@ export function NoriaServicios({ children, className }: { children: ReactNode; c
             invalidateOnRefresh: true
           }
         });
+
+        const irA = (indice: number) => {
+          const st = tween.scrollTrigger;
+          if (!st) return;
+          const destino = Math.min(tarjetas.length - 1, Math.max(0, indice));
+          const y = st.start + (st.end - st.start) * (destino / (tarjetas.length - 1));
+          window.scrollTo({ top: y, behavior: "smooth" });
+        };
+        const anterior = raiz.querySelector<HTMLButtonElement>("[data-anterior]");
+        const siguiente = raiz.querySelector<HTMLButtonElement>("[data-siguiente]");
+        const alAnterior = () => irA(Number(raiz.dataset.actual ?? 0) - 1);
+        const alSiguiente = () => irA(Number(raiz.dataset.actual ?? 0) + 1);
+        anterior?.addEventListener("click", alAnterior);
+        siguiente?.addEventListener("click", alSiguiente);
+        return () => {
+          anterior?.removeEventListener("click", alAnterior);
+          siguiente?.removeEventListener("click", alSiguiente);
+        };
       });
 
       // Móvil y tableta: sin fijar; cada tarjeta entra con leve giro 3D.
@@ -340,6 +368,38 @@ export function NoriaServicios({ children, className }: { children: ReactNode; c
   return (
     <div ref={ref} className={className}>
       {children}
+      <div
+        data-controles
+        className="pointer-events-none absolute inset-x-0 bottom-2 z-20 hidden items-center justify-between gap-4 px-2"
+      >
+        <div className="pointer-events-auto flex items-center gap-2">
+          <button
+            type="button"
+            data-anterior
+            aria-label="Servicio anterior"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-borde bg-papel text-xl font-semibold text-verde shadow-[0_6px_16px_rgb(30_70_52/0.12)] transition hover:bg-crema-2"
+          >
+            <span aria-hidden>←</span>
+          </button>
+          <button
+            type="button"
+            data-siguiente
+            aria-label="Servicio siguiente"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-borde bg-papel text-xl font-semibold text-verde shadow-[0_6px_16px_rgb(30_70_52/0.12)] transition hover:bg-crema-2"
+          >
+            <span aria-hidden>→</span>
+          </button>
+          <span data-contador aria-live="polite" className="ml-1 text-sm font-semibold text-texto-suave">
+            1 de 8
+          </span>
+        </div>
+        <a
+          href="/soluciones"
+          className="pointer-events-auto inline-flex min-h-11 items-center rounded-full border border-borde bg-papel px-5 font-semibold text-terracota-oscuro shadow-[0_6px_16px_rgb(30_70_52/0.12)] transition hover:bg-crema-2"
+        >
+          Ver los 8 servicios
+        </a>
+      </div>
     </div>
   );
 }
