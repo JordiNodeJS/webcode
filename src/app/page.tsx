@@ -242,7 +242,10 @@ export default function Home() {
               clientes.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/quien-soy" className="inline-flex min-h-12 items-center rounded-full border-2 border-verde px-6 font-semibold text-verde transition hover:bg-verde hover:text-crema">
+              {/* Fondo opaco: el compuesto de la sección (crema-2 al 60 %
+                  sobre crema), para que el camión que cruza por detrás
+                  no se vea a través del botón. */}
+              <Link href="/quien-soy" className="inline-flex min-h-12 items-center rounded-full border-2 border-verde bg-[#F6ECDA] px-6 font-semibold text-verde transition hover:bg-verde hover:text-crema">
                 Quién está detrás
               </Link>
             </div>
