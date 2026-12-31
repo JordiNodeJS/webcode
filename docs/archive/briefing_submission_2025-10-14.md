@@ -13,7 +13,7 @@ Datos enviados (resumen por paso):
 1. Información de Contacto
 
 - Nombre completo: Juan
-- Email: info@gmail.com
+- Email: (retirado el 2026-12-31: contenía un correo personal)
 - Empresa / Proyecto: Lipo S.L
 - Teléfono: 600000000
 
