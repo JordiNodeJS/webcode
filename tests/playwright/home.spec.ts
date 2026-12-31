@@ -1,13 +1,19 @@
 import { expect, test } from "@playwright/test";
 
+import { precios } from "../../src/lib/precios";
+
 test.describe("Home Barrio cálido", () => {
   test("titular, precios y caso real visibles", async ({ page }) => {
     await page.goto("/");
     await expect(
       page.getByRole("heading", { name: /Hago webs para tu negocio/ })
     ).toBeVisible();
-    await expect(page.getByText("desde 1.500 €").first()).toBeVisible();
-    await expect(page.getByText("desde 49 €/mes").first()).toBeVisible();
+    await expect(
+      page.getByText(precios.desarrollo.etiqueta).filter({ visible: true }).first()
+    ).toBeVisible();
+    await expect(
+      page.getByText(precios.mantenimiento.etiqueta).filter({ visible: true }).first()
+    ).toBeVisible();
     await expect(page.getByText("Mudanzas Andy").first()).toBeVisible();
     await expect(page.getByText("24/7")).toHaveCount(0);
   });
