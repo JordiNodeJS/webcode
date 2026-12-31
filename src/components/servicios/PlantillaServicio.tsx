@@ -89,7 +89,7 @@ export function PlantillaServicio({ servicio }: { servicio: Servicio }) {
       <section>
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-2 md:px-8 md:py-20">
           <Reveal>
-            <h2 className="font-display text-3xl font-medium text-verde">Qué puede subir el precio</h2>
+            <h2 className="font-display text-2xl font-medium text-verde">Qué puede subir el precio</h2>
             <ul className="mt-5 list-disc space-y-2 pl-5 leading-relaxed text-texto-suave">
               {servicio.subePrecio.map((item) => (
                 <li key={item}>{item}</li>
@@ -100,7 +100,7 @@ export function PlantillaServicio({ servicio }: { servicio: Servicio }) {
             </p>
           </Reveal>
           <Reveal>
-            <h2 className="font-display text-3xl font-medium text-verde">Lo que me preguntan antes de decidir</h2>
+            <h2 className="font-display text-2xl font-medium text-verde">Lo que me preguntan antes de decidir</h2>
             <div className="mt-5 space-y-5">
               {servicio.preguntas.map((p) => (
                 <div key={p.pregunta}>
@@ -114,10 +114,10 @@ export function PlantillaServicio({ servicio }: { servicio: Servicio }) {
       </section>
 
       <section className="bg-verde text-crema">
-        <div className="mx-auto max-w-6xl px-5 py-14 md:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-6">
+        <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
+          <div className="flex flex-wrap items-center justify-between gap-6 rounded-[1.75rem] bg-crema/10 p-7 md:p-9">
             <div>
-              <p className="font-display text-3xl">
+              <p className="font-display text-4xl">
                 {servicio.nombre} {servicio.precio}
               </p>
               <p className="mt-2 text-crema/80">
@@ -126,15 +126,15 @@ export function PlantillaServicio({ servicio }: { servicio: Servicio }) {
             </div>
             <Link
               href="/contacto"
-              className="inline-flex min-h-12 items-center rounded-full bg-mostaza px-6 font-semibold text-verde transition hover:bg-crema"
+              className="inline-flex min-h-14 items-center rounded-full bg-mostaza px-8 text-lg font-semibold text-verde transition hover:bg-crema"
             >
               Cuéntame tu caso
             </Link>
           </div>
           {relacionados.length > 0 && (
             <nav aria-label="Servicios relacionados" className="mt-10 border-t border-crema/15 pt-6">
-              <p className="text-sm font-semibold uppercase tracking-[0.12em] text-mostaza">También te puede interesar</p>
-              <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+              <p className="text-sm font-semibold text-mostaza">También te puede interesar</p>
+              <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-crema/85">
                 {relacionados.map((s) => (
                   <li key={s.slug}>
                     <Link href={s.ruta} className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline">

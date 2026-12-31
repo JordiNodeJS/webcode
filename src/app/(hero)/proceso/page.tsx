@@ -16,9 +16,9 @@ export default function ProcesoPage() {
   return (
     <section>
       <div className="mx-auto max-w-6xl px-5 pb-16 pt-14 md:px-8 md:pt-20">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">Cómo trabajo</p>
+        <p className="text-sm font-semibold text-terracota-oscuro">Cómo trabajo</p>
         <h1 className="mt-3 font-display text-4xl font-medium leading-tight text-verde md:text-6xl">
-          Así de <em className="text-terracota">sencillo</em>, paso a paso.
+          Así de <em className="text-terracota-oscuro">sencillo</em>, paso a paso.
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-texto-suave">
           Seis pasos y una sola persona en todos ellos. Sabes en qué punto
@@ -27,6 +27,23 @@ export default function ProcesoPage() {
         <ol className="mt-12 space-y-5">
           {fasesProceso.map((fase, i) => (
             <li key={fase.numero}>
+              {i === 3 && (
+                <Reveal className="mb-5">
+                  <div className="flex flex-wrap items-center justify-between gap-4 rounded-[1.75rem] border border-dashed border-terracota-oscuro/50 bg-crema-2/60 p-6">
+                    <p className="max-w-xl font-display text-2xl text-verde">
+                      ¿Ya lo ves claro? No hace falta llegar al final.
+                    </p>
+                    <div className="flex flex-wrap gap-3">
+                      <Link href="/briefing" className="inline-flex min-h-12 items-center rounded-full bg-terracota-oscuro px-6 font-semibold text-crema transition hover:bg-[#8F3718]">
+                        Contar mi proyecto
+                      </Link>
+                      <Link href="/contacto" className="inline-flex min-h-12 items-center rounded-full border-2 border-verde px-6 font-semibold text-verde transition hover:bg-verde hover:text-crema">
+                        Solo preguntar
+                      </Link>
+                    </div>
+                  </div>
+                </Reveal>
+              )}
               <Reveal>
                 <article className="grid gap-4 rounded-[1.75rem] border border-borde bg-papel p-7 md:grid-cols-[auto_auto_1fr_1fr] md:gap-8">
                   <p className="font-display text-4xl text-terracota">{fase.numero}</p>

@@ -59,7 +59,7 @@ export function HeroHome() {
       <div className="pointer-events-none absolute -left-32 top-64 h-72 w-72 rounded-full bg-terracota/10" aria-hidden />
       <div className="relative mx-auto grid max-w-6xl gap-12 px-5 pb-6 pt-14 md:grid-cols-[1.15fr_0.85fr] md:px-8 md:pb-10 md:pt-20">
         <div>
-          <p data-hero-linea className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">
+          <p data-hero-linea className="text-sm font-semibold text-terracota-oscuro">
             Diseño web en Barcelona · Una sola persona
           </p>
           <div data-hero-toldo className="mt-6 w-28">
@@ -68,7 +68,7 @@ export function HeroHome() {
           <h1 className="mt-2 font-display text-[clamp(2.75rem,6vw,4.5rem)] font-medium leading-[1.05] text-verde">
             <span data-hero-linea className="block">Hago webs para tu</span>
             <span data-hero-linea className="block">
-              <em className="relative inline-block text-terracota">
+              <em className="relative inline-block text-terracota-oscuro">
                 negocio
                 <svg data-hero-subrayado viewBox="0 0 200 12" className="absolute -bottom-2 left-0 w-full" aria-hidden>
                   <path d="M3 9 C 60 3, 140 3, 197 7" fill="none" stroke="#E3A72F" strokeWidth="5" strokeLinecap="round" />

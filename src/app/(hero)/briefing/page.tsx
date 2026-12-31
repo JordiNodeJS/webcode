@@ -14,9 +14,9 @@ export default function BriefingPage() {
     <section>
       <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-14 md:grid-cols-[0.85fr_1.15fr] md:px-8 md:pt-20">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">Briefing</p>
+          <p className="text-sm font-semibold text-terracota-oscuro">Briefing</p>
           <h1 className="mt-3 font-display text-4xl font-medium leading-tight text-verde md:text-6xl">
-            Cuéntame tu <em className="text-terracota">proyecto</em>.
+            Cuéntame tu <em className="text-terracota-oscuro">proyecto</em>.
           </h1>
           <p className="mt-4 leading-relaxed text-texto-suave">
             Ocho preguntas cortas para entender tu negocio antes de hablar.

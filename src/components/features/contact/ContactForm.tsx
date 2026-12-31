@@ -7,7 +7,7 @@ import { contactoSchema } from "@/lib/contacto";
 type Estado = "idle" | "enviando" | "ok" | "error";
 
 const campo =
-  "w-full rounded-xl border border-borde bg-papel px-4 py-3 text-verde placeholder:text-texto-suave/70 focus:outline-none focus:ring-[3px] focus:ring-verde/40";
+  "w-full rounded-xl border border-borde bg-papel px-4 py-3 text-verde placeholder:text-texto-suave focus:outline-none focus:ring-[3px] focus:ring-verde/40";
 const etiqueta = "mb-1.5 block text-sm font-semibold text-verde";
 
 
@@ -55,6 +55,12 @@ export function ContactForm() {
         if (!mapa[clave]) mapa[clave] = issue.message;
       }
       setErrores(mapa);
+      const orden = ["nombre", "negocio", "email", "mensaje", "gdprConsent"];
+      const primero = orden.find((clave) => mapa[clave]);
+      if (primero) {
+        const id = primero === "gdprConsent" ? "contacto-consent" : primero;
+        requestAnimationFrame(() => document.getElementById(id)?.focus());
+      }
       return;
     }
     setErrores({});
@@ -76,7 +82,7 @@ export function ContactForm() {
     } catch {
       setEstado("error");
       setErrorGeneral(
-        "No se ha podido enviar. Inténtalo de nuevo en un rato; si sigue fallando, escríbeme desde la página de contacto."
+        "No se ha podido enviar. Inténtalo de nuevo en un rato."
       );
     }
   }
@@ -98,18 +104,18 @@ export function ContactForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="nombre" className={etiqueta}>Tu nombre</label>
-          <input id="nombre" name="nombre" autoComplete="name" className={campo} placeholder="Cómo te llamas" />
-          {errores.nombre && <p className="mt-1 text-sm text-[#B3261E]">{errores.nombre}</p>}
+          <input id="nombre" name="nombre" autoComplete="name" className={campo} placeholder="Cómo te llamas" aria-invalid={Boolean(errores.nombre)} aria-describedby={errores.nombre ? "error-nombre" : undefined} />
+          {errores.nombre && <p id="error-nombre" className="mt-1 text-sm text-[#B3261E]">{errores.nombre}</p>}
         </div>
         <div>
           <label htmlFor="negocio" className={etiqueta}>Tu negocio</label>
-          <input id="negocio" name="negocio" autoComplete="organization" className={campo} placeholder="Peluquería, tienda, taller…" />
-          {errores.negocio && <p className="mt-1 text-sm text-[#B3261E]">{errores.negocio}</p>}
+          <input id="negocio" name="negocio" autoComplete="organization" className={campo} placeholder="Peluquería, tienda, taller…" aria-invalid={Boolean(errores.negocio)} aria-describedby={errores.negocio ? "error-negocio" : undefined} />
+          {errores.negocio && <p id="error-negocio" className="mt-1 text-sm text-[#B3261E]">{errores.negocio}</p>}
         </div>
         <div>
           <label htmlFor="email" className={etiqueta}>Email</label>
-          <input id="email" name="email" type="email" autoComplete="email" className={campo} placeholder="tu@email.es" />
-          {errores.email && <p className="mt-1 text-sm text-[#B3261E]">{errores.email}</p>}
+          <input id="email" name="email" type="email" autoComplete="email" className={campo} placeholder="tu@email.es" aria-invalid={Boolean(errores.email)} aria-describedby={errores.email ? "error-email" : undefined} />
+          {errores.email && <p id="error-email" className="mt-1 text-sm text-[#B3261E]">{errores.email}</p>}
         </div>
         <div>
           <label htmlFor="telefono" className={etiqueta}>
@@ -126,8 +132,10 @@ export function ContactForm() {
           rows={5}
           className={campo}
           placeholder="Cuéntame qué negocio tienes y qué quieres conseguir con la web."
+          aria-invalid={Boolean(errores.mensaje)}
+          aria-describedby={errores.mensaje ? "error-mensaje" : undefined}
         />
-        {errores.mensaje && <p className="mt-1 text-sm text-[#B3261E]">{errores.mensaje}</p>}
+        {errores.mensaje && <p id="error-mensaje" className="mt-1 text-sm text-[#B3261E]">{errores.mensaje}</p>}
       </div>
       {/* Honeypot anti-spam */}
       <div className="hidden" aria-hidden="true">
@@ -137,7 +145,7 @@ export function ContactForm() {
         </label>
       </div>
       <label className="mt-5 flex items-start gap-3 text-sm text-texto-suave">
-        <input type="checkbox" name="gdprConsent" className="mt-0.5 h-5 w-5 accent-[#1E4634]" />
+        <input id="contacto-consent" type="checkbox" name="gdprConsent" aria-invalid={Boolean(errores.gdprConsent)} aria-describedby={errores.gdprConsent ? "error-gdprConsent" : undefined} className="mt-0.5 h-5 w-5 accent-[#1E4634]" />
         <span>
           Acepto que uses estos datos para responder a mi consulta, según la{" "}
           <Link href="/politica-privacidad" className="font-medium text-terracota-oscuro underline underline-offset-2">
@@ -146,7 +154,7 @@ export function ContactForm() {
           .
         </span>
       </label>
-      {errores.gdprConsent && <p className="mt-1 text-sm text-[#B3261E]">{errores.gdprConsent}</p>}
+      {errores.gdprConsent && <p id="error-gdprConsent" className="mt-1 text-sm text-[#B3261E]">{errores.gdprConsent}</p>}
       {errorGeneral && (
         <p role="alert" className="mt-4 rounded-xl bg-[#B3261E]/10 px-4 py-3 text-sm text-[#B3261E]">
           {errorGeneral}

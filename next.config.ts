@@ -9,9 +9,12 @@ interface WebpackConfig {
   [key: string]: unknown;
 }
 
-// La rama revamp se despliega en revamp.webcode.es: fuera de buscadores
-// mientras dure el rediseño, sin afectar a main ni a webcode.es.
-const isRevampBranch = process.env.VERCEL_GIT_COMMIT_REF === "revamp";
+// Las ramas de trabajo con subdominio propio (revamp.webcode.es,
+// revision.webcode.es) van fuera de buscadores para no competir con
+// producción, sin afectar a main ni a webcode.es.
+const isRevampBranch = ["revamp", "revision-ui-ux"].includes(
+  process.env.VERCEL_GIT_COMMIT_REF ?? ""
+);
 
 const nextConfig: NextConfig = {
   // Configuración compatible con Netlify

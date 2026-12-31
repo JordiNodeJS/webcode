@@ -40,10 +40,10 @@ export function FooterSection() {
         </div>
         <nav aria-label="Servicios">
           <h2 className="font-display text-lg text-mostaza">Qué hago</h2>
-          <ul className="mt-4 space-y-2.5 text-[0.95rem]">
+          <ul className="mt-2 space-y-0.5 text-[0.95rem]">
             {servicios.map((s) => (
               <li key={s.href}>
-                <Link href={s.href} className="underline-offset-4 hover:underline">
+                <Link href={s.href} className="inline-block py-2 underline-offset-4 hover:underline">
                   {s.texto}
                 </Link>{" "}
                 <span className="text-crema/60">{s.precio}</span>
@@ -53,14 +53,14 @@ export function FooterSection() {
         </nav>
         <nav aria-label="Páginas">
           <h2 className="font-display text-lg text-mostaza">La web</h2>
-          <ul className="mt-4 space-y-2.5 text-[0.95rem]">
-            <li><Link href="/proceso" className="underline-offset-4 hover:underline">Cómo trabajo</Link></li>
-            <li><Link href="/quien-soy" className="underline-offset-4 hover:underline">Quién soy</Link></li>
-            <li><Link href="/blog" className="underline-offset-4 hover:underline">Guías para tu negocio</Link></li>
-            <li><Link href="/faqs" className="underline-offset-4 hover:underline">Preguntas frecuentes</Link></li>
-            <li><Link href="/contacto" className="underline-offset-4 hover:underline">Contacto</Link></li>
+          <ul className="mt-2 space-y-0.5 text-[0.95rem]">
+            <li><Link href="/proceso" className="inline-block py-2 underline-offset-4 hover:underline">Cómo trabajo</Link></li>
+            <li><Link href="/quien-soy" className="inline-block py-2 underline-offset-4 hover:underline">Quién soy</Link></li>
+            <li><Link href="/blog" className="inline-block py-2 underline-offset-4 hover:underline">Guías para tu negocio</Link></li>
+            <li><Link href="/faqs" className="inline-block py-2 underline-offset-4 hover:underline">Preguntas frecuentes</Link></li>
+            <li><Link href="/contacto" className="inline-block py-2 underline-offset-4 hover:underline">Contacto</Link></li>
             <li>
-              <a href="https://github.com/JordiNodeJS" className="text-crema/70 underline-offset-4 hover:underline">
+              <a href="https://github.com/JordiNodeJS" className="inline-block py-2 text-crema/70 underline-offset-4 hover:underline">
                 Mi GitHub
               </a>
             </li>
@@ -70,9 +70,9 @@ export function FooterSection() {
       <div className="border-t border-crema/15">
         <div className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-5 py-5 text-sm text-crema/70 md:px-8">
           <span>webcode · Hecho en Barcelona</span>
-          <Link href="/politica-privacidad" className="underline-offset-4 hover:underline">Privacidad</Link>
-          <Link href="/cookies" className="underline-offset-4 hover:underline">Cookies</Link>
-          <Link href="/terms" className="underline-offset-4 hover:underline">Términos</Link>
+          <Link href="/politica-privacidad" className="inline-block py-2 underline-offset-4 hover:underline">Privacidad</Link>
+          <Link href="/cookies" className="inline-block py-2 underline-offset-4 hover:underline">Cookies</Link>
+          <Link href="/terms" className="inline-block py-2 underline-offset-4 hover:underline">Términos</Link>
         </div>
       </div>
     </footer>

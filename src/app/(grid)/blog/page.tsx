@@ -11,6 +11,16 @@ export const metadata: Metadata = {
 
 export const revalidate = 3600;
 
+function fechaGuia(fecha: string) {
+  const d = new Date(fecha);
+  if (Number.isNaN(d.getTime())) return null;
+  return new Intl.DateTimeFormat("es-ES", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }).format(d);
+}
+
 export default async function GuiasPage() {
   let posts: Awaited<ReturnType<typeof getBlogPosts>>["posts"] = [];
   try {
@@ -22,9 +32,9 @@ export default async function GuiasPage() {
   return (
     <section>
       <div className="mx-auto max-w-6xl px-5 pb-16 pt-14 md:px-8 md:pt-20">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">Guías</p>
+        <p className="text-sm font-semibold text-terracota-oscuro">Guías</p>
         <h1 className="mt-3 font-display text-4xl font-medium leading-tight text-verde md:text-6xl">
-          Guías para tu <em className="text-terracota">negocio</em>
+          Guías para tu <em className="text-terracota-oscuro">negocio</em>
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-texto-suave">
           Explicaciones en llano para vender online desde tu barrio: precios,
@@ -40,12 +50,19 @@ export default async function GuiasPage() {
                       {post.title}
                     </Link>
                   </h2>
+                  {fechaGuia(post.date) && (
+                    <p className="mt-2 text-sm text-texto-suave">
+                      <time dateTime={post.date}>{fechaGuia(post.date)}</time>
+                      {post.readTime ? ` · ${post.readTime} min de lectura` : ""}
+                    </p>
+                  )}
                   {post.excerpt && (
                     <p className="mt-2 leading-relaxed text-texto-suave">{post.excerpt}</p>
                   )}
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="mt-4 inline-block font-semibold text-terracota-oscuro underline-offset-4 hover:underline"
+                    aria-label={`Leer la guía: ${post.title}`}
+                    className="mt-4 inline-block py-2 font-semibold text-terracota-oscuro underline-offset-4 hover:underline"
                   >
                     Leer la guía
                   </Link>

@@ -22,9 +22,9 @@ export default function ContactoPage() {
         <GuirnaldaBanderines className="pointer-events-none absolute inset-x-5 top-2 block h-12 md:inset-x-8 md:h-14" />
         <div className="relative grid gap-10 pt-10 md:grid-cols-[0.85fr_1.15fr]">
         <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">Contacto</p>
+          <p className="text-sm font-semibold text-terracota-oscuro">Contacto</p>
           <h1 className="mt-3 font-display text-4xl font-medium leading-tight text-verde md:text-6xl">
-            Cuéntame tu <em className="text-terracota">idea</em>.
+            Cuéntame tu <em className="text-terracota-oscuro">idea</em>.
           </h1>
           <p className="mt-4 leading-relaxed text-texto-suave">
             Cuéntame qué negocio tienes y qué quieres conseguir con la web.

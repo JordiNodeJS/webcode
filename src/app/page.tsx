@@ -98,9 +98,9 @@ export default function Home() {
       <section aria-labelledby="para-quien" className="bg-crema-2/60">
         <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">¿Esto es para ti?</p>
+            <p className="text-sm font-semibold text-terracota-oscuro">¿Esto es para ti?</p>
             <h2 id="para-quien" className="mt-3 max-w-2xl font-display text-4xl font-medium leading-tight text-verde md:text-5xl">
-              Webs para negocios que forman parte del <em className="text-terracota">barrio</em>.
+              Webs para negocios que forman parte del <em className="text-terracota-oscuro">barrio</em>.
             </h2>
           </Reveal>
           <div className="mt-16 grid gap-5 md:grid-cols-3">
@@ -130,9 +130,9 @@ export default function Home() {
         <MacetaFlores className="pointer-events-none absolute -right-4 bottom-6 hidden w-28 -scale-x-100 lg:block" />
         <div className="relative mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">Servicios y precios</p>
+            <p className="text-sm font-semibold text-terracota-oscuro">Servicios y precios</p>
             <h2 id="que-hago-titulo" className="mt-3 font-display text-4xl font-medium leading-tight text-verde md:text-5xl">
-              Qué hago y cuánto <em className="text-terracota">cuesta</em>
+              Qué hago y cuánto <em className="text-terracota-oscuro">cuesta</em>
             </h2>
             <p className="mt-3 max-w-2xl text-texto-suave">
               Precios claros, sin letra pequeña. {notaPrecios}
@@ -175,6 +175,7 @@ export default function Home() {
                     <p className={`mt-3 flex-1 leading-relaxed ${s.destacado ? "text-crema/85" : "text-texto-suave"}`}>{s.texto}</p>
                     <Link
                       href={s.href}
+                      aria-label={`Ver cómo lo hago: ${s.titulo}`}
                       className={`mt-5 inline-flex items-center gap-1.5 font-semibold underline-offset-4 hover:underline ${
                         s.destacado ? "text-mostaza" : "text-terracota-oscuro"
                       }`}
@@ -229,9 +230,9 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal className="relative z-20">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">Caso real</p>
+            <p className="text-sm font-semibold text-terracota-oscuro">Caso real</p>
             <h2 id="caso-real" className="mt-3 font-display text-4xl font-medium leading-tight text-verde">
-              Mudanzas Andy, sin cifras de <em className="text-terracota">escaparate</em>.
+              Mudanzas Andy, sin cifras de <em className="text-terracota-oscuro">escaparate</em>.
             </h2>
             <p className="mt-4 leading-relaxed text-texto-suave">
               Es el único caso real que enseño, porque es el que he hecho: la
@@ -252,9 +253,9 @@ export default function Home() {
       <section aria-labelledby="como-trabajo">
         <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">Cómo trabajo</p>
+            <p className="text-sm font-semibold text-terracota-oscuro">Cómo trabajo</p>
             <h2 id="como-trabajo" className="mt-3 font-display text-4xl font-medium leading-tight text-verde md:text-5xl">
-              Así de <em className="text-terracota">sencillo</em>, paso a paso.
+              Así de <em className="text-terracota-oscuro">sencillo</em>, paso a paso.
             </h2>
           </Reveal>
           <div className="mt-10 grid items-start gap-10 lg:grid-cols-[0.75fr_1.25fr]">
@@ -287,11 +288,11 @@ export default function Home() {
       <section aria-labelledby="quien-soy" className="bg-verde text-crema">
         <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
           <Reveal>
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-mostaza">
+            <p className="flex items-center gap-2 text-sm font-semibold text-mostaza">
               <MapPin aria-hidden className="h-4 w-4" /> Barcelona y comarcas
             </p>
             <h2 id="quien-soy" className="mt-3 max-w-2xl font-display text-4xl font-medium leading-tight md:text-5xl">
-              Detrás de webcode hay <em className="text-terracota-claro">una persona</em>.
+              Detrás de webcode hay <em className="text-mostaza">una persona</em>.
             </h2>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-crema/85">
               Llevo más de 5 años haciendo webs. Cuando me escribes, te
@@ -308,9 +309,9 @@ export default function Home() {
       <section id="contacto" aria-labelledby="contacto-titulo" className="scroll-mt-24">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[0.85fr_1.15fr] md:px-8 md:py-24">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">Contacto</p>
+            <p className="text-sm font-semibold text-terracota-oscuro">Contacto</p>
             <h2 id="contacto-titulo" className="mt-3 font-display text-4xl font-medium leading-tight text-verde md:text-5xl">
-              Cuéntame tu <em className="text-terracota">idea</em>.
+              Cuéntame tu <em className="text-terracota-oscuro">idea</em>.
             </h2>
             <p className="mt-4 leading-relaxed text-texto-suave">
               Cuéntame qué negocio tienes y qué quieres conseguir con la web.
