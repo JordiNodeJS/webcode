@@ -9,6 +9,10 @@ interface WebpackConfig {
   [key: string]: unknown;
 }
 
+// La rama revamp se despliega en revamp.webcode.es: fuera de buscadores
+// mientras dure el rediseño, sin afectar a main ni a webcode.es.
+const isRevampBranch = process.env.VERCEL_GIT_COMMIT_REF === "revamp";
+
 const nextConfig: NextConfig = {
   // Configuración compatible con Netlify
   output: process.env.NETLIFY ? "standalone" : undefined,
@@ -17,7 +21,6 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
 
   experimental: {
-    viewTransition: true,
     // Optimizaciones experimentales para bundle
     optimizePackageImports: ["lucide-react", "framer-motion"],
     // HMR cache para Server Components - Mejor performance en desarrollo
@@ -163,6 +166,9 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: [
+          ...(isRevampBranch
+            ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+            : []),
           // Security Headers
           {
             key: "X-Frame-Options",
@@ -241,14 +247,6 @@ const nextConfig: NextConfig = {
   },
 
   // Rewrites para SEO-friendly URLs
-  async rewrites() {
-    return [
-      {
-        source: "/sobre-nosotros",
-        destination: "/about"
-      }
-    ];
-  },
 
   // Redirects para URLs obsoletas o mejoradas
   async redirects() {
@@ -266,6 +264,56 @@ const nextConfig: NextConfig = {
       {
         source: "/index",
         destination: "/",
+        permanent: true
+      },
+      {
+        source: "/servicios",
+        destination: "/soluciones",
+        permanent: true
+      },
+      {
+        source: "/soluciones/seo/on-page",
+        destination: "/soluciones/seo",
+        permanent: true
+      },
+      {
+        source: "/soluciones/seo/off-page",
+        destination: "/soluciones/seo",
+        permanent: true
+      },
+      {
+        source: "/briefing/formulario",
+        destination: "/briefing",
+        permanent: true
+      },
+      {
+        source: "/about",
+        destination: "/quien-soy",
+        permanent: true
+      },
+      {
+        source: "/portfolio",
+        destination: "/quien-soy",
+        permanent: true
+      },
+      {
+        source: "/privacy",
+        destination: "/politica-privacidad",
+        permanent: true
+      },
+      {
+        source: "/sobre-nosotros",
+        destination: "/quien-soy",
+        permanent: true
+      },
+      {
+        source: "/sources",
+        destination: "/faqs",
+        permanent: true
+      },
+      {
+        source: "/documentation/sources",
+        destination: "/faqs",
         permanent: true
       },
       // Redirects de /services a /soluciones

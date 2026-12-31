@@ -1,131 +1,62 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { CalendarCheck, ShoppingBag } from "lucide-react";
+import { Reveal } from "@/components/animations/Reveal";
 import { ContactForm } from "@/components/features/contact/ContactForm";
-import { Check } from "@/lib/icons";
+import { GuirnaldaBanderines, MacetaFlores } from "@/components/home/AdornosBarrio";
+import { Balanceo } from "@/components/home/AnimacionesScroll";
+import { CartelAbierto } from "@/components/home/ObjetosBarrio";
+import { soporteIncluido } from "@/lib/garantia";
 
 export const metadata: Metadata = {
-  alternates: {
-    canonical: "https://webcode.es/contacto"
-  },
-  title: "Contacto - WEBCODE | ¿Hablamos?",
+  title: "Contacto: cuéntame tu negocio | webcode",
   description:
-    "¿Hablamos? Ponte en contacto con WEBCODE para solicitar presupuesto o consultar sobre mis servicios de diseño web profesional en Barcelona.",
-  robots: {
-    index: true,
-    follow: true
-  }
+    "Cuéntame qué negocio tienes y qué quieres conseguir con tu web en Barcelona. Te respondo yo, sin compromiso y sin intermediarios.",
+  alternates: { canonical: "https://webcode.es/contacto" }
 };
 
 export default function ContactoPage() {
   return (
-    <>
-      <div className="text-center mb-12">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
-          <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-          Contacto Directo
-        </div>
-        <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-          ¿Hablamos?
-        </h1>
-        <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-          Cada negocio es distinto. Cuéntame qué necesitas y te digo qué
-          te haría yo:{" "}
-          <strong className="text-foreground">
-            una web a medida, un presupuesto cerrado antes de empezar y 30
-            días de soporte incluido tras el lanzamiento
-          </strong>
-          .
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-        {/* Formulario de contacto */}
-        <div>
+    <section>
+      <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-14 md:px-8 md:pt-20">
+        <GuirnaldaBanderines className="pointer-events-none absolute inset-x-5 top-2 block h-12 md:inset-x-8 md:h-14" />
+        <div className="relative grid gap-10 pt-10 md:grid-cols-[0.85fr_1.15fr]">
+        <Reveal>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">Contacto</p>
+          <h1 className="mt-3 font-display text-4xl font-medium leading-tight text-verde md:text-6xl">
+            Cuéntame tu <em className="text-terracota">idea</em>.
+          </h1>
+          <p className="mt-4 leading-relaxed text-texto-suave">
+            Cuéntame qué negocio tienes y qué quieres conseguir con la web.
+            Te respondo yo, sin compromiso.
+          </p>
+          <p className="mt-4 leading-relaxed text-texto-suave">
+            ¿Ya lo tienes claro y quieres contarme el proyecto con detalle?
+            Usa el{" "}
+            <Link href="/briefing" className="font-semibold text-terracota-oscuro underline-offset-4 hover:underline">
+              briefing corto
+            </Link>
+            .
+          </p>
+          <ul className="mt-6 space-y-3 text-texto-suave">
+            <li className="flex gap-2.5"><ShoppingBag aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-terracota-oscuro" /> ¿Vendes productos? Cuéntame qué y cómo los envías.</li>
+            <li className="flex gap-2.5"><CalendarCheck aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-terracota-oscuro" /> ¿Trabajas con citas? Dime cómo te las piden ahora.</li>
+          </ul>
+          <p className="mt-6 inline-flex rounded-full bg-crema-2 px-4 py-2 text-sm font-semibold text-verde">
+            {soporteIncluido}
+          </p>
+          <div className="mt-8 flex items-end gap-6">
+            <Balanceo className="w-36 md:w-44">
+              <CartelAbierto className="h-auto w-full drop-shadow-[0_10px_16px_rgb(30_70_52/0.18)]" />
+            </Balanceo>
+            <MacetaFlores className="hidden w-20 sm:block" />
+          </div>
+        </Reveal>
+        <Reveal>
           <ContactForm />
-        </div>
-
-        {/* Información de contacto */}
-        <div className="space-y-8">
-          <div>
-            <h2 className="text-2xl font-semibold mb-4 text-foreground">
-              Lo que te entrego
-            </h2>
-            <ul className="space-y-3 text-muted-foreground">
-              <li className="flex items-start gap-3">
-                <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Páginas web únicas con diseños originales</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Presupuesto cerrado antes de empezar, sin sorpresas</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Sistema de gestión propio de alto rendimiento</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span>Específicamente preparado para optimización SEO</span>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-3 text-foreground">
-              Proceso de trabajo
-            </h3>
-            <div className="space-y-4">
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-bold">
-                  1
-                </div>
-                <div>
-                  <h4 className="font-medium text-foreground">
-                    Consulta inicial
-                  </h4>
-                  <p className="text-sm text-muted-foreground">
-                    Reviso tu caso y qué necesita tu negocio
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-bold">
-                  2
-                </div>
-                <div>
-                  <h4 className="font-medium text-foreground">
-                    Propuesta personalizada
-                  </h4>
-                  <p className="text-sm text-muted-foreground">
-                    Te envío un presupuesto detallado
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-bold">
-                  3
-                </div>
-                <div>
-                  <h4 className="font-medium text-foreground">Desarrollo</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Te hago la web y la dejo publicada
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="p-6 bg-muted/30 rounded-lg border">
-            <h3 className="text-lg font-semibold mb-2 text-foreground">
-              Privacidad cuidada
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              Solo uso tu email para responder a tu consulta. No
-              comparto tus datos con terceros y puedes ejercer tus derechos
-              en cualquier momento.
-            </p>
-          </div>
+        </Reveal>
         </div>
       </div>
-    </>
+    </section>
   );
 }

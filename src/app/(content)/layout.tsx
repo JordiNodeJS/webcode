@@ -12,7 +12,7 @@ import { ContentLayout } from "@/components/layouts";
  * Aplica automáticamente:
  * - <article> semántico
  * - pt-24 (spacing para navbar)
- * - max-w-4xl
+ * - max-w-6xl (igual que la sección de contacto de la home)
  */
 export default function ContentGroupLayout({
   children

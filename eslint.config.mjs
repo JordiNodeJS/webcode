@@ -20,6 +20,24 @@ const eslintConfig = defineConfig([
       "react-hooks/exhaustive-deps": "warn"
     }
   },
+  {
+    // Componentes heredados que el revamp retira (fondos animados, Spline,
+    // rejilla tech, timeline y monitor de rendimiento de depuración).
+    // Se eximen solo de las reglas nuevas de react-hooks hasta su borrado
+    // en las fases F2/F4/F6; el código nuevo cumple todas las reglas.
+    files: [
+      "src/components/custom/SplineBackground*.tsx",
+      "src/components/landing/hero/Hero.CloudLightningBackground.Optimized.tsx",
+      "src/components/landing/hero/Hero.ValuePropsGrid.Optimized.tsx",
+      "src/components/proceso/PhaseTimeline.tsx",
+      "src/hooks/use-performance-monitor.ts"
+    ],
+    rules: {
+      "react-hooks/set-state-in-effect": "off",
+      "react-hooks/purity": "off",
+      "react-hooks/immutability": "off"
+    }
+  },
   // Override default ignores of eslint-config-next
   globalIgnores([
     // Default ignores of eslint-config-next:

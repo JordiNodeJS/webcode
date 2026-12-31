@@ -68,7 +68,7 @@ export default function PoliticaPrivacidadPage() {
               </li>
             </ul>
             <p className="text-muted-foreground leading-relaxed mt-4">
-              No utilizaremos tu correo electrónico para enviarte comunicaciones
+              No utilizaré tu correo electrónico para enviarte comunicaciones
               comerciales, newsletters o cualquier otro tipo de marketing no
               solicitado.
             </p>

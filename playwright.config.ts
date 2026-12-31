@@ -1,4 +1,4 @@
-import { defineConfig } from "@playwright/test";
+import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./tests/playwright",
@@ -12,15 +12,24 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: "list",
   use: {
-    actionTimeout: 0,
     baseURL: "http://localhost:3000",
     trace: "on-first-retry"
   },
   projects: [
     {
       name: "chromium",
-      use: { browserName: "chromium" }
+      use: { ...devices["Desktop Chrome"] }
+    },
+    {
+      name: "movil",
+      use: { ...devices["Pixel 7"] }
     }
-  ]
-  // Eliminamos la configuración de webServer para reutilizar el servidor existente
+  ],
+  // La suite levanta la web sola (build previo: `pnpm build`).
+  webServer: {
+    command: "pnpm start",
+    url: "http://localhost:3000",
+    reuseExistingServer: !process.env.CI,
+    timeout: 120000
+  }
 });
