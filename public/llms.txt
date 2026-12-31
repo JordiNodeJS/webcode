@@ -1,0 +1,32 @@
+# webcode
+
+> Hago webs para tu negocio. Desde tu barrio hasta donde vendas. Soy el único desarrollador, creativo y técnico de webcode y trato directamente con cada cliente, sin intermediarios. Más de 5 años de experiencia.
+
+Hago webs para el pequeño comercio de barrio (peluquería, colmado, tienda de ropa), para quien vende productos desde su ciudad o comarca y para artistas y artesanos que muestran su obra. Una web puede ser también aplicación de pedidos, catálogo, envíos y logística, según lo que necesite el negocio.
+
+## Servicios
+
+En orden de prioridad:
+
+- Desarrollo web: webs a medida para negocios, sin plantillas de plataforma no-code.
+- Mantenimiento: actualizaciones, copias y vigilancia de la web, sin especificar disponibilidad ni horario.
+- E-commerce: tiendas online para vender productos.
+- Landing pages: páginas de campaña.
+- Rediseño: renovar una web existente.
+- Reservas: agenda de reservas para negocios con citas.
+- SEO técnico: velocidad, estructura y que Google entienda la web. No compro enlaces ni hago guest posting.
+- Consultoría: asesoramiento técnico puntual.
+
+Los precios vigentes están en https://webcode.es y se muestran sin IVA, dicho explícitamente. La garantía es «30 días de soporte incluido tras el lanzamiento».
+
+## Lo que no ofrezco
+
+No ofrezco Google/Meta Ads, marketing de contenidos, redes sociales, link building ni plataformas no-code como Wix, Webflow o WordPress.
+
+## Casos
+
+Mudanzas Andy es mi único caso real. Las demos que enseño son ejemplos, marcadas como tales, no clientes.
+
+## Contacto
+
+A través del formulario de https://webcode.es/contacto
