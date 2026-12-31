@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 import { briefingSchema } from "@/lib/briefing";
 
 const campo =
-  "w-full rounded-xl border border-borde bg-papel px-4 py-3 text-verde placeholder:text-texto-suave/70 focus:outline-none focus:ring-[3px] focus:ring-verde/40";
+  "w-full rounded-xl border border-borde bg-papel px-4 py-3 text-verde placeholder:text-texto-suave focus:outline-none focus:ring-[3px] focus:ring-verde/40";
 const etiqueta = "mb-1.5 block text-sm font-semibold text-verde";
 
 export function BriefingForm() {
@@ -23,6 +23,15 @@ export function BriefingForm() {
         if (!mapa[clave]) mapa[clave] = issue.message;
       }
       setErrores(mapa);
+      const orden: Record<string, string> = {
+        nombre: "b-nombre",
+        negocio: "b-negocio",
+        email: "b-email",
+        queVendes: "b-vendes",
+        gdprConsent: "b-consent"
+      };
+      const primero = Object.keys(orden).find((clave) => mapa[clave]);
+      if (primero) requestAnimationFrame(() => document.getElementById(orden[primero])?.focus());
       return;
     }
     setErrores({});
@@ -50,24 +59,32 @@ export function BriefingForm() {
   }
 
   const error = (clave: string) =>
-    errores[clave] ? <p className="mt-1 text-sm text-[#B3261E]">{errores[clave]}</p> : null;
+    errores[clave] ? (
+      <p id={`error-b-${clave}`} className="mt-1 text-sm text-[#B3261E]">
+        {errores[clave]}
+      </p>
+    ) : null;
+  const enlaza = (clave: string) => ({
+    "aria-invalid": Boolean(errores[clave]),
+    "aria-describedby": errores[clave] ? `error-b-${clave}` : undefined
+  });
 
   return (
     <form onSubmit={onSubmit} noValidate className="rounded-3xl border border-borde bg-papel p-6 shadow-[0_8px_24px_rgb(30_70_52/0.08)] md:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="b-nombre" className={etiqueta}>Tu nombre</label>
-          <input id="b-nombre" name="nombre" autoComplete="name" className={campo} />
+          <input id="b-nombre" name="nombre" autoComplete="name" className={campo} {...enlaza("nombre")} />
           {error("nombre")}
         </div>
         <div>
           <label htmlFor="b-negocio" className={etiqueta}>Tu negocio</label>
-          <input id="b-negocio" name="negocio" autoComplete="organization" className={campo} placeholder="Peluquería, tienda, taller…" />
+          <input id="b-negocio" name="negocio" autoComplete="organization" className={campo} placeholder="Peluquería, tienda, taller…" {...enlaza("negocio")} />
           {error("negocio")}
         </div>
         <div>
           <label htmlFor="b-email" className={etiqueta}>Email</label>
-          <input id="b-email" name="email" type="email" autoComplete="email" className={campo} />
+          <input id="b-email" name="email" type="email" autoComplete="email" className={campo} {...enlaza("email")} />
           {error("email")}
         </div>
         <div>
@@ -101,7 +118,7 @@ export function BriefingForm() {
       </div>
       <div className="mt-5">
         <label htmlFor="b-vendes" className={etiqueta}>Qué vendes y a quién</label>
-        <textarea id="b-vendes" name="queVendes" rows={4} className={campo} placeholder="Qué ofreces, quién te compra y qué quieres conseguir con la web." />
+        <textarea id="b-vendes" name="queVendes" rows={4} className={campo} placeholder="Qué ofreces, quién te compra y qué quieres conseguir con la web." {...enlaza("queVendes")} />
         {error("queVendes")}
       </div>
       <div className="mt-5">
@@ -112,7 +129,7 @@ export function BriefingForm() {
         <label>No rellenar<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
       <label className="mt-5 flex items-start gap-3 text-sm text-texto-suave">
-        <input type="checkbox" name="gdprConsent" className="mt-0.5 h-5 w-5 accent-[#1E4634]" />
+        <input id="b-consent" type="checkbox" name="gdprConsent" {...enlaza("gdprConsent")} className="mt-0.5 h-5 w-5 accent-[#1E4634]" />
         <span>
           Acepto que uses estos datos para responder a mi consulta, según la{" "}
           <Link href="/politica-privacidad" className="font-medium text-terracota-oscuro underline underline-offset-2">
