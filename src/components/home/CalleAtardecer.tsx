@@ -324,18 +324,20 @@ function RopaTendida({
   );
 }
 
-/** Gato sentado en un tejado, cola enroscada, mirando el atardecer. */
+/**
+ * Gato sentado en un tejado, cola enroscada, mirando el atardecer.
+ * A proporción de la escena: unos 17 de alto, como una ventana cercana (18)
+ * y la mitad que una chimenea (31), para que no parezca una masa sobre la casa.
+ */
 function GatoTejado({ x, y }: { x: number; y: number }) {
   return (
-    <g fill="#0B2016">
+    <g transform={`translate(${x} ${y})`} fill="#0B2016">
+      <path d="M-7 0 q-2.5 -5.5 0 -9 q1.2 -1.8 3 -2.2 q-0.6 -2.4 1 -3.8 l0.2 -3.4 2.4 2.2 q1.8 -0.7 3.4 0 l2.4 -2.2 0.2 3.4 q1.8 1.6 1.2 4 q2.2 1.2 2.4 4.2 q0.2 2.4 -0.6 4.8 Z" />
       <path
-        d={`M${x} ${y} q-2 -16 7 -22 q2 -7 9 -7 q6 0 8 5 l3 -6 l3 7 q7 3 6 11 q8 4 6 12 Z`}
-      />
-      <path
-        d={`M${x + 2} ${y - 2} q-14 2 -16 -8 q-1 -7 5 -9`}
+        d="M-7 0 q7 2 13 0 q3 -0.5 2.5 -3"
         fill="none"
         stroke="#0B2016"
-        strokeWidth="4"
+        strokeWidth="2.4"
         strokeLinecap="round"
       />
     </g>
