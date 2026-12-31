@@ -11,6 +11,16 @@ export const metadata: Metadata = {
 
 export const revalidate = 3600;
 
+function fechaGuia(fecha: string) {
+  const d = new Date(fecha);
+  if (Number.isNaN(d.getTime())) return null;
+  return new Intl.DateTimeFormat("es-ES", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }).format(d);
+}
+
 export default async function GuiasPage() {
   let posts: Awaited<ReturnType<typeof getBlogPosts>>["posts"] = [];
   try {
@@ -40,12 +50,19 @@ export default async function GuiasPage() {
                       {post.title}
                     </Link>
                   </h2>
+                  {fechaGuia(post.date) && (
+                    <p className="mt-2 text-sm text-texto-suave">
+                      <time dateTime={post.date}>{fechaGuia(post.date)}</time>
+                      {post.readTime ? ` · ${post.readTime} min de lectura` : ""}
+                    </p>
+                  )}
                   {post.excerpt && (
                     <p className="mt-2 leading-relaxed text-texto-suave">{post.excerpt}</p>
                   )}
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="mt-4 inline-block font-semibold text-terracota-oscuro underline-offset-4 hover:underline"
+                    aria-label={`Leer la guía: ${post.title}`}
+                    className="mt-4 inline-block py-2 font-semibold text-terracota-oscuro underline-offset-4 hover:underline"
                   >
                     Leer la guía
                   </Link>
