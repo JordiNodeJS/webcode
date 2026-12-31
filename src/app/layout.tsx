@@ -52,10 +52,16 @@ export default function RootLayout({
         <StructuredData type="WebSite" />
       </head>
       <body className={`${fraunces.variable} ${inter.variable} bg-crema font-sans text-verde antialiased`}>
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-verde focus:px-5 focus:py-3 focus:font-semibold focus:text-crema"
+        >
+          Saltar al contenido
+        </a>
         <HojasLaterales />
         <div className="flex min-h-screen flex-col">
           <HeaderNavigation />
-          <main className="flex-1">{children}</main>
+          <main id="contenido" tabIndex={-1} className="flex-1 outline-none">{children}</main>
           <FooterSection />
         </div>
       </body>

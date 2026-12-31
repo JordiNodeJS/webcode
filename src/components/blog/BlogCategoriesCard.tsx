@@ -70,7 +70,7 @@ export function BlogCategoriesCard({
               <Link
                 key={tag.name}
                 href={`/blog/tag/${encodeURIComponent(tag.name.toLowerCase())}`}
-                className="group/tag relative inline-flex items-center rounded-lg border border-primary/20 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/20 hover:border-primary/40 transition-all duration-200 hover:scale-105"
+                className="group/tag relative inline-flex items-center rounded-lg border border-primary/20 bg-primary/10 px-3 py-2.5 text-xs font-medium text-primary hover:bg-primary/20 hover:border-primary/40 transition-all duration-200 hover:scale-105"
               >
                 <span className="font-semibold">{tag.name}</span>
                 <span className="ml-1.5 text-xs bg-primary/20 text-primary px-1.5 py-0.5 rounded-md font-bold">

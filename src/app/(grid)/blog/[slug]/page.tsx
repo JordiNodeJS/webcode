@@ -215,7 +215,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <Link
                 key={tag.id}
                 href={`/blog/tag/${encodeURIComponent(tag.name.toLowerCase())}`}
-                className="rounded-full bg-primary/10 px-3 py-1 text-sm text-primary hover:bg-primary/20"
+                className="inline-block rounded-full bg-primary/10 px-3 py-2 text-sm text-primary hover:bg-primary/20"
                 rel="tag"
               >
                 {tag.name}
