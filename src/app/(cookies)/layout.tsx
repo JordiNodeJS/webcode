@@ -1,4 +1,4 @@
-import { WavesBackground } from "@/components/landing/hero";
+import { WavesBackground } from "@/components/landing/hero/Hero.WavesBackground";
 import { BackButton } from "@/components/ui/BackButton";
 
 export const metadata = {
