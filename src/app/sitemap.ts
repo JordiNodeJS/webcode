@@ -1,173 +1,45 @@
 import type { MetadataRoute } from "next";
+import { getBlogPosts } from "@/lib/notion";
+import { servicios } from "@/lib/servicios";
+
+const baseUrl = "https://webcode.es";
+// Fecha de la última revisión de contenido del revamp; se actualiza al
+// publicar cambios reales, no en cada build.
+const revision = new Date("2026-12-29");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://webcode.es";
-  const currentDate = new Date();
-
-  const staticUrls: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 1.0
-    },
-    {
-      url: `${baseUrl}/servicios`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.9
-    },
-    {
-      url: `${baseUrl}/soluciones/mantenimiento`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
+  const estaticas: MetadataRoute.Sitemap = [
+    { url: baseUrl, lastModified: revision, changeFrequency: "weekly", priority: 1 },
+    { url: `${baseUrl}/soluciones`, lastModified: revision, changeFrequency: "monthly", priority: 0.9 },
+    ...servicios.map((s) => ({
+      url: `${baseUrl}${s.ruta}`,
+      lastModified: revision,
+      changeFrequency: "monthly" as const,
       priority: 0.8
-    },
-    {
-      url: `${baseUrl}/soluciones`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.9
-    },
-    {
-      url: `${baseUrl}/soluciones/web-development`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8
-    },
-    {
-      url: `${baseUrl}/soluciones/e-commerce`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8
-    },
-    {
-      url: `${baseUrl}/soluciones/landing-pages`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8
-    },
-    {
-      url: `${baseUrl}/soluciones/rediseno`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8
-    },
-    {
-      url: `${baseUrl}/soluciones/reservas`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8
-    },
-    {
-      url: `${baseUrl}/soluciones/seo`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8
-    },
-    {
-      url: `${baseUrl}/soluciones/seo/on-page`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.7
-    },
-    {
-      url: `${baseUrl}/soluciones/seo/off-page`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.7
-    },
-    {
-      url: `${baseUrl}/soluciones/seo/local`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.7
-    },
-    {
-      url: `${baseUrl}/soluciones/consulting`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.7
-    },
-    {
-      url: `${baseUrl}/contacto`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.7
-    },
-    {
-      url: `${baseUrl}/faqs`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8
-    },
-    {
-      url: `${baseUrl}/proceso`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8
-    },
-    {
-      url: `${baseUrl}/briefing`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8
-    },
-    {
-      url: `${baseUrl}/briefing/formulario`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.9
-    },
-    {
-      url: `${baseUrl}/portfolio`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8
-    }
-  ];
-
-  // Blog: índice, artículos y etiquetas (desde Notion, igual que /blog/sitemap.xml).
-  // /terms, /sobre-nosotros, /politica-privacidad y /cookies quedan fuera:
-  // placeholder o noindex (meterlas daría «Submitted URL marked noindex»).
-  const blogUrls: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.8
-    }
+    })),
+    { url: `${baseUrl}/proceso`, lastModified: revision, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/quien-soy`, lastModified: revision, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/faqs`, lastModified: revision, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/blog`, lastModified: revision, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${baseUrl}/contacto`, lastModified: revision, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${baseUrl}/briefing`, lastModified: revision, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${baseUrl}/politica-privacidad`, lastModified: revision, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${baseUrl}/cookies`, lastModified: revision, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${baseUrl}/terms`, lastModified: revision, changeFrequency: "yearly", priority: 0.2 }
   ];
 
   try {
-    // Import dinámico: el cliente de Notion lanza al evaluarse si falta
-    // NOTION_API_KEY, y eso no debe tumbar el sitemap principal.
-    const { getBlogPosts } = await import("@/lib/notion");
-    const { posts } = await getBlogPosts(100);
-    for (const post of posts) {
-      blogUrls.push({
+    const { posts } = await getBlogPosts(50);
+    return [
+      ...estaticas,
+      ...posts.map((post) => ({
         url: `${baseUrl}/blog/${post.slug}`,
-        lastModified: post.updatedAt || post.date,
-        changeFrequency: "weekly",
-        priority: 0.7
-      });
-    }
-    const tags = Array.from(
-      new Set(posts.flatMap((post) => post.tags.map((tag) => tag.name.toLowerCase())))
-    );
-    for (const tag of tags) {
-      blogUrls.push({
-        url: `${baseUrl}/blog/tag/${encodeURIComponent(tag)}`,
-        lastModified: currentDate,
-        changeFrequency: "weekly",
-        priority: 0.5
-      });
-    }
-  } catch (error) {
-    // Sin credenciales de Notion (p. ej. build local) el sitemap sigue
-    // sirviendo las páginas estáticas y el índice del blog.
-    console.error("Sitemap: no se pudieron cargar los posts del blog", error);
+        lastModified: post.date ? new Date(post.date) : revision,
+        changeFrequency: "monthly" as const,
+        priority: 0.6
+      }))
+    ];
+  } catch {
+    return estaticas;
   }
-
-  return [...staticUrls, ...blogUrls];
 }

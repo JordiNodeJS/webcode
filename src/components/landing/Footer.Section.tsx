@@ -1,230 +1,80 @@
-"use client";
+import Link from "next/link";
+import { Logo } from "@/components/brand/Logo";
+import dynamic from "next/dynamic";
 
-import { Link } from "next-view-transitions";
-import { AnimatedLogo } from "./Footer.AnimatedLogo";
-import { cn } from "@/lib/utils";
-import { linkVariants, iconButtonVariants } from "@/lib/variants";
-import styles from "./Footer.Section.module.css";
+// La animación del pie carga GSAP: diferida para que las páginas
+// sin animaciones propias no paguen ese JS de entrada. El HTML
+// servido no cambia (SSR) y el atardecer se ve igual
+const EscenaAtardecer = dynamic(() =>
+  import("@/components/home/AnimacionesScroll").then((m) => m.EscenaAtardecer)
+);
+import { CalleAtardecer } from "@/components/home/CalleAtardecer";
+import { precios } from "@/lib/precios";
 
-/**
- * Footer.Section - Componente principal del footer de WEBCODE
- *
- * Características:
- * - Logo animado central inspirado en el CodePen
- * - Información de contacto y enlaces
- * - Soporte completo para modo claro/oscuro
- * - Diseño responsive
- * - Integración con el sistema de temas WEBCODE
- */
+const servicios = [
+  { href: "/soluciones/web-development", texto: "Web para tu negocio", precio: precios.desarrollo.etiqueta },
+  { href: "/soluciones/mantenimiento", texto: "Mantenimiento", precio: precios.mantenimiento.etiqueta },
+  { href: "/soluciones/e-commerce", texto: "Tienda online", precio: precios.ecommerce.etiqueta },
+  { href: "/soluciones/landing-pages", texto: "Página de campaña", precio: precios.landing.etiqueta },
+  { href: "/soluciones/rediseno", texto: "Rediseño web", precio: precios.rediseno.etiqueta },
+  { href: "/soluciones/reservas", texto: "Reservas y citas", precio: precios.reservas.etiqueta },
+  { href: "/soluciones/seo", texto: "SEO técnico", precio: precios.seo.etiqueta },
+  { href: "/soluciones/consulting", texto: "Consultoría", precio: precios.consultoria.etiqueta }
+];
+
 export function FooterSection() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="relative bg-card/90 backdrop-blur-xl border-2 border-primary/20 shadow-xl">
-      {/* Fondo con gradiente sutil verdoso - MEJORADO PARA LEGIBILIDAD */}
-      <div className={`absolute inset-0 ${styles.footerVerdosoOverlay}`}></div>
-
-      <div className="relative container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
-          {/* Columna Izquierda - Información de Servicios */}
-          <div className="text-center lg:text-left space-y-6">
-            <h3 className="text-xl font-bold text-foreground mb-4">
-              Servicios
-            </h3>
-            <div className="space-y-3">
-              <Link
-                href="/soluciones/web-development"
-                className={cn(linkVariants({ variant: "default" }), "block")}
-              >
-                Desarrollo Web
-              </Link>
-              <Link
-                href="/soluciones/mantenimiento"
-                className={cn(linkVariants({ variant: "default" }), "block")}
-              >
-                Mantenimiento
-              </Link>
-              <Link
-                href="/soluciones/e-commerce"
-                className={cn(linkVariants({ variant: "default" }), "block")}
-              >
-                E-commerce
-              </Link>
-              <Link
-                href="/soluciones/landing-pages"
-                className={cn(linkVariants({ variant: "default" }), "block")}
-              >
-                Landing Pages
-              </Link>
-              <Link
-                href="/soluciones/rediseno"
-                className={cn(linkVariants({ variant: "default" }), "block")}
-              >
-                Rediseño Web
-              </Link>
-              <Link
-                href="/soluciones/reservas"
-                className={cn(linkVariants({ variant: "default" }), "block")}
-              >
-                Reservas y Citas
-              </Link>
-              <Link
-                href="/soluciones/seo"
-                className={cn(linkVariants({ variant: "default" }), "block")}
-              >
-                SEO
-              </Link>
-              <Link
-                href="/soluciones/consulting"
-                className={cn(linkVariants({ variant: "default" }), "block")}
-              >
-                Consultoría
-              </Link>
-            </div>
-
-            {/* Badge de ubicación */}
-            <div
-              className="inline-flex items-center space-x-2 px-3 py-2 rounded-full text-sm"
-              style={{
-                backgroundColor: "oklch(var(--secondary) / 0.1)",
-                color: "oklch(var(--secondary))"
-              }}
-            >
-              <svg
-                className="w-4 h-4"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-                role="img"
-                aria-hidden={false}
-              >
-                <title>Ubicación: Barcelona</title>
-                <path
-                  fillRule="evenodd"
-                  d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
-                  clipRule="evenodd"
-                />
-              </svg>
-              <span>Barcelona, España</span>
-            </div>
-          </div>
-
-          {/* Columna Central - Logo Animado */}
-          <div className={`flex justify-center ${styles.footerAnimatedLogo}`}>
-            <AnimatedLogo />
-          </div>
-
-          {/* Columna Derecha - Contacto y Enlaces */}
-          <div className="text-center lg:text-right space-y-6">
-            <h3 className="text-xl font-bold text-foreground mb-4">Contacto</h3>
-            <div className="space-y-3">
-              <Link
-                href="/contacto"
-                className={cn(linkVariants({ variant: "secondary" }), "block")}
-              >
-                Contacto
-              </Link>
-
-              <a
-                href="https://jordinodejs.github.io/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(linkVariants({ variant: "secondary" }), "block")}
-              >
-                Portfolio
-              </a>
-
-              <Link
-                href="/faqs"
-                className={cn(linkVariants({ variant: "secondary" }), "block")}
-              >
-                FAQ
-              </Link>
-            </div>
-
-            {/* Enlaces sociales */}
-            <div className="flex justify-center lg:justify-end space-x-4 pt-4">
-              <a
-                href="https://github.com/JordiNodeJS"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={iconButtonVariants({ variant: "secondary" })}
-              >
-                <span className="sr-only">GitHub</span>
-                <svg
-                  className="w-5 h-5"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  aria-hidden="true"
-                  focusable="false"
-                  suppressHydrationWarning={true}
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </a>
-              {/* Twitter icon intentionally hidden */}
-            </div>
-          </div>
+    <footer className="bg-verde text-crema">
+      <EscenaAtardecer className="overflow-hidden">
+        <CalleAtardecer className="block aspect-[1440/240] w-full" />
+      </EscenaAtardecer>
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 pt-10 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
+        <div>
+          <Logo inverse descriptor />
+          <p className="mt-5 max-w-sm text-crema/85">
+            Hago webs para tu negocio. Desde tu barrio hasta donde vendas.
+          </p>
+          <p className="mt-3 text-sm text-crema/70">
+            Una sola persona en Barcelona y comarcas. Hablas conmigo de principio a fin.
+          </p>
         </div>
-
-        {/* Línea divisoria */}
-        <div className="border-t border-border/40 dark:border-border/60 mt-12 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            {/* Copyright */}
-            <div className="text-sm text-muted-foreground">
-              © {currentYear} WEBCODE. Todos los derechos reservados.
-            </div>
-
-            {/* Enlaces legales */}
-            <div className="flex space-x-6 text-sm">
-              <Link
-                href="/politica-privacidad"
-                className={linkVariants({ variant: "foreground", size: "sm" })}
-              >
-                Privacidad
-              </Link>
-              <Link
-                href="/terms"
-                className={linkVariants({ variant: "foreground", size: "sm" })}
-              >
-                Términos
-              </Link>
-              <Link
-                href="/cookies"
-                className={linkVariants({ variant: "foreground", size: "sm" })}
-              >
-                Cookies
-              </Link>
-            </div>
-
-            {/* Tecnologías utilizadas - Colores corregidos del tema */}
-            <div
-              className="text-xs flex items-center space-x-2"
-              style={{ color: "oklch(var(--muted-foreground) / 0.7)" }}
-            >
-              <span>Desarrollado con</span>
-              <span style={{ color: "oklch(var(--primary))" }}>Next.js</span>
-              <span>&</span>
-              <span style={{ color: "oklch(var(--secondary))" }}>React</span>
-            </div>
-          </div>
+        <nav aria-label="Servicios">
+          <h2 className="font-display text-lg text-mostaza">Qué hago</h2>
+          <ul className="mt-4 space-y-2.5 text-[0.95rem]">
+            {servicios.map((s) => (
+              <li key={s.href}>
+                <Link href={s.href} className="underline-offset-4 hover:underline">
+                  {s.texto}
+                </Link>{" "}
+                <span className="text-crema/60">{s.precio}</span>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="Páginas">
+          <h2 className="font-display text-lg text-mostaza">La web</h2>
+          <ul className="mt-4 space-y-2.5 text-[0.95rem]">
+            <li><Link href="/proceso" className="underline-offset-4 hover:underline">Cómo trabajo</Link></li>
+            <li><Link href="/quien-soy" className="underline-offset-4 hover:underline">Quién soy</Link></li>
+            <li><Link href="/blog" className="underline-offset-4 hover:underline">Guías para tu negocio</Link></li>
+            <li><Link href="/faqs" className="underline-offset-4 hover:underline">Preguntas frecuentes</Link></li>
+            <li><Link href="/contacto" className="underline-offset-4 hover:underline">Contacto</Link></li>
+            <li>
+              <a href="https://github.com/JordiNodeJS" className="text-crema/70 underline-offset-4 hover:underline">
+                Mi GitHub
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div className="border-t border-crema/15">
+        <div className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-5 py-5 text-sm text-crema/70 md:px-8">
+          <span>webcode · Hecho en Barcelona</span>
+          <Link href="/politica-privacidad" className="underline-offset-4 hover:underline">Privacidad</Link>
+          <Link href="/cookies" className="underline-offset-4 hover:underline">Cookies</Link>
+          <Link href="/terms" className="underline-offset-4 hover:underline">Términos</Link>
         </div>
       </div>
-
-      {/* Efecto de ondas en el borde superior - Colores corregidos del tema */}
-      <div
-        className="absolute top-0 left-0 w-full h-1 opacity-30"
-        style={{
-          background: `linear-gradient(to right, 
-            oklch(var(--primary)), 
-            oklch(var(--secondary)), 
-            oklch(var(--primary))
-          )`
-        }}
-      />
     </footer>
   );
 }

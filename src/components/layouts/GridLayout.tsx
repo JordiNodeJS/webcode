@@ -10,7 +10,9 @@ interface GridLayoutProps {
  * Layout para páginas con listados, grids o colecciones
  * - Usa <section> semántico
  * - Max width: max-w-6xl (más ancho para grids)
- * - Padding top: pt-24 (para evitar overlap con navbar)
+ * - Sin padding top: la cabecera sticky ocupa su sitio y cada página
+ *   pone su propio aire (pt-14 md:pt-20); el antiguo pt-24 duplicaba
+ *   ese espacio y despegaba el título de la cabecera
  * - Padding bottom: pb-20
  *
  * Usado para: blog, portfolio, FAQs
@@ -33,7 +35,7 @@ interface GridLayoutProps {
  */
 export function GridLayout({ children }: GridLayoutProps) {
   return (
-    <section className="min-h-screen pt-24 pb-20 px-4">
+    <section className="min-h-screen pb-20 px-4">
       <div className="container mx-auto max-w-6xl">{children}</div>
     </section>
   );

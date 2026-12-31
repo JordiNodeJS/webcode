@@ -1,4 +1,3 @@
-import { ViewTransitions } from "next-view-transitions";
 import { WavesBackground } from "@/components/landing/hero";
 import { BackButton } from "@/components/ui/BackButton";
 
@@ -17,7 +16,7 @@ export default function CookiesLayout({
   children: React.ReactNode;
 }) {
   return (
-    <ViewTransitions>
+    <>
       <div className="relative overflow-hidden">
         {/* Waves background pinned to the top and inverted so the wave crest is at the top */}
         <div className="absolute top-0 left-0 right-0 -z-10 h-[300px] md:h-[400px] lg:h-[500px] pointer-events-none overflow-hidden">
@@ -33,6 +32,6 @@ export default function CookiesLayout({
 
         <main className="flex-1">{children}</main>
       </div>
-    </ViewTransitions>
+    </>
   );
 }
