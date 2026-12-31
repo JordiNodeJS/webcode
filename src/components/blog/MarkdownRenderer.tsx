@@ -6,9 +6,11 @@
  * NOTA: Este componente usa <img> en vez de Next.js Image para imágenes
  * dinámicas de markdown, lo cual es la práctica recomendada para contenido
  * externo no controlado.
+ *
+ * Es componente de servidor a propósito: no usa hooks ni APIs de navegador,
+ * así react-markdown y highlight.js no viajan al cliente. La única isla
+ * cliente es CopyButton, que ya lleva su propio "use client".
  */
-
-"use client";
 
 import type { Components } from "react-markdown";
 import ReactMarkdown from "react-markdown";
