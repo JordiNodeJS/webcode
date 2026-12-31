@@ -38,6 +38,7 @@
     "@radix-ui/react-slot": "^1.5.6",
     "@splinetool/react-spline": "^4.2.0",
     "@splinetool/runtime": "^1.12.98",
+    "@upstash/redis": "^1.41.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.43.0",

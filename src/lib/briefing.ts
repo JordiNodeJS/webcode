@@ -1,9 +1,9 @@
 import { z } from "zod";
 
 export const briefingSchema = z.object({
-  nombre: z.string().trim().min(1, "Dime tu nombre"),
-  negocio: z.string().trim().min(1, "Dime qué negocio tienes"),
-  email: z.string().trim().email("Introduce un email válido"),
+  nombre: z.string().trim().min(1, "Dime tu nombre").max(120),
+  negocio: z.string().trim().min(1, "Dime qué negocio tienes").max(160),
+  email: z.string().trim().max(254).email("Introduce un email válido"),
   telefono: z.string().trim().max(30).optional().or(z.literal("")),
   servicio: z.enum([
     "web-development",
@@ -24,6 +24,7 @@ export const briefingSchema = z.object({
     .refine((val) => val === true, "Necesito tu permiso para responderte"),
   website: z
     .string()
+    .max(200)
     .optional()
     .refine((val) => !val || val.trim() === "", { message: "Este campo debe estar vacío" })
 });

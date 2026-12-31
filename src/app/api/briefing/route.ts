@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { briefingSchema } from "@/lib/briefing";
+import { controlarEnvioFormulario, leerJsonFormulario } from "@/lib/rate-limit";
 
 function escapar(texto: string) {
   return texto
@@ -12,7 +13,11 @@ function escapar(texto: string) {
 
 export async function POST(request: NextRequest) {
   try {
-    const datos = briefingSchema.parse(await request.json());
+    const rechazo = await controlarEnvioFormulario(request);
+    if (rechazo) return rechazo;
+    const leido = await leerJsonFormulario(request);
+    if ("respuesta" in leido) return leido.respuesta;
+    const datos = briefingSchema.parse(leido.body);
     const toEmail = process.env.RESEND_TO_EMAIL;
     const apiKey = process.env.RESEND_API_KEY;
     if (!toEmail || !apiKey) {

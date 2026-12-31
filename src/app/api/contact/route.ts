@@ -1,11 +1,12 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { contactoSchema } from "@/lib/contacto";
+import { controlarEnvioFormulario, leerJsonFormulario } from "@/lib/rate-limit";
 
 const schema = contactoSchema.extend({
-  consentTimestamp: z.string().optional(),
-  timestamp: z.string().optional(),
-  userAgent: z.string().optional()
+  consentTimestamp: z.string().max(64).optional(),
+  timestamp: z.string().max(64).optional(),
+  userAgent: z.string().max(512).optional()
 });
 
 function escapar(texto: string) {
@@ -18,8 +19,11 @@ function escapar(texto: string) {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const datos = schema.parse(body);
+    const rechazo = await controlarEnvioFormulario(request);
+    if (rechazo) return rechazo;
+    const leido = await leerJsonFormulario(request);
+    if ("respuesta" in leido) return leido.respuesta;
+    const datos = schema.parse(leido.body);
 
     const toEmail = process.env.RESEND_TO_EMAIL;
     const apiKey = process.env.RESEND_API_KEY;
