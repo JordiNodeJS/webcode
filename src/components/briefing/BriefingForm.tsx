@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { briefingSchema } from "@/lib/briefing";
+import { validarBriefing } from "@/lib/validacion-formularios";
 
 const campo =
   "w-full rounded-xl border border-borde bg-papel px-4 py-3 text-verde placeholder:text-texto-suave focus:outline-none focus:ring-[3px] focus:ring-verde/40";
@@ -15,13 +15,9 @@ export function BriefingForm() {
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const datos = Object.fromEntries(new FormData(event.currentTarget).entries());
-    const parsed = briefingSchema.safeParse({ ...datos, gdprConsent: datos.gdprConsent === "on" });
+    const parsed = validarBriefing({ ...datos, gdprConsent: datos.gdprConsent === "on" });
     if (!parsed.success) {
-      const mapa: Record<string, string> = {};
-      for (const issue of parsed.error.issues) {
-        const clave = String(issue.path[0] ?? "general");
-        if (!mapa[clave]) mapa[clave] = issue.message;
-      }
+      const mapa = parsed.errores;
       setErrores(mapa);
       const orden: Record<string, string> = {
         nombre: "b-nombre",

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, type CSSProperties, type FormEvent } from "react";
-import { contactoSchema } from "@/lib/contacto";
+import { validarContacto } from "@/lib/validacion-formularios";
 
 type Estado = "idle" | "enviando" | "ok" | "error";
 
@@ -44,16 +44,12 @@ export function ContactForm() {
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const datos = Object.fromEntries(new FormData(event.currentTarget).entries());
-    const parsed = contactoSchema.safeParse({
+    const parsed = validarContacto({
       ...datos,
       gdprConsent: datos.gdprConsent === "on"
     });
     if (!parsed.success) {
-      const mapa: Record<string, string> = {};
-      for (const issue of parsed.error.issues) {
-        const clave = String(issue.path[0] ?? "general");
-        if (!mapa[clave]) mapa[clave] = issue.message;
-      }
+      const mapa = parsed.errores;
       setErrores(mapa);
       const orden = ["nombre", "negocio", "email", "mensaje", "gdprConsent"];
       const primero = orden.find((clave) => mapa[clave]);

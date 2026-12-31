@@ -1,6 +1,8 @@
 import { z } from "zod";
 
-// Esquema único del formulario de contacto (cliente y servidor).
+// Esquema del formulario de contacto en el servidor, fuente de verdad. El
+// cliente valida con la réplica manual de src/lib/validacion-formularios.ts
+// para que Zod no viaje al navegador.
 export const contactoSchema = z.object({
   nombre: z.string().trim().min(1, "Dime tu nombre").max(120),
   negocio: z.string().trim().min(1, "Dime qué negocio tienes").max(160),
