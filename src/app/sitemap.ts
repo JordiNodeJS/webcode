@@ -3,9 +3,10 @@ import { getBlogPosts } from "@/lib/notion";
 import { servicios } from "@/lib/servicios";
 
 const baseUrl = "https://webcode.es";
-// Fecha de la última revisión de contenido del revamp; se actualiza al
-// publicar cambios reales, no en cada build.
-const revision = new Date("2026-12-29");
+// Fecha de la última revisión de contenido del sitio (lanzamiento del
+// revamp a producción); se actualiza al publicar cambios reales, no en
+// cada build.
+const revision = new Date("2026-12-31");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const estaticas: MetadataRoute.Sitemap = [
