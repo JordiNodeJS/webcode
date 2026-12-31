@@ -10,7 +10,6 @@ import { MarkdownRenderer } from "@/components/blog/MarkdownRenderer";
 import { NotionImage } from "@/components/blog/NotionImage";
 import { ArticleSchema } from "@/components/seo/ArticleSchema";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
-import { PerformanceOptimizations } from "@/components/seo/PerformanceOptimizations";
 import {
   getAllPublishedSlugs,
   getBlogPostBySlug,
@@ -131,9 +130,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <>
-      {/* Performance Optimizations */}
-      <PerformanceOptimizations />
-
       {/* Structured Data */}
       <ArticleSchema post={post} />
       <BreadcrumbSchema items={breadcrumbItems} />
