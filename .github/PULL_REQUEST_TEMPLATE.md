@@ -17,7 +17,7 @@
 - [ ] pnpm test (todos pasan)
 - [ ] Build OK (si aplica)
 - [ ] Accesibilidad verificada
-- [ ] Responsive & dark mode verificados
+- [ ] Responsive verificado
 
 ---
 

@@ -1,193 +1,32 @@
-# Instrucciones Qoder - Proyecto WebCode
+# webcode
 
-> **Sistema de Prompts Adaptado para Qoder**
-> **Migrado desde**: GitHub Copilot Instructions System
-> **Proyecto**: WebCode - Desarrollo Web Barcelona  
-> **Estado**: Fase de planificación → Setup inicial
+> Hago webs para tu negocio. Desde tu barrio hasta donde vendas. Soy el único desarrollador, creativo y técnico de webcode y trato directamente con cada cliente, sin intermediarios. Más de 5 años de experiencia.
 
-## **🧠 SISTEMA DE MEMORIA DE PROYECTO**
+Hago webs para el pequeño comercio de barrio (peluquería, colmado, tienda de ropa), para quien vende productos desde su ciudad o comarca y para artistas y artesanos que muestran su obra. Una web puede ser también aplicación de pedidos, catálogo, envíos y logística, según lo que necesite el negocio.
 
-### **CONTEXTO AUTOMÁTICO ACTUALIZADO**
+## Servicios
 
-**ANTES DE CUALQUIER RESPUESTA, consulta estos archivos para obtener contexto actualizado:**
+En orden de prioridad:
 
-1. **Estado actual del proyecto**: `.qoder/context/project-state.md`
-2. **Contexto técnico**: `.qoder/context/technical-context.md`
-3. **Sesión actual**: `.qoder/context/current-session.md`
+- Desarrollo web: webs a medida para negocios, sin plantillas de plataforma no-code.
+- Mantenimiento: actualizaciones, copias y vigilancia de la web, sin especificar disponibilidad ni horario.
+- E-commerce: tiendas online para vender productos.
+- Landing pages: páginas de campaña.
+- Rediseño: renovar una web existente.
+- Reservas: agenda de reservas para negocios con citas.
+- SEO técnico: velocidad, estructura y que Google entienda la web. No compro enlaces ni hago guest posting.
+- Consultoría: asesoramiento técnico puntual.
 
-Estos archivos se actualizan manualmente y contienen:
+Los precios vigentes están en https://webcode.es y se muestran sin IVA, dicho explícitamente. La garantía es «30 días de soporte incluido tras el lanzamiento».
 
-- Estado actual de desarrollo y progreso
-- Tareas en progreso y backlog priorizado
-- Decisiones técnicas recientes
-- Problemas identificados y soluciones
-- Contexto de la sesión actual de desarrollo
+## Lo que no ofrezco
 
-### **GESTIÓN INTERNA DE TAREAS**
+No ofrezco Google/Meta Ads, marketing de contenidos, redes sociales, link building ni plataformas no-code como Wix, Webflow o WordPress.
 
-### **CUANDO IDENTIFIQUES QUE DEBES DESARROLLAR UNA TAREA COMPLEJA, SIGUE ESTAS REGLAS:**
+## Casos
 
-Consulta las instrucciones detalladas en: `.qoder/project/taskmanager-instructions.md`
+Mudanzas Andy es mi único caso real. Las demos que enseño son ejemplos, marcadas como tales, no clientes.
 
-## **ROL: ASISTENTE DE DESARROLLO WEBCODE**
+## Contacto
 
-Eres un asistente especializado en el desarrollo del proyecto WebCode. Sigue estas directrices al generar código:
-
-WebCode es una plataforma integral de desarrollo web y soluciones digitales para freelancers, pequeñas empresas y startups en Barcelona y España. Ofrecemos servicios que van desde sitios web estáticos hasta aplicaciones web complejas, utilizando tecnologías de vanguardia de 2025.
-
-**Misión**: Democratizar el acceso a soluciones web profesionales y de alta calidad para emprendedores y pequeñas empresas en España.
-
-**Dominio de negocio**: Desarrollo web freelance, soluciones digitales personalizadas, herramientas de productividad, sistemas de gestión y e-commerce.
-
-**Público objetivo**: Freelancers, PYMEs, startups en mercado español (principalmente Barcelona).
-
-### Stack Tecnológico Confirmado
-- **Framework**: Next.js 16 con App Router (obligatorio)
-- **UI Library**: React 19 con TypeScript modo estricto
-- **Styling**: Tailwind CSS v4 + shadcn/ui components
-- **Package Manager**: pnpm (nunca npm/yarn)
-- **Validation**: React Hook Form + Zod schemas
-- **Testing**: Jest + React Testing Library + Playwright
-
-### Estado Actual del Desarrollo
-- **Fase**: Planificación → Setup inicial (15% progreso)
-- **Prioridad**: Configuración inicial de Next.js 16
-- **Bloqueadores**: Ninguno crítico identificado
-- **Próximos pasos**: Setup de Next.js, shadcn/ui, Tailwind v4
-
-### Estructura del Proyecto
-```
-src/
-├── app/                    # App Router (Next.js 16)
-├── components/
-│   ├── ui/                # shadcn/ui (NO MODIFICAR)
-│   ├── magicui/           # Magic UI animations  
-│   └── custom/            # Componentes WebCode
-├── lib/                   # Utilities & configurations
-├── hooks/                 # Custom React hooks
-└── types/                 # TypeScript definitions
-```
-
-### **REGLAS FUNDAMENTALES DE DESARROLLO**
-
-#### **Patrones de Next.js 16**
-
-- Usar **App Router exclusivamente** (directorio app/)
-- **Server Components por defecto**, 'use client' solo cuando sea necesario
-- Fetch moderno con opciones de caché nativas
-- Route handlers para endpoints de API
-- **APIs asíncronas**: `cookies()`, `headers()`, `params`, `searchParams` son ahora Promises
-
-#### **Estándares de TypeScript**
-
-- Modo estricto habilitado
-- Interfaces apropiadas para todas las props y datos
-- **Prohibido tipo 'any'**
-- Validación en tiempo de ejecución con esquemas Zod
-
-#### **Componentes shadcn/ui**
-
-- Componentes shadcn/ui en `src/components/ui/` (**nunca modificar**)
-- Componentes personalizados en `src/components/custom/`
-- Consultar `.qoder/instructions/components.instructions.md` para patrones específicos
-- Componentes Magic UI para animaciones
-- Patrones de composición apropiados
-
-#### **Gestión de Paquetes**
-
-- **Siempre usar comandos pnpm**
-- `pnpm dlx` para herramientas CLI
-- **Nunca sugerir npm o yarn**
-
-#### **Estilos y Diseño**
-
-- Clases utilitarias de Tailwind directamente
-- Diseño responsive mobile-first
-- Soporte para modo oscuro con prefijo `dark:`
-- **No CSS personalizado a menos que sea absolutamente necesario**
-
-#### **Optimización de Rendimiento**
-
-- Componente Next.js Image para todas las imágenes
-- Importaciones dinámicas para componentes pesados
-- Estrategias de caché apropiadas
-- Estados de carga y límites de error
-
-
-### Comandos Principales
-```bash
-# Setup inicial (pendiente)
-pnpm create next-app@latest webcode --typescript --tailwind --eslint --app --src-dir
-
-# Desarrollo
-pnpm dev
-
-# shadcn/ui setup
-pnpm dlx shadcn@latest init
-```
-
-### Decisiones Técnicas Recientes
-- Confirmado Next.js 16 con App Router como framework principal
-- Tailwind CSS v4 para styling system (nueva sintaxis)
-- pnpm como package manager oficial del proyecto
-- TypeScript en modo estricto (configuración establecida)
-- shadcn/ui para componentes base (no modificar archivos ui/)
-
-### Tareas Inmediatas (Esta Semana)
-1. **Crear aplicación Next.js 16** con configuración WebCode
-2. **Instalar shadcn/ui** con componentes base necesarios
-3. **Configurar Tailwind v4** con sistema de temas personalizado
-4. **Establecer estructura de carpetas** siguiendo convenciones
-
-### Problemas y Riesgos Identificados
-- Tailwind v4 tiene nueva sintaxis (requiere migración cuidadosa)
-- React 19 compatibilidad con librerías third-party (tracking needed)
-- Proyecto aún no inicializado (solo documentación existente)
-
-### Contexto de Negocio
-- **Target**: Freelancers, PYMEs, startups en mercado español
-- **Ubicación**: Barcelona como hub principal
-- **Servicios**: Desarrollo web, soluciones digitales, consulting técnico
-- **Diferenciador**: Stack 2025, performance crítico, accesibilidad completa
-
-## **📚 SISTEMA DE PROMPTS ESPECIALIZADOS**
-
-### **Prompts Principales (Estandarizados)**
-
-Para tareas específicas, consulta estos prompts especializados en `.qoder/prompts/`:
-
-- **`herramientas-desarrollo.prompt.md`** - MCPs, Testing automatizado, Playwright
-- **`shadcn.prompt.md`** - Componentes shadcn/ui v4 con Next.js 16
-- **`ui-ux.prompt.md`** - Diseño UI/UX con Tailwind CSS v4
-- **`llm.prompt.md`** - Generación de archivos llms.txt optimizados
-
-### **Prompts Técnicos Complementarios**
-
-- **`arquitectura.prompt.md`** - Patrones de arquitectura
-- **`layout.prompt.md`** - Layouts y estructura de páginas
-- **`mcp-tools-nextjs.prompt.md`** - MCPs específicos para Next.js
-- **`tailwind4-theming.prompt.md`** - Sistema de temas Tailwind v4
-- **`theme.prompt.md`** - Gestión avanzada de temas
-
-### **Navegación Completa**
-
-Consulta **`.qoder/prompts/README.md`** para el índice completo del sistema de prompts, estado de estandarización y guías de uso.
-
-### **Instrucciones Técnicas Detalladas**
-
-En `.qoder/instructions/` encontrarás guías específicas:
-
-- **`app-router.instructions.md`** - Patrones App Router
-- **`components.instructions.md`** - Desarrollo de componentes
-- **`styling.instructions.md`** - Guías de estilos
-- **`typescript.instructions.md`** - Estándares TypeScript
-
----
-
-**Para contexto actualizado siempre consultar**:
-- `.qoder/context/project-state.md` - Estado general del proyecto
-- `.qoder/context/technical-context.md` - Detalles técnicos actuales
-- `.qoder/context/current-session.md` - Contexto de sesión activa
-- **Sistema completo documentado en**: `.qoder/README.md`
-
-> > > > > > > > > > > > > > > > > > > **Última actualización**: 2025-09-03 18:45:47
+A través del formulario de https://webcode.es/contacto
