@@ -6,6 +6,7 @@ import { HojasLaterales } from "@/components/layouts/HojasLaterales";
 import { HeaderNavigation } from "@/components/landing/hero/Hero.HeaderNavigation";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { generateSEOMetadata } from "@/lib/seo-metadata";
+import { precios } from "@/lib/precios";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
   ...generateSEOMetadata({
     title: "Diseño web en Barcelona para pequeños negocios | webcode",
     description:
-      "Hago webs para tu negocio, desde tu barrio hasta donde vendas. Una sola persona en Barcelona, trato directo y precios a la vista: web desde 500 €, mantenimiento desde 35 €/mes.",
+      `Hago webs para tu negocio, desde tu barrio hasta donde vendas. Una sola persona en Barcelona, trato directo y precios a la vista: web ${precios.desarrollo.etiqueta}, mantenimiento ${precios.mantenimiento.etiqueta}.`,
     keywords: [
       "diseño web Barcelona",
       "páginas web para negocios",

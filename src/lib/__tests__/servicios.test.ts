@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { precios } from "@/lib/precios";
 import { servicios } from "@/lib/servicios";
 
 describe("servicios", () => {
@@ -15,6 +16,19 @@ describe("servicios", () => {
       expect(s.descripcionSeo.length).toBeGreaterThan(80);
       expect(s.preguntas.length).toBeGreaterThan(0);
     }
+  });
+  it("los precios de los textos SEO salen de la fuente única", () => {
+    // Si un título o descripción lleva precio, es la etiqueta del propio
+    // servicio en precios.ts: si el precio cambia allí, el SEO lo sigue.
+    for (const s of servicios) {
+      for (const texto of [s.tituloSeo, s.descripcionSeo]) {
+        if (texto.includes("€")) expect(texto).toContain(s.precio);
+      }
+    }
+    const seo = servicios.find((s) => s.slug === "seo");
+    expect(seo?.subePrecio.join(" ")).toContain(
+      precios.seoSeguimiento.etiqueta
+    );
   });
   it("sin 24/7 ni jerga en los textos", () => {
     const texto = JSON.stringify(servicios);

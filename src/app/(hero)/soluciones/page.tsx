@@ -3,13 +3,13 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
 import { GuirnaldaBanderines, MacetaFlores } from "@/components/home/AdornosBarrio";
-import { notaPrecios } from "@/lib/precios";
+import { notaPrecios, precios } from "@/lib/precios";
 import { servicios } from "@/lib/servicios";
 
 export const metadata: Metadata = {
   title: "Servicios y precios de diseño web en Barcelona | webcode",
   description:
-    "Qué hago y cuánto cuesta: web desde 500 €, tienda online desde 1.750 €, mantenimiento desde 35 €/mes. Precios sin IVA y trato directo en Barcelona.",
+    `Qué hago y cuánto cuesta: web ${precios.desarrollo.etiqueta}, tienda online ${precios.ecommerce.etiqueta}, mantenimiento ${precios.mantenimiento.etiqueta}. Precios sin IVA y trato directo en Barcelona.`,
   alternates: { canonical: "https://webcode.es/soluciones" }
 };
 
