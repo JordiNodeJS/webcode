@@ -16,9 +16,9 @@ export default function ProcesoPage() {
   return (
     <section>
       <div className="mx-auto max-w-6xl px-5 pb-16 pt-14 md:px-8 md:pt-20">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">Cómo trabajo</p>
+        <p className="text-sm font-semibold text-terracota-oscuro">Cómo trabajo</p>
         <h1 className="mt-3 font-display text-4xl font-medium leading-tight text-verde md:text-6xl">
-          Así de <em className="text-terracota">sencillo</em>, paso a paso.
+          Así de <em className="text-terracota-oscuro">sencillo</em>, paso a paso.
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-texto-suave">
           Seis pasos y una sola persona en todos ellos. Sabes en qué punto

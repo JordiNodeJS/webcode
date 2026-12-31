@@ -18,9 +18,9 @@ export default function QuienSoyPage() {
   return (
     <section>
       <div className="mx-auto max-w-6xl px-5 pb-16 pt-14 md:px-8 md:pt-20">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">Quién soy</p>
+        <p className="text-sm font-semibold text-terracota-oscuro">Quién soy</p>
         <h1 className="mt-3 max-w-3xl font-display text-4xl font-medium leading-tight text-verde md:text-6xl">
-          Detrás de webcode hay <em className="text-terracota">una persona</em>.
+          Detrás de webcode hay <em className="text-terracota-oscuro">una persona</em>.
         </h1>
         <div className="mt-10 grid gap-10 md:grid-cols-[0.85fr_1.15fr]">
           <Reveal>
@@ -31,7 +31,7 @@ export default function QuienSoyPage() {
                 <p className="mt-1 text-texto-suave">estudio web en Barcelona</p>
                 <p className="mt-5 max-w-xs font-display text-xl leading-snug text-verde">
                   Hago webs para tu negocio.{" "}
-                  <em className="text-terracota">Desde tu barrio hasta donde vendas.</em>
+                  <em className="text-terracota-oscuro">Desde tu barrio hasta donde vendas.</em>
                 </p>
               </div>
               <dl className="mx-8 mt-8 space-y-4 border-t border-dashed border-borde pt-7 text-left">
@@ -47,7 +47,7 @@ export default function QuienSoyPage() {
                   ["Garantía", soporteIncluido]
                 ].map(([termino, detalle]) => (
                   <div key={termino} className="grid grid-cols-[7.5rem_1fr] gap-3">
-                    <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-terracota-oscuro">
+                    <dt className="text-sm font-semibold text-terracota-oscuro">
                       {termino}
                     </dt>
                     <dd className="leading-relaxed text-texto-suave">{detalle}</dd>

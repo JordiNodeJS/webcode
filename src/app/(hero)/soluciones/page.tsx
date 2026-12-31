@@ -17,11 +17,11 @@ export default function SolucionesPage() {
   return (
     <section>
       <div className="mx-auto max-w-6xl px-5 pb-16 pt-14 md:px-8 md:pt-20">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">
+        <p className="text-sm font-semibold text-terracota-oscuro">
           Servicios y precios
         </p>
         <h1 className="mt-3 font-display text-4xl font-medium leading-tight text-verde md:text-6xl">
-          Qué hago y cuánto <em className="text-terracota">cuesta</em>
+          Qué hago y cuánto <em className="text-terracota-oscuro">cuesta</em>
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-texto-suave">
           Desarrollo web y mantenimiento son lo que más hago; el resto,

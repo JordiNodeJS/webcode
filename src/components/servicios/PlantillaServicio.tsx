@@ -133,7 +133,7 @@ export function PlantillaServicio({ servicio }: { servicio: Servicio }) {
           </div>
           {relacionados.length > 0 && (
             <nav aria-label="Servicios relacionados" className="mt-10 border-t border-crema/15 pt-6">
-              <p className="text-sm font-semibold uppercase tracking-[0.12em] text-mostaza">También te puede interesar</p>
+              <p className="text-sm font-semibold text-mostaza">También te puede interesar</p>
               <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
                 {relacionados.map((s) => (
                   <li key={s.slug}>

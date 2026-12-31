@@ -32,9 +32,9 @@ export default async function GuiasPage() {
   return (
     <section>
       <div className="mx-auto max-w-6xl px-5 pb-16 pt-14 md:px-8 md:pt-20">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">Guías</p>
+        <p className="text-sm font-semibold text-terracota-oscuro">Guías</p>
         <h1 className="mt-3 font-display text-4xl font-medium leading-tight text-verde md:text-6xl">
-          Guías para tu <em className="text-terracota">negocio</em>
+          Guías para tu <em className="text-terracota-oscuro">negocio</em>
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-texto-suave">
           Explicaciones en llano para vender online desde tu barrio: precios,

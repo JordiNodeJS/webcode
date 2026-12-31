@@ -97,9 +97,9 @@ export default function FaqsPage() {
       <div className="relative mx-auto max-w-4xl px-5 pb-16 pt-14 md:px-8 md:pt-20">
         <MacetaFlores className="pointer-events-none absolute -left-16 bottom-10 hidden w-24 xl:block" />
         <MacetaFlores className="pointer-events-none absolute -right-16 bottom-10 hidden w-24 -scale-x-100 xl:block" />
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracota-oscuro">FAQ</p>
+        <p className="text-sm font-semibold text-terracota-oscuro">FAQ</p>
         <h1 className="mt-3 font-display text-4xl font-medium leading-tight text-verde md:text-6xl">
-          Lo que me preguntan <em className="text-terracota">antes de empezar</em>
+          Lo que me preguntan <em className="text-terracota-oscuro">antes de empezar</em>
         </h1>
         <div className="relative mt-6" aria-hidden>
           <GuirnaldaBanderines brisa className="block h-14 w-full md:h-16" />
