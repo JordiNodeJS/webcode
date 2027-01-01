@@ -10,9 +10,9 @@ interface WebpackConfig {
 }
 
 // Las ramas de trabajo publicadas para revisión (revamp, revision-ui-ux,
-// tarjeta-2027) van fuera de buscadores para no competir con producción,
+// tarjeta-2027, sol-ilustracion) van fuera de buscadores para no competir con producción,
 // sin afectar a main ni a webcode.es.
-const isRevampBranch = ["revamp", "revision-ui-ux", "tarjeta-2027"].includes(
+const isRevampBranch = ["revamp", "revision-ui-ux", "tarjeta-2027", "sol-ilustracion"].includes(
   process.env.VERCEL_GIT_COMMIT_REF ?? ""
 );
 

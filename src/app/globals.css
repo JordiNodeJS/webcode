@@ -1198,3 +1198,36 @@ body { background: #FAF3E7; color: #1E4634; }
   .hoja-acumula { display: none; }
   .monton-hojas { animation: none; transform: translateX(-50%) scaleY(0.55); }
 }
+
+/* Sol de la ilustración de portada de /proceso: sale y se pone tras
+   los edificios en un arco suave, ida y vuelta sin cortes. Solo
+   transform/opacity; pausa fuera de pantalla o con la pestaña
+   oculta (clase desde IlustracionSol.tsx) y quieto con
+   reduced-motion asomando tras el tejado. */
+@media (prefers-reduced-motion: no-preference) {
+  .sol-recorrido {
+    animation: sol-recorrido 16s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .sol-halo {
+    animation: sol-halo 16s ease-in-out infinite alternate;
+  }
+  @keyframes sol-recorrido {
+    /* Puesto: casi escondido tras el tejado, solo asoma el halo. */
+    from { transform: translate3d(14%, 34%, 0); }
+    55% { transform: translate3d(-6%, -10%, 0); }
+    /* Alto: disco entero sobre la esquina, hacia la izquierda. */
+    to { transform: translate3d(-34%, -30%, 0); }
+  }
+  @keyframes sol-halo {
+    from { opacity: 0.25; }
+    to { opacity: 0.55; }
+  }
+  .ilustracion-sol-pausada .sol-recorrido,
+  .ilustracion-sol-pausada .sol-halo {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sol-recorrido { animation: none; transform: translate3d(-10%, -14%, 0); }
+}

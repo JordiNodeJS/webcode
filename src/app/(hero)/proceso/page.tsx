@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/animations/Reveal";
+import { IlustracionSol } from "@/components/proceso/IlustracionSol";
 import { VinetaProceso } from "@/components/home/VinetasProceso";
 import { soporteIncluido } from "@/lib/garantia";
 import { fasesProceso } from "@/lib/proceso";
@@ -32,18 +32,7 @@ export default function ProcesoPage() {
             </p>
           </div>
           <Reveal>
-            <figure className="mx-auto w-full max-w-[560px] overflow-hidden rounded-[2rem] border border-borde bg-papel shadow-[0_18px_40px_rgb(30_70_52/0.16)] md:mx-0 md:justify-self-end">
-              <Image
-                src="/images/ilustracion-tienda-esquina-webcode.svg"
-                alt="Ilustración de una tienda de esquina con toldo a rayas, balcones con plantas y un gato en la puerta"
-                width={1100}
-                height={1000}
-                sizes="(max-width: 768px) calc(100vw - 40px), 560px"
-                priority
-                unoptimized
-                className="h-auto w-full"
-              />
-            </figure>
+            <IlustracionSol />
           </Reveal>
         </div>
         <ol className="mt-12 space-y-5">
