@@ -9,10 +9,10 @@ interface WebpackConfig {
   [key: string]: unknown;
 }
 
-// Las ramas de trabajo con subdominio propio (revamp.webcode.es,
-// revision.webcode.es) van fuera de buscadores para no competir con
-// producción, sin afectar a main ni a webcode.es.
-const isRevampBranch = ["revamp", "revision-ui-ux"].includes(
+// Las ramas de trabajo publicadas para revisión (revamp, revision-ui-ux,
+// tarjeta-2027) van fuera de buscadores para no competir con producción,
+// sin afectar a main ni a webcode.es.
+const isRevampBranch = ["revamp", "revision-ui-ux", "tarjeta-2027"].includes(
   process.env.VERCEL_GIT_COMMIT_REF ?? ""
 );
 
