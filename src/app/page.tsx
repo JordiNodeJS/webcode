@@ -309,27 +309,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Ilustración de la tienda de esquina, sola y sin texto: va tras
-          «quién soy» y antes del contacto, sin competir con el hero. */}
-      <section aria-label="Ilustración de la tienda de esquina de webcode" className="bg-crema-2/60">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-          <Reveal>
-            <figure className="mx-auto w-full max-w-[720px] overflow-hidden rounded-[2rem] border border-borde bg-papel shadow-[0_18px_40px_rgb(30_70_52/0.16)]">
-              <Image
-                src="/images/ilustracion-tienda-esquina-webcode.svg"
-                alt="Ilustración de una tienda de esquina con toldo a rayas, balcones con plantas y un gato en la puerta"
-                width={1100}
-                height={1000}
-                sizes="(max-width: 768px) calc(100vw - 40px), 720px"
-                loading="lazy"
-                unoptimized
-                className="h-auto w-full"
-              />
-            </figure>
-          </Reveal>
-        </div>
-      </section>
-
       <section id="contacto" aria-labelledby="contacto-titulo" className="scroll-mt-24">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[0.85fr_1.15fr] md:px-8 md:py-24">
           <Reveal>

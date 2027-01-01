@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/animations/Reveal";
 import { VinetaProceso } from "@/components/home/VinetasProceso";
@@ -16,14 +17,35 @@ export default function ProcesoPage() {
   return (
     <section>
       <div className="mx-auto max-w-6xl px-5 pb-16 pt-14 md:px-8 md:pt-20">
-        <p className="text-sm font-semibold text-terracota-oscuro">Cómo trabajo</p>
-        <h1 className="mt-3 font-display text-4xl font-medium leading-tight text-verde md:text-6xl">
-          Así de <em className="text-terracota-oscuro">sencillo</em>, paso a paso.
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-texto-suave">
-          Seis pasos y una sola persona en todos ellos. Sabes en qué punto
-          estamos y qué viene después, sin jerga ni sorpresas.
-        </p>
+        {/* Portada: título a la izquierda e ilustración de la tienda de
+            esquina a la derecha en escritorio; en móvil la imagen va tras
+            la entradilla y antes de las fases. Solo la imagen, sin texto. */}
+        <div className="grid items-center gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-12">
+          <div>
+            <p className="text-sm font-semibold text-terracota-oscuro">Cómo trabajo</p>
+            <h1 className="mt-3 font-display text-4xl font-medium leading-tight text-verde md:text-6xl">
+              Así de <em className="text-terracota-oscuro">sencillo</em>, paso a paso.
+            </h1>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-texto-suave">
+              Seis pasos y una sola persona en todos ellos. Sabes en qué punto
+              estamos y qué viene después, sin jerga ni sorpresas.
+            </p>
+          </div>
+          <Reveal>
+            <figure className="mx-auto w-full max-w-[560px] overflow-hidden rounded-[2rem] border border-borde bg-papel shadow-[0_18px_40px_rgb(30_70_52/0.16)] md:mx-0 md:justify-self-end">
+              <Image
+                src="/images/ilustracion-tienda-esquina-webcode.svg"
+                alt="Ilustración de una tienda de esquina con toldo a rayas, balcones con plantas y un gato en la puerta"
+                width={1100}
+                height={1000}
+                sizes="(max-width: 768px) calc(100vw - 40px), 560px"
+                priority
+                unoptimized
+                className="h-auto w-full"
+              />
+            </figure>
+          </Reveal>
+        </div>
         <ol className="mt-12 space-y-5">
           {fasesProceso.map((fase, i) => (
             <li key={fase.numero}>
