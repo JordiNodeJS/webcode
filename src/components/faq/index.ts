@@ -1,1 +1,0 @@
-export { FAQItem } from "./FAQItem";
